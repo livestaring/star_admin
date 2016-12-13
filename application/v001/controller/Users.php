@@ -121,6 +121,12 @@ class Users extends Controller
         $this->return_api($user,$code,$token,$content);
 
     }
+    //找回密码
+    public function get_password()
+    {
+        $detail['u_phone'] = input('post.phone');
+
+    }
     //token生成
     private function token($name = '__token__', $type = 'md5')
     {
@@ -128,6 +134,7 @@ class Users extends Controller
         return $token;
     }
 }
+
 /*
         dump(input('session.'));
 $db = db('Config');
