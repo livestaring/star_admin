@@ -8,12 +8,9 @@
 
 namespace app\v001\controller;
 
-
-use think\Config;
-
 class Controller
 {
-    public function return_api(array $data = [], $code = 100, $token = '',$content = [])
+    public function returnApi(array $data = [], $code = 100, $token = '',$content = [])
     {
         $result = [
             'data' => $data,
@@ -36,15 +33,15 @@ class Controller
         return $token;
     }
 
-    public function sp_password($password)
+    public function spPassword($password)
     {
-        $prefix = Config::get('database.prefix');
+        $prefix = config('database.prefix');
         $result="WZX".sha1($prefix.md5($password));
         return $result;
     }
 
 
-    public function verification_code($phone,$fun = "")
+    public function verificationCode($phone,$fun = "")
     {
         $code = rand(1000,9999);
         session("$phone.$code",$fun);
