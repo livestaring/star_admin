@@ -8,6 +8,8 @@
 
 namespace bamikeji;
 
+use bamikeji\Errorcode;
+
 class Sms
 {
     const SMSUID = '1236'; //账号

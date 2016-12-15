@@ -77,26 +77,43 @@ class Users extends Controller
     public function regist_phone()
     {
         if(input('post.')){
+            $phone = input('post.phone');
+            $codes = session($phone);
             $users_detail = db('UsersDetail');
-            $detail['u_phone'] = input('post.phone');
+            $detail['u_phone'] = $phone;
             $detail_db = $users_detail->where($detail)->find();
-            if($detail_db){
+            if(!$detail_db){
+                if($codes){
+                    if(!empty($codes[input('get.code')])){
+                        session($phone,null);
+                        $ip = request()->ip(1,true);
+                        $detail['u_password'] = $this->sp_password(input('post.password'));
+                        $detail['u_nickname'] = '新用户'.mb_substr($phone,7,4);
+                        $detail['u_createip'] = $ip;
+                        $detail['u_lastip'] = $ip;
+                        $detail_id = $users_detail->insertGetId($detail);
+                        $user['udid'] = $detail_id;
+                        $user['u_nickname'] = $detail['u_nickname'];
+                        $user['u_type'] = '0';
+                        $token = $detail_id;
+                        $code = 200;
+                        $content = input('post.');
+                    }else{
+                        $code = 400;
+                        $token = NULL;
+                        $user['message'] = '请检查验证码是否正确';
+                        $content = input('post.');
+                    }
+                }else{
+                    $code = 400;
+                    $token = NULL;
+                    $user['message'] = '请先获取验证码';
+                    $content = input('post.');
+                }
+            }else{
                 $code = 400;
                 $token = NULL;
                 $user['message'] = '当前手机号已注册过';
-                $content = input('post.');
-            }else{
-                $ip = request()->ip(1,true);
-                $detail['u_password'] = $this->sp_password(input('post.password'));
-                $detail['u_nickname'] = '新用户'.mb_substr(input('post.phone'),7,4);
-                $detail['u_createip'] = $ip;
-                $detail['u_lastip'] = $ip;
-                $detail_id = $users_detail->insertGetId($detail);
-                $user['udid'] = $detail_id;
-                $user['u_nickname'] = $detail['u_nickname'];
-                $user['u_type'] = '0';
-                $token = $detail_id;
-                $code = 200;
                 $content = input('post.');
             }
         }else{
