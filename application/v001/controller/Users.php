@@ -8,6 +8,8 @@
 
 namespace app\v001\controller;
 
+use bamikeji\Sms;
+
 class Users extends Controller
 {
     //第三方注册
@@ -31,10 +33,12 @@ class Users extends Controller
                 $users = $users_detail->where('id',$account_db['u_udid'])->find();
                 $users_detail->where('id',$account_db['u_udid'])->update(array('u_lastip'=>$ip));
                 $detail_id = $users['id'];
+                $user['udid'] = $detail_id;
                 $user['u_nickname'] = $users['u_nickname'];
                 $user['u_avatar'] = $users['u_avatar'];
                 $user['u_sex'] = $users['u_sex'];
                 $user['u_balance'] = $users['u_balance'];
+                $user['u_type'] = $users['u_type'];
             }else{
                 $detail['u_nickname'] = input('post.name');
                 $detail['u_avatar'] = input('post.icon');
@@ -48,17 +52,19 @@ class Users extends Controller
                 $detail_id = $users_detail->insertGetId($detail);
                 $account['u_udid'] = $detail_id;
                 $users_account->insert($account);
+                $user['udid'] = $detail_id;
                 $user['u_nickname'] = input('post.name');
                 $user['u_avatar'] = input('post.icon');
                 $user['u_sex'] = input('post.gender');
                 $user['u_balance'] = '0';
+                $user['u_type'] = '0';
             }
-            $token = $this->token($detail_id,'sha1');
+            $token = $detail_id;
             $content = input('post.');
             $code = 200;
 
         }else{
-            $code = 400;
+            $code = 500;
             $token = NULL;
             $user['message'] = '请求错误';
             $content = input('param.');
@@ -70,84 +76,159 @@ class Users extends Controller
     //手机号注册
     public function regist_phone()
     {
-        $ip = request()->ip(1,true);
-
-        $users_detail = db('UsersDetail');
-
-        $detail['u_phone'] = input('post.phone');
-
-        $detail_db = $users_detail->where($detail)->find();
-
-        if($detail_db){
-            $code = 400;
-            $token = NULL;
-            $user['message'] = '当前手机号已注册过';
-            $content = input('param.');
+        if(input('post.')){
+            $users_detail = db('UsersDetail');
+            $detail['u_phone'] = input('post.phone');
+            $detail_db = $users_detail->where($detail)->find();
+            if($detail_db){
+                $code = 400;
+                $token = NULL;
+                $user['message'] = '当前手机号已注册过';
+                $content = input('post.');
+            }else{
+                $ip = request()->ip(1,true);
+                $detail['u_password'] = $this->sp_password(input('post.password'));
+                $detail['u_nickname'] = '新用户'.mb_substr(input('post.phone'),7,4);
+                $detail['u_createip'] = $ip;
+                $detail['u_lastip'] = $ip;
+                $detail_id = $users_detail->insertGetId($detail);
+                $user['udid'] = $detail_id;
+                $user['u_nickname'] = $detail['u_nickname'];
+                $user['u_type'] = '0';
+                $token = $detail_id;
+                $code = 200;
+                $content = input('post.');
+            }
         }else{
-            $detail['u_password'] = $this->sp_password(input('post.password'));
-            $detail['u_nickname'] = '新用户'.mb_substr(input('post.phone'),7,4);
-            $detail['u_createip'] = $ip;
-            $detail['u_lastip'] = $ip;
-            $detail_id = $users_detail->insertGetId($detail);
-            $token = $this->token($detail_id,'sha1');
-            $code = 200;
-            $content = input('post.');
+            $code = 500;
+            $token = NULL;
+            $user['message'] = '请求错误';
+            $content = input('param.');
         }
         $this->return_api($user,$code,$token,$content);
+
     }
+
     //登录
     public function login()
     {
-        $ip = request()->ip(1,true);
-
-        $users_detail = db('UsersDetail');
-
-        $detail['u_phone'] = input('post.phone');
-        $detail['u_password'] = $this->sp_password(input('post.password'));
-
-        $detail_db = $users_detail->where($detail)->find();
-
-        if($detail_db){
-            $token = $this->token($detail_db['id'],'sha1');
-            $users_detail->where('id',$detail_db['id'])->update(array('u_lastip'=>$ip));
-            $code = 200;
-            $content = input('post.');
+        if(input('post.')){
+            $users_detail = db('UsersDetail');
+            $detail['u_phone'] = input('post.phone');
+            $detail['u_password'] = $this->sp_password(input('post.password'));
+            $detail_db = $users_detail->where($detail)->find();
+            if($detail_db){
+                $ip = request()->ip(1,true);
+                $token = $detail_db['id'];
+                $users_detail->where('id',$detail_db['id'])->update(array('u_lastip'=>$ip));
+                $user['udid'] = $detail_db['id'];
+                $user['u_nickname'] = $detail_db['u_nickname'];
+                $user['u_avatar'] = $detail_db['u_avatar'];
+                $user['u_sex'] = $detail_db['u_sex'];
+                $user['u_balance'] = $detail_db['u_balance'];
+                $user['u_type'] = $detail_db['u_type'];
+                $code = 200;
+                $content = input('post.');
+            }else{
+                $code = 400;
+                $token = NULL;
+                $user['message'] = '密码错误';
+                $content = input('post.');
+            }
         }else{
-            $code = 400;
+            $code = 500;
             $token = NULL;
-            $user['message'] = '密码错误';
+            $user['message'] = '请求错误';
             $content = input('param.');
         }
         $this->return_api($user,$code,$token,$content);
 
     }
+
+    //获取验证码
+    public function get_verification_code()
+    {
+        if(input('post.')){
+            $phone = input('post.phone');
+            $codes = session($phone);
+            if(count($codes) >= 5){
+                $code = 400;
+                $token = NULL;
+                $user['message'] = '验证码获取过于频繁';
+                $content = input('post.');
+            }else{
+                $message['phonelist'] = $phone;
+                $message['content'] = $this->verification_code($message['phonelist'],"getcode");
+                $sms = new Sms();
+                $send = $sms->bindip_send($message);
+                if(!$send['code']){
+                    $code = 200;
+                    $token = NULL;
+                    $user['message'] = '验证码已下发，请注意查收';
+                    $content = input('post.');
+                }else{
+                    $code = 400;
+                    $token = NULL;
+                    $user['message'] = '验证码下发失败';
+                    $content = input('post.');
+                }
+            }
+        }else{
+            $code = 500;
+            $token = NULL;
+            $user['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->return_api($user,$code,$token,$content);
+    }
+
     //找回密码
     public function get_password()
     {
-        $detail['u_phone'] = input('post.phone');
+        if(input('post.')){
+            $phone = input('post.phone');
+            $codes = session($phone);
+            $users_detail = db('UsersDetail');
+            $detail['u_phone'] = $phone;
+            $detail_db = $users_detail->where($detail)->find();
 
+            if($detail_db){
+                if($codes){
+                    if(!empty($codes[input('get.code')])){
+                        session($phone,null);
+                        $ip = request()->ip(1,true);
+                        $detail['u_password'] = $this->sp_password(input('post.password'));
+                        $detail['u_lastip'] = $ip;
+                        $users_detail->where('id',$detail_db['id'])->update($detail);
+                        $code = 200;
+                        $token = NULL;
+                        $user['message'] = '密码重置成功';
+                        $content = input('post.');
+                    }else{
+                        $code = 400;
+                        $token = NULL;
+                        $user['message'] = '请检查验证码是否正确';
+                        $content = input('post.');
+                    }
+                }else{
+                    $code = 400;
+                    $token = NULL;
+                    $user['message'] = '请先获取验证码';
+                    $content = input('post.');
+                }
+            }else{
+                $code = 400;
+                $token = NULL;
+                $user['message'] = '您所输入的手机号尚未注册';
+                $content = input('post.');
+            }
+        }else{
+            $code = 500;
+            $token = NULL;
+            $user['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->return_api($user,$code,$token,$content);
     }
-    //token生成
-    private function token($name = '__token__', $type = 'md5')
-    {
-        $token = request()->token($name, $type);
-        return $token;
-    }
+
 }
-
-/*
-        dump(input('session.'));
-$db = db('Config');
-// 插入记录
-$db->insert(['id' => 20, 'name' => 'thinkphp']);
-
-// 更新记录
-$db->where('id', 20)->update(['name' => "framework"]);
-
-// 查询数据
-$list = $db->where('id', 20)->select();
-dump($list);
-
-// 删除数据
-$db->where('id', 20)->delete();
-*/
