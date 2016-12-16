@@ -84,7 +84,7 @@ class Users extends Controller
             $detail_db = $users_detail->where($detail)->find();
             if(!$detail_db){
                 if($codes){
-                    if(!empty($codes[input('get.code')])){
+                    if(!empty($codes[input('post.code')])){
                         session($phone,null);
                         $ip = request()->ip(1,true);
                         $detail['u_password'] = $this->spPassword(input('post.password'));
@@ -211,7 +211,7 @@ class Users extends Controller
 
             if ($detail_db) {
                 if ($codes) {
-                    if (!empty($codes[input('get.code')])) {
+                    if (!empty($codes[input('post.code')])) {
                         session($phone, null);
                         $ip = request()->ip(1, true);
                         $detail['u_password'] = $this->spPassword(input('post.password'));
