@@ -10,6 +10,9 @@ namespace app\v001\controller;
 
 class Controller
 {
+    public function authentication($udid,$token){
+
+    }
     public function returnApi(array $data = [], $code = 100, $token = '',$content = [])
     {
         $result = [
@@ -39,7 +42,6 @@ class Controller
         $result="WZX".sha1($prefix.md5($password));
         return $result;
     }
-
 
     public function verificationCode($phone,$fun = "")
     {
