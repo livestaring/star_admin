@@ -16,5 +16,7 @@
     </orderEntry>
     <orderEntry type="module" module-name="LiveStar-Video" />
     <orderEntry type="module" module-name="LiveStar" />
+    <orderEntry type="module" module-name="yyy" />
+    <orderEntry type="module" module-name="yyy-server" />
   </component>
 </module>

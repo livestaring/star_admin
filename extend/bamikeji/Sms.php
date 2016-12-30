@@ -8,8 +8,6 @@
 
 namespace bamikeji;
 
-use bamikeji\Errorcode;
-
 class Sms
 {
     const SMSUID = '1236'; //账号
@@ -18,7 +16,7 @@ class Sms
 	const MT_BINDIP_SEND = '/mt/bindip/send';//对方服务器绑定IP调用
     const MT_NORMAL_SEND = '/mt/normal/send';//未绑定IP调用
     const ACCOUNT_INFO = '/account/info';//余额查询
-	public $errCode = 40001;
+	public $errCode = -20;
 	public $errMsg = "no access";
 
     /**
@@ -26,7 +24,7 @@ class Sms
 	 * @param string $url
 	 */
 
-	private function http_get($url){
+	private function httpGet($url){
     		$oCurl = curl_init();
     		if(stripos($url,"https://")!==FALSE){
         			curl_setopt($oCurl, CURLOPT_SSL_VERIFYPEER, FALSE);
@@ -51,7 +49,7 @@ class Sms
 	 * @param boolean $post_file 是否文件上传
 	 * @return string content
 	 */
-	private function http_post($url,$param,$post_file=false){
+	private function httpPost($url,$param,$post_file=false){
    		$oCurl = curl_init();
    		if(stripos($url,"https://")!==FALSE){
        			curl_setopt($oCurl, CURLOPT_SSL_VERIFYPEER, FALSE);
@@ -84,7 +82,6 @@ class Sms
 	/**
 	 * 用户名密码
 	 */
-
     public function checkAuth ()
     {
         $date = [
@@ -97,18 +94,19 @@ class Sms
     /**
      * 服务器绑定IP后调用
      */
-    public function bindip_send($data)
+    public function bindipSend($data)
     {
         if (!$this->checkAuth()) return false;
 
         $data =array_merge($this->checkAuth(),$data);
-        $result = $this->http_post(self::API_BASE_URL_PREFIX . self::MT_BINDIP_SEND , $data);
+        $result = $this->httpPost(self::API_BASE_URL_PREFIX . self::MT_BINDIP_SEND , $data);
         if ($result) {
             $json = json_decode($result, true);
             if ($json['code']) {
-                $this->errCode = $json['code'];
-                $this->errMsg  = $json['msg'];
-                return false;
+                $err = new Errorcode();
+                $code['code'] = $json['code'];
+                $code['message'] = $err->getErrText($json['code']);
+                return $code;
             }
             return $json;
         }
@@ -116,18 +114,18 @@ class Sms
     }
 
     //对方已绑定服务器IP。此接口不可用
-    public function normal_send($data)
+    public function normalSend($data)
     {
         if (!$this->checkAuth()) return false;
         $data =array_merge($this->checkAuth(),$data);
-        $result = $this->http_post(self::API_BASE_URL_PREFIX . self::MT_NORMAL_SEND , $data);
+        $result = $this->httpPost(self::API_BASE_URL_PREFIX . self::MT_NORMAL_SEND , $data);
         if ($result) {
             $json = json_decode($result, true);
-            dump($json);
             if ($json['code']) {
-                $this->errCode = $json['code'];
-                $this->errMsg  = $json['msg'];
-                return false;
+                $err = new Errorcode();
+                $code['code'] = $json['code'];
+                $code['message'] = $err->getErrText($json['code']);
+                return $code;
             }
             return $json;
         }
@@ -135,18 +133,19 @@ class Sms
     }
 
     //查询余额
-    public function account_info()
+    public function accountInfo()
     {
         if (!$this->checkAuth()) return false;
 
         $data =$this->checkAuth();
-        $result = $this->http_post(self::API_BASE_URL_PREFIX . self::ACCOUNT_INFO , $data);
+        $result = $this->httpPost(self::API_BASE_URL_PREFIX . self::ACCOUNT_INFO , $data);
         if ($result) {
             $json = json_decode($result, true);
             if ($json['code']) {
-                $this->errCode = $json['code'];
-                $this->errMsg  = $json['msg'];
-                return false;
+                $err = new Errorcode();
+                $code['code'] = $json['code'];
+                $code['message'] = $err->getErrText($json['code']);
+                return $code;
             }
 
             return $json;

@@ -5,6 +5,8 @@
       <module fileurl="file://$PROJECT_DIR$/.idea/Api.iml" filepath="$PROJECT_DIR$/.idea/Api.iml" />
       <module fileurl="file://$PROJECT_DIR$/../LiveStar/.idea/LiveStar.iml" filepath="$PROJECT_DIR$/../LiveStar/.idea/LiveStar.iml" />
       <module fileurl="file://$PROJECT_DIR$/../LiveStar/.idea/LiveStar-Video.iml" filepath="$PROJECT_DIR$/../LiveStar/.idea/LiveStar-Video.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../yyy/.idea/yyy.iml" filepath="$PROJECT_DIR$/../yyy/.idea/yyy.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../yyy-server/.idea/yyy-server.iml" filepath="$PROJECT_DIR$/../yyy-server/.idea/yyy-server.iml" />
     </modules>
   </component>
 </project>

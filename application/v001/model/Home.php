@@ -9,48 +9,92 @@
 namespace app\v001\model;
 
 
+use think\Db;
+use qlive\Lives;
+
 class Home
 {
+
+    public function liveList(){
+        $live = new Lives();
+        $get = $live->channelList('1483099594');
+        return $get;
+    }
+
     public function starType(){
         $config = db('Config');
         $where['c_type'] = 3;
         $where['c_enabled'] = 1;
-        $config_db = $config->field('c_name,c_value,c_sort')->where($where)->select();
-        return $config_db;
+        $configDb = $config->field('c_name,c_value,c_sort')->where($where)->select();
+        return $configDb;
     }
 
-    public function starList($date,$udid){
-        $starlist = db('StarList');
-        $where['s_type'] = $date;
-        $starlist_db = $starlist->field('s_udid,s_name')->where($where)->select();
-        return $starlist_db;
+    public function starList($date){
+        $starlistDb = Db::query("
+                          SELECT s_udid,s_name,u_avatar 
+                          FROM ls_users_detail AS ud,ls_star_list AS sl 
+                          WHERE sl.s_udid=ud.id AND sl.s_type=$date
+                      ");
+        return $starlistDb;
     }
 
-    public function attention($udid,$follow){
-        $attention = db('Attention');
-        $where['a_udid'] = $udid;
-        $where['a_udid'] = $follow;
-        if($attention->where($where)->find()){
-            $attention_db['message'] = '您已关注过此用户';
+    public function mySubscribe($udid){
+        $subscribe = db('Subscribe');
+        $usersDetail = db('UsersDetail');
+        $starList = db('StarList');
+        $where['s_udid'] = $udid;
+        $where['s_status'] = 1;
+        $subscribeDb = $subscribe->where($where)->select();
+        if($subscribeDb){
+            foreach ($subscribeDb as $k=> $s_db){
+                $sids[$k] = $s_db['s_follow'];
+            }
+            $detailDb = $usersDetail->field('u_nickname,u_avatar')->where('id','in',$sids)->select();
+            if($detailDb){
+                foreach ($detailDb as $k=> $u_db){
+                    $users[$k]['u_nickname'] = $u_db['u_nickname'];
+                    $users[$k]['u_avatar'] = $u_db['u_avatar'];
+                }
+            }
+            $listDb = $starList->field('s_udid,s_name')->where('s_udid','in',$sids)->select();
+            if($listDb){
+                foreach ($listDb as $k=> $sl_db){
+                    $users[$k]['s_udid'] = $sl_db['s_udid'];
+                    $users[$k]['s_name'] = $sl_db['s_name'];
+                }
+            }
+            $users['num'] = count($subscribeDb);
         }else{
-            $where['a_status'] = 1;
-            $attention->insertGetId($where);
-            $attention_db['message'] = '关注成功';
+            $users['num'] = 0;
         }
-        return $attention_db;
+        return $users;
     }
 
-    public function unsubscribe($udid,$follow){
-        $attention = db('Attention');
-        $where['a_udid'] = $udid;
-        $where['a_udid'] = $follow;
-
-        if($attention->where($where)->find()){
-            $attention_db['message'] = '您已尚未关注此用户';
+    public function subscribe($udid,$follow){
+        $subscribe = db('Subscribe');
+        $where['s_udid'] = $udid;
+        $where['s_follow'] = $follow;
+        if($subscribe->where($where)->find()){
+            $date['message'] = '您已关注过此用户';
         }else{
-            $attention->where($where)->update(array('a_status'=>0));
-            $attention_db['message'] = '您已取消关注';
+            $where['s_status'] = 1;
+            $subscribe->insertGetId($where);
+            $date['message'] = '关注成功';
         }
-        return $attention_db;
+        return $date;
+    }
+
+    public function unSubscribe($udid,$follow){
+        $subscribe = db('Subscribe');
+        $where['s_udid'] = $udid;
+        $where['s_follow'] = $follow;
+
+        if($subscribe->where($where)->find()){
+            $date['message'] = '您已尚未关注此用户';
+        }else{
+            $subscribe->where($where)->update(array('a_status'=>0));
+            $date['message'] = '您已取消关注';
+        }
+        return $date;
     }
 }

@@ -27,11 +27,27 @@ class Homes extends Controller
     }
 
     //直播(未完成)
-    public function live(){
-        if(request()->isPost()){
-            $code = 200;
-            $types['message'] = '暂无数据';
-            $content = input('post.');
+    public function liveList(){
+        if(!request()->isPost()){
+            $udid = input('post.udid');
+            $token = session($udid);
+            if(!$token) {
+                if (empty($token[input('post.token')])) {
+                    $code = 200;
+                    $star = new Home();
+                    $value = input('post.value');
+                    $types = $star->liveList($value);
+                    $content = input('post.');
+                }else{
+                    $code = 400;
+                    $types['message'] = '您的账户已在其他设备登录。如非本人操作请及时修改密码';
+                    $content = input('post.');
+                }
+            }else{
+                $code = 400;
+                $types['message'] = '登录超时,请先重新登录';
+                $content = input('post.');
+            }
         }else{
             $code = 500;
             $types['message'] = '请求错误';
@@ -69,7 +85,7 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //分类明星列表(数据不全)
+    //分类明星列表
     public function starList(){
         if(request()->isPost()){
             $udid = input('post.udid');
@@ -79,7 +95,7 @@ class Homes extends Controller
                     $code = 200;
                     $star = new Home();
                     $value = input('post.value');
-                    $types = $star->starList($value,$udid);
+                    $types = $star->starList($value);
                     $content = input('post.');
                 }else{
                     $code = 400;
@@ -100,7 +116,7 @@ class Homes extends Controller
     }
 
     //关注接口
-    public function attention(){
+    public function subscribe(){
         if(request()->isPost()){
             $udid = input('post.udid');
             $token = session($udid);
@@ -109,7 +125,36 @@ class Homes extends Controller
                     $code = 200;
                     $star = new Home();
                     $follow = input('post.follow');
-                    $types = $star->attention($udid,$follow);
+                    $types = $star->subscribe($udid,$follow);
+                    $content = input('post.');
+                }else{
+                    $code = 400;
+                    $types['message'] = '您的账户已在其他设备登录。如非本人操作请及时修改密码';
+                    $content = input('post.');
+                }
+            }else{
+                $code = 400;
+                $types['message'] = '登录超时,请先重新登录';
+                $content = input('post.');
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    //我关注的
+    public function mySubscribe(){
+        if(request()->isPost()){
+            $udid = input('post.udid');
+            $token = session($udid);
+            if($token) {
+                if (!empty($token[input('post.token')] )) {
+                    $code = 200;
+                    $star = new Home();
+                    $types = $star->mySubscribe($udid);
                     $content = input('post.');
                 }else{
                     $code = 400;
@@ -130,7 +175,7 @@ class Homes extends Controller
     }
 
     //取消关注接口
-    public function unsubscribe(){
+    public function unSubscribe(){
         if(request()->isPost()){
             $udid = input('post.udid');
             $token = session($udid);
@@ -139,7 +184,7 @@ class Homes extends Controller
                     $code = 200;
                     $star = new Home();
                     $follow = input('post.follow');
-                    $types = $star->unsubscribe($udid,$follow);
+                    $types = $star->unSubscribe($udid,$follow);
                     $content = input('post.');
                 }else{
                     $code = 400;

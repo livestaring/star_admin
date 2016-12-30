@@ -3,5 +3,7 @@
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
     <mapping directory="$PROJECT_DIR$/../LiveStar" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../yyy" vcs="Git" />
+    <mapping directory="$PROJECT_DIR$/../yyy-server" vcs="Git" />
   </component>
 </project>

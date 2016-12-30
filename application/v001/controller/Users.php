@@ -16,8 +16,8 @@ class Users extends Controller
     public function regist_other()
     {
         if(request()->isPost()){
-            $users_account = db('UsersAccount');
-            $users_detail = db('UsersDetail');
+            $usersAccount = db('UsersAccount');
+            $usersDetail = db('UsersDetail');
 
             $account['u_openid'] = input('post.openid');
 
@@ -27,11 +27,11 @@ class Users extends Controller
                 $account['u_source'] = 100;
             }
 
-            $account_db = $users_account->where($account)->find();
+            $accountDb = $usersAccount->where($account)->find();
             $ip = request()->ip(1,true);
-            if($account_db){
-                $users = $users_detail->where('id',$account_db['u_udid'])->find();
-                $users_detail->where('id',$account_db['u_udid'])->update(array('u_lastip'=>$ip));
+            if($accountDb){
+                $users = $usersDetail->where('id',$accountDb['u_udid'])->find();
+                $usersDetail->where('id',$accountDb['u_udid'])->update(array('u_lastip'=>$ip));
                 $detail_id = $users['id'];
                 $user['udid'] = $detail_id;
                 $user['u_nickname'] = $users['u_nickname'];
@@ -49,9 +49,9 @@ class Users extends Controller
                 $detail['u_region'] = input('post.region');
                 $detail['u_createip'] = $ip;
                 $detail['u_lastip'] = $ip;
-                $detail_id = $users_detail->insertGetId($detail);
+                $detail_id = $usersDetail->insertGetId($detail);
                 $account['u_udid'] = $detail_id;
-                $users_account->insert($account);
+                $usersAccount->insert($account);
                 $user['udid'] = $detail_id;
                 $user['u_nickname'] = input('post.name');
                 $user['u_avatar'] = input('post.icon');
@@ -79,10 +79,10 @@ class Users extends Controller
         if(request()->isPost()){
             $phone = input('post.phone');
             $codes = session($phone);
-            $users_detail = db('UsersDetail');
+            $usersDetail = db('UsersDetail');
             $detail['u_phone'] = $phone;
-            $detail_db = $users_detail->where($detail)->find();
-            if(!$detail_db){
+            $DetailDb = $usersDetail->where($detail)->find();
+            if(!$DetailDb){
                 if($codes){
                     if(!empty($codes[input('post.code')])){
                         session($phone,null);
@@ -91,7 +91,7 @@ class Users extends Controller
                         $detail['u_nickname'] = '新用户'.mb_substr($phone,7,4);
                         $detail['u_createip'] = $ip;
                         $detail['u_lastip'] = $ip;
-                        $detail_id = $users_detail->insertGetId($detail);
+                        $detail_id = $usersDetail->insertGetId($detail);
                         $user['udid'] = $detail_id;
                         $user['u_nickname'] = $detail['u_nickname'];
                         $user['u_type'] = '0';
@@ -130,20 +130,20 @@ class Users extends Controller
     public function login()
     {
         if(request()->isPost()){
-            $users_detail = db('UsersDetail');
+            $usersDetail = db('UsersDetail');
             $detail['u_phone'] = input('post.phone');
             $detail['u_password'] = $this->spPassword(input('post.password'));
-            $detail_db = $users_detail->where($detail)->find();
-            if($detail_db){
+            $detailDb = $usersDetail->where($detail)->find();
+            if($detailDb){
                 $ip = request()->ip(1,true);
-                $token = $detail_db['id'];
-                $users_detail->where('id',$detail_db['id'])->update(array('u_lastip'=>$ip));
-                $user['udid'] = $detail_db['id'];
-                $user['u_nickname'] = $detail_db['u_nickname'];
-                $user['u_avatar'] = $detail_db['u_avatar'];
-                $user['u_sex'] = $detail_db['u_sex'];
-                $user['u_balance'] = $detail_db['u_balance'];
-                $user['u_type'] = $detail_db['u_type'];
+                $token = $detailDb['id'];
+                $usersDetail->where('id',$detailDb['id'])->update(array('u_lastip'=>$ip));
+                $user['udid'] = $detailDb['id'];
+                $user['u_nickname'] = $detailDb['u_nickname'];
+                $user['u_avatar'] = $detailDb['u_avatar'];
+                $user['u_sex'] = $detailDb['u_sex'];
+                $user['u_balance'] = $detailDb['u_balance'];
+                $user['u_type'] = $detailDb['u_type'];
                 $code = 200;
                 $content = input('post.');
             }else{
@@ -177,7 +177,7 @@ class Users extends Controller
                 $message['phonelist'] = $phone;
                 $message['content'] = $this->verificationCode($message['phonelist'],"getcode");
                 $sms = new Sms();
-                $send = $sms->bindip_send($message);
+                $send = $sms->bindipSend($message);
                 if(!$send['code']){
                     $code = 200;
                     $token = NULL;
@@ -205,18 +205,18 @@ class Users extends Controller
         if (request()->isPost()) {
             $phone = input('post.phone');
             $codes = session($phone);
-            $users_detail = db('UsersDetail');
+            $usersDetail = db('UsersDetail');
             $detail['u_phone'] = $phone;
-            $detail_db = $users_detail->where($detail)->find();
+            $detailDb = $usersDetail->where($detail)->find();
 
-            if ($detail_db) {
+            if ($detailDb) {
                 if ($codes) {
                     if (!empty($codes[input('post.code')])) {
                         session($phone, null);
                         $ip = request()->ip(1, true);
                         $detail['u_password'] = $this->spPassword(input('post.password'));
                         $detail['u_lastip'] = $ip;
-                        $users_detail->where('id', $detail_db['id'])->update($detail);
+                        $usersDetail->where('id', $detailDb['id'])->update($detail);
                         $code = 200;
                         $token = NULL;
                         $user['message'] = '密码重置成功';
