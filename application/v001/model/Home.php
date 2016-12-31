@@ -19,7 +19,6 @@ class Home
         $live = new Lives();
         //不同服务器可能存在时间差，目前是当前时间加300秒
         $list = $live->channelList($sTime+300);
-        dump($list);
         return $list;
     }
 

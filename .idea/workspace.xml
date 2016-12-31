@@ -30,17 +30,17 @@
         <entry file="file://$PROJECT_DIR$/application/v001/controller/Homes.php">
           <provider selected="true" editor-type-id="text-editor">
             <state relative-caret-position="738">
-              <caret line="70" column="32" lean-forward="true" selection-start-line="70" selection-start-column="32" selection-end-line="70" selection-end-column="32" />
+              <caret line="70" column="32" lean-forward="false" selection-start-line="70" selection-start-column="32" selection-end-line="70" selection-end-column="32" />
               <folding />
             </state>
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="Lives.php" pinned="false" current-in-tab="true">
+      <file leaf-file-name="Lives.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/extend/qlive/Lives.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="-1263">
-              <caret line="116" column="37" lean-forward="true" selection-start-line="116" selection-start-column="37" selection-end-line="116" selection-end-column="37" />
+            <state relative-caret-position="1203">
+              <caret line="202" column="27" lean-forward="false" selection-start-line="202" selection-start-column="27" selection-end-line="202" selection-end-column="27" />
               <folding>
                 <element signature="e#6#93#0#PHP" expanded="true" />
                 <element signature="e#1377#1458#0#PHP" expanded="false" />
@@ -51,16 +51,16 @@
           </provider>
         </entry>
       </file>
-      <file leaf-file-name="Home.php" pinned="false" current-in-tab="false">
+      <file leaf-file-name="Home.php" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/application/v001/model/Home.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="216">
-              <caret line="21" column="20" lean-forward="false" selection-start-line="21" selection-start-column="20" selection-end-line="21" selection-end-column="20" />
+            <state relative-caret-position="198">
+              <caret line="20" column="47" lean-forward="false" selection-start-line="20" selection-start-column="47" selection-end-line="20" selection-end-column="47" />
               <folding>
                 <element signature="e#6#93#0#PHP" expanded="true" />
                 <element signature="e#123#136#0#PHP" expanded="true" />
-                <marker date="1483172700424" expanded="true" signature="713:879" ph="SELECT s_udi... ls_users_detail" />
-                <marker date="1483172700424" expanded="true" signature="713:884" ph="SELECT s_udi... ls_users_detail" />
+                <marker date="1483178181619" expanded="true" signature="692:858" ph="SELECT s_udi... ls_users_detail" />
+                <marker date="1483178181619" expanded="true" signature="692:863" ph="SELECT s_udi... ls_users_detail" />
               </folding>
             </state>
           </provider>
@@ -158,8 +158,8 @@
         <option value="$PROJECT_DIR$/thinkphp/library/think/Db.php" />
         <option value="$PROJECT_DIR$/application/v001/controller/Controller.php" />
         <option value="$PROJECT_DIR$/application/v001/controller/Homes.php" />
-        <option value="$PROJECT_DIR$/application/v001/model/Home.php" />
         <option value="$PROJECT_DIR$/extend/qlive/Lives.php" />
+        <option value="$PROJECT_DIR$/application/v001/model/Home.php" />
       </list>
     </option>
   </component>
@@ -457,7 +457,7 @@
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="249969000" />
+    <option name="totallyTimeSpent" value="250015000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -733,7 +733,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="540">
           <caret line="35" column="37" lean-forward="false" selection-start-line="35" selection-start-column="27" selection-end-line="35" selection-end-column="37" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -775,7 +774,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="302">
           <caret line="2302" column="9" lean-forward="false" selection-start-line="2302" selection-start-column="9" selection-end-line="2302" selection-end-column="9" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -791,7 +789,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="302">
           <caret line="20" column="9" lean-forward="false" selection-start-line="20" selection-start-column="9" selection-end-line="20" selection-end-column="9" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -807,7 +804,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="302">
           <caret line="597" column="25" lean-forward="false" selection-start-line="597" selection-start-column="9" selection-end-line="597" selection-end-column="25" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -822,33 +818,33 @@
     <entry file="file://$PROJECT_DIR$/application/v001/controller/Homes.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="738">
-          <caret line="70" column="32" lean-forward="true" selection-start-line="70" selection-start-column="32" selection-end-line="70" selection-end-column="32" />
+          <caret line="70" column="32" lean-forward="false" selection-start-line="70" selection-start-column="32" selection-end-line="70" selection-end-column="32" />
           <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/application/v001/model/Home.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="216">
-          <caret line="21" column="20" lean-forward="false" selection-start-line="21" selection-start-column="20" selection-end-line="21" selection-end-column="20" />
-          <folding>
-            <element signature="e#6#93#0#PHP" expanded="true" />
-            <element signature="e#123#136#0#PHP" expanded="true" />
-            <marker date="1483172700424" expanded="true" signature="713:879" ph="SELECT s_udi... ls_users_detail" />
-            <marker date="1483172700424" expanded="true" signature="713:884" ph="SELECT s_udi... ls_users_detail" />
-          </folding>
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/extend/qlive/Lives.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-1263">
-          <caret line="116" column="37" lean-forward="true" selection-start-line="116" selection-start-column="37" selection-end-line="116" selection-end-column="37" />
+        <state relative-caret-position="1203">
+          <caret line="202" column="27" lean-forward="false" selection-start-line="202" selection-start-column="27" selection-end-line="202" selection-end-column="27" />
           <folding>
             <element signature="e#6#93#0#PHP" expanded="true" />
             <element signature="e#1377#1458#0#PHP" expanded="false" />
             <element signature="e#1463#2136#0#PHP" expanded="false" />
             <element signature="e#2296#3388#0#PHP" expanded="false" />
+          </folding>
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/application/v001/model/Home.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="198">
+          <caret line="20" column="47" lean-forward="false" selection-start-line="20" selection-start-column="47" selection-end-line="20" selection-end-column="47" />
+          <folding>
+            <element signature="e#6#93#0#PHP" expanded="true" />
+            <element signature="e#123#136#0#PHP" expanded="true" />
+            <marker date="1483178181619" expanded="true" signature="692:858" ph="SELECT s_udi... ls_users_detail" />
+            <marker date="1483178181619" expanded="true" signature="692:863" ph="SELECT s_udi... ls_users_detail" />
           </folding>
         </state>
       </provider>
