@@ -29,8 +29,8 @@
       <file leaf-file-name="Homes.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/application/v001/controller/Homes.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="324">
-              <caret line="38" column="44" lean-forward="false" selection-start-line="38" selection-start-column="36" selection-end-line="38" selection-end-column="44" />
+            <state relative-caret-position="738">
+              <caret line="70" column="32" lean-forward="true" selection-start-line="70" selection-start-column="32" selection-end-line="70" selection-end-column="32" />
               <folding />
             </state>
           </provider>
@@ -39,12 +39,13 @@
       <file leaf-file-name="Lives.php" pinned="false" current-in-tab="true">
         <entry file="file://$PROJECT_DIR$/extend/qlive/Lives.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="267">
-              <caret line="110" column="43" lean-forward="false" selection-start-line="110" selection-start-column="36" selection-end-line="110" selection-end-column="43" />
+            <state relative-caret-position="-1263">
+              <caret line="116" column="37" lean-forward="true" selection-start-line="116" selection-start-column="37" selection-end-line="116" selection-end-column="37" />
               <folding>
                 <element signature="e#6#93#0#PHP" expanded="true" />
-                <element signature="e#1422#1473#0#PHP" expanded="false" />
-                <element signature="e#2311#3403#0#PHP" expanded="false" />
+                <element signature="e#1377#1458#0#PHP" expanded="false" />
+                <element signature="e#1463#2136#0#PHP" expanded="false" />
+                <element signature="e#2296#3388#0#PHP" expanded="false" />
               </folding>
             </state>
           </provider>
@@ -53,13 +54,13 @@
       <file leaf-file-name="Home.php" pinned="false" current-in-tab="false">
         <entry file="file://$PROJECT_DIR$/application/v001/model/Home.php">
           <provider selected="true" editor-type-id="text-editor">
-            <state relative-caret-position="293">
-              <caret line="19" column="33" lean-forward="false" selection-start-line="19" selection-start-column="33" selection-end-line="19" selection-end-column="33" />
+            <state relative-caret-position="216">
+              <caret line="21" column="20" lean-forward="false" selection-start-line="21" selection-start-column="20" selection-end-line="21" selection-end-column="20" />
               <folding>
                 <element signature="e#6#93#0#PHP" expanded="true" />
                 <element signature="e#123#136#0#PHP" expanded="true" />
-                <marker date="1483092093689" expanded="true" signature="650:816" ph="SELECT s_udi... ls_users_detail" />
-                <marker date="1483092093689" expanded="true" signature="650:821" ph="SELECT s_udi... ls_users_detail" />
+                <marker date="1483172700424" expanded="true" signature="713:879" ph="SELECT s_udi... ls_users_detail" />
+                <marker date="1483172700424" expanded="true" signature="713:884" ph="SELECT s_udi... ls_users_detail" />
               </folding>
             </state>
           </provider>
@@ -69,9 +70,6 @@
   </component>
   <component name="FindInProjectRecents">
     <findStrings>
-      <find>ip</find>
-      <find>request</find>
-      <find>$code</find>
       <find>protected</find>
       <find>prefix</find>
       <find>database</find>
@@ -96,9 +94,12 @@
       <find>_</find>
       <find>$users_account</find>
       <find>db(</find>
-      <find>http://fcgi.video.qcloud.com/common_access</find>
       <find>ChannelList</find>
       <find>interface</find>
+      <find>$star</find>
+      <find>http://fcgi.video.qcloud.com/common_access</find>
+      <find>Live_Channel_GetStatus</find>
+      <find>STATUS</find>
     </findStrings>
   </component>
   <component name="Git.Settings">
@@ -151,11 +152,11 @@
         <option value="$PROJECT_DIR$/application/v001/model/StarTypes.php" />
         <option value="$PROJECT_DIR$/application/v001/model/StarType.php" />
         <option value="$PROJECT_DIR$/application/v001/model/Star.php" />
-        <option value="$PROJECT_DIR$/application/v001/controller/Controller.php" />
         <option value="$PROJECT_DIR$/application/database2.php" />
         <option value="$PROJECT_DIR$/application/v001/controller/Users.php" />
         <option value="$PROJECT_DIR$/extend/bamikeji/Sms.php" />
         <option value="$PROJECT_DIR$/thinkphp/library/think/Db.php" />
+        <option value="$PROJECT_DIR$/application/v001/controller/Controller.php" />
         <option value="$PROJECT_DIR$/application/v001/controller/Homes.php" />
         <option value="$PROJECT_DIR$/application/v001/model/Home.php" />
         <option value="$PROJECT_DIR$/extend/qlive/Lives.php" />
@@ -343,17 +344,17 @@
     <property name="last_opened_file_path" value="$PROJECT_DIR$/../yyy-server" />
   </component>
   <component name="RecentsManager">
-    <key name="MoveFile.RECENT_KEYS">
-      <recent name="E:\Wnmp\html\LiveStar-API\application\v001\model" />
-      <recent name="E:\Wnmp\html\LiveStar-API\extend" />
-      <recent name="E:\Wnmp\html\LiveStar-API\vendor\bamikeji" />
-    </key>
     <key name="CopyFile.RECENT_KEYS">
       <recent name="E:\Wnmp\html\LiveStar-API\extend" />
       <recent name="E:\Wnmp\html\LiveStar-API\application\v001\model" />
       <recent name="E:\Wnmp\html\LiveStar-API\vendor" />
       <recent name="E:\Wnmp\html\LiveStar-API\vendor\bamikeji" />
       <recent name="E:\wamp64\www\Api\application\V1\controller" />
+    </key>
+    <key name="MoveFile.RECENT_KEYS">
+      <recent name="E:\Wnmp\html\LiveStar-API\application\v001\model" />
+      <recent name="E:\Wnmp\html\LiveStar-API\extend" />
+      <recent name="E:\Wnmp\html\LiveStar-API\vendor\bamikeji" />
     </key>
   </component>
   <component name="RunManager">
@@ -450,12 +451,13 @@
       <workItem from="1481850908775" duration="21390000" />
       <workItem from="1482109460749" duration="2410000" />
       <workItem from="1482114184742" duration="9083000" />
-      <workItem from="1483059924805" duration="27100000" />
+      <workItem from="1483059924805" duration="27199000" />
+      <workItem from="1483149553191" duration="21780000" />
     </task>
     <servers />
   </component>
   <component name="TimeTrackingManager">
-    <option name="totallyTimeSpent" value="228090000" />
+    <option name="totallyTimeSpent" value="249969000" />
   </component>
   <component name="TodoView">
     <todo-panel id="selected-file">
@@ -467,10 +469,10 @@
     </todo-panel>
   </component>
   <component name="ToolWindowManager">
-    <frame x="54" y="-8" width="1874" height="1096" extended-state="7" />
+    <frame x="54" y="-8" width="1874" height="1096" extended-state="6" />
     <editor active="true" />
     <layout>
-      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.18302095" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
+      <window_info id="Project" active="false" anchor="left" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="true" show_stripe_button="true" weight="0.18522602" sideWeight="0.5" order="0" side_tool="false" content_ui="combo" />
       <window_info id="TODO" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.33" sideWeight="0.5" order="6" side_tool="false" content_ui="tabs" />
       <window_info id="Event Log" active="false" anchor="bottom" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.32900432" sideWeight="0.5" order="7" side_tool="true" content_ui="tabs" />
       <window_info id="Database" active="false" anchor="right" auto_hide="false" internal_type="DOCKED" type="DOCKED" visible="false" show_stripe_button="true" weight="0.3296582" sideWeight="0.5" order="3" side_tool="false" content_ui="tabs" />
@@ -527,84 +529,14 @@
     <watches-manager />
   </component>
   <component name="editorHistoryManager">
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Portal/Controller/ApiBaseController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-216">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Api/Controller/OpenApiController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-378">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Api/Controller/MobileverifyController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Api/Controller/ExternalController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-1782">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Api/Controller/DestroyController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Api/Controller/CheckcodeController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-486">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Asset/Controller/AnalysisController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-2898">
-          <caret line="83" column="20" lean-forward="false" selection-start-line="83" selection-start-column="13" selection-end-line="83" selection-end-column="20" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Cli/Controller/CommonController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="0">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Cli/Controller/RetainedController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-216">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Game/Controller/PlaybillController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-432">
-          <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/application/v001/controller/Controller.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="528">
-          <caret line="38" column="20" lean-forward="false" selection-start-line="38" selection-start-column="20" selection-end-line="38" selection-end-column="20" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Api/Controller/MobileverifyController.class.php" />
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Api/Controller/ExternalController.class.php" />
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Api/Controller/DestroyController.class.php" />
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Api/Controller/CheckcodeController.class.php" />
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Asset/Controller/AnalysisController.class.php" />
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Cli/Controller/CommonController.class.php" />
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Cli/Controller/RetainedController.class.php" />
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Game/Controller/PlaybillController.class.php" />
     <entry file="file://$PROJECT_DIR$/application/route.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="0">
@@ -653,14 +585,7 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/application/database2.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="234">
-          <caret line="21" column="35" lean-forward="true" selection-start-line="21" selection-start-column="35" selection-end-line="22" selection-end-column="46" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
+    <entry file="file://$PROJECT_DIR$/application/database2.php" />
     <entry file="file://$PROJECT_DIR$/build.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="0">
@@ -669,27 +594,12 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Cli/Controller/AnalysisController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="-10836">
-          <caret line="249" column="0" lean-forward="true" selection-start-line="249" selection-start-column="0" selection-end-line="249" selection-end-column="0" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/../yyy/application/Cli/Controller/UpdatedeviceController.class.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="810">
-          <caret line="46" column="45" lean-forward="true" selection-start-line="46" selection-start-column="45" selection-end-line="46" selection-end-column="45" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Cli/Controller/AnalysisController.class.php" />
+    <entry file="file://$PROJECT_DIR$/../yyy/application/Cli/Controller/UpdatedeviceController.class.php" />
     <entry file="file://$PROJECT_DIR$/../yyy-server/application/Asset/Controller/DeviceController.class.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-9483">
           <caret line="18" column="13" lean-forward="true" selection-start-line="18" selection-start-column="13" selection-end-line="18" selection-end-column="13" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -697,7 +607,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-11">
           <caret line="8" column="28" lean-forward="true" selection-start-line="8" selection-start-column="28" selection-end-line="8" selection-end-column="28" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -705,7 +614,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-4335">
           <caret line="7" column="0" lean-forward="true" selection-start-line="7" selection-start-column="0" selection-end-line="7" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -713,7 +621,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-2423">
           <caret line="7" column="0" lean-forward="true" selection-start-line="7" selection-start-column="0" selection-end-line="7" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -721,7 +628,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-825">
           <caret line="3" column="0" lean-forward="true" selection-start-line="3" selection-start-column="0" selection-end-line="3" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -729,7 +635,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-543">
           <caret line="4" column="0" lean-forward="true" selection-start-line="4" selection-start-column="0" selection-end-line="4" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -737,7 +642,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-1515">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -745,7 +649,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-9288">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -753,7 +656,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-579">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -761,7 +663,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-3621">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -769,7 +670,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="0">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -777,7 +677,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-921">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -785,7 +684,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-3081">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -793,7 +691,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-5400">
           <caret line="0" column="0" lean-forward="false" selection-start-line="0" selection-start-column="0" selection-end-line="0" selection-end-column="0" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -801,21 +698,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="446">
           <caret line="438" column="59" lean-forward="false" selection-start-line="438" selection-start-column="59" selection-end-line="438" selection-end-column="59" />
-          <folding>
-            <marker date="1482110311919" expanded="true" signature="7283:16342" ph="SELECT *, CO... *" />
-            <marker date="1482110311919" expanded="true" signature="7409:9915" ph="SELECT DISTI... yy_event_prize_pool" />
-            <marker date="1482110311919" expanded="true" signature="9992:16207" ph="SELECT * FRO... *" />
-            <marker date="1482110311919" expanded="true" signature="10158:13029" ph="SELECT DISTI... yy_event_prize_pool" />
-            <marker date="1482110311919" expanded="true" signature="13198:16118" ph="SELECT DISTI... yy_event_prize_pool" />
-            <marker date="1482110311919" expanded="true" signature="16903:22633" ph="SELECT *, CO... *" />
-            <marker date="1482110311919" expanded="true" signature="17029:18556" ph="SELECT DISTI... yy_event_prize_pool" />
-            <marker date="1482110311919" expanded="true" signature="18633:22498" ph="SELECT * FRO... *" />
-            <marker date="1482110311919" expanded="true" signature="18799:20511" ph="SELECT DISTI... yy_event_prize_pool" />
-            <marker date="1482110311919" expanded="true" signature="20680:22409" ph="SELECT DISTI... yy_event_prize_pool" />
-            <marker date="1482110311919" expanded="true" signature="24404:29371" ph="SELECT *, CO... *" />
-            <marker date="1482110311919" expanded="true" signature="24530:29235" ph="SELECT DISTI... yy_events" />
-            <marker date="1482110311919" expanded="true" signature="31080:31561" ph="SELECT DISTI... yy_events" />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -823,7 +705,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-5367">
           <caret line="49" column="21" lean-forward="true" selection-start-line="49" selection-start-column="21" selection-end-line="49" selection-end-column="21" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -831,7 +712,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="3006">
           <caret line="168" column="42" lean-forward="true" selection-start-line="168" selection-start-column="42" selection-end-line="168" selection-end-column="42" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -839,7 +719,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="-4755">
           <caret line="172" column="50" lean-forward="true" selection-start-line="172" selection-start-column="50" selection-end-line="172" selection-end-column="50" />
-          <folding />
         </state>
       </provider>
     </entry>
@@ -847,11 +726,6 @@
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="180">
           <caret line="10" column="0" lean-forward="true" selection-start-line="10" selection-start-column="0" selection-end-line="10" selection-end-column="0" />
-          <folding>
-            <marker date="1478836652000" expanded="true" signature="514:533" ph="..." />
-            <marker date="1478836652000" expanded="true" signature="580:594" ph="..." />
-            <marker date="1478836652000" expanded="true" signature="642:657" ph="..." />
-          </folding>
         </state>
       </provider>
     </entry>
@@ -868,7 +742,6 @@
         <state split_layout="SPLIT">
           <first_editor relative-caret-position="560">
             <caret line="112" column="0" lean-forward="true" selection-start-line="112" selection-start-column="0" selection-end-line="112" selection-end-column="0" />
-            <folding />
           </first_editor>
           <second_editor />
         </state>
@@ -890,26 +763,10 @@
         </state>
       </provider>
     </entry>
-    <entry file="file://$PROJECT_DIR$/extend/bamikeji/Sms.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="537">
-          <caret line="101" column="90" lean-forward="false" selection-start-line="101" selection-start-column="85" selection-end-line="101" selection-end-column="90" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
     <entry file="file://$PROJECT_DIR$/thinkphp/library/think/Db.php">
       <provider selected="true" editor-type-id="text-editor">
         <state relative-caret-position="428">
           <caret line="47" column="64" lean-forward="true" selection-start-line="47" selection-start-column="64" selection-end-line="47" selection-end-column="64" />
-          <folding />
-        </state>
-      </provider>
-    </entry>
-    <entry file="file://$PROJECT_DIR$/application/v001/controller/Users.php">
-      <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="72">
-          <caret line="9" column="0" lean-forward="true" selection-start-line="9" selection-start-column="0" selection-end-line="10" selection-end-column="17" />
           <folding />
         </state>
       </provider>
@@ -922,35 +779,76 @@
         </state>
       </provider>
     </entry>
+    <entry file="file://$PROJECT_DIR$/application/v001/controller/Users.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="-3567">
+          <caret line="9" column="0" lean-forward="true" selection-start-line="9" selection-start-column="0" selection-end-line="10" selection-end-column="17" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="jar://$APPLICATION_HOME_DIR$/plugins/php/lib/php.jar!/stubs/standard/date.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="302">
+          <caret line="20" column="9" lean-forward="false" selection-start-line="20" selection-start-column="9" selection-end-line="20" selection-end-column="9" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/application/v001/controller/Controller.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="216">
+          <caret line="17" column="18" lean-forward="true" selection-start-line="17" selection-start-column="18" selection-end-line="17" selection-end-column="18" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="jar://$APPLICATION_HOME_DIR$/plugins/php/lib/php.jar!/stubs/standard/standard_2.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="302">
+          <caret line="597" column="25" lean-forward="false" selection-start-line="597" selection-start-column="9" selection-end-line="597" selection-end-column="25" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
+    <entry file="file://$PROJECT_DIR$/extend/bamikeji/Sms.php">
+      <provider selected="true" editor-type-id="text-editor">
+        <state relative-caret-position="537">
+          <caret line="101" column="90" lean-forward="false" selection-start-line="101" selection-start-column="85" selection-end-line="101" selection-end-column="90" />
+          <folding />
+        </state>
+      </provider>
+    </entry>
     <entry file="file://$PROJECT_DIR$/application/v001/controller/Homes.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="324">
-          <caret line="38" column="44" lean-forward="false" selection-start-line="38" selection-start-column="36" selection-end-line="38" selection-end-column="44" />
+        <state relative-caret-position="738">
+          <caret line="70" column="32" lean-forward="true" selection-start-line="70" selection-start-column="32" selection-end-line="70" selection-end-column="32" />
           <folding />
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/application/v001/model/Home.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="293">
-          <caret line="19" column="33" lean-forward="false" selection-start-line="19" selection-start-column="33" selection-end-line="19" selection-end-column="33" />
+        <state relative-caret-position="216">
+          <caret line="21" column="20" lean-forward="false" selection-start-line="21" selection-start-column="20" selection-end-line="21" selection-end-column="20" />
           <folding>
             <element signature="e#6#93#0#PHP" expanded="true" />
             <element signature="e#123#136#0#PHP" expanded="true" />
-            <marker date="1483092093689" expanded="true" signature="650:816" ph="SELECT s_udi... ls_users_detail" />
-            <marker date="1483092093689" expanded="true" signature="650:821" ph="SELECT s_udi... ls_users_detail" />
+            <marker date="1483172700424" expanded="true" signature="713:879" ph="SELECT s_udi... ls_users_detail" />
+            <marker date="1483172700424" expanded="true" signature="713:884" ph="SELECT s_udi... ls_users_detail" />
           </folding>
         </state>
       </provider>
     </entry>
     <entry file="file://$PROJECT_DIR$/extend/qlive/Lives.php">
       <provider selected="true" editor-type-id="text-editor">
-        <state relative-caret-position="267">
-          <caret line="110" column="43" lean-forward="false" selection-start-line="110" selection-start-column="36" selection-end-line="110" selection-end-column="43" />
+        <state relative-caret-position="-1263">
+          <caret line="116" column="37" lean-forward="true" selection-start-line="116" selection-start-column="37" selection-end-line="116" selection-end-column="37" />
           <folding>
             <element signature="e#6#93#0#PHP" expanded="true" />
-            <element signature="e#1422#1473#0#PHP" expanded="false" />
-            <element signature="e#2311#3403#0#PHP" expanded="false" />
+            <element signature="e#1377#1458#0#PHP" expanded="false" />
+            <element signature="e#1463#2136#0#PHP" expanded="false" />
+            <element signature="e#2296#3388#0#PHP" expanded="false" />
           </folding>
         </state>
       </provider>

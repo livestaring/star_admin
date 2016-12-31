@@ -10,8 +10,22 @@ namespace app\v001\controller;
 
 class Controller
 {
-    public function authentication($udid,$token){
-
+    public function authentication($udId,$token){
+        $sToken = session($udId);
+        if($sToken) {
+            if (!empty($sToken[$token])) {
+                return true;
+            }else{
+                $code = 400;
+                $types['message'] = '您的账户已在其他设备登录。如非本人操作请及时修改密码';
+                $content = input('post.');
+            }
+        }else{
+            $code = 400;
+            $types['message'] = '登录超时,请先重新登录';
+            $content = input('post.');
+        }
+        $this->returnApi($types,$code,false,$content);
     }
     public function returnApi(array $data = [], $code = 100, $token = '',$content = [])
     {

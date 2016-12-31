@@ -15,10 +15,12 @@ use qlive\Lives;
 class Home
 {
 
-    public function liveList(){
+    public function liveList($sTime){
         $live = new Lives();
-        $get = $live->channelList('1483099594');
-        return $get;
+        //不同服务器可能存在时间差，目前是当前时间加300秒
+        $list = $live->channelList($sTime+300);
+        dump($list);
+        return $list;
     }
 
     public function starType(){
@@ -92,7 +94,7 @@ class Home
         if($subscribe->where($where)->find()){
             $date['message'] = '您已尚未关注此用户';
         }else{
-            $subscribe->where($where)->update(array('a_status'=>0));
+            $subscribe->where($where)->update(array('s_status'=>0));
             $date['message'] = '您已取消关注';
         }
         return $date;
