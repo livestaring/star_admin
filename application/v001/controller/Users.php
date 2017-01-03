@@ -162,6 +162,41 @@ class Users extends Controller
 
     }
 
+    //登录
+    public function testLogin()
+    {
+        if(request()->isPost()){
+            $usersDetail = db('UsersDetail');
+            $detail['u_phone'] = input('post.phone');
+            $detail['u_password'] = input('post.password');
+            $detailDb = $usersDetail->where($detail)->find();
+            if($detailDb){
+                $ip = request()->ip(1,true);
+                $token = $detailDb['id'];
+                $usersDetail->where('id',$detailDb['id'])->update(array('u_lastip'=>$ip));
+                $user['udid'] = $detailDb['id'];
+                $user['u_nickname'] = $detailDb['u_nickname'];
+                $user['u_avatar'] = $detailDb['u_avatar'];
+                $user['u_sex'] = $detailDb['u_sex'];
+                $user['u_balance'] = $detailDb['u_balance'];
+                $user['u_type'] = $detailDb['u_type'];
+                $code = 200;
+                $content = input('post.');
+            }else{
+                $code = 400;
+                $token = NULL;
+                $user['message'] = '密码错误';
+                $content = input('post.');
+            }
+        }else{
+            $code = 500;
+            $token = NULL;
+            $user['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($user,$code,$token,$content);
+    }
+
     //获取验证码
     public function get_verification_code()
     {
