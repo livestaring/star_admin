@@ -11,10 +11,9 @@ namespace app\v001\controller;
 class Controller
 {
     public function authentication($udId,$token){
-        return true;
-        $sToken = session($udId);
+        $sToken = cache('login-'.$udId);
         if($sToken) {
-            if (!empty($sToken[$token])) {
+            if ($sToken === $token) {
                 return true;
             }else{
                 $code = 400;
@@ -29,7 +28,7 @@ class Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    public function returnApi(array $data = [], $code = 100, $token = '',$content = [])
+    public function returnApi($data = [], $code = 100, $token = '',$content = [])
     {
         $result = [
             'data' => $data,
@@ -45,7 +44,9 @@ class Controller
     private function token($name, $type = 'sha1')
     {
         if($name){
-            $token = request()->token($name, $type);
+            $type  = is_callable($type) ? $type : 'md5';
+            $token = call_user_func($type, $_SERVER['REQUEST_TIME_FLOAT']);
+            cache('login-'.$name, $token, 15*24*60*60);
         }else{
             $token = NULL;
         }
@@ -59,12 +60,12 @@ class Controller
         return $result;
     }
 
-    public function verificationCode($phone,$fun = "")
+    public function verificationCode($phone)
     {
         $code = rand(1000,9999);
-        session("$phone.$code",$fun);
+        cache($phone.'-'.$code, $code,5*60);
 //        $result=rawurlencode("提醒您本次操作的验证码是：$code 有效期5分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线哦【Live Satr】");//get方法使用
-        $result = "提醒您本次操作的验证码是：$code 有效期15分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线的【Live Satr】";
+        $result = "提醒您本次操作的验证码是：$code 有效期5分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线的【Live Satr】";
         return $result;
     }
 }

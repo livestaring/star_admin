@@ -12,28 +12,6 @@ use app\v001\model\Home;
 
 class Homes extends Controller
 {
-    //明星首页
-    public function starHome()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $types = $home->starHome($udId);
-                $content = input('post.');
-            }else{
-                return ;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
     //直播列表
     public function liveList()
     {
@@ -43,16 +21,8 @@ class Homes extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $home = new Home();
-                if(input('post.page')){
-                    $page = input('post.page');
-                }else{
-                    $page = 1;
-                }
-                if(input('post.status')){
-                    $status = input('post.status');
-                }else{
-                    $status = 0;
-                }
+                $page = input('post.page') ? input('post.page')-1 : 0;
+                $status = input('post.status') ? input('post.status') : 1;
                 $types = $home->liveList($page,$status);
                 $content = input('post.');
             }else{
@@ -67,54 +37,6 @@ class Homes extends Controller
 
     }
 
-    //进入预播
-    public function advanceEnter()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $types = $home->advanceEnter($udId);
-                $content = input('post.');
-            }else{
-                return ;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    //创建预播
-    public function advance()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $date = input('post.date');
-                $star = input('post.star');
-                $end = input('post.end');
-                $price = input('post.price');
-                $types = $home->advance($udId,$date,$star,$end,$price);
-                $content = input('post.');
-            }else{
-                return ;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
     //预播列表
     public function advanceList()
     {
@@ -122,36 +44,10 @@ class Homes extends Controller
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
+                $page = input('post.page') ? input('post.page')-1 : 0;
                 $code = 200;
                 $home = new Home();
-                if(input('post.page')){
-                    $page = input('post.page');
-                }else{
-                    $page = 0;
-                }
                 $types = $home->advanceList($page);
-                $content = input('post.');
-            }else{
-                return ;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    //开播
-    public function openPlay()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $types = $home->openPlay($udId);
                 $content = input('post.');
             }else{
                 return ;
@@ -210,29 +106,6 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //修改房间状态
-    public function editRoom()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $channel = input('post.channel');
-                $status = input('post.status');
-                $types = $home->liveSetStatus($channel,$status);
-                $content = input('post.');
-            }else{
-                return ;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
     //离开房间
     public function leaveRoom()
     {
@@ -295,7 +168,7 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //关注接口
+    //关注别人
     public function subscribe()
     {
         if(request()->isPost()){

@@ -78,14 +78,15 @@ class Users extends Controller
     {
         if(request()->isPost()){
             $phone = input('post.phone');
-            $codes = session($phone);
+            $code = input('post.code');
+            $codes = cache($phone.'-'.$code);
             $usersDetail = db('UsersDetail');
             $detail['u_phone'] = $phone;
             $DetailDb = $usersDetail->where($detail)->find();
             if(!$DetailDb){
                 if($codes){
-                    if(!empty($codes[input('post.code')])){
-                        session($phone,null);
+                    if($codes == $code){
+                        cache($phone.'-'.$code, NULL);
                         $ip = request()->ip(1,true);
                         $detail['u_password'] = $this->spPassword(input('post.password'));
                         $detail['u_nickname'] = '新用户'.mb_substr($phone,7,4);
@@ -162,68 +163,25 @@ class Users extends Controller
 
     }
 
-    //登录
-    public function testLogin()
-    {
-        if(request()->isPost()){
-            $usersDetail = db('UsersDetail');
-            $detail['u_phone'] = input('post.phone');
-            $detail['u_password'] = input('post.password');
-            $detailDb = $usersDetail->where($detail)->find();
-            if($detailDb){
-                $ip = request()->ip(1,true);
-                $token = $detailDb['id'];
-                $usersDetail->where('id',$detailDb['id'])->update(array('u_lastip'=>$ip));
-                $user['udid'] = $detailDb['id'];
-                $user['u_nickname'] = $detailDb['u_nickname'];
-                $user['u_avatar'] = $detailDb['u_avatar'];
-                $user['u_sex'] = $detailDb['u_sex'];
-                $user['u_balance'] = $detailDb['u_balance'];
-                $user['u_type'] = $detailDb['u_type'];
-                $code = 200;
-                $content = input('post.');
-            }else{
-                $code = 400;
-                $token = NULL;
-                $user['message'] = '密码错误';
-                $content = input('post.');
-            }
-        }else{
-            $code = 500;
-            $token = NULL;
-            $user['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($user,$code,$token,$content);
-    }
-
     //获取验证码
     public function get_verification_code()
     {
         if(request()->isPost()){
             $phone = input('post.phone');
-            $codes = session($phone);
-            if(count($codes) >= 5){
-                $code = 400;
+            $message['phonelist'] = $phone;
+            $message['content'] = $this->verificationCode($message['phonelist']);
+            $sms = new Sms();
+            $send = $sms->bindipSend($message);
+            if($send['code']){
+                $code = 200;
                 $token = NULL;
-                $user['message'] = '验证码获取过于频繁';
+                $user['message'] = '验证码已下发，请注意查收';
                 $content = input('post.');
             }else{
-                $message['phonelist'] = $phone;
-                $message['content'] = $this->verificationCode($message['phonelist'],"getcode");
-                $sms = new Sms();
-                $send = $sms->bindipSend($message);
-                if(!$send['code']){
-                    $code = 200;
-                    $token = NULL;
-                    $user['message'] = '验证码已下发，请注意查收';
-                    $content = input('post.');
-                }else{
-                    $code = 400;
-                    $token = NULL;
-                    $user['message'] = '验证码下发失败';
-                    $content = input('post.');
-                }
+                $code = 400;
+                $token = NULL;
+                $user['message'] = '验证码下发失败';
+                $content = input('post.');
             }
         }else{
             $code = 500;

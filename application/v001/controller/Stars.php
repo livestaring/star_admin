@@ -1,0 +1,130 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Administrator
+ * Date: 17/1/4
+ * Time: 21:01
+ */
+
+namespace app\v001\controller;
+
+use app\v001\model\Star;
+
+class Stars extends Controller
+{
+    //明星首页
+    public function starHome()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $star = new Star();
+                $types = $star->starHome($udId);
+                $content = input('post.');
+            }else{
+                return ;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    //进入创建预播
+    public function advanceEnter()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $star = new Star();
+                $types = $star->advanceEnter($udId);
+                $content = input('post.');
+            }else{
+                return ;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    //创建预播
+    public function advance()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $date = input('post.date');
+                $stars = input('post.star');
+                $end = input('post.end');
+                $price = input('post.price');
+                $star = new Star();
+                $types = $star->advance($udId,$date,$stars,$end,$price);
+                $content = input('post.');
+            }else{
+                return ;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    //开播
+    public function openPlay()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $star = new Star();
+                $types = $star->openPlay($udId);
+                $content = input('post.');
+            }else{
+                return ;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    //修改房间状态
+    public function editRoom()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $star = new Star();
+                $channel = input('post.channel');
+                $status = input('post.status');
+                $types = $star->editRoom($udId,$channel,$status);
+                $content = input('post.');
+            }else{
+                return ;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+}
