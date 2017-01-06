@@ -22,14 +22,14 @@ class Star
     public function starHome ($udId)
     {
         $liveList = db('LiveList');
-        $listWhere['l_udid'] = $udId;
-        $liveListDb = $liveList->where($listWhere)->select();
+        $where['l_udid'] = $udId;
+        $liveListDb = $liveList->where($where)->select();
         return $liveListDb;
     }
 
     public function  advanceEnter($udId)
     {
-        $starList = db('StarList');
+        $starList = db('Star');
         $where['s_udid'] = $udId;
         $date = $starList->field('s_udid,s_name,s_price,s_image,s_lasttime')->where($where)->find();
         return $date;
@@ -42,10 +42,9 @@ class Star
         $where['l_date'] = $date;
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
-        $starList = db('StarList');
+        $starList = db('Star');
         $starList->where('s_udid',$udId)->update(array('s_price'=>$price));
-        $add = $liveList->insert($where);
-        if($add){
+        if($liveList->insert($where)){
             $msg['message'] = '信息已创建';
         }else{
             $msg['message'] = '信息创建失败';
@@ -60,34 +59,37 @@ class Star
         $list = $this->livePushUrl($channel,$time+86400);
         $where['l_channel'] = $channel;
         $where['l_udid'] = $udId;
-        $where['l_time'] = $udId;
         $where['l_status'] = 0;
         $live = db('Live');
         if(!$live->where($where)->find()){
-            $live->insertGetId($where);
+            $live->insert($where);
         }
         return $list;
 
     }
 
-    public function editRoom($udId,$channel,$status)
+    public function editRoom($udId,$channel,$status=0)
     {
-        if($status == 1){
-            $where['l_udid'] = $udId;
-            $where['l_channel'] = $channel;
-            $live = db('Live');
-            $live->where($where)->update(array('l_status'=>1));
-            $msg['message'] = '已经开始直播';
-        }elseif($status == 3){
-            $live = new Lives();
-            $live->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$channel,0);
-            $where['l_udid'] = $udId;
-            $where['l_channel'] = $channel;
-            $live = db('Live');
-            $live->where($where)->update(array('l_status'=>3));
-            $msg['message'] = '关闭直播，退出房间';
-        }else{
-            $msg['message'] = '请求状态错误';
+        //$udId 用于IM加入聊天室
+        switch ($status) {
+            case 1:
+                $where['l_udid'] = $udId;
+                $where['l_channel'] = $channel;
+                $live = db('Live');
+                $live->where($where)->update(array('l_status'=>1));
+                $msg['message'] = '已经开始直播';
+                break;
+            case 3:
+                $live = new Lives();
+                $live->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$channel,0);
+                $where['l_udid'] = $udId;
+                $where['l_channel'] = $channel;
+                $live = db('Live');
+                $live->where($where)->update(array('l_status'=>3));
+                $msg['message'] = '关闭直播，退出房间';
+                break;
+            default:
+                $msg['message'] = '请求状态错误';
         }
         return $msg;
     }

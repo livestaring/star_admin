@@ -24,7 +24,7 @@ class Stars extends Controller
                 $types = $star->starHome($udId);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -46,7 +46,7 @@ class Stars extends Controller
                 $types = $star->advanceEnter($udId);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -72,7 +72,7 @@ class Stars extends Controller
                 $types = $star->advance($udId,$date,$stars,$end,$price);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -94,7 +94,7 @@ class Stars extends Controller
                 $types = $star->openPlay($udId);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -118,7 +118,7 @@ class Stars extends Controller
                 $types = $star->editRoom($udId,$channel,$status);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;

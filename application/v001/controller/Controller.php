@@ -8,9 +8,12 @@
 
 namespace app\v001\controller;
 
+use app\v001\model\Model;
+
 class Controller
 {
-    public function authentication($udId,$token){
+    public function authentication($udId,$token)
+    {
         $sToken = cache('login-'.$udId);
         if($sToken) {
             if ($sToken === $token) {
@@ -55,17 +58,16 @@ class Controller
 
     public function spPassword($password)
     {
-        $prefix = config('database.prefix');
-        $result="WZX".sha1($prefix.md5($password));
-        return $result;
+        $model = new Model();
+        $pass = $model->spPassword($password);
+        return $pass;
     }
 
-    public function verificationCode($phone)
+    public function verifyCode($phone)
     {
         $code = rand(1000,9999);
         cache($phone.'-'.$code, $code,5*60);
-//        $result=rawurlencode("提醒您本次操作的验证码是：$code 有效期5分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线哦【Live Satr】");//get方法使用
-        $result = "提醒您本次操作的验证码是：$code 有效期5分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线的【Live Satr】";
+        $result = "提醒您本次操作的验证码是：$code 有效期5分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线【Live Satr】";
         return $result;
     }
 }

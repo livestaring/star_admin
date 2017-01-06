@@ -26,7 +26,7 @@ class Homes extends Controller
                 $types = $home->liveList($page,$status);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -50,7 +50,7 @@ class Homes extends Controller
                 $types = $home->advanceList($page);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -73,7 +73,7 @@ class Homes extends Controller
                 $types = $home->likeRoom($channel);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -83,8 +83,8 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //进入房间
-    public function enterRoom()
+    //支付
+    public function payment()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -93,10 +93,14 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $channel = input('post.channel');
-                $types = $home->enterRoom($channel);
+                $price = input('post.price');
+                $types = $home->verify($udId,$channel,$price);
                 $content = input('post.');
+                if($types['code']){
+                    $code = $types['code'];
+                }
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -106,8 +110,8 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //离开房间
-    public function leaveRoom()
+    //修改房间
+    public function editRoom()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -116,10 +120,11 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $channel = input('post.channel');
-                $types = $home->leaveRoom($channel);
+                $status = input('post.status');
+                $types = $home->editRoom($udId,$channel,$status);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -158,7 +163,7 @@ class Homes extends Controller
                 $types = $home->starList($value);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -181,29 +186,7 @@ class Homes extends Controller
                 $types = $home->subscribe($udId,$follow);
                 $content = input('post.');
             }else{
-                return ;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    //我关注的
-    public function mySubscribe()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $types = $home->mySubscribe($udId);
-                $content = input('post.');
-            }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
@@ -226,7 +209,7 @@ class Homes extends Controller
                 $types = $home->unSubscribe($udId,$follow);
                 $content = input('post.');
             }else{
-                return ;
+                return false;
             }
         }else{
             $code = 500;
