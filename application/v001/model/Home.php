@@ -29,29 +29,6 @@ class Home
         return $liveDb;
     }
 
-    //废弃
-    public function liveListCloud($page,$status = 1){
-        $lives = new Lives();
-        //不同服务器可能存在时间差，目前是当前时间加300秒
-        $lists = $lives->channelList(strtotime(date('Y-m-d H:i'))+300,$page,$status);
-        $types = array();
-        foreach ($lists as $list){
-            if($list['channel_status'] == $status){
-                $channelId =  explode('_',$list['channel_id']);
-                $types[] = $channelId[1];
-            }
-        }
-        if($types){
-            $live = db('Live');
-            $liveDb = $live->field('l.l_channel,l.l_udid,l.l_like,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
-                ->join('UsersDetail ud','l.l_udid = ud.id')
-                ->join('Star s','l.l_udid = s.s_udid')->where('l_status',$status)->select();
-        }else{
-            $liveDb = array();
-        }
-        return $liveDb;
-    }
-
     public function  advanceList($page)
     {
         $page = $page*20;

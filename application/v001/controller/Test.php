@@ -19,19 +19,14 @@ class Test
 //        $date['channel'] = '15-586e0354';
 //        $date['price'] = '7';
         echo $this->httpPost($url,$date);
-        dump(cache('login-18'));
     }
 
     public function im()
     {
-
         $api = new Message();
-        $api->init($sdkappid, $identifier);
-        $ret = $api->generate_user_sig($identifier,'300',$private_key_path,$signature);
-        if($ret == null){
-            return '1';
-        }
-        return 0;
+        $a = $api->send_msg('admin');
+        dump($a);
+
     }
     private function httpPost($url,$param,$post_file=false){
         $oCurl = curl_init();

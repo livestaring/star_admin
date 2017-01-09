@@ -96,7 +96,7 @@ class Homes extends Controller
                 $price = input('post.price');
                 $types = $home->verify($udId,$channel,$price);
                 $content = input('post.');
-                if($types['code']){
+                if(!empty($types['code'])){
                     $code = $types['code'];
                 }
             }else{
