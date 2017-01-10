@@ -24,10 +24,12 @@ class Test
     public function im()
     {
         $api = new Message();
-        $a = $api->send_msg('admin');
-        dump($a);
-
+        $list['a'] = $api->init(1400022081, 'admin');
+        $list['b'] = $api->create_group(array('AVChatRoom','22-587342c4','22'));
+        $list['c'] = $api->usrsig();
+        dump($list);
     }
+
     private function httpPost($url,$param,$post_file=false){
         $oCurl = curl_init();
         if(stripos($url,"https://")!==FALSE){

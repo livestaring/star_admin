@@ -9,6 +9,7 @@
 namespace app\v001\controller;
 
 use bamikeji\Sms;
+use qmessage\Message;
 
 class Login extends Controller
 {
@@ -59,6 +60,8 @@ class Login extends Controller
                 $user['u_balance'] = '0';
                 $user['u_type'] = '0';
             }
+            $message = new Message();
+            $message->account_import(array($detail_id,input('post.name'),input('post.icon')));
             $token = $detail_id;
             $content = input('post.');
             $code = 200;
@@ -99,6 +102,8 @@ class Login extends Controller
                         $token = $detail_id;
                         $code = 200;
                         $content = input('post.');
+                        $message = new Message();
+                        $message->account_import(array($detail_id,$detail['u_nickname'],''));
                     }else{
                         $code = 400;
                         $token = NULL;

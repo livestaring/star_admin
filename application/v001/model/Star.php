@@ -9,6 +9,7 @@
 namespace app\v001\model;
 
 use qlive\Lives;
+use qmessage\Message;
 
 class Star
 {
@@ -57,6 +58,8 @@ class Star
         $time = strtotime(date('Y-m-d H:i'));
         $channel =$udId.'-'.dechex($time);
         $list = $this->livePushUrl($channel,$time+86400);
+        $message = new Message();
+        $list['group'] = $message->create_group(array('AVChatRoom',$channel,$udId));
         $where['l_channel'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
@@ -78,6 +81,8 @@ class Star
                 $live = db('Live');
                 $live->where($where)->update(array('l_status'=>1));
                 $msg['message'] = '已经开始直播';
+                $message = new Message();
+                $list['group'] = $message->create_group(array('AVChatRoom',$channel,$udId));
                 break;
             case 3:
                 $live = new Lives();
@@ -87,6 +92,8 @@ class Star
                 $live = db('Live');
                 $live->where($where)->update(array('l_status'=>3));
                 $msg['message'] = '关闭直播，退出房间';
+                $message = new Message();
+                $list['group'] = $message->destroy_group(array($channel));
                 break;
             default:
                 $msg['message'] = '请求状态错误';
