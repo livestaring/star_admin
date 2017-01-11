@@ -114,8 +114,9 @@ class Stars extends Controller
                 $code = 200;
                 $star = new Star();
                 $channel = input('post.channel');
+                $group = input('post.group');
                 $status = input('post.status');
-                $types = $star->editRoom($udId,$channel,$status);
+                $types = $star->editRoom($udId,$channel,$group,$status);
                 $content = input('post.');
             }else{
                 return false;

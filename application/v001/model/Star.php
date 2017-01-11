@@ -59,8 +59,9 @@ class Star
         $channel =$udId.'-'.dechex($time);
         $list = $this->livePushUrl($channel,$time+86400);
         $message = new Message();
-        $list['group'] = $message->create_group(array('AVChatRoom',$channel,$udId));
+        $list['tim'] = $message->create_group(array('ChatRoom',$channel,(string)$udId));
         $where['l_channel'] = $channel;
+        $where['l_group'] = $list['tim']['GroupId'];
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
         $live = db('Live');
@@ -71,29 +72,26 @@ class Star
 
     }
 
-    public function editRoom($udId,$channel,$status=0)
+    public function editRoom($udId,$channel,$group,$status=0)
     {
+        $message = new Message();
+        $liveSet = new Lives();
+        $live = db('Live');
         //$udId 用于IM加入聊天室
         switch ($status) {
             case 1:
                 $where['l_udid'] = $udId;
                 $where['l_channel'] = $channel;
-                $live = db('Live');
-                $live->where($where)->update(array('l_status'=>1));
                 $msg['message'] = '已经开始直播';
-                $message = new Message();
-                $list['group'] = $message->create_group(array('AVChatRoom',$channel,$udId));
+                $live->where($where)->update(array('l_status'=>1));
                 break;
             case 3:
-                $live = new Lives();
-                $live->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$channel,0);
+                $liveSet->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$channel,0);
                 $where['l_udid'] = $udId;
                 $where['l_channel'] = $channel;
-                $live = db('Live');
                 $live->where($where)->update(array('l_status'=>3));
                 $msg['message'] = '关闭直播，退出房间';
-                $message = new Message();
-                $list['group'] = $message->destroy_group(array($channel));
+                $msg['tim'] = $message->destroy_group(array($group));
                 break;
             default:
                 $msg['message'] = '请求状态错误';

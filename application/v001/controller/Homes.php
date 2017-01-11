@@ -120,8 +120,9 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $channel = input('post.channel');
+                $group = input('post.group');
                 $status = input('post.status');
-                $types = $home->editRoom($udId,$channel,$status);
+                $types = $home->editRoom($udId,$channel,$group,$status);
                 $content = input('post.');
             }else{
                 return false;

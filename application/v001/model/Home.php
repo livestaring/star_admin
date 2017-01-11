@@ -78,24 +78,22 @@ class Home
         return $msg;
     }
 
-    public function editRoom($udId,$channel,$status=0)
+    public function editRoom($udId,$channel,$group,$status=0)
     {
+        $live = db('Live');
+        $message = new Message();
         //$udId 用于IM加入聊天室
         switch ($status) {
             case 1:
-                $live = db('Live');
                 $live->where('l_channel',$channel)->setInc('l_click');
                 $msg['url'] = $this->livePlayUrl($channel);
                 $msg['message'] = '成功进入房间';
-                $message = new Message();
-                $list['group'] = $message->add_group_member(array($channel,$udId,0));
+                $msg['tim'] = $message->add_group_member(array($group,(string)$udId,0));
                 break;
             case 3:
-                $live = db('Live');
                 $live->where('l_channel',$channel)->setDec('l_click');
                 $msg['message'] = '成功退出房间';
-                $message = new Message();
-                $list['group'] = $message->delete_group_member(array($channel,$udId,0));
+                $msg['tim'] = $message->delete_group_member(array($group,(string)$udId,0));
                 break;
             default:
                 $msg['message'] = '请求状态错误';

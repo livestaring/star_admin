@@ -61,7 +61,8 @@ class Login extends Controller
                 $user['u_type'] = '0';
             }
             $message = new Message();
-            $message->account_import(array($detail_id,input('post.name'),input('post.icon')));
+            $message->account_import(array((string)$detail_id,input('post.name'),input('post.icon')));
+            $user['tim'] = $message->usrsig($detail_id);
             $token = $detail_id;
             $content = input('post.');
             $code = 200;
@@ -103,7 +104,8 @@ class Login extends Controller
                         $code = 200;
                         $content = input('post.');
                         $message = new Message();
-                        $message->account_import(array($detail_id,$detail['u_nickname'],''));
+                        $message->account_import(array((string)$detail_id,$detail['u_nickname'],''));
+                        $user['tim'] = $message->usrsig($detail_id);
                     }else{
                         $code = 400;
                         $token = NULL;
@@ -152,6 +154,9 @@ class Login extends Controller
                 $user['u_type'] = $detailDb['u_type'];
                 $code = 200;
                 $content = input('post.');
+                $message = new Message();
+                $message->account_import(array((string)$user['udid'],$user['u_nickname'],$user['u_avatar']));
+                $user['tim'] = $message->usrsig($user['udid']);
             }else{
                 $code = 400;
                 $token = NULL;

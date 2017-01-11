@@ -24,9 +24,11 @@ class Test
     public function im()
     {
         $api = new Message();
-        $list['a'] = $api->init(1400022081, 'admin');
-        $list['b'] = $api->create_group(array('AVChatRoom','22-587342c4','22'));
-        $list['c'] = $api->usrsig();
+//        $list['a'] = $api->create_group(array('ChatRoom','22-587342c4','11'));
+        $list['a'] = $api->usrsig('11');
+        $list['b'] = $api->send_group_msg(array((string)11,'@TGS#3MRS7CLE5','测试wzxaaaaaaaaaaaaaaaaaaaaaaaaaa'));
+//        $list['c'] = $api->add_group_member(array('@TGS#34KDTCLEL','12',1));
+//        $list['d'] = $api->usrsig();
         dump($list);
     }
 
