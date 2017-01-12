@@ -25,7 +25,7 @@ class Home
     public function liveList($page,$status = 1){
         $page = $page*20;
         $live = db('Live');
-        $liveDb = $live->field('l.l_channel,l.l_udid,l.l_like,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
+        $liveDb = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
                         ->join('Star s','l.l_udid = s.s_udid')->where('l_status',$status)->limit($page.',20')->select();
         return $liveDb;

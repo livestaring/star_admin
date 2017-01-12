@@ -26,7 +26,7 @@ class Test
         $api = new Message();
 //        $list['a'] = $api->create_group(array('ChatRoom','22-587342c4','11'));
         $list['a'] = $api->usrsig('11');
-        $list['b'] = $api->send_group_msg(array((string)11,'@TGS#3MRS7CLE5','测试wzxaaaaaaaaaaaaaaaaaaaaaaaaaa'));
+        $list['b'] = $api->add_group_member(array('@TGS#3BGYPDLEI',(string)11,0));
 //        $list['c'] = $api->add_group_member(array('@TGS#34KDTCLEL','12',1));
 //        $list['d'] = $api->usrsig();
         dump($list);
