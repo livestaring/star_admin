@@ -12,21 +12,6 @@ use app\v001\model\Gift;
 
 class Gifts extends Controller
 {
-    public function giftType()
-    {
-        if(request()->isPost()){
-            $code = 200;
-            $gift = new Gift();
-            $types = $gift->giftType();
-            $content = input('post.');
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
     public function giftList()
     {
         if(request()->isPost()){
@@ -35,7 +20,7 @@ class Gifts extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $gift = new Gift();
-                $types = $gift->giftList();
+                $types = $gift->giftList($udId);
                 $content = input('post.');
             }else{
                 return false;
@@ -56,7 +41,10 @@ class Gifts extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $gift = new Gift();
-                $types = $gift->giftSend();
+                $channel = input('post.channel');
+                $amount = input('post.amount');
+                $gid = input('post.gid');
+                $types = $gift->giftSend($channel,$gid,$amount,$udId);
                 $content = input('post.');
             }else{
                 return false;

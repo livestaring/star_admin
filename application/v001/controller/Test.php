@@ -13,9 +13,10 @@ use qmessage\Message;
 class Test
 {
     function test(){
-        $url = 'http://192.168.2.222/v001/test/im';
-        $date['udid'] = 18;
-        $date['token'] = 'c0d8f7cc71004633a369bc72263d3e20bf1600b2';
+        $url = 'http://192.168.2.222/v001/Gifts/giftList';
+        $date['udid'] = 23;
+        $date['token'] = '93921df501b357e17e45fe1c0106aab523c64b49';
+        $date['type'] = 2;
 //        $date['channel'] = '15-586e0354';
 //        $date['price'] = '7';
         echo $this->httpPost($url,$date);
