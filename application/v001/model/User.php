@@ -46,7 +46,6 @@ class User
 
     public function balance($udId)
     {
-
         $usersDetail = db('UsersDetail');
         $usersDetailDb = $usersDetail->field('u_balance')->where('id',$udId)->find();
         return $usersDetailDb;
@@ -54,9 +53,9 @@ class User
 
     public function info($udId)
     {
-
         $usersDetail = db('UsersDetail');
         $usersDetailDb = $usersDetail->field('u_username,u_nickname,u_phone,u_avatar,u_sex,u_balance,u_createtime,u_lasttime')->where('id',$udId)->find();
         return $usersDetailDb;
     }
+
 }

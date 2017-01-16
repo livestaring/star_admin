@@ -19,7 +19,7 @@ class Users extends Controller
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
-            if($this->authentication($udId,$token)) {
+            if($this->authentication($udId,$token)){
                 $code = 200;
                 $user = new User();
                 $types = $user->mySubscribe($udId);
@@ -57,7 +57,7 @@ class Users extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //账户余额
+    //个人信息
     public function info()
     {
         if(request()->isPost()){
