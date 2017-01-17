@@ -17,9 +17,12 @@ class About
 
     }
 
-    public function version()
+    public function version($type)
     {
-
+        $version = db('Version');
+        $where['v_type'] = $type;
+        $versionDB = $version->where($where)->order('id desc')->find();
+        return $versionDB;
     }
 
     public function feedback()

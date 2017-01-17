@@ -152,6 +152,7 @@ class Home
 
         if($subscribe->where($where)->find()){
             $msg['message'] = '您已尚未关注此用户';
+            $msg['code'] = 400;
         }else{
             $subscribe->where($where)->update(array('s_status'=>0));
             $msg['message'] = '您已取消关注';

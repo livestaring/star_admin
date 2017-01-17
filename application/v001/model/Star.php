@@ -77,7 +77,6 @@ class Star
         $message = new Message();
         $liveSet = new Lives();
         $live = db('Live');
-        //$udId 用于IM加入聊天室
         switch ($status) {
             case 1:
                 $where['l_udid'] = $udId;

@@ -12,8 +12,9 @@ use app\v001\model\Message;
 
 class Messages extends Controller
 {
-    //我的消息
-    public function message()
+
+    //未读消息
+    public function unread()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -21,7 +22,28 @@ class Messages extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $message = new Message();
-                $types = $message->message($udId);
+                $types = $message->unread($udId);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+    //我的消息
+    public function msgMy()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $message = new Message();
+                $types = $message->msgMy($udId);
                 $content = input('post.');
             }else{
                 return false;
@@ -35,7 +57,7 @@ class Messages extends Controller
     }
 
     //消息列表
-    public function info()
+    public function msgInfo()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -44,8 +66,36 @@ class Messages extends Controller
                 $code = 200;
                 $message = new Message();
                 $mid = input('post.mid');
-                $types = $message->info($udId,$mid);
+                $types = $message->msgInfo($udId,$mid);
                 $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    //消息发送
+    public function msgSend()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $message = new Message();
+                $receive = input('post.receive');
+                $title = input('post.title');
+                $description = input('post.description');
+                $types = $message->msgSend($udId,$receive,$title,$description);
+                $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
             }else{
                 return false;
             }

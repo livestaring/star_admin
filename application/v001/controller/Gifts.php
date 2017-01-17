@@ -46,6 +46,9 @@ class Gifts extends Controller
                 $gid = input('post.gid');
                 $types = $gift->giftSend($channel,$gid,$amount,$udId);
                 $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
             }else{
                 return false;
             }

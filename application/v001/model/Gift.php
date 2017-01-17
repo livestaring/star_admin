@@ -26,6 +26,7 @@ class Gift
         $giftDb = $gift->where('id',$gid)->find();
         if($giftDb['g_amount'] < $amount){
             $msg['message'] = '您所剩的礼品数量不足';
+            $msg['code'] = 400;
         }else{
             $users = $this->giftReceive($channel,$amount);
             if($users){

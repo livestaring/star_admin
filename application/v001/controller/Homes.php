@@ -209,6 +209,9 @@ class Homes extends Controller
                 $follow = input('post.follow');
                 $types = $home->unSubscribe($udId,$follow);
                 $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
             }else{
                 return false;
             }

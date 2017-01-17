@@ -43,7 +43,8 @@ class Abouts extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $about = new About();
-                $types = $about->version();
+                $type = input('post.type');
+                $types = $about->version($type);
                 $content = input('post.');
             }else{
                 return false;
