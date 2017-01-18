@@ -13,7 +13,7 @@ use qmessage\Message;
 class Test
 {
     function test(){
-        $url = 'http://192.168.2.222/v001/Messages/msgMy';
+        $url = 'http://192.168.2.222:8080/v001/Messages/msgMy';
         $date['udid'] = 23;
         $date['token'] = '3a70deff3b7e2f8a95b2c22834ababeb473aa9d4';
 //        $date['type'] = 2;
