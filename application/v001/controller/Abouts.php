@@ -16,16 +16,10 @@ class Abouts extends Controller
     public function bulletin()
     {
         if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $about = new About();
-                $types = $about->bulletin();
-                $content = input('post.');
-            }else{
-                return false;
-            }
+            $code = 200;
+            $about = new About();
+            $types = $about->bulletin();
+            $content = input('post.');
         }else{
             $code = 500;
             $types['message'] = '请求错误';
@@ -66,8 +60,13 @@ class Abouts extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $about = new About();
-                $types = $about->feedback();
+                $title = input('post.title');
+                $description = input('post.description');
+                $types = $about->feedback($udId,$title,$description,20);
                 $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
             }else{
                 return false;
             }

@@ -91,7 +91,7 @@ class Messages extends Controller
                 $receive = input('post.receive');
                 $title = input('post.title');
                 $description = input('post.description');
-                $types = $message->msgSend($udId,$receive,$title,$description);
+                $types = $message->msgSend($udId,$receive,$title,$description,10,20);
                 $content = input('post.');
                 if(!empty($types['code'])){
                     $code = $types['code'];

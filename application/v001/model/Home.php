@@ -35,7 +35,7 @@ class Home
     {
         $page = $page*20;
         $liveList = db('LiveList');
-        $liveListDb = $liveList->field('ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('ll')
+        $liveListDb = $liveList->field('ll.l_udid,ll.l_date,ll.l_package,ll.l_gift,ll.l_startime,ll.l_endtime,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('ll')
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('Star s','ll.l_udid = s.s_udid')
                                 ->where('ll.l_date','EGT','CURDATE()')

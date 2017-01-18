@@ -36,11 +36,13 @@ class Star
         return $date;
     }
 
-    public function  advance($udId,$date,$star,$end,$price)
+    public function  advance($udId,$date,$star,$end,$price,$package,$gift)
     {
         $liveList = db('LiveList');
         $where['l_udid'] = $udId;
         $where['l_date'] = $date;
+        $where['l_package'] = $package;
+        $where['l_gift'] = $gift;
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
         $starList = db('Star');
