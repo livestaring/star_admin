@@ -1,40 +1,8 @@
 <?php
-/*
- *      _______ _     _       _     _____ __  __ ______
- *     |__   __| |   (_)     | |   / ____|  \/  |  ____|
- *        | |  | |__  _ _ __ | | _| |    | \  / | |__
- *        | |  | '_ \| | '_ \| |/ / |    | |\/| |  __|
- *        | |  | | | | | | | |   <| |____| |  | | |
- *        |_|  |_| |_|_|_| |_|_|\_\\_____|_|  |_|_|
- */
-/*
- *     _________  ___  ___  ___  ________   ___  __    ________  _____ ______   ________
- *    |\___   ___\\  \|\  \|\  \|\   ___  \|\  \|\  \ |\   ____\|\   _ \  _   \|\  _____\
- *    \|___ \  \_\ \  \\\  \ \  \ \  \\ \  \ \  \/  /|\ \  \___|\ \  \\\__\ \  \ \  \__/
- *         \ \  \ \ \   __  \ \  \ \  \\ \  \ \   ___  \ \  \    \ \  \\|__| \  \ \   __\
- *          \ \  \ \ \  \ \  \ \  \ \  \\ \  \ \  \\ \  \ \  \____\ \  \    \ \  \ \  \_|
- *           \ \__\ \ \__\ \__\ \__\ \__\\ \__\ \__\\ \__\ \_______\ \__\    \ \__\ \__\
- *            \|__|  \|__|\|__|\|__|\|__| \|__|\|__| \|__|\|_______|\|__|     \|__|\|__|
- */
-// +----------------------------------------------------------------------
-// | ThinkCMF [ WE CAN DO IT MORE SIMPLE ]
-// +----------------------------------------------------------------------
-// | Copyright (c) 2013-2014 http://www.thinkcmf.com All rights reserved.
-// +----------------------------------------------------------------------
-// | Author: Dean <zxxjjforever@163.com>
-// +----------------------------------------------------------------------
 namespace Portal\Controller;
-use Common\Controller\HomebaseController; 
-/**
- * 首页
- */
-class IndexController extends HomebaseController {
-	
-    //首页 小夏是老猫除外最帅的男人了
-	public function index() {
-    	$this->display(":index");
+use Think\Controller;
+class IndexController extends Controller {
+    public function index(){
+        $this->show('<style type="text/css">*{ padding: 0; margin: 0; } div{ padding: 4px 48px;} body{ background: #fff; font-family: "微软雅黑"; color: #333;font-size:24px} h1{ font-size: 100px; font-weight: normal; margin-bottom: 12px; } p{ line-height: 1.8em; font-size: 36px } a,a:hover{color:blue;}</style><div style="padding: 24px 48px;"> <h1>:)</h1><p>欢迎使用 <b>ThinkPHP</b>！</p><br/>版本 V{$Think.version}</div><script type="text/javascript" src="http://ad.topthink.com/Public/static/client.js"></script><thinkad id="ad_55e75dfae343f5a1"></thinkad><script type="text/javascript" src="http://tajs.qq.com/stats?sId=9347272" charset="UTF-8"></script>','utf-8');
     }
-
 }
-
-
