@@ -29,6 +29,7 @@ class Controller
             $content = input('post.');
         }
         $this->returnApi($types,$code,false,$content);
+        exit();
     }
 
     public function returnApi($data = [], $code = 100, $token = '',$content = [])

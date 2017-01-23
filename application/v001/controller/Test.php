@@ -14,8 +14,8 @@ class Test
 {
     function test(){
         $url = 'http://192.168.2.222:8080/v001/Messages/msgMy';
-        $date['udid'] = 23;
-        $date['token'] = '3a70deff3b7e2f8a95b2c22834ababeb473aa9d4';
+        $date['udid'] = 21;
+        $date['token'] = '30b6a1b4c7fa150227abc43474b10b98fbf8517a';
 //        $date['type'] = 2;
 //        $date['channel'] = '15-586e0354';
 //        $date['price'] = '7';
