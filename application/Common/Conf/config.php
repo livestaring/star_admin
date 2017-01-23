@@ -25,10 +25,10 @@ $configs= array(
         'THIRD_UDER_ACCESS'		=> false, //第三方用户是否有全部权限，没有则需绑定本地账号
         /* 标签库 */
         'TAGLIB_BUILD_IN' => THINKCMF_CORE_TAGLIBS,
-        'MODULE_ALLOW_LIST'  => array('Admin','Portal','Asset','Api','User','Wx','Comment','Qiushi','Tpl','Topic','Install','Bug','Better','Pay','Cas'),
+        'MODULE_ALLOW_LIST'  => array('Admin','Portal','Asset','Api','User','Bug'),
         'TMPL_DETECT_THEME'     => false,       // 自动侦测模板主题
         'TMPL_TEMPLATE_SUFFIX'  => '.html',     // 默认模板文件后缀
-        'DEFAULT_MODULE'        =>  'Portal',  // 默认模块
+        'DEFAULT_MODULE'        =>  'Admin',  // 默认模块
         'DEFAULT_CONTROLLER'    =>  'Index', // 默认控制器名称
         'DEFAULT_ACTION'        =>  'index', // 默认操作名称
         'DEFAULT_M_LAYER'       =>  'Model', // 默认的模型层名称
@@ -59,9 +59,7 @@ $configs= array(
         'SP_ADMIN_TMPL_ACTION_ERROR' 	=> 'Admin/error.html', // 默认错误跳转对应的模板文件,注：相对于后台模板路径
         'SP_ADMIN_TMPL_ACTION_SUCCESS' 	=> 'Admin/success.html', // 默认成功跳转对应的模板文件,注：相对于后台模板路径
         'TMPL_EXCEPTION_FILE'   => SITE_PATH.'public/exception.html',
-        
-        'AUTOLOAD_NAMESPACE' => array('plugins' => './plugins/'), //扩展模块列表
-        
+
         'ERROR_PAGE'            =>'',//不要设置，否则会让404变302
         
         'VAR_SESSION_ID'        => 'session_id',
