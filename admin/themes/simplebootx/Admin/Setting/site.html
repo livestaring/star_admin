@@ -6,9 +6,6 @@
 			<li class="active"><a href="#A" data-toggle="tab">{:L('WEB_SITE_INFOS')}</a></li>
 			<li><a href="#B" data-toggle="tab">{:L('SEO_SETTING')}</a></li>
 			<li><a href="#C" data-toggle="tab">{:L('URL_SETTING')}</a></li>
-			<li><a href="#E" data-toggle="tab">{:L('COMMENT_SETTING')}</a></li>
-			<li><a href="#F" data-toggle="tab">{:L("USERNAME_FILTER")}</a></li>
-			<li><a href="#G" data-toggle="tab">CDN设置</a></li>
 			<li><a href="{:U('Setting/upload')}">上传设置</a></li>
 		</ul>
 		<form class="form-horizontal js-ajax-forms" action="{:U('setting/site_post')}" method="post">
@@ -142,52 +139,6 @@
 									<div class="controls">
 										<input type="text" name="options[html_suffix]" value="{$html_suffix}">
 										<span class="form-required">{:L('URL_REWRITE_SUFFIX_HELP_TEXT')}</span>
-									</div>
-								</div>
-							</fieldset>
-						</div>
-						<div class="tab-pane" id="E">
-							<fieldset>
-								<div class="control-group">
-									<label class="control-label">{:L('COMMENT_CHECK')}</label>
-									<div class="controls">
-										<php>$comment_need_checked=empty($comment_need_check)?"":"checked";</php>
-										<input type="checkbox" class="js-check" name="options[comment_need_check]" value="1" {$comment_need_checked}>
-									</div>
-								</div>
-								<div class="control-group">
-									<label class="control-label">{:L('COMMENT_TIME_INTERVAL')}</label>
-									<div class="controls">
-										<input type="number" name="options[comment_time_interval]" value="{$comment_time_interval|default=60}" style="width:40px;">{:L('SECONDS')}
-									</div>
-								</div>
-							</fieldset>
-						</div>
-						<div class="tab-pane" id="F">
-							<fieldset>
-								<div class="control-group">
-									<label class="control-label">{:L('SPECAIL_USERNAME')}</label>
-									<div class="controls">
-										<textarea name="cmf_settings[banned_usernames]" rows="5" cols="57">{$cmf_settings.banned_usernames}</textarea>
-									</div>
-								</div>
-							</fieldset>
-						</div>
-						<div class="tab-pane" id="G">
-							<fieldset>
-								<div class="control-group">
-									<label class="control-label">静态资源cdn地址</label>
-									<div class="controls">
-										<input type="text" name="cdn_settings[cdn_static_root]" value="{$cdn_settings.cdn_static_root}">
-										<span class="help-block">
-											不能以/结尾；设置这个地址后，请将ThinkCMF下的静态资源文件放在其下面；<br>
-											ThinkCMF下的静态资源文件大致包含以下(如果你自定义后，请自行增加)：<br>
-											admin/themes/simplebootx/Public/assets<br>
-											public<br>
-											themes/simplebootx/Public/assets<br>
-											例如未设置cdn前：jquery的访问地址是/public/js/jquery.js, 设置cdn是后它的访问地址就是：静态资源cdn地址+/public/js/jquery.js
-											
-										</span>
 									</div>
 								</div>
 							</fieldset>
