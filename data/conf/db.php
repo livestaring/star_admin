@@ -5,7 +5,7 @@
 return array(
     'DB_TYPE' => 'mysql',
     'DB_HOST' => 'localhost',
-    'DB_NAME' => 'live',
+    'DB_NAME' => 'livestar',
     'DB_USER' => 'root',
     'DB_PWD' => 'password',
     'DB_PORT' => '3306',

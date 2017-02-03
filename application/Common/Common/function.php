@@ -898,36 +898,6 @@ function sp_get_asset_upload_path($file,$style=''){
 }
 
 /**
- * 转化数据库保存图片的文件路径，为可以访问的url
- * @param string $file
- * @param mixed $style  样式(七牛)
- * @return string
- */
-function sp_get_image_url($file,$style=''){
-    if(strpos($file,"http")===0){
-        return $file;
-    }else if(strpos($file,"/")===0){
-        return $file;
-    }else{
-        $filepath=C("TMPL_PARSE_STRING.__UPLOAD__").$file;
-        if(C('FILE_UPLOAD_TYPE')=='Local'){
-            if(strpos($filepath,"http")!==0){
-                $filepath=sp_get_host().$filepath;
-            }
-        }
-
-        if(C('FILE_UPLOAD_TYPE')=='Qiniu'){
-            $storage_setting=sp_get_cmf_settings('storage');
-            $qiniu_setting=$storage_setting['Qiniu']['setting'];
-            $filepath=$qiniu_setting['protocol'].'://'.$storage_setting['Qiniu']['domain']."/".$file.$style;
-        }
-
-        return $filepath;
-
-    }
-}
-
-/**
  * 获取图片预览链接
  * @param string $file 文件路径，相对于upload
  * @param string $style 图片样式，只有七牛可以用
@@ -1469,7 +1439,7 @@ function sp_is_sae(){
 	}
 }
 
-
+//把 int 转成 string
 function sp_alpha_id($in, $to_num = false, $pad_up = 4, $passKey = null){
 	$index = "aBcDeFgHiJkLmNoPqRsTuVwXyZAbCdEfGhIjKlMnOpQrStUvWxYz0123456789";
 	if ($passKey !== null) {
@@ -1538,79 +1508,6 @@ function sp_check_verify_code($verifycode=''){
 	return $verify->check($verifycode, "");
 }
 
-/**
- * 手机验证码检查，验证完后销毁验证码增加安全性 ,<br>返回true验证码正确，false验证码错误
- * @return boolean <br>true：手机验证码正确，false：手机验证码错误
- */
-function sp_check_mobile_verify_code($mobile='',$verifycode=''){
-    $session_mobile_code=session('mobile_code');
-    $verifycode= empty($verifycode)?I('request.mobile_code'):$verifycode;
-    $mobile= empty($mobile)?I('request.mobile'):$mobile;
-    
-    $result= false;
-    
-    if(!empty($session_mobile_code) && $session_mobile_code['code'] == md5($mobile.$verifycode.C('AUTHCODE')) && $session_mobile_code['expire_time']>time()){
-        $result = true;
-    }
-    
-    return $result;
-}
-
-
-/**
- * 执行SQL文件  sae 环境下file_get_contents() 函数好像有间歇性bug。
- * @param string $sql_path sql文件路径
- * @author 5iymt <1145769693@qq.com>
- */
-function sp_execute_sql_file($sql_path) {
-
-	$context = stream_context_create ( array (
-			'http' => array (
-					'timeout' => 30
-			)
-	) ) ;// 超时时间，单位为秒
-
-	// 读取SQL文件
-	$sql = file_get_contents ( $sql_path, 0, $context );
-	$sql = str_replace ( "\r", "\n", $sql );
-	$sql = explode ( ";\n", $sql );
-
-	// 替换表前缀
-	$orginal = 'sp_';
-	$prefix = C ( 'DB_PREFIX' );
-	$sql = str_replace ( "{$orginal}", "{$prefix}", $sql );
-
-	// 开始安装
-	foreach ( $sql as $value ) {
-		$value = trim ( $value );
-		if (empty ( $value )){
-			continue;
-		}
-		$res = M ()->execute ( $value );
-	}
-}
-
-/**
- * 插件R方法扩展 建立多插件之间的互相调用。提供无限可能
- * 使用方式 get_plugns_return('Chat://Index/index',array())
- * @param string $url 调用地址
- * @param array $params 调用参数
- * @author 5iymt <1145769693@qq.com>
- */
-function sp_get_plugins_return($url, $params = array()){
-	$url        = parse_url($url);
-	$case       = C('URL_CASE_INSENSITIVE');
-	$plugin     = $case ? parse_name($url['scheme']) : $url['scheme'];
-	$controller = $case ? parse_name($url['host']) : $url['host'];
-	$action     = trim($case ? strtolower($url['path']) : $url['path'], '/');
-
-	/* 解析URL带的参数 */
-	if(isset($url['query'])){
-		parse_str($url['query'], $query);
-		$params = array_merge($query, $params);
-	}
-	return R("plugins://{$plugin}/{$controller}/{$action}", $params);
-}
 
 /**
  * 给没有后缀的模板文件，添加后缀名
@@ -1812,63 +1709,4 @@ function sp_get_order_sn(){
 function sp_get_file_extension($filename){
     $pathinfo=pathinfo($filename);
     return strtolower($pathinfo['extension']);
-}
-
-/**
- * 检查手机是否还可以发送手机验证码,并返回生成的验证码
- * @param string $mobile
- */
-function sp_get_mobile_code($mobile,$expire_time){
-    if(empty($mobile)) return false;
-    $mobile_code_log_model=M('MobileCodeLog');
-    $current_time=time();
-    $expire_time=(!empty($expire_time)&&$expire_time>$current_time) ? $expire_time:$current_time+60*30;
-    $max_count=5;
-    $find_log=$mobile_code_log_model->where(array('mobile'=>$mobile))->find();
-    $result = false;
-    if(empty($find_log)){
-        $result = true;
-    }else{
-        $send_time=$find_log['send_time'];
-        $today_start_time= strtotime(date('Y-m-d',$current_time));
-        if($send_time<$today_start_time){
-            $result = true;
-        }else if($find_log['count']<$max_count){
-            $result=true;
-        }
-    }
-    
-    if($result){
-        $result=rand(100000,999999);
-        session('mobile_code',array(
-            'code'=>md5($mobile.$result.C('AUTHCODE')),
-            'expire_time'=>$expire_time
-        ));
-    }else{
-        session('mobile_code',null);
-    }
-    return $result;
-}
-
-/**
- * 更新手机验证码发送日志
- * @param string $mobile
- */
-function sp_mobile_code_log($mobile,$code,$expire_time){
-    
-    $mobile_code_log_model=M('MobileCodeLog');
-    $find_log = $mobile_code_log_model->where(array('mobile'=>$mobile))->find();
-    if($find_log){
-        $sendtime   = strtotime(date("Y-m-d"));//当天0点
-        if($find_log['send_time']<=$sendtime){
-            $count =1;
-        }else{
-            $count = array('exp','count+1');
-        }
-        $result=$mobile_code_log_model->where(array('mobile'=>$mobile))->save(array('send_time'=>time(),'expire_time'=>$expire_time,'code'=>$code,'count'=>$count));
-    }else{
-        $result=$mobile_code_log_model->add(array('mobile'=>$mobile,'send_time'=>time(),'code'=>$code,'count'=>1,'expire_time'=>$expire_time));
-    }
-    
-    return $result;
 }
