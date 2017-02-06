@@ -12,11 +12,13 @@ use Common\Controller\AdminbaseController;
 
 class MessagesController extends AdminbaseController
 {
-    protected $message_model;
+    protected $message_model,
+              $bulletin_model;
     public function _initialize()
     {
         parent::_initialize();
         $this->message_model = D("Message");
+        $this->bulletin_model = D("Bulletin");
     }
 
     public function user()
@@ -28,21 +30,21 @@ class MessagesController extends AdminbaseController
 
     public function bulletin()
     {
-        $lists = $this->message_model->where(array('m_type' => 10))->select();
+        $lists = $this->bulletin_model->where(array('b_type' => 10))->select();
         $this->assign("lists", $lists);
         $this->display();
     }
 
     public function feedback()
     {
-        $lists = $this->message_model->where(array('m_type' => 40))->select();
+        $lists = $this->bulletin_model->where(array('b_type' => 20))->select();
         $this->assign("lists", $lists);
         $this->display();
     }
 
     public function winning()
     {
-        $lists = $this->message_model->where(array('m_type' => 30))->select();
+        $lists = $this->message_model->where(array('m_type' =>array('in','30,40')))->select();
         $this->assign("lists", $lists);
         $this->display();
     }
