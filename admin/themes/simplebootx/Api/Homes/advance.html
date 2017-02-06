@@ -1,0 +1,38 @@
+<admintpl file="header" />
+</head>
+<body>
+	<div class="wrap">
+		<ul class="nav nav-tabs">
+			<li class="active"><a href="{:U('Homes/advance')}">预播列表</a></li>
+		</ul>
+		<form method="post" class="js-ajax-form">
+			<table class="table table-hover table-bordered">
+				<thead>
+					<tr>
+						<th width="50">ID</th>
+						<th width="100">昵称</th>
+						<th>日期</th>
+						<th>起始时间</th>
+						<th>礼物</th>
+						<th>红包</th>
+					</tr>
+				</thead>
+				<tbody>
+					<foreach name="lists" item="vo">
+					<tr>
+						<td>{$vo.id}</td>
+						<td>{$vo.l_udid}</td>
+						<td>{$vo.l_date}</td>
+						<td>{$vo.l_startime}{$vo.l_endtime}</td>
+						<td>{$vo['l_gift']==10?"有":"无"}</td>
+						<td>{$vo['l_package']==10?"有":"无"}</td>
+					</tr>
+					</foreach>
+				</tbody>
+			</table>
+			<div class="pagination">{$page}</div>
+		</form>
+	</div>
+	<script src="__PUBLIC__/js/common.js?"></script>
+</body>
+</html>

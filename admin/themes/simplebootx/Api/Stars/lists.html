@@ -3,8 +3,7 @@
 <body>
 	<div class="wrap">
 		<ul class="nav nav-tabs">
-			<li class="active"><a href="{:U('Stars/index')}">明星列表</a></li>
-			<li><a href="{:U('Stars/add')}">创建明星</a></li>
+			<li class="active"><a href="{:U('Stars/lists')}">明星列表</a></li>
 		</ul>
 		<form method="post" class="js-ajax-form">
 			<table class="table table-hover table-bordered">
@@ -17,7 +16,6 @@
 						<th>唱片公司</th>
 						<th>明星类型</th>
 						<th>加入时间</th>
-						<th>操作</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -29,7 +27,6 @@
 						<td>{$vo.s_language}</td>
 						<td>{$vo.s_agency}</td>
 						<td>
-
 							<foreach name="config" item="c">
 								<if condition="$c['c_value'] eq $vo['s_type']" >
 									{$c.c_name}
@@ -37,9 +34,6 @@
 							</foreach>
 						</td>
 						<td>{$vo.s_lasttime}</td>
-						<td>
-							<a href="{:U('Stars/edit',array('id'=>$vo['s_udid']))}">{:L('EDIT')}</a>
-						</td>
 					</tr>
 					</foreach>
 				</tbody>

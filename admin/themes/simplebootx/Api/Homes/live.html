@@ -1,0 +1,40 @@
+<admintpl file="header" />
+</head>
+<body>
+	<div class="wrap">
+		<ul class="nav nav-tabs">
+			<li class="active"><a href="{:U('Homes/live')}">直播列表</a></li>
+		</ul>
+		<form method="post" class="js-ajax-form">
+			<table class="table table-hover table-bordered">
+				<thead>
+					<tr>
+						<th width="50">ID</th>
+						<th width="100">昵称</th>
+						<th>房间ID</th>
+						<th>聊天室ID</th>
+						<th>房间状态</th>
+						<th>观看人数</th>
+						<th>点赞人数</th>
+					</tr>
+				</thead>
+				<tbody>
+					<foreach name="lists" item="vo">
+					<tr>
+						<td>{$vo.id}</td>
+						<td>{$vo.l_udid}</td>
+						<td>{$vo.l_channel}</td>
+						<td>{$vo.l_group}</td>
+						<td>{$vo['l_status']==0?"断流":""}{$vo['l_status']==1?"直播中":""}{$vo['l_status']==3?"已结束":""}</td>
+						<td>{$vo.l_click}</td>
+						<td>{$vo.l_like}</td>
+					</tr>
+					</foreach>
+				</tbody>
+			</table>
+			<div class="pagination">{$page}</div>
+		</form>
+	</div>
+	<script src="__PUBLIC__/js/common.js?"></script>
+</body>
+</html>

@@ -38,25 +38,16 @@ class StarsController extends AdminbaseController
 
     public function add_post()
     {
-        $data = $this->stars_model->order(array("id" => "DESC"))->select();
-        dump($data);die;
-        $this->assign("roles", $data);
-        $this->display();
+
     }
 
     public function edit()
     {
-        $data = $this->stars_model->order(array("id" => "DESC"))->select();
-        dump($data);die;
-        $this->assign("roles", $data);
         $this->display();
     }
 
     public function edit_post()
     {
-        $data = $this->stars_model->order(array("id" => "DESC"))->select();
-        dump($data);die;
-        $this->assign("roles", $data);
-        $this->display();
+
     }
 }

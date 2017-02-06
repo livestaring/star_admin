@@ -12,11 +12,20 @@ use Common\Controller\AdminbaseController;
 
 class AboutsController extends AdminbaseController
 {
-    public function _initialize() {
+    protected $version_model;
+
+    public function _initialize()
+    {
         parent::_initialize();
+        $this->version_model = D("Version");
     }
 
-    public function index() {
-
+    public function version()
+    {
+        $lists = $this->version_model->order(array("id" => "DESC"))->select();
+        $this->assign("lists", $lists);
+        $this->display();
     }
+
+
 }

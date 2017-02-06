@@ -12,11 +12,37 @@ use Common\Controller\AdminbaseController;
 
 class GiftsController extends AdminbaseController
 {
-    public function _initialize() {
+    protected $giftList_model;
+    public function _initialize()
+    {
         parent::_initialize();
+        $this->giftList_model = D("GiftList");
     }
 
-    public function index() {
+    public function lists()
+    {
+        $lists = $this->giftList_model->order(array("id" => "DESC"))->select();
+        $this->assign("lists", $lists);
+        $this->display();
+    }
+
+    public function add()
+    {
+        $this->display();
+    }
+
+    public function add_post()
+    {
+
+    }
+
+    public function edit()
+    {
+        $this->display();
+    }
+
+    public function edit_post()
+    {
 
     }
 }

@@ -12,11 +12,38 @@ use Common\Controller\AdminbaseController;
 
 class MessagesController extends AdminbaseController
 {
-    public function _initialize() {
+    protected $message_model;
+    public function _initialize()
+    {
         parent::_initialize();
+        $this->message_model = D("Message");
     }
 
-    public function index() {
+    public function user()
+    {
+        $lists = $this->message_model->where(array('m_type' => 20))->select();
+        $this->assign("lists", $lists);
+        $this->display();
+    }
 
+    public function bulletin()
+    {
+        $lists = $this->message_model->where(array('m_type' => 10))->select();
+        $this->assign("lists", $lists);
+        $this->display();
+    }
+
+    public function feedback()
+    {
+        $lists = $this->message_model->where(array('m_type' => 40))->select();
+        $this->assign("lists", $lists);
+        $this->display();
+    }
+
+    public function winning()
+    {
+        $lists = $this->message_model->where(array('m_type' => 30))->select();
+        $this->assign("lists", $lists);
+        $this->display();
     }
 }
