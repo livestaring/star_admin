@@ -7,7 +7,7 @@ return array(
     'DB_HOST' => 'localhost',
     'DB_NAME' => 'livestar',
     'DB_USER' => 'root',
-    'DB_PWD' => 'password',
+    'DB_PWD' => 'Live_Star-MariaDB',
     'DB_PORT' => '3306',
     'DB_PREFIX' => 'ls_',
     //密钥
