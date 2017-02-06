@@ -16,8 +16,11 @@ class Gift
         $gift = db('Gift');
         $where['g_udid'] = $udId;
         $where['g_amount'] = ['egt',1];
-        $giftDb = $gift->field('id as g_id,g_name,g_sponsor,g_amount')->where($where)->limit('0,4')->select();
+        $giftDb = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount')->alias('g')
+                    ->join('GiftList gl','g.g_glid = gl.id')->where($where)->limit('0,4')->select();
         return $giftDb;
+
+
     }
 
     public function giftSend($channel,$gid,$amount,$udId)
@@ -36,12 +39,15 @@ class Gift
                     $list['o_udid'] = $udId;
                     $list['o_receive'] = $user['p_udid'];
                     $list['o_channel'] = $channel;
-                    $list['o_gid'] = $gid;
+                    $list['o_glid'] = $giftDb['g_glid'];
+                    $list['o_type'] = 10;
                 }
                 $obtain->insertAll($list);
             }
             $gift->where('id',$gid)->setDec('g_amount',$amount);
-            $msg['message'] = '已经送出'.$gid.'个'.$giftDb['g_name'];
+            $giftList = db('GiftList');
+            $giftListDb = $giftList->where('id',$giftDb['g_glid'])->find();
+            $msg['message'] = '已送出'.$amount.'个'.$giftListDb['g_name'];
         }
         $msg['gift'] = $this->giftList($udId);
         return $msg;
@@ -78,9 +84,9 @@ class Gift
     public function giftMy($udId)
     {
         $obtain = db('Obtain');
-        $obtainDb = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,g.g_name,g.g_sponsor')->alias('o')
+        $obtainDb = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->join('Gift g','o.o_gid = g.id')->where('o_receive',$udId)->select();
+            ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->select();
         return $obtainDb;
     }
 }
