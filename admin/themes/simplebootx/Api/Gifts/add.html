@@ -1,0 +1,49 @@
+<admintpl file="header" />
+</head>
+<body>
+	<div class="wrap">
+		<ul class="nav nav-tabs">
+			<li><a href="{:U('Gifts/lists')}">礼物列表</a></li>
+			<li class="active"><a href="{:U('Gifts/add')}">创建礼物</a></li>
+		</ul>
+		<form action="{:U('Gifts/addPost')}" method="post" class="form-horizontal js-ajax-form" enctype="multipart/form-data">
+			<div class="row-fluid">
+				<div class="span12">
+					<table class="table table-bordered">
+						<tr>
+							<th>礼物名称</th>
+							<td>
+								<input type="text" name="name"  value="" placeholder="请输入礼物名称"/>
+							</td>
+						</tr>
+						<tr>
+							<th>供货商</th>
+							<td>
+								<input type="text" name="sponsor"  value="" placeholder="请输入供货商"/>
+							</td>
+						</tr>
+						<tr>
+							<th>数量</th>
+							<td>
+								<input type="number" name="total"  value="" placeholder="请输入数量"/>
+							</td>
+						</tr>
+						<tr>
+							<th>说明</th>
+							<td>
+									<textarea name="description" placeholder="请输入说明"></textarea>
+							</td>
+						</tr>
+					</table>
+				</div>
+			</div>
+			<div class="form-actions">
+				<button class="btn btn-primary js-ajax-submit" type="submit">提交</button>
+				<a class="btn" href="{:U('Users/lists')}">返回</a>
+			</div>
+		</form>
+
+	</div>
+	<script src="__PUBLIC__/js/common.js?"></script>
+</body>
+</html>

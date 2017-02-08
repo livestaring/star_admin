@@ -1,0 +1,120 @@
+<admintpl file="header" />
+</head>
+<body>
+<div class="wrap">
+	<ul class="nav nav-tabs">
+		<li><a href="{:U('Users/lists')}">用户列表</a></li>
+		<li class="active"><a>用户详情</a></li>
+	</ul>
+		<div class="row-fluid">
+			<div class="span12">
+				<table class="table table-bordered">
+					<tr>
+						<th>用户名</th>
+						<td>
+							<input type="text" name="username"  value="{$lists.u_username}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>用户昵称</th>
+						<td>
+							<input type="text" name="nickname"  value="{$lists.u_nickname}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>电话号码</th>
+						<td>
+							<input type="number" name="phone"  value="{$lists.u_phone}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>性别</th>
+						<td>
+							<input type="text" name="sex"  value={$lists['u_sex']==0?"妖":""}{$lists['u_sex']==1?"男":""}{$lists['u_sex']==2?"女":""}>
+						</td>
+					</tr>
+					<tr>
+						<th>国家</th>
+						<td>
+							<input type="text" name="country"  value="{$lists.u_country}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>省份</th>
+						<td>
+							<input type="text" name="province"  value="{$lists.u_province}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>城市</th>
+						<td>
+							<input type="text" name="city"  value="{$lists.u_city}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>区县</th>
+						<td>
+							<input type="text" name="region"  value="{$lists.u_region}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>余额</th>
+						<td>
+							<input type="number" name="balance"  value="{$lists.u_balance}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>积分</th>
+						<td>
+							<input type="number" name="score"  value="{$lists.u_score}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>用户类型</th>
+						<td>
+							<input type="text" name="type"  value="{$lists.u_type}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>注册日期</th>
+						<td>
+							<input type="text" name="createtime"  value="{$lists.u_createtime}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>注册IP</th>
+						<td>
+							<input type="text" name="createip"  value="{$lists.u_createip}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>最后登录时间</th>
+						<td>
+							<input type="text" name="lasttime"  value="{$lists.u_lasttime}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>最后登录IP</th>
+						<td>
+							<input type="text" name="lastip"  value="{$lists.u_lastip}"/>
+						</td>
+					</tr>
+					<tr>
+						<th>头像</th>
+						<td>
+							<if condition="$lists['u_avatar']">
+							<img src={$lists.u_avatar} width="222">
+							</if>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</div>
+		<div class="form-actions">
+			<a class="btn" href="{:U('Users/lists')}">返回</a>
+		</div>
+
+</div>
+<script src="__PUBLIC__/js/common.js?"></script>
+</body>
+</html>

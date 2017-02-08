@@ -9,18 +9,18 @@ return array (
   'name' => '系统配置',
   'icon' => 'university',
   'remark' => '',
-  'listorder' => '270',
+  'listorder' => '27',
   'children' => 
   array (
     array (
       'app' => 'Api',
       'model' => 'Abouts',
-      'action' => 'lists',
+      'action' => 'version',
       'data' => '',
       'type' => '1',
       'status' => '1',
-      'name' => '设置列表',
-      'icon' => '',
+      'name' => '版本列表',
+      'icon' => NULL,
       'remark' => '',
       'listorder' => '271',
     ),

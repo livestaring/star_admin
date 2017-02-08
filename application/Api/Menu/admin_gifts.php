@@ -9,7 +9,7 @@ return array (
   'name' => '礼物管理',
   'icon' => 'gift',
   'remark' => '',
-  'listorder' => '250',
+  'listorder' => '25',
   'children' => 
   array (
     array (
@@ -20,7 +20,7 @@ return array (
       'type' => '1',
       'status' => '1',
       'name' => '礼物列表',
-      'icon' => '',
+      'icon' => NULL,
       'remark' => '',
       'listorder' => '251',
     ),

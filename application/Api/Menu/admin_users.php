@@ -9,7 +9,7 @@ return array (
   'name' => '用户管理',
   'icon' => 'users',
   'remark' => '',
-  'listorder' => '240',
+  'listorder' => '24',
   'children' => 
   array (
     array (
@@ -20,7 +20,7 @@ return array (
       'type' => '1',
       'status' => '1',
       'name' => '用户列表',
-      'icon' => '',
+      'icon' => NULL,
       'remark' => '',
       'listorder' => '241',
     ),

@@ -1048,7 +1048,6 @@ function sp_asset_relative_url($asset_url){
  * @return string
  */
 function leuu($url='',$vars='',$suffix=true,$domain=false){
-	$routes=sp_get_routes();
 	if(empty($routes)){
 		return U($url,$vars,$suffix,$domain);
 	}else{
@@ -1257,74 +1256,6 @@ function UU($url='',$vars='',$suffix=true,$domain=false){
 }
 
 /**
- * 获取所有url美化规则
- * @param string $refresh 是否强制刷新
- * @return mixed|void|boolean|NULL|unknown[]|unknown
- */
-function sp_get_routes($refresh=false){
-	$routes=F("routes");
-
-	if( (!empty($routes)||is_array($routes)) && !$refresh){
-		return $routes;
-	}
-	$routes=M("Route")->where("status=1")->order("listorder asc")->select();
-	$all_routes=array();
-	$cache_routes=array();
-	foreach ($routes as $er){
-		$full_url=htmlspecialchars_decode($er['full_url']);
-
-		// 解析URL
-		$info   =  parse_url($full_url);
-
-		$path       =   explode("/",$info['path']);
-		if(count($path)!=3){//必须是完整 url
-			continue;
-		}
-
-		$module=strtolower($path[0]);
-
-		// 解析参数
-		$vars = array();
-		if(isset($info['query'])) { // 解析地址里面参数 合并到vars
-			parse_str($info['query'],$params);
-			$vars = array_merge($params,$vars);
-		}
-
-		$vars_src=$vars;
-
-		ksort($vars);
-
-		$path=$info['path'];
-
-		$full_url=$path.(empty($vars)?"":"?").http_build_query($vars);
-
-		$url=$er['url'];
-
-		if(strpos($url,':')===false){
-		    $cache_routes['static'][$full_url]=$url;
-		}else{
-		    $cache_routes['dynamic'][$path][]=array("query"=>$vars,"url"=>$url);
-		}
-
-		$all_routes[$url]=$full_url;
-
-	}
-	F("routes",$cache_routes);
-	$route_dir=SITE_PATH."/data/conf/";
-	if(!file_exists($route_dir)){
-		mkdir($route_dir);
-	}
-
-	$route_file=$route_dir."route.php";
-
-	file_put_contents($route_file, "<?php\treturn " . stripslashes(var_export($all_routes, true)) . ";");
-
-	return $cache_routes;
-
-
-}
-
-/**
  * 判断是否为手机访问
  * @return  boolean
  */
@@ -1361,27 +1292,6 @@ function sp_is_weixin(){
     }
     return false;
 }
-
-/**
- * 处理插件钩子
- * @param string $hook   钩子名称
- * @param mixed $params 传入参数
- * @return void
- */
-function hook($hook,$params=array()){
-	tag($hook,$params);
-}
-
-/**
- * 处理插件钩子,只执行一个
- * @param string $hook   钩子名称
- * @param mixed $params 传入参数
- * @return void
- */
-function hook_one($hook,$params=array()){
-    return \Think\Hook::listen_one($hook,$params);
-}
-
 
 /**
  * 替代scan_dir的方法

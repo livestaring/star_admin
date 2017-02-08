@@ -9,7 +9,6 @@ use Common\Controller\AppframeController;
 class AdminbaseController extends AppframeController {
 
 	public function __construct() {
-	    hook('admin_begin');
 		$admintpl_path=C("SP_ADMIN_TMPL_PATH").C("SP_ADMIN_DEFAULT_THEME")."/";
 		C("TMPL_ACTION_SUCCESS",$admintpl_path.C("SP_ADMIN_TMPL_ACTION_SUCCESS"));
 		C("TMPL_ACTION_ERROR",$admintpl_path.C("SP_ADMIN_TMPL_ACTION_ERROR"));

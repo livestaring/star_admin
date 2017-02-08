@@ -9,7 +9,7 @@ return array (
   'name' => '明星管理',
   'icon' => 'star',
   'remark' => '',
-  'listorder' => '230',
+  'listorder' => '23',
   'children' => 
   array (
     array (
@@ -20,7 +20,7 @@ return array (
       'type' => '1',
       'status' => '1',
       'name' => '明星列表',
-      'icon' => '',
+      'icon' => NULL,
       'remark' => '',
       'listorder' => '231',
     ),

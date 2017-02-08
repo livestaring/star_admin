@@ -30,23 +30,12 @@ class UsersController extends AdminbaseController
         $this->display();
     }
 
-    public function add()
+    public function details()
     {
+        $id = intval(I("get.id"));
+        $lists = $this->usersDetail_model->where(array("id" => $id))->find();
+        $this->assign("lists", $lists);
         $this->display();
     }
 
-    public function add_post()
-    {
-
-    }
-
-    public function edit()
-    {
-        $this->display();
-    }
-
-    public function edit_post()
-    {
-
-    }
 }

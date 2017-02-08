@@ -9,7 +9,7 @@ return array (
   'name' => '注册登录',
   'icon' => 'sign-in',
   'remark' => '',
-  'listorder' => '210',
+  'listorder' => '21',
   'children' => 
   array (
     array (
@@ -20,7 +20,7 @@ return array (
       'type' => '1',
       'status' => '1',
       'name' => '注册列表',
-      'icon' => '',
+      'icon' => NULL,
       'remark' => '',
       'listorder' => '211',
     ),

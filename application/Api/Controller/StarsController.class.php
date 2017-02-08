@@ -30,24 +30,4 @@ class StarsController extends AdminbaseController
         $this->assign("config", $config);
         $this->display();
     }
-
-    public function add()
-    {
-        $this->display();
-    }
-
-    public function add_post()
-    {
-
-    }
-
-    public function edit()
-    {
-        $this->display();
-    }
-
-    public function edit_post()
-    {
-
-    }
 }

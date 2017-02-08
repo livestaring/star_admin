@@ -8,6 +8,19 @@
 		<meta name="robots" content="noindex,nofollow">
 		<link href="__TMPL__Public/assets/css/admin_login.css" rel="stylesheet" />
 		<style>
+			body {
+				background: url(http://7xpl1z.com1.z0.glb.clouddn.com/20160127_56a873a9bad44.jpg)center fixed no-repeat;
+				background-color:#def;
+				overflow: hidden;
+				height: 100%;
+				background-size: cover;
+				-webkit-background-size: cover;
+				-moz-background-size: cover;
+				-o-background-size: cover;
+				padding: 0;
+				margin: 0;
+				font-family: Arial, "Microsoft Yahei";
+			}
 			#login_btn_wraper{
 				text-align: center;
 			}
@@ -17,7 +30,6 @@
 			#login_btn_wraper .tips_error{
 				color:#DFC05D;
 			}
-			#login_btn_wraper button:focus{outline:none;}
 		</style>
 		<script>
 			if (window.parent !== window.self) {
@@ -31,6 +43,12 @@
 		
 	</head>
 <body>
+<!--[if IE]>
+<div align="center">
+	<h1>当前浏览器对H5支持较差，已影响后台部分功能，请更换其他浏览器</h1>
+	<h3>→<a href="http://www.google.cn/intl/zh-CN/chrome/browser/" target="_blank">点击下载推荐浏览器</a>←</h3>
+</div>
+<![endif]-->
 	<div class="wrap">
 		<h1><a>Live Star</a></h1>
 		<form method="post" name="login" action="{:U('public/dologin')}" autoComplete="off" class="js-ajax-form">

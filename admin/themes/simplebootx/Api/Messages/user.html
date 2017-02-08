@@ -10,7 +10,7 @@
 				<thead>
 					<tr>
 						<th width="50">ID</th>
-						<th width="100">昵称</th>
+						<th width="100">发送人</th>
 						<th>标题</th>
 						<th>接收人</th>
 						<th>读取状态</th>
@@ -21,9 +21,9 @@
 					<foreach name="lists" item="vo">
 					<tr>
 						<td>{$vo.id}</td>
-						<td>{$vo.m_udid}</td>
-						<td><a href="#">{$vo.m_title}</a></td>
-						<td>{$vo.m_receive}</td>
+						<td><foreach name="users" item="user"><if condition="$vo['m_udid'] eq $user['id']">{$user['u_username'] ? $user['u_username'] : $user['u_nickname']}</if></foreach></td>
+						<td><a href="{:U('Messages/content',array('id'=>$vo['id']))}">{$vo.m_title}</a></td>
+						<td><foreach name="users" item="user"><if condition="$vo['m_receive'] eq $user['id']">{$user['u_username'] ? $user['u_username'] : $user['u_nickname']}</if></foreach></td>
 						<td>{$vo['m_status']==10?"未读取":"已读取"}</td>
 						<td>{$vo.m_createtime}</td>
 					</tr>

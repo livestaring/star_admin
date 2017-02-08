@@ -21,7 +21,7 @@
 					<foreach name="lists" item="vo">
 					<tr>
 						<td>{$vo.id}</td>
-						<td>{$vo.u_nickname}</td>
+						<td><a href="{:U('Users/details',array('id'=>$vo['id']))}">{$vo.u_nickname}</a></td>
 						<td>{$vo.u_phone}</td>
 						<td>{$vo['u_sex']==0?"妖":""}{$vo['u_sex']==1?"男":""}{$vo['u_sex']==2?"女":""}</td>
 						<td>{$vo.u_balance}</td>
