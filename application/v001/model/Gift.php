@@ -27,7 +27,7 @@ class Gift
     {
         $gift = db('Gift');
         $giftDb = $gift->where('id',$gid)->find();
-        if($giftDb['g_amount'] < $amount){
+        if($giftDb['g_amount'] - $giftDb['g_use'] - $amount <0){
             $msg['message'] = '您所剩的礼品数量不足';
             $msg['code'] = 400;
         }else{
@@ -44,7 +44,7 @@ class Gift
                 }
                 $obtain->insertAll($list);
             }
-            $gift->where('id',$gid)->setDec('g_amount',$amount);
+            $gift->where('id',$gid)->setInc('g_use',$amount);
             $giftList = db('GiftList');
             $giftListDb = $giftList->where('id',$giftDb['g_glid'])->find();
             $msg['message'] = '已送出'.$amount.'个'.$giftListDb['g_name'];
