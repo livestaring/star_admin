@@ -25,9 +25,9 @@ class Home
     public function liveList($page,$status = 1){
         $page = $page*20;
         $live = db('Live');
-        $liveDb = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
+        $liveDb = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
-                        ->join('Star s','l.l_udid = s.s_udid')->where('l_status',$status)->limit($page.',20')->select();
+                        ->join('Star s','l.l_udid = s.s_udid')->where('l_status',$status)->order('l.l_top asc,l.id desc')->limit($page.',20')->select();
         return $liveDb;
     }
 
@@ -39,6 +39,7 @@ class Home
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('Star s','ll.l_udid = s.s_udid')
                                 ->where('ll.l_date','EGT','CURDATE()')
+                                ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
                                 ->limit($page.',20')->select();
         return $liveListDb;
     }
@@ -72,6 +73,7 @@ class Home
             $payment->insert($where);
             $usersDetail = db('UsersDetail');
             $usersDetail->where('id',$udId)->setDec('u_balance',$price);
+            $usersDetail->where('id',$udId)->setInc('u_score',$price);
             $usersDetail->where('id',$receive)->setInc('u_balance',$price);
             $msg['message'] = '支付成功';
         }
@@ -86,6 +88,7 @@ class Home
         switch ($status) {
             case 1:
                 $live->where('l_channel',$channel)->setInc('l_click');
+                $live->where('l_channel',$channel)->setInc('l_viewing');
                 $msg['url'] = $this->livePlayUrl($channel);
                 $msg['message'] = '成功进入房间';
                 $msg['tim'] = $message->add_group_member(array($group,(string)$udId,0));

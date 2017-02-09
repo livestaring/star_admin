@@ -43,6 +43,8 @@ class Star
         $where['l_date'] = $date;
         $where['l_package'] = $package;
         $where['l_gift'] = $gift;
+        $where['l_status'] = 10;
+        $where['l_top'] = 10;
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
         $starList = db('Star');
@@ -66,6 +68,7 @@ class Star
         $where['l_group'] = $list['tim']['GroupId'];
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
+        $where['l_top'] = 10;
         $live = db('Live');
         if(!$live->where($where)->find()){
             $live->insert($where);
