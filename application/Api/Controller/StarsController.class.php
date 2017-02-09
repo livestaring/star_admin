@@ -25,7 +25,7 @@ class StarsController extends AdminbaseController
     public function lists()
     {
         $config = $this->config_model->where(array('c_type' => 3,'c_enabled' => 1))->select();
-        $lists = $this->stars_model->order(array("id" => "DESC"))->select();
+        $lists = $this->stars_model->order('id desc')->select();
         $this->assign("lists", $lists);
         $this->assign("config", $config);
         $this->display();

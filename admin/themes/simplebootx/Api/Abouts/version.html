@@ -4,6 +4,7 @@
 	<div class="wrap">
 		<ul class="nav nav-tabs">
 			<li class="active"><a href="{:U('Abouts/version')}">版本列表</a></li>
+			<li><a href="{:U('Abouts/add')}">版本发布</a></li>
 		</ul>
 		<form method="post" class="js-ajax-form">
 			<table class="table table-hover table-bordered">
@@ -17,6 +18,7 @@
 						<th>系统</th>
 						<th>链接</th>
 						<th>发布日期</th>
+						<th>发布人</th>
 					</tr>
 				</thead>
 				<tbody>
@@ -24,15 +26,29 @@
 					<tr>
 						<td>{$vo.id}</td>
 						<td>{$vo.v_description}</td>
-						<td>{$vo['v_forcibly']==1?"是":"否"}</td>
+						<td>{$vo['v_forcibly']==10?"是":"否"}</td>
 						<td>{$vo.v_number}</td>
 						<td>{$vo.v_digital}</td>
 						<td>{$vo['v_type']==10?"IOS":""}{$vo['v_type']==20?"安卓":""}</td>
 						<td>{$vo.v_link}</td>
 						<td>{$vo.v_createtime}</td>
+						<td><foreach name="users" item="user"><if condition="$vo['v_userid'] eq $user['id']">{$user['user_nicename'] ? $user['user_nicename'] : $user['user_login']}</if></foreach></td>
 					</tr>
 					</foreach>
 				</tbody>
+				<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th width="100">说明</th>
+					<th>强制更新</th>
+					<th>版本号</th>
+					<th>编号</th>
+					<th>系统</th>
+					<th>链接</th>
+					<th>发布日期</th>
+					<th>发布人</th>
+				</tr>
+				</thead>
 			</table>
 			<div class="pagination">{$page}</div>
 		</form>

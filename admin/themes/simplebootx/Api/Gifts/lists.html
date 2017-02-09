@@ -43,7 +43,7 @@
 								<elseif condition="$vo['g_status'] eq 20"/>
 									<a href="{:U('Gifts/status',array('id'=>$vo['id'],'status'=>10))}" class="js-ajax-dialog-btn" data-msg="确定要开始发放此礼物吗？"><b>已停用</b></a>
 								<else />
-									<a href="{:U('Gifts/status',array('id'=>$vo['id'],'status'=>10))}" class="js-ajax-dialog-btn" data-msg="确定要开始发放此礼物吗？"><b>未启用</b></a>
+									<a href="{:U('Gifts/status',array('id'=>$vo['id'],'status'=>20))}" class="js-ajax-dialog-btn" data-msg="确定要开始发放此礼物吗？"><b>未启用</b></a>
 							</if>
 							</if>
 
@@ -51,6 +51,19 @@
 					</tr>
 					</foreach>
 				</tbody>
+				<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th width="100">礼品名称</th>
+					<th>赞助商</th>
+					<th>备注</th>
+					<th>总数</th>
+					<th>剩余</th>
+					<th>添加人</th>
+					<th>添加日期</th>
+					<th>操作</th>
+				</tr>
+				</thead>
 			</table>
 			<div class="pagination">{$page}</div>
 		</form>

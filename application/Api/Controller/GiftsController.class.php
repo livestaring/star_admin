@@ -81,7 +81,7 @@ class GiftsController extends AdminbaseController
 
     public function issued()
     {
-        $lists = $this->stars_model->order(array("id" => "DESC"))->select();
+        $lists = $this->stars_model->order('id desc')->select();
         $this->assign("lists", $lists);
         $this->assign("param",I("param."));
         $this->display();
@@ -136,12 +136,7 @@ class GiftsController extends AdminbaseController
     {
         if(I("get.id")){
             $id = I('get.id');
-            if(I("get.status") == 10){
-                $date['g_status'] = I("get.status");
-            }
-            if(I("get.status") == 20){
-                $date['g_status'] = I("get.status");
-            }
+            $date['g_status'] = I("get.status");
             if ( $this->giftList_model->where(array('id'=>$id))->save($date)!==false) {
                 $this->success("状态更新成功！");
             } else {

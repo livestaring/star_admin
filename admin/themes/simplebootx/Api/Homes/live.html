@@ -14,23 +14,53 @@
 						<th>房间ID</th>
 						<th>聊天室ID</th>
 						<th>房间状态</th>
-						<th>观看人数</th>
+						<th>当前观看</th>
+						<th>累计观看</th>
 						<th>点赞人数</th>
+						<th>操作</th>
 					</tr>
 				</thead>
 				<tbody>
 					<foreach name="lists" item="vo">
 					<tr>
 						<td>{$vo.id}</td>
-						<td>{$vo.l_udid}</td>
+						<td><foreach name="users" item="user"><if condition="$vo['l_udid'] eq $user['id']">{$user['u_username'] ? $user['u_username'] : $user['u_nickname']}</if></foreach></td>
 						<td>{$vo.l_channel}</td>
 						<td>{$vo.l_group}</td>
-						<td>{$vo['l_status']==0?"断流":""}{$vo['l_status']==1?"直播中":""}{$vo['l_status']==3?"已结束":""}</td>
+						<td>{$vo['l_status']==0?"无信号":""}{$vo['l_status']==1?"直播中":""}{$vo['l_status']==3?"已结束":""}</td>
 						<td>{$vo.l_click}</td>
+						<td>{$vo.l_viewing}</td>
 						<td>{$vo.l_like}</td>
+						<td>
+							<if condition="!$vo['l_status']">
+								<a href="{:U('Homes/closeLive',array('id'=>$vo['id'],'status'=>3))}" class="js-ajax-dialog-btn" data-msg="确定要关闭此房间吗？<br>确定删除后不可恢复。">关闭</a>
+							<elseif condition="$vo['l_status'] eq 1"/>
+								<a href="{:U('Homes/closeLive',array('id'=>$vo['id'],'status'=>3))}" class="js-ajax-dialog-btn" data-msg="确定要关闭此房间吗？<br>确定删除后不可恢复。">关闭</a> |
+								<if condition="$vo['l_top'] eq 20">
+									<a href="{:U('Homes/statusLive',array('id'=>$vo['id'],'top'=>10))}" class="js-ajax-dialog-btn" data-msg="确定取消置顶此房间吗？"><b>已置顶</b></a>
+									<else />
+									<a href="{:U('Homes/statusLive',array('id'=>$vo['id'],'top'=>20))}" class="js-ajax-dialog-btn" data-msg="确定要置顶此房间吗？"><b>未置顶</b></a>
+								</if>
+							<else />
+								已关闭
+							</if>
+						</td>
 					</tr>
 					</foreach>
 				</tbody>
+				<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th width="100">昵称</th>
+					<th>房间ID</th>
+					<th>聊天室ID</th>
+					<th>房间状态</th>
+					<th>当前观看</th>
+					<th>累计观看</th>
+					<th>点赞人数</th>
+					<th>操作</th>
+				</tr>
+				</thead>
 			</table>
 			<div class="pagination">{$page}</div>
 		</form>

@@ -15,20 +15,45 @@
 						<th>起始时间</th>
 						<th>礼物</th>
 						<th>红包</th>
+						<th>操作</th>
 					</tr>
 				</thead>
 				<tbody>
 					<foreach name="lists" item="vo">
 					<tr>
 						<td>{$vo.id}</td>
-						<td>{$vo.l_udid}</td>
+						<td><foreach name="users" item="user"><if condition="$vo['l_udid'] eq $user['id']">{$user['u_username'] ? $user['u_username'] : $user['u_nickname']}</if></foreach></td>
 						<td>{$vo.l_date}</td>
-						<td>{$vo.l_startime}{$vo.l_endtime}</td>
+						<td>{$vo.l_startime} ~ {$vo.l_endtime}</td>
 						<td>{$vo['l_gift']==10?"有":"无"}</td>
 						<td>{$vo['l_package']==10?"有":"无"}</td>
+
+						<td>
+							<if condition="$vo['l_status'] eq 10">
+								<a href="{:U('Homes/closeAdvance',array('id'=>$vo['id'],'status'=>20))}" class="js-ajax-dialog-btn" data-msg="确定要关闭此房间吗？<br>确定删除后不可恢复。">关闭</a> |
+								<if condition="$vo['l_top'] eq 20 ">
+									<a href="{:U('Homes/statusAdvance',array('id'=>$vo['id'],'top'=>10))}" class="js-ajax-dialog-btn" data-msg="确定取消置顶此房间吗？"><b>已置顶</b></a>
+									<else />
+									<a href="{:U('Homes/statusAdvance',array('id'=>$vo['id'],'top'=>20))}" class="js-ajax-dialog-btn" data-msg="确定要置顶此房间吗？"><b>未置顶</b></a>
+								</if>
+								<else />
+								已关闭
+							</if>
+						</td>
 					</tr>
 					</foreach>
 				</tbody>
+				<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th width="100">昵称</th>
+					<th>日期</th>
+					<th>起始时间</th>
+					<th>礼物</th>
+					<th>红包</th>
+					<th>操作</th>
+				</tr>
+				</thead>
 			</table>
 			<div class="pagination">{$page}</div>
 		</form>

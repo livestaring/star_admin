@@ -24,7 +24,7 @@ class LoginController extends AdminbaseController
     public function lists()
     {
         $config = $this->config_model->where(array('c_type' => 3,'c_enabled' => 1))->select();
-        $lists = $this->usersDetail_model->where(array('u_type' => array('lt',100)))->order(array("id" => "DESC"))->select();
+        $lists = $this->usersDetail_model->where(array('u_type' => array('lt',100)))->order('id desc')->select();
         $this->assign("lists", $lists);
         $this->assign("config", $config);
         $this->display();

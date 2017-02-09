@@ -15,6 +15,7 @@
 					<th>内容</th>
 					<th>发布日期</th>
 					<th>有效期</th>
+					<th>发布人</th>
 				</tr>
 				</thead>
 				<tbody>
@@ -25,9 +26,20 @@
 						<td>{$vo.b_description}</td>
 						<td>{$vo.b_createtime}</td>
 						<td>{$vo.b_lasttime}</td>
+						<td><foreach name="users" item="user"><if condition="$vo['b_userid'] eq $user['id']">{$user['user_nicename'] ? $user['user_nicename'] : $user['user_login']}</if></foreach></td>
 					</tr>
 				</foreach>
 				</tbody>
+				<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th>标题</th>
+					<th>内容</th>
+					<th>发布日期</th>
+					<th>有效期</th>
+					<th>发布人</th>
+				</tr>
+				</thead>
 			</table>
 			<div class="pagination">{$page}</div>
 		</form>

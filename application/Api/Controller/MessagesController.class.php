@@ -14,18 +14,27 @@ class MessagesController extends AdminbaseController
 {
     protected $message_model,
               $bulletin_model,
-              $usersDetail_model;
+              $usersDetail_model,
+              $users_model;
     public function _initialize()
     {
         parent::_initialize();
         $this->message_model = D("Message");
         $this->bulletin_model = D("Bulletin");
         $this->usersDetail_model = D("UsersDetail");
+        $this->users_model = D("Users");
     }
 
     public function user()
     {
-        $lists = $this->message_model->where(array('m_type' => 20))->select();
+        $where['m_type'] = 20;
+        $count=$this->message_model->where($where)->count();
+        $page = $this->page($count, 20);
+        $lists = $this->message_model
+                ->where($where)
+                ->order('id desc')
+                ->limit($page->firstRow . ',' . $page->listRows)
+                ->select();
         if($lists){
             foreach($lists as $list){
                 $uid[] =$list['m_udid'];
@@ -35,6 +44,7 @@ class MessagesController extends AdminbaseController
             $this->assign("users", $users);
         }
         $this->assign("lists", $lists);
+        $this->assign("page", $page->show('Admin'));
         $this->display();
     }
 
@@ -54,9 +64,21 @@ class MessagesController extends AdminbaseController
 
     public function bulletin()
     {
-        $count=$this->bulletin_model->where(array('b_type' => 10))->count();
+        $where['b_type'] = 10;
+        $count=$this->bulletin_model->where($where)->count();
         $page = $this->page($count, 20);
-        $lists = $this->bulletin_model->where(array('b_type' => 10))->order('id desc')->select();
+        $lists = $this->bulletin_model
+                ->where($where)
+                ->order('id desc')
+                ->limit($page->firstRow . ',' . $page->listRows)
+                ->select();
+        if($lists){
+            foreach($lists as $list){
+                $uid[] =$list['b_userid'];
+            }
+            $users=$this->users_model->field("id,user_login,user_nicename")->where(array('id'=>array('in',$uid)))->select();
+            $this->assign("users", $users);
+        }
         $this->assign("lists", $lists);
         $this->assign("page", $page->show('Admin'));
         $this->display();
@@ -89,14 +111,36 @@ class MessagesController extends AdminbaseController
 
     public function feedback()
     {
-        $lists = $this->bulletin_model->where(array('b_type' => 20))->select();
+        $where['b_type'] = 20;
+        $count=$this->bulletin_model->where($where)->count();
+        $page = $this->page($count, 20);
+        $lists = $this->bulletin_model
+                ->where($where)
+                ->order('id desc')
+                ->limit($page->firstRow . ',' . $page->listRows)
+                ->select();
+        if($lists){
+            foreach($lists as $list){
+                $uid[] =$list['b_udid'];
+            }
+            $users=$this->usersDetail_model->field("id,u_username,u_nickname")->where(array('id'=>array('in',$uid)))->select();
+            $this->assign("users", $users);
+        }
         $this->assign("lists", $lists);
+        $this->assign("page", $page->show('Admin'));
         $this->display();
     }
 
     public function winning()
     {
-        $lists = $this->message_model->where(array('m_type' =>array('in','30,40')))->select();
+        $where['m_type'] = array('in','30,40');
+        $count=$this->message_model->where($where)->count();
+        $page = $this->page($count, 20);
+        $lists = $this->message_model
+                ->where($where)
+                ->order('id desc')
+                ->limit($page->firstRow . ',' . $page->listRows)
+                ->select();
         if($lists){
             foreach($lists as $list){
                 $uid[] =$list['m_udid'];
@@ -106,6 +150,7 @@ class MessagesController extends AdminbaseController
             $this->assign("users", $users);
         }
         $this->assign("lists", $lists);
+        $this->assign("page", $page->show('Admin'));
         $this->display();
     }
 }

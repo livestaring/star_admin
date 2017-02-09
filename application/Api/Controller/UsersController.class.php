@@ -24,9 +24,13 @@ class UsersController extends AdminbaseController
     public function lists()
     {
         $config = $this->config_model->where(array('c_type' => 3,'c_enabled' => 1))->select();
-        $lists = $this->usersDetail_model->where(array('u_type' => array('lt',100)))->order(array("id" => "DESC"))->select();
+        $where['u_type'] = array('lt',100);
+        $count=$this->usersDetail_model->where($where)->count();
+        $page = $this->page($count,20);
+        $lists = $this->usersDetail_model->where($where)->order('id desc')->limit($page->firstRow . ',' . $page->listRows)->select();
         $this->assign("lists", $lists);
         $this->assign("config", $config);
+        $this->assign("page", $page->show('Admin'));
         $this->display();
     }
 
