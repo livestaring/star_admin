@@ -13,7 +13,8 @@
 						<th width="100">姓名</th>
 						<th>直播金额</th>
 						<th>语种</th>
-						<th>唱片公司</th>
+						<th>经济公司</th>
+						<th>出道时间</th>
 						<th>明星类型</th>
 						<th>加入时间</th>
 					</tr>
@@ -26,6 +27,7 @@
 						<td>{$vo.s_price}</td>
 						<td>{$vo.s_language}</td>
 						<td>{$vo.s_agency}</td>
+						<td>{$vo.s_debut}</td>
 						<td>
 							<foreach name="config" item="c">
 								<if condition="$c['c_value'] eq $vo['s_type']" >
@@ -43,7 +45,8 @@
 					<th width="100">姓名</th>
 					<th>直播金额</th>
 					<th>语种</th>
-					<th>唱片公司</th>
+					<th>经济公司</th>
+					<th>出道时间</th>
 					<th>明星类型</th>
 					<th>加入时间</th>
 				</tr>

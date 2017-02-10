@@ -12,37 +12,37 @@
 					<tr>
 						<th>发送人</th>
 						<td>
-							<input type="text" name="udid"  value= <foreach name="users" item="user"><if condition="$lists['m_udid'] eq $user['id']">{$user['u_username'] ? $user['u_username'] : $user['u_nickname']}</if></foreach>>
+							<input type="text" name="udid" readonly value= <foreach name="users" item="user"><if condition="$lists['m_udid'] eq $user['id']">{$user['u_username'] ? $user['u_username'] : $user['u_nickname']}</if></foreach>>
 						</td>
 					</tr>
 					<tr>
 						<th>标题</th>
 						<td>
-							<input type="text" name="title"  value="{$lists.m_title}"/>
+							<input type="text" name="title" readonly value="{$lists.m_title}"/>
 						</td>
 					</tr>
 					<tr>
 						<th>内容</th>
 						<td>
-							<textarea name="description">{$lists.m_description}</textarea>
+							<textarea name="description" readonly>{$lists.m_description}</textarea>
 						</td>
 					</tr>
 					<tr>
 						<th>接收人</th>
 						<td>
-							<input type="text" name="receive" value= <foreach name="users" item="user"><if condition="$lists['m_receive'] eq $user['id']">{$user['u_username'] ? $user['u_username'] : $user['u_nickname']}</if></foreach>/>
+							<input type="text" name="receive" readonly value= <foreach name="users" item="user"><if condition="$lists['m_receive'] eq $user['id']">{$user['u_username'] ? $user['u_username'] : $user['u_nickname']}</if></foreach>>
 						</td>
 					</tr>
 					<tr>
 						<th>消息状态</th>
 						<td>
-							<input type="text" name="status"  value="{$lists['m_status']==10?"未读取":"已读取"}"/>
+							<input type="text" name="status" readonly value="{$lists['m_status']==10?"未读取":"已读取"}"/>
 						</td>
 					</tr>
 					<tr>
 						<th>发送时间</th>
 						<td>
-							<input type="text" name="createtime"  value="{$lists.m_createtime}"/>
+							<input type="text" name="createtime" readonly value="{$lists.m_createtime}"/>
 						</td>
 					</tr>
 				</table>

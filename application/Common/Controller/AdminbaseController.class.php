@@ -235,4 +235,21 @@ class AdminbaseController extends AppframeController {
 			L($lang);
     	}
     }
+
+    /**
+     * 保存指定文件
+     * @param  array   $file    保存的文件信息
+     * @param  boolean $replace 同名文件是否覆盖
+     * @return boolean          保存状态，true-成功，false-失败
+     */
+    public function saveImage(&$file,$save_path,$is_del=false)
+    {
+        $image = new \Think\Image();
+        $image->open($file['tmp_name']);
+        $path = $save_path.'/'.date("Y").'/'.date("m").'/';
+        $file_path = $path.(microtime(true)*10000).'.'.$image->type($file['tmp_name']);
+        $image->save($file_path);
+        if($is_del) @unlink($file['tmp_name']); //删除源文件
+        return $file_path;
+    }
 }

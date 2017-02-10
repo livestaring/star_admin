@@ -1,0 +1,71 @@
+<admintpl file="header" />
+</head>
+<body>
+	<div class="wrap">
+		<ul class="nav nav-tabs">
+			<li><a href="{:U('Stars/charge')}">明星余额</a></li>
+			<li class="active"><a>账户扣款</a></li>
+		</ul>
+		<form action="{:U('Stars/deductionPost')}" method="post" class="form-horizontal js-ajax-form" enctype="multipart/form-data">
+			<div class="row-fluid">
+				<div class="span9">
+					<table class="table table-bordered">
+						<tr>
+							<th>明星姓名</th>
+							<td>
+								<input type="hidden"  name="udid" value="{$lists.s_udid}"/>
+								<input type="text" readonly value="{$lists.s_name}"/>
+							</td>
+						</tr>
+						<tr>
+							<th>扣款金额</th>
+							<td>
+								<input type="number" name="amount"  value="" placeholder="请输入扣款金额"/>
+							</td>
+						</tr>
+						<tr>
+							<th>说明</th>
+							<td>
+								<textarea name="description" placeholder="请输入说明"></textarea>
+							</td>
+						</tr>
+					</table>
+				</div>
+				<div class="span3">
+					<table width="100%"  cellpadding="2" cellspacing="2" class="table table-bordered">
+						<tr><td><b>打款截图</b><input type="button" class="btn btn-small" onclick="$('#adfile').attr('value','');$('#deductionImg').attr('src','');return false;" value="取消图片" style="float: right"></td></tr>
+						<tr><td><input type="file" name="loding_pic" id="deductionFile" accept="image/*" style="width: 100%;"/></td></tr>
+						<tr><td><img src="" id="deductionImg"></td></tr>
+					</table>
+				</div>
+			</div>
+			<div class="form-actions">
+				<button class="btn btn-primary js-ajax-submit" type="submit">提交</button>
+				<a class="btn" href="{:U('Stars/lists')}">返回</a>
+			</div>
+		</form>
+
+	</div>
+	<script src="__PUBLIC__/js/common.js?"></script>
+	<script type="text/javascript">
+        $("#deductionFile").change(function(){
+            var objUrl = getObjectURL(this.files[0]) ;
+            console.log("objUrl = "+objUrl) ;
+            if (objUrl) {
+                $("#deductionImg").attr("src", objUrl) ;
+            }
+        });
+        function getObjectURL(file) {
+            var url = null ;
+            if (window.createObjectURL!=undefined) { // basic
+                url = window.createObjectURL(file) ;
+            } else if (window.URL!=undefined) { // mozilla(firefox)
+                url = window.URL.createObjectURL(file) ;
+            } else if (window.webkitURL!=undefined) { // webkit or chrome
+                url = window.webkitURL.createObjectURL(file) ;
+            }
+            return url ;
+        }
+    </script>
+</body>
+</html>
