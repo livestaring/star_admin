@@ -79,12 +79,16 @@ class StarsController extends AdminbaseController
             if($amount <= 0 || !is_numeric(I("post.amount"))){
                 $this->error("请核对打款金额");
             }
+            $id = intval(I("post.udid"));
+            $usersDetail = $this->usersDetail_model->where(array("id" => $id))->find();
+            if($usersDetail['u_balance'] - $amount <0){
+                $this->error('当前明星账户余额不足');
+            }
             if($_FILES){
                 $date['d_image'] =$this->saveImage($_FILES["loding_pic"],CONTROLLER_NAME);
             }else{
                 $this->error('请上传图像');
             }
-            $id = intval(I("post.udid"));
             $date['d_udid'] = $id;
             $date['d_amount'] = $amount;
             $date['d_userid'] = get_current_admin_id();

@@ -62,12 +62,14 @@ define('SPAPP_PATH',   SITE_PATH.'simplewind/');
 define('SPAPP',   './application/');
 //项目资源目录，不可更改
 define('SPSTATIC',   SITE_PATH.'statics/');
+//图片路径
+define('IMG_PATH', SITE_PATH."/../img_livestar/");
 //定义缓存存放路径
 define("RUNTIME_PATH", SITE_PATH . "data/runtime/");
 //静态缓存目录
 define("HTML_PATH", SITE_PATH . "data/runtime/Html/");
 //版本号
-define("THINKCMF_VERSION", 'W0.0.1');
+define("THINKCMF_VERSION", 'W2.0.0');
 
 define("THINKCMF_CORE_TAGLIBS", 'cx,Common\Lib\Taglib\TagLibSpadmin,Common\Lib\Taglib\TagLibHome');
 
