@@ -63,7 +63,7 @@ class Star
         $channel =$udId.'-'.dechex($time);
         $list = $this->livePushUrl($channel,$time+86400);
         $message = new Message();
-        $list['tim'] = $message->create_group(array('ChatRoom',$channel,(string)$udId));
+        $list['tim'] = $message->create_group(array('AVChatRoom',$channel,(string)$udId));
         $where['l_channel'] = $channel;
         $where['l_group'] = $list['tim']['GroupId'];
         $where['l_udid'] = $udId;
