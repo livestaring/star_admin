@@ -19,12 +19,12 @@ class Controller
             if ($sToken === $token) {
                 return true;
             }else{
-                $code = 400;
+                $code = 300;
                 $types['message'] = '您的账户已在其他设备登录。如非本人操作请及时修改密码';
                 $content = input('post.');
             }
         }else{
-            $code = 400;
+            $code = 300;
             $types['message'] = '登录超时,请先重新登录';
             $content = input('post.');
         }
@@ -37,7 +37,7 @@ class Controller
         $result = [
             'data' => $data,
             'code' => $code,
-            'token' => $this->token($token),
+            'token' => $this->tokenProduce($token),
             'time' => $_SERVER['REQUEST_TIME'],
             'content'  => $content,
         ];
@@ -45,7 +45,7 @@ class Controller
     }
 
     //token生成
-    private function token($name, $type = 'sha1')
+    private function tokenProduce($name, $type = 'sha1')
     {
         if($name){
             $type  = is_callable($type) ? $type : 'md5';
@@ -57,6 +57,13 @@ class Controller
         return $token;
     }
 
+    //token销毁
+    public function tokenDestroy($name)
+    {
+        if($name){
+            cache('login-'.$name,null);
+        }
+    }
     public function spPassword($password)
     {
         $model = new Model();

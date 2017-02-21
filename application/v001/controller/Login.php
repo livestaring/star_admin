@@ -135,7 +135,7 @@ class Login extends Controller
     }
 
     //登录
-    public function login()
+    public function signIn()
     {
         if(request()->isPost()){
             $usersDetail = db('UsersDetail');
@@ -250,4 +250,26 @@ class Login extends Controller
         $this->returnApi($user, $code, $token, $content);
     }
 
+    //退出登录
+    public function signOut()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $this->tokenDestroy($udId);
+                $code = 200;
+                $token = NULL;
+                $user['message'] = '您的账户已退出';
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
 }

@@ -33,6 +33,11 @@ class Star
         $starList = db('Star');
         $where['s_udid'] = $udId;
         $date = $starList->field('s_udid,s_name,s_price,s_image,s_lasttime')->where($where)->find();
+        if(date('Y-m-d H:i:s',strtotime('-1 month')) > $date['s_lasttime']){
+            $date['edit'] = 1;
+        }else{
+            $date['edit'] = 0;
+        }
         return $date;
     }
 
