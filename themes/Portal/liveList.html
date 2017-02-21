@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>{$name} {$seo_title} {$site_name}</title>
+	<meta name="keywords" content="{$seo_keywords}" />
+	<meta name="description" content="{$seo_description}">
+    <tc_include file="Public:head" />
+</head>
+<body style="margin: 0 auto; width: 1200px;">
+<!--
+    All html they let me write down, against my will
+-->
+<div style="width: 1200px;float: left">
+	<p style="float: right;">
+		<a href="{:U('Login/signOut')}">退出登录</a>
+	</p>
+</div>
+<div style="width: 940px;height: 100%;float: left">
+	<h3>直播列表</h3>
+	<volist name="lives" id="vo">
+		<div style="width:240px; height: 260px;float: left;margin-bottom: 20px;margin-right: 20px">
+			<span style="float: left">
+				<img src="{$vo.u_avatar}" class="img-responsive" alt="{$vo.u_nickname}" width="16">
+				{$vo.s_name}
+			</span>
+				<span style="float: right">{$vo.l_viewing}</span>
+			<div class="item-image">
+				<a href="{:U('Homes/leaveRoom',array('channel'=>$vo['l_channel'],'group'=>$vo['l_group'],'udid'=>$vo['l_udid'],'price'=>$vo['s_price']))}">
+					<img src="{$vo.s_image}" class="img-responsive" alt="{$vo.post_title}" width="240" height="240">
+				</a>
+			</div>
+		</div>
+	</volist>
+
+</div>
+<div style="width: 240px;height: 100%;float: left">
+	<h3>我关注的</h3>
+	<volist name="lives" id="vo">
+		<div style="width:240px; height: 60px;float: left;margin-bottom: 20px;margin-right: 20px">
+			<span style="float: left">
+				<img src="{$vo.u_avatar}" class="img-responsive" alt="{$vo.s_name}" width="16">
+				{$vo.s_name}
+			</span>
+		</div>
+	</volist>
+
+</div>
+</body>
+</html>

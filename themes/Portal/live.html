@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>{$name} {$seo_title} {$site_name}</title>
+	<meta name="keywords" content="{$seo_keywords}" />
+	<meta name="description" content="{$seo_description}">
+    <tc_include file="Public:head" />
+	<script src="http://imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>
+	<cross-domain-policy>
+		<allow-access-from domain="*.qq.com" secure="false"/>
+		<allow-access-from domain="qzonestyle.gtimg.cn" secure="false"/>
+	</cross-domain-policy>
+</head>
+<body style="margin: 0 auto; width: 1400px;">
+<!--
+    All html they let me write down, against my will
+-->
+<div>
+	<p style="float: right;margin: 0">
+		<a href="{:U('Homes/liveList')}">离开房间</a> |
+		<a href="{:U('Login/signOut')}">退出登录</a>
+	</p>
+</div><br>
+<div id="play_video" style="float: left;margin-left: 420px;"></div>
+<img src="__TMPL__Public/assets/images/demo/1.png" href="100%" width="1400" style="margin-top: -775px;padding: 0">
+<script>
+    var player =  new TcPlayer('play_video', {
+        "m3u8": "{$lists}.m3u8",
+        "flv": "{$lists}.flv", //增加了一个flv的播放地址，用于PC平台的播放
+        "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
+        "coverpic" : "http://www.test.com/myimage.jpg",
+        "width" :  '460',//视频的显示宽度，请尽量使用视频分辨率宽度
+        "height" : '760',//视频的显示高度，请尽量使用视频分辨率高度
+    });
+</script>
+
+</body>
+</html>

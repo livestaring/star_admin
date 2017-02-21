@@ -17,7 +17,7 @@
 			format 		: 'yyyy-mm-dd',
 			selectors 	: true,
 			time		: false,
-			yearRange 	: [-50, 20],
+			yearRange 	: [-200, 200],
 			lang 		: 'zh-CN',
 			offset : [0, 0],
 			speed : 0,

@@ -9,6 +9,7 @@ use Common\Controller\AppframeController;
 class AdminbaseController extends AppframeController {
 
 	public function __construct() {
+	    hook('admin_begin');
 		$admintpl_path=C("SP_ADMIN_TMPL_PATH").C("SP_ADMIN_DEFAULT_THEME")."/";
 		C("TMPL_ACTION_SUCCESS",$admintpl_path.C("SP_ADMIN_TMPL_ACTION_SUCCESS"));
 		C("TMPL_ACTION_ERROR",$admintpl_path.C("SP_ADMIN_TMPL_ACTION_ERROR"));
@@ -234,49 +235,5 @@ class AdminbaseController extends AppframeController {
 			$lang=include $admin_menu_lang_file;
 			L($lang);
     	}
-    }
-    public function thumb_img($img_path, $thumb_w, $save_path, $is_del = false){
-        import('ThinkImage');
-        $image = new  ThinkImage();
-        $image->open($img_path);
-        $width = $image->width(); // 返回图片的宽度
-        if($width > $thumb_w){
-            $width = $width/$thumb_w; //取得图片的长宽比
-            $height = $image->height();
-            $thumb_h = ceil($height/$width);
-        }
-        //如果文件路径不存在则创建
-        $save_path_info = pathinfo($save_path);
-        if(!is_dir($save_path_info['dirname'])){
-            mkdir ($save_path_info['dirname'], 0777);
-        }
-        $type = '.'.$image->type($img_path);
-        $image->thumb($thumb_w, $thumb_h)->save($save_path.$type);
-        if($is_del) @unlink($img_path); //删除源文件
-        return $type;
-    }
-    /**
-     * 保存指定文件
-     * @param  array   $file    保存的文件信息
-     * @param  boolean $replace 同名文件是否覆盖
-     * @return boolean          保存状态，true-成功，false-失败
-     */
-    public function saveImage($file,$save_path,$is_del=false)
-    {
-        $image = new \Think\Image();
-        $image->open($file['tmp_name']);
-
-        $path = $save_path.'/'.date("Y").'/'.date("m").'/';
-        $file_path = $path.(microtime(true)*10000).'.'.$image->type($file['tmp_name']);
-
-        if(!file_exists(IMG_PATH.$path)){
-            mkdir(IMG_PATH.$path,0777,true);
-        }
-
-        $width = $image->width();
-        $height = $image->height();
-        $image->thumb($width, $height)->save(IMG_PATH.$file_path);
-        if($is_del) @unlink($file['tmp_name']); //删除源文件
-        return $file_path;
     }
 }
