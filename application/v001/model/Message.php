@@ -21,11 +21,12 @@ class Message
         return $messageDb;
     }
 
-    public function msgMy($udId)
+    public function msgMy($udId,$page = 0)
     {
+        $page = $page*20;
         $message = db('Message');
         $messageDb = $message->field('m.id as mid,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
-                            ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->select();
+                            ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->limit($page.',20')->select();
         return $messageDb;
     }
 
@@ -56,8 +57,69 @@ class Message
             $msg['code'] = 400;
         }
         return $msg;
+    }
 
+    public function haveRead($udId)
+    {
+        $message = db('Message');
+        $where['m_receive'] = $udId;
+        $where['m_status'] = 10;
+        $message->where($where)->update(array('m_status'=>20));
+        $msg['message'] = '已全部标记为已读';
+        return $msg;
+    }
 
-
+    public function msgSends($udId,$receives = [],$type)
+    {
+        switch ($type) {
+            /**
+             * 关注消息
+             */
+            case 10:
+                $usersDetail = db('UsersDetail');
+                $usersDetailDb = $usersDetail->where('id',$udId)->find();
+                $title = '关注通知';
+                $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚关注了您!';
+                break;
+            /**
+             * 用户私信（预留）
+             */
+            case 20:
+                $title = '';
+                $description = '';
+                break;
+            /**
+             * 实物中奖消息
+             */
+            case 30:
+                $star = db('Star');
+                $starDb = $star->where('s_udid',$udId)->find();
+                $title = '获奖通知';
+                $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的奖品一份。';
+                break;
+            /**
+             * 红包中奖消息
+             */
+            case 40:
+                $star = db('Star');
+                $starDb = $star->where('s_udid',$udId)->find();
+                $title = '获奖通知';
+                $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';
+                break;
+            default:
+                $title = '';
+                $description = '';
+        }
+        $message = db('Message');
+        $where = null;
+        foreach($receives as $k=>$receive){
+            $where[$k]['m_udid'] = $udId;
+            $where[$k]['m_receive'] = $receive['udid'];
+            $where[$k]['m_title'] = $title;
+            $where[$k]['m_description'] = $description;
+            $where[$k]['m_status'] = 10;
+            $where[$k]['m_type'] = $type;
+        }
+        $message->insertAll($where);
     }
 }

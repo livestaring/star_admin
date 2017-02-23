@@ -12,7 +12,9 @@ use app\v001\model\About;
 
 class Abouts extends Controller
 {
-    //公告
+    /**
+     * 公告
+     */
     public function bulletin()
     {
         if(request()->isPost()){
@@ -28,7 +30,9 @@ class Abouts extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //版本
+    /**
+     * 版本
+     */
     public function version()
     {
         if(request()->isPost()){
@@ -51,7 +55,9 @@ class Abouts extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //反馈
+    /**
+     * 反馈
+     */
     public function feedback()
     {
         if(request()->isPost()){

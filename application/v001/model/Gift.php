@@ -14,10 +14,8 @@ class Gift
     public function giftList($udId)
     {
         $gift = db('Gift');
-        $where['g_udid'] = $udId;
-        $where['g_amount'] = ['egt',1];
-        $giftDb = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount')->alias('g')
-                    ->join('GiftList gl','g.g_glid = gl.id')->where($where)->limit('0,4')->select();
+        $giftDb = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount,g.g_use')->alias('g')
+                    ->join('GiftList gl','g.g_glid = gl.id')->where("g_udid = $udId AND g.g_amount > g.g_use")->limit('0,4')->select();
         return $giftDb;
 
 
@@ -32,15 +30,17 @@ class Gift
             $msg['code'] = 400;
         }else{
             $users = $this->giftReceive($channel,$amount);
+            $uID = null;
             if($users){
-                $obtain = db('Obtain');
                 $list = null;
-                foreach ($users as $user){
+                $obtain = db('Obtain');
+                foreach ($users as $k=>$user){
                     $list['o_udid'] = $udId;
                     $list['o_receive'] = $user['p_udid'];
                     $list['o_channel'] = $channel;
                     $list['o_glid'] = $giftDb['g_glid'];
                     $list['o_type'] = 10;
+                    $uID[$k]['udid'] = $user['p_udid'];
                 }
                 $obtain->insertAll($list);
             }
@@ -48,6 +48,9 @@ class Gift
             $giftList = db('GiftList');
             $giftListDb = $giftList->where('id',$giftDb['g_glid'])->find();
             $msg['message'] = '已送出'.$amount.'个'.$giftListDb['g_name'];
+
+            $message = new Message();
+            $message->msgSends($udId,$uID,30);
         }
         $msg['gift'] = $this->giftList($udId);
         return $msg;

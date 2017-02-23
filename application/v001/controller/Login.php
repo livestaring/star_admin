@@ -9,11 +9,13 @@
 namespace app\v001\controller;
 
 use bamikeji\Sms;
-use qmessage\Message;
+use qmessage\Messages;
 
 class Login extends Controller
 {
-    //第三方注册
+    /**
+     * 第三方注册登录
+     */
     public function registOther()
     {
         if(request()->isPost()){
@@ -60,7 +62,7 @@ class Login extends Controller
                 $user['u_balance'] = '0';
                 $user['u_type'] = '0';
             }
-            $message = new Message();
+            $message = new Messages();
             $message->account_import(array((string)$detail_id,input('post.name'),input('post.icon')));
             $user['tim'] = $message->usrsig($detail_id);
             $token = $detail_id;
@@ -77,7 +79,9 @@ class Login extends Controller
 
     }
 
-    //手机号注册
+    /**
+     * 手机号注册
+     */
     public function registPhone()
     {
         if(request()->isPost()){
@@ -103,7 +107,7 @@ class Login extends Controller
                         $token = $detail_id;
                         $code = 200;
                         $content = input('post.');
-                        $message = new Message();
+                        $message = new Messages();
                         $message->account_import(array((string)$detail_id,$detail['u_nickname'],''));
                         $user['tim'] = $message->usrsig($detail_id);
                     }else{
@@ -134,7 +138,9 @@ class Login extends Controller
 
     }
 
-    //登录
+    /**
+     * 手机号登录
+     */
     public function signIn()
     {
         if(request()->isPost()){
@@ -154,7 +160,7 @@ class Login extends Controller
                 $user['u_type'] = $detailDb['u_type'];
                 $code = 200;
                 $content = input('post.');
-                $message = new Message();
+                $message = new Messages();
                 $message->account_import(array((string)$user['udid'],$user['u_nickname'],$user['u_avatar']));
                 $user['tim'] = $message->usrsig($user['udid']);
             }else{
@@ -173,7 +179,9 @@ class Login extends Controller
 
     }
 
-    //获取验证码
+    /**
+     * 获取验证码
+     */
     public function getVerifyCode()
     {
         if(request()->isPost()){
@@ -202,7 +210,9 @@ class Login extends Controller
         $this->returnApi($user,$code,$token,$content);
     }
 
-    //重设密码
+    /**
+     * 重设密码
+     */
     public function setPassword()
     {
         if (request()->isPost()) {
@@ -250,7 +260,9 @@ class Login extends Controller
         $this->returnApi($user, $code, $token, $content);
     }
 
-    //退出登录
+    /**
+     * 退出登录
+     */
     public function signOut()
     {
         if(request()->isPost()){
@@ -267,9 +279,9 @@ class Login extends Controller
             }
         }else{
             $code = 500;
-            $types['message'] = '请求错误';
+            $user['message'] = '请求错误';
             $content = input('param.');
         }
-        $this->returnApi($types,$code,false,$content);
+        $this->returnApi($user,$code,false,$content);
     }
 }

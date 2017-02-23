@@ -12,6 +12,14 @@ use app\v001\model\Gift;
 
 class Gifts extends Controller
 {
+    public function _initialize()
+    {
+        parent::_initialize();
+    }
+
+    /**
+     * 礼物列表
+     */
     public function giftList()
     {
         if(request()->isPost()){
@@ -33,6 +41,9 @@ class Gifts extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
+    /**
+     * 礼物发送
+     */
     public function giftSend()
     {
         if(request()->isPost()){
@@ -60,8 +71,9 @@ class Gifts extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-
-    //我的礼品
+    /**
+     * 我的礼物
+     */
     public function giftMy()
     {
         if(request()->isPost()){

@@ -9,7 +9,8 @@
 namespace app\v001\model;
 
 use qlive\Lives;
-use qmessage\Message;
+use qmessage\Messages;
+use app\v001\model\Message;
 
 
 class Home
@@ -83,8 +84,7 @@ class Home
     public function editRoom($udId,$channel,$group,$status=0)
     {
         $live = db('Live');
-        $message = new Message();
-        //$udId 用于IM加入聊天室
+        $message = new Messages();
         switch ($status) {
             case 1:
                 $live->where('l_channel',$channel)->setInc('l_click');
@@ -144,6 +144,8 @@ class Home
                 $subscribe->insert($where);
                 $msg['message'] = '关注成功';
             }
+            $message = new Message();
+            $message->msgSends($udId,$follow,10);
         }
         return $msg;
     }

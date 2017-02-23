@@ -12,9 +12,12 @@ use app\v001\model\Model;
 
 class Controller
 {
+    /**
+     * 登录验证
+     */
     public function authentication($udId,$token)
     {
-        $sToken = cache('login-'.$udId);
+        $sToken = cache('User-'.$udId);
         if($sToken) {
             if ($sToken === $token) {
                 return true;
@@ -32,6 +35,9 @@ class Controller
         exit();
     }
 
+    /**
+     * 数据返回
+     */
     public function returnApi($data = [], $code = 100, $token = '',$content = [])
     {
         $result = [
@@ -44,26 +50,34 @@ class Controller
         echo json_encode($result);
     }
 
-    //token生成
+    /**
+     * token生成
+     */
     private function tokenProduce($name, $type = 'sha1')
     {
         if($name){
             $type  = is_callable($type) ? $type : 'md5';
             $token = call_user_func($type, $_SERVER['REQUEST_TIME_FLOAT']);
-            cache('login-'.$name, $token, 15*24*60*60);
+            cache('User-'.$name, $token, 15*24*60*60);
         }else{
             $token = NULL;
         }
         return $token;
     }
 
-    //token销毁
+    /**
+     * token销毁
+     */
     public function tokenDestroy($name)
     {
         if($name){
-            cache('login-'.$name,null);
+            cache('User-'.$name,null);
         }
     }
+
+    /**
+     * 密码生成
+     */
     public function spPassword($password)
     {
         $model = new Model();
@@ -71,6 +85,9 @@ class Controller
         return $pass;
     }
 
+    /**
+     * 验证码下发
+     */
     public function verifyCode($phone)
     {
         $code = rand(1000,9999);

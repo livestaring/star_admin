@@ -9,7 +9,7 @@
 namespace app\v001\model;
 
 use qlive\Lives;
-use qmessage\Message;
+use qmessage\Messages;
 
 class Star
 {
@@ -67,7 +67,7 @@ class Star
         $time = strtotime(date('Y-m-d H:i'));
         $channel =$udId.'-'.dechex($time);
         $list = $this->livePushUrl($channel,$time+86400);
-        $message = new Message();
+        $message = new Messages();
         $list['tim'] = $message->create_group(array('AVChatRoom',$channel,(string)$udId));
         $where['l_channel'] = $channel;
         $where['l_group'] = $list['tim']['GroupId'];
@@ -84,7 +84,7 @@ class Star
 
     public function editRoom($udId,$channel,$group,$status=0)
     {
-        $message = new Message();
+        $message = new Messages();
         $liveSet = new Lives();
         $live = db('Live');
         switch ($status) {

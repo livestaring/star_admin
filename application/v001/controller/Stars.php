@@ -12,7 +12,9 @@ use app\v001\model\Star;
 
 class Stars extends Controller
 {
-    //明星首页
+    /**
+     * 明星首页
+     */
     public function starHome()
     {
         if(request()->isPost()){
@@ -34,7 +36,9 @@ class Stars extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //进入创建预播
+    /**
+     * 进入创建预播
+     */
     public function advanceEnter()
     {
         if(request()->isPost()){
@@ -56,7 +60,9 @@ class Stars extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //创建预播
+    /**
+     * 创建提交
+     */
     public function advance()
     {
         if(request()->isPost()){
@@ -84,7 +90,9 @@ class Stars extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //开播
+    /**
+     * 开播
+     */
     public function openPlay()
     {
         if(request()->isPost()){
@@ -106,7 +114,9 @@ class Stars extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //修改房间状态
+    /**
+     * 操作房间
+     */
     public function editRoom()
     {
         if(request()->isPost()){

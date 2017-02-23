@@ -8,7 +8,7 @@
 
 namespace qmessage;
 
-Class Message extends Restapi
+Class Messages extends Restapi
 {
     /**
      * 单发信息

@@ -12,7 +12,9 @@ use app\v001\model\Home;
 
 class Homes extends Controller
 {
-    //直播列表
+    /**
+     * 直播列表
+     */
     public function liveList()
     {
         if(request()->isPost()){
@@ -37,7 +39,9 @@ class Homes extends Controller
 
     }
 
-    //预播列表
+    /**
+     * 预播列表
+     */
     public function advanceList()
     {
         if(request()->isPost()){
@@ -60,7 +64,9 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //点赞房间
+    /**
+     * 点赞直播
+     */
     public function likeRoom()
     {
         if(request()->isPost()){
@@ -83,7 +89,9 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //支付
+    /**
+     * 直播支付
+     */
     public function payment()
     {
         if(request()->isPost()){
@@ -110,7 +118,9 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //修改房间
+    /**
+     * 操作房间
+     */
     public function editRoom()
     {
         if(request()->isPost()){
@@ -135,7 +145,9 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //获取分类类型
+    /**
+     * 分类类型
+     */
     public function starType()
     {
         if(request()->isPost()){
@@ -151,7 +163,9 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //分类明星列表
+    /**
+     * 分类明星
+     */
     public function starList()
     {
         if(request()->isPost()){
@@ -174,7 +188,9 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //关注别人
+    /**
+     * 关注别人
+     */
     public function subscribe()
     {
         if(request()->isPost()){
@@ -197,7 +213,9 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //取消关注接口
+    /**
+     * 取消关注
+     */
     public function unSubscribe()
     {
         if(request()->isPost()){

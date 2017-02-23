@@ -13,7 +13,9 @@ use app\v001\model\Message;
 class Messages extends Controller
 {
 
-    //未读消息
+    /**
+     * 未读消息
+     */
     public function unread()
     {
         if(request()->isPost()){
@@ -34,7 +36,10 @@ class Messages extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
-    //我的消息
+
+    /**
+     * 消息列表
+     */
     public function msgMy()
     {
         if(request()->isPost()){
@@ -43,7 +48,8 @@ class Messages extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $message = new Message();
-                $types = $message->msgMy($udId);
+                $page = input('post.page') ? input('post.page')-1 : 0;
+                $types = $message->msgMy($udId,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -56,7 +62,9 @@ class Messages extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //消息列表
+    /**
+     * 消息内容
+     */
     public function msgInfo()
     {
         if(request()->isPost()){
@@ -79,7 +87,9 @@ class Messages extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //消息发送
+    /**
+     * 消息发送
+     */
     public function msgSend()
     {
         if(request()->isPost()){
@@ -96,6 +106,30 @@ class Messages extends Controller
                 if(!empty($types['code'])){
                     $code = $types['code'];
                 }
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 设置已读
+     */
+    public function haveRead()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $message = new Message();
+                $types = $message->haveRead($udId);
+                $content = input('post.');
             }else{
                 return false;
             }

@@ -13,7 +13,9 @@ use app\v001\model\User;
 class Users extends Controller
 {
 
-    //我关注的
+    /**
+     * 我关注的
+     */
     public function mySubscribe()
     {
         if(request()->isPost()){
@@ -35,7 +37,9 @@ class Users extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //账户余额
+    /**
+     * 账户余额
+     */
     public function balance()
     {
         if(request()->isPost()){
@@ -57,7 +61,9 @@ class Users extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    //个人信息
+    /**
+     * 个人信息
+     */
     public function info()
     {
         if(request()->isPost()){
