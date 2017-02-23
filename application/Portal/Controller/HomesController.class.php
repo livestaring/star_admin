@@ -56,7 +56,6 @@ class HomesController extends HomebaseController {
         $channel = I('get.channel');
         $this->assign('lists', PLAY_UEL.$channel);
         $this->display(":live");
-        dump($postRoom);
     }
 }
 
