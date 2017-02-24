@@ -4,10 +4,10 @@
  * User: Administrator
  * Date: 17/1/13
  * Time: 15:13
+ * Content: 自古逢秋多寂寞，尼玛我却干通宵
  */
 
 namespace app\v001\model;
-
 
 class About
 {

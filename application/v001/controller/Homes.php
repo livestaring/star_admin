@@ -23,7 +23,7 @@ class Homes extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $home = new Home();
-                $page = input('post.page') ? input('post.page')-1 : 0;
+                $page = input('post.page') ? input('post.page') : 1;
                 $status = input('post.status') ? input('post.status') : 1;
                 $types = $home->liveList($page,$status);
                 $content = input('post.');
@@ -48,7 +48,7 @@ class Homes extends Controller
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
-                $page = input('post.page') ? input('post.page')-1 : 0;
+                $page = input('post.page') ? input('post.page') : 1;
                 $code = 200;
                 $home = new Home();
                 $types = $home->advanceList($page);
@@ -177,59 +177,6 @@ class Homes extends Controller
                 $value = input('post.value');
                 $types = $home->starList($value);
                 $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    /**
-     * 关注别人
-     */
-    public function subscribe()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $follow = input('post.follow');
-                $types = $home->subscribe($udId,$follow);
-                $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    /**
-     * 取消关注
-     */
-    public function unSubscribe()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $follow = input('post.follow');
-                $types = $home->unSubscribe($udId,$follow);
-                $content = input('post.');
-                if(!empty($types['code'])){
-                    $code = $types['code'];
-                }
             }else{
                 return false;
             }

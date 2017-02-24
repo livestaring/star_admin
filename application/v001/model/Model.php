@@ -8,7 +8,6 @@
 
 namespace app\v001\model;
 
-
 class Model
 {
     public function spPassword($password)

@@ -24,7 +24,8 @@ class Users extends Controller
             if($this->authentication($udId,$token)){
                 $code = 200;
                 $user = new User();
-                $types = $user->mySubscribe($udId);
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $user->mySubscribe($udId,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -73,6 +74,31 @@ class Users extends Controller
                 $code = 200;
                 $user = new User();
                 $types = $user->info($udId);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 关注别人
+     */
+    public function subscribe()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $user = new User();
+                $follow = input('post.follow');
+                $types = $user->subscribe($udId,$follow);
                 $content = input('post.');
             }else{
                 return false;

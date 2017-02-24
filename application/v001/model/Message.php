@@ -4,10 +4,10 @@
  * User: Administrator
  * Date: 17/1/16
  * Time: 18:15
+ * Content: 桃花潭水深千尺，淹死产品行不行
  */
 
 namespace app\v001\model;
-
 
 class Message
 {
@@ -21,12 +21,11 @@ class Message
         return $messageDb;
     }
 
-    public function msgMy($udId,$page = 0)
+    public function msgMy($udId,$page)
     {
-        $page = $page*20;
         $message = db('Message');
         $messageDb = $message->field('m.id as mid,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
-                            ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->limit($page.',20')->select();
+                            ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->limit(($page - 1)*20 . ',20')->select();
         return $messageDb;
     }
 
@@ -85,8 +84,8 @@ class Message
              * 用户私信（预留）
              */
             case 20:
-                $title = '';
-                $description = '';
+                $title = '用户私信';
+                $description = '预留';
                 break;
             /**
              * 实物中奖消息
@@ -107,8 +106,8 @@ class Message
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';
                 break;
             default:
-                $title = '';
-                $description = '';
+                $title = '未知标题';
+                $description = '未知内容';
         }
         $message = db('Message');
         $where = null;

@@ -4,13 +4,13 @@
  * User: Administrator
  * Date: 16/12/15
  * Time: 20:46
+ * Content: 相见时难别亦难，天天逼逼进度慢
  */
 
 namespace app\v001\model;
 
 use qlive\Lives;
 use qmessage\Messages;
-use app\v001\model\Message;
 
 
 class Home
@@ -24,24 +24,22 @@ class Home
 
 
     public function liveList($page,$status = 1){
-        $page = $page*20;
         $live = db('Live');
         $liveDb = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
-                        ->join('Star s','l.l_udid = s.s_udid')->where('l_status',$status)->order('l.l_top asc,l.id desc')->limit($page.',20')->select();
+                        ->join('Star s','l.l_udid = s.s_udid')->where('l_status',$status)->order('l.l_top asc,l.id desc')->limit(($page - 1)*20 .',20')->select();
         return $liveDb;
     }
 
     public function  advanceList($page)
     {
-        $page = $page*20;
         $liveList = db('LiveList');
         $liveListDb = $liveList->field('ll.l_udid,ll.l_date,ll.l_package,ll.l_gift,ll.l_startime,ll.l_endtime,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('ll')
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('Star s','ll.l_udid = s.s_udid')
                                 ->where('ll.l_date','EGT','CURDATE()')
                                 ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
-                                ->limit($page.',20')->select();
+                                ->limit(($page - 1)*20 .',20')->select();
         return $liveListDb;
     }
 
@@ -125,43 +123,5 @@ class Home
         $starListDb = $starList->field('s_udid,s_name,u_avatar')
             ->alias('s')->join('UsersDetail ud','s.s_udid = ud.id')->where('s_type',$type)->select();
         return $starListDb;
-    }
-
-    public function subscribe($udId,$follow){
-        $subscribe = db('Subscribe');
-        $where['s_udid'] = $udId;
-        $where['s_follow'] = $follow;
-        $where['s_status'] = 1;
-        if($subscribe->where($where)->find()){
-            $msg['message'] = '您已关注过此用户';
-        }else{
-            $where['s_status'] = 0;
-            if($subscribe->where($where)->find()){
-                $subscribe->where($where)->update(array('s_status'=>1));
-                $msg['message'] = '关注成功';
-            }else{
-                $where['s_status'] = 1;
-                $subscribe->insert($where);
-                $msg['message'] = '关注成功';
-            }
-            $message = new Message();
-            $message->msgSends($udId,$follow,10);
-        }
-        return $msg;
-    }
-
-    public function unSubscribe($udId,$follow){
-        $subscribe = db('Subscribe');
-        $where['s_udid'] = $udId;
-        $where['s_follow'] = $follow;
-
-        if($subscribe->where($where)->find()){
-            $msg['message'] = '您已尚未关注此用户';
-            $msg['code'] = 400;
-        }else{
-            $subscribe->where($where)->update(array('s_status'=>0));
-            $msg['message'] = '您已取消关注';
-        }
-        return $msg;
     }
 }
