@@ -8,7 +8,7 @@ class Restapi extends Restinterface
 	protected $sdkappid = 1400023198;
 	protected $usersig = '';
 	protected $identifier = 'admin';
-    protected $private_pem_path = EXTEND_PATH.'qmessage\key\private_key';
+    protected $private_pem_path = EXTEND_PATH.'qmessage/key/private_key';
 
 	#开放IM https接口参数, 一般不需要修改
 	protected $http_type = 'https://';
@@ -161,7 +161,7 @@ class Restapi extends Restinterface
 	 */
 	public function generate_user_sig($identifier, $expiry_after, $protected_key_path, $tool_path)
 	{
-	
+
 		# 这里需要写绝对路径，开发者根据自己的路径进行调整
 		$command = escapeshellarg($tool_path)
 			. ' '. escapeshellarg($protected_key_path)
@@ -175,7 +175,7 @@ class Restapi extends Restinterface
 		$this->usersig = $out[0];
 		return $out;
 	}
-	
+
 	/**
 	 * 托管模式设置用户凭证
 	 * @param string $protected_key_path 私钥的存储路径及文件名
