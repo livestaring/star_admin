@@ -46,6 +46,7 @@ class HomesController extends HomebaseController {
     }
     public function live()
     {
+        $userSig = session('user.tim');
         $date['udid'] = session('user.udid');
         $date['token'] = session('token');
         $date['channel'] = I('get.channel');
@@ -55,8 +56,10 @@ class HomesController extends HomebaseController {
         $postRoom = $this->httpPost($editRoom,$date);
         $channel = I('get.channel');
         $this->assign('lists', PLAY_UEL.$channel);
+        $this->assign('group', $postRoom['content']['group']);
+        $this->assign('userSig',$userSig);
+        $this->assign('user',session('user'));
         $this->display(":live");
-        dump($postRoom);
     }
 }
 
