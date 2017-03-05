@@ -87,19 +87,16 @@
         "m3u8": "{$lists}.m3u8",
         "flv": "{$lists}.flv", //增加了一个flv的播放地址，用于PC平台的播放
         "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
-        "coverpic" : "https://ss0.bdstatic.com/70cFvHSh_Q1YnxGkpoWK1HF6hhy/it/u=1970760162,2593746190&fm=23&gp=0.jpg",
-        "width" :  '460',//视频的显示宽度，请尽量使用视频分辨率宽度
-        "height" : '760',//视频的显示高度，请尽量使用视频分辨率高度
+        "coverpic" : "__TMPL__Public/assets/images/logo.png",
+        "width" :  '405',//视频的显示宽度，请尽量使用视频分辨率宽度
+        "height" : '720',//视频的显示高度，请尽量使用视频分辨率高度
     });
-
-    //帐号模式，0-表示独立模式，1-表示托管模式
-    var accountMode = 0;
 
     //官方 demo appid,需要开发者自己修改（托管模式）
     var sdkAppID = 1400023198;
     var accountType = 10056;
 
-    var avChatRoomId = "{$group}"; //默认房间群ID，群类型必须是直播聊天室（AVChatRoom），这个为官方测试ID(托管模式)
+    var avChatRoomId = "{$group}"; //默认房间群ID，群类型必须是直播聊天室（AVChatRoom）
 
     if (webim.Tool.getQueryString("groupid")) {
         avChatRoomId = webim.Tool.getQueryString("groupid");//用户自定义房间群id
