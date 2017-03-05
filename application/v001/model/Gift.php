@@ -66,6 +66,66 @@ class Gift
         return $msg;
     }
 
+    public function giftMy($udId)
+    {
+        $obtain = db('Obtain');
+        $obtainDb = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
+            ->join('UsersDetail ud','o.o_udid = ud.id')
+            ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->select();
+        return $obtainDb;
+    }
+
+    public function redSend($channel,$money,$amount,$udId)
+    {
+        $usersDetail = db('UsersDetail');
+        $usersDetailDb = $usersDetail->where('id',$udId)->find();
+        if($usersDetailDb['u_balance']  - $money <0){
+            $msg['message'] = '您账户余额不足';
+            $msg['code'] = 400;
+        }else{
+            $users = $this->giftReceive($channel,$amount,$udId);
+            if(!empty($users)){
+				$umoneys = $this->redPacks($money, $users['num']);
+                foreach ($users['user'] as $k=>$user){
+                    $users['user'][$k]['money'] = $umoneys[$k];
+                    $users['user'][$k]['udid'] = $user['p_udid'];
+                }
+                $message = new Message();
+                $message->msgSends($udId,$users['user'],40);
+                if($users['num'] < $amount){
+                    $amount = $users['num'];
+                    $msg['message'] = '房间内共'.$amount.'个用户，已全部获得红包';
+                }else{
+                    $msg['message'] = '已送出'.$amount.'个红包';
+                }
+                $usersDetail->where('id',$udId)->setInc('u_balance',$money);
+            }else{
+                $msg['message'] = '当前房间内没有用户';
+            }
+
+        }
+        $msg['gift'] = $this->giftList($udId);
+        return $msg;
+    }
+	
+	/**
+		$total;//红包总额
+		$num;// 分成$num个红包随机领取 
+	 */
+	public function redPacks($total,$num)
+	{
+		$min=0.01;//每个人最少能收到0.01元
+		for ($i=1;$i<$num;$i++)
+		{
+		    $safe_total=($total-($num-$i)*$min)/($num-$i);//随机安全上限
+		    $money=mt_rand($min*100,$safe_total*100)/100;
+		    $total=$total-$money;
+			$data[$i-1] = $money;
+		}
+			$data[$num-1] = $total;
+		return $data;
+	}
+	
     public function giftReceive($channel,$amount,$receive)
     {
         $payment = db('Payment');
@@ -91,56 +151,6 @@ class Gift
         }else{
             $msg = null;
         }
-        return $msg;
-    }
-
-    public function giftMy($udId)
-    {
-        $obtain = db('Obtain');
-        $obtainDb = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
-            ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->select();
-        return $obtainDb;
-    }
-
-    public function redSend($channel,$money,$amount,$udId)
-    {
-        $usersDetail = db('UsersDetail');
-        $usersDetailDb = $usersDetail->where('id',$udId)->find();
-        if($usersDetailDb['u_banlance']  - $money <0){
-            $msg['message'] = '您账户余额不足';
-            $msg['code'] = 400;
-        }else{
-            $users = $this->giftReceive($channel,$amount,$udId);
-            if(!empty($users)){
-                $uID = $list = null;
-                $obtain = db('Obtain');
-                foreach ($users['user'] as $k=>$user){
-                    $list[$k]['o_udid'] = $udId;
-                    $list[$k]['o_receive'] = $user['p_udid'];
-                    $list[$k]['o_channel'] = $channel;
-                    $list[$k]['o_glid'] = $giftDb['g_glid'];
-                    $list[$k]['o_type'] = 10;
-                    $uID[$k]['udid'] = $user['p_udid'];
-                }
-                $obtain->insertAll($list);
-                $message = new Message();
-                $message->msgSends($udId,$uID,40);
-                $giftList = db('GiftList');
-                $giftListDb = $giftList->where('id',$giftDb['g_glid'])->find();
-                if($users['num'] < $amount){
-                    $amount = $users['num'];
-                    $msg['message'] = '房间内共'.$amount.'个用户，已全部获得红包';
-                }else{
-                    $msg['message'] = '已送出'.$amount.'个'.$giftListDb['g_name'];
-                }
-                $gift->where('id',$gid)->setInc('g_use',$amount);
-            }else{
-                $msg['message'] = '当前房间内没有用户';
-            }
-
-        }
-        $msg['gift'] = $this->giftList($udId);
         return $msg;
     }
 }

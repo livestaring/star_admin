@@ -190,7 +190,7 @@ class Login extends Controller
             $message['content'] = $this->verifyCode($message['phonelist']);
             $sms = new Sms();
             $send = $sms->bindipSend($message);
-            if($send['code']){
+            if(!$send['code']){
                 $code = 200;
                 $token = NULL;
                 $user['message'] = '验证码已下发，请注意查收';

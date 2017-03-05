@@ -44,4 +44,12 @@ class About
         }
         return $msg;
     }
+		
+    public function advertising()
+    {
+        $bulletin = db('Bulletin');
+        $where['b_type'] = 10;
+        $bulletinDB = $bulletin->where($where)->order('id desc')->find();
+        return $bulletinDB;
+    }
 }

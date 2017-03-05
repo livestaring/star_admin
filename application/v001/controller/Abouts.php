@@ -83,4 +83,22 @@ class Abouts extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+	
+    /**
+     * 广告页
+     */
+    public function advertising()
+    {
+        if(request()->isPost()){
+            $code = 200;
+            $about = new About();
+            $types = $about->advertising();
+            $content = input('post.');
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
 }

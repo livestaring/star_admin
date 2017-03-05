@@ -928,9 +928,9 @@ class Restapi extends Restinterface
 				'face_url' => null,
 				'max_member_num' => 10000,
                 'apply_join' => 'FreeAccess',
-				);
+				);	
 		$mem_list = array();
-	
+		
 		$ret = $this->group_create_group2($group_type, $group_name, $owner_id, $info_set, $mem_list);
 		return $ret;
 	}

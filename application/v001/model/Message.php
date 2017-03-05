@@ -104,6 +104,20 @@ class Message
                 $starDb = $star->where('s_udid',$udId)->find();
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';
+				foreach($receives as $k=>$user){
+					$money = $user['money']*100;
+					$data[$user['udid']] =$money;
+				}
+				$ids = implode(',', array_keys($data));
+				$sql1 = "UPDATE ls_users_detail SET u_balance = CASE id ";
+				$sql2 = '';
+				foreach ($data as $id => $ordinal) {
+					$sql2 =$sql2. sprintf("WHEN %d THEN u_balance+%d ",$id,$ordinal);
+				}
+				$sql3 = "END WHERE id IN ($ids)";
+				$sql = $sql1.$sql2.$sql3;
+				db()->execute($sql);
+				dump($sql);
                 break;
             default:
                 $title = '未知标题';
