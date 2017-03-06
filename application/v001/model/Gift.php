@@ -66,16 +66,7 @@ class Gift
         return $msg;
     }
 
-    public function giftMy($udId)
-    {
-        $obtain = db('Obtain');
-        $obtainDb = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
-            ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->select();
-        return $obtainDb;
-    }
-
-    public function redSend($channel,$money,$amount,$udId)
+    public function redRandom($channel,$money,$amount,$udId)
     {
         $usersDetail = db('UsersDetail');
         $usersDetailDb = $usersDetail->where('id',$udId)->find();
@@ -88,6 +79,38 @@ class Gift
 				$umoneys = $this->redPacks($money, $users['num']);
                 foreach ($users['user'] as $k=>$user){
                     $users['user'][$k]['money'] = $umoneys[$k];
+                    $users['user'][$k]['udid'] = $user['p_udid'];
+                }
+                $message = new Message();
+                $message->msgSends($udId,$users['user'],40);
+                if($users['num'] < $amount){
+                    $amount = $users['num'];
+                    $msg['message'] = '房间内共'.$amount.'个用户，已全部获得红包';
+                }else{
+                    $msg['message'] = '已送出'.$amount.'个红包';
+                }
+                $usersDetail->where('id',$udId)->setInc('u_balance',$money);
+            }else{
+                $msg['message'] = '当前房间内没有用户';
+            }
+
+        }
+        $msg['gift'] = $this->giftList($udId);
+        return $msg;
+    }
+
+    public function redFixed($channel,$money,$amount,$udId)
+    {
+        $usersDetail = db('UsersDetail');
+        $usersDetailDb = $usersDetail->where('id',$udId)->find();
+        if($usersDetailDb['u_balance']  - ($money * $amount) <0){
+            $msg['message'] = '您账户余额不足';
+            $msg['code'] = 400;
+        }else{
+            $users = $this->giftReceive($channel,$amount,$udId);
+            if(!empty($users)){
+                foreach ($users['user'] as $k=>$user){
+                    $users['user'][$k]['money'] = $money;
                     $users['user'][$k]['udid'] = $user['p_udid'];
                 }
                 $message = new Message();

@@ -83,4 +83,18 @@ class User
         return $msg;
     }
 
+    //weiwancheng
+    public function prizes($udId,$page)
+    {
+        $obtain = db('Obtain');
+        $obtainDb = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
+            ->join('UsersDetail ud','o.o_udid = ud.id')
+            ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->limit(($page - 1)*20 .',20')->select();
+        return $obtainDb;
+    }
+
+    public function packs($udId,$page)
+    {
+        return null;
+    }
 }

@@ -47,9 +47,6 @@ class About
 		
     public function advertising()
     {
-        $bulletin = db('Bulletin');
-        $where['b_type'] = 10;
-        $bulletinDB = $bulletin->where($where)->order('id desc')->find();
-        return $bulletinDB;
+        return null;
     }
 }

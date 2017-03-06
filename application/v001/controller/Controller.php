@@ -56,9 +56,8 @@ class Controller
     private function tokenProduce($name, $type = 'sha1')
     {
         if($name){
-            $type  = is_callable($type) ? $type : 'md5';
-            $token = call_user_func($type, $_SERVER['REQUEST_TIME_FLOAT']);
-            cache('User-'.$name, $token, 15*24*60*60);
+            $model = new Model();
+            $token = $model->tokenProduce($name,$type);
         }else{
             $token = NULL;
         }
@@ -70,9 +69,8 @@ class Controller
      */
     public function tokenDestroy($name)
     {
-        if($name){
-            cache('User-'.$name,null);
-        }
+        $model = new Model();
+        $model->tokenDestroy($name);
     }
 
     /**
@@ -90,9 +88,9 @@ class Controller
      */
     public function verifyCode($phone)
     {
-        $code = rand(1000,9999);
-        cache($phone.'-'.$code, $code,5*60);
-        $result = "提醒您本次操作的验证码是：$code 有效期5分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线【Live Satr】";
+        $model = new Model();
+        $code = $model->verifyCode($phone);
+        $result = "提醒您本次操作的验证码是：$code 有效期15分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线【Live Satr】";
         return $result;
     }
 }

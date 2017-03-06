@@ -13,11 +13,6 @@ use app\v001\model\Gift;
 
 class Gifts extends Controller
 {
-    public function _initialize()
-    {
-        parent::_initialize();
-    }
-
     /**
      * 礼物列表
      */
@@ -73,9 +68,9 @@ class Gifts extends Controller
     }
 
     /**
-     * 我的礼物
+     * 随机红包发送
      */
-    public function giftMy()
+    public function redRandom()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -83,8 +78,14 @@ class Gifts extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $gift = new Gift();
-                $types = $gift->giftMy($udId);
+                $channel = input('post.channel');
+                $amount = input('post.amount');
+                $money = input('post.money');
+                $types = $gift->redRandom($channel,$money,$amount,$udId);
                 $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
             }else{
                 return false;
             }
@@ -96,11 +97,10 @@ class Gifts extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-
     /**
-     * 红包发送
+     * 固定红包发送
      */
-    public function redSend()
+    public function redFixed()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -111,7 +111,7 @@ class Gifts extends Controller
                 $channel = input('post.channel');
                 $amount = input('post.amount');
                 $money = input('post.money');
-                $types = $gift->redSend($channel,$money,$amount,$udId);
+                $types = $gift->redFixed($channel,$money,$amount,$udId);
                 $content = input('post.');
                 if(!empty($types['code'])){
                     $code = $types['code'];
