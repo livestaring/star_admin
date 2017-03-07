@@ -1,7 +1,7 @@
 <?php
 /**
  * Created by PhpStorm.
- * User: Administrator
+ * User: Powerless
  * Date: 17/1/4
  * Time: 21:01
  * Content: 忽如一夜春风来，整个部门被全开
@@ -14,9 +14,9 @@ use qmessage\Messages;
 
 class Star
 {
-    public function livePushUrl($streamId, $time){
+    public function livePushUrl($streamId){
         $live = new Lives();
-        $list['rtmp'] = $live->getPushUrl($streamId, $time);
+        $list['rtmp'] = $live->getPushUrl($streamId, strtotime(date('Y-m-d H:i'))+86400);
         $list['channel'] = $streamId;
         return $list;
     }
@@ -65,11 +65,10 @@ class Star
 
     public function openPlay($udId)
     {
-        $time = strtotime(date('Y-m-d H:i'));
-        $channel =$udId.'-'.dechex($time);
-        $list = $this->livePushUrl($channel,$time+86400);
+        $channel = microtime(true)*10000;
+        $list = $this->livePushUrl($channel);
         $message = new Messages();
-        $list['tim'] = $message->create_group(array('ChatRoom',$channel,(string)$udId));
+        $list['tim'] = $message->create_group(array('ChatRoom',(string)$channel,(string)$udId));
         $where['l_channel'] = $channel;
         $where['l_group'] = $list['tim']['GroupId'];
         $where['l_udid'] = $udId;
