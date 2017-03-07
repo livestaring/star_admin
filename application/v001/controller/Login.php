@@ -45,7 +45,8 @@ class Login extends Controller
             }else{
                 $detail['u_nickname'] = input('post.name');
                 $detail['u_avatar'] = input('post.icon');
-                $detail['u_sex'] = input('post.gender');
+                $gender = input('post.gender') ? input('post.gender') : 0;
+                $detail['u_sex'] = $gender;
                 $detail['u_country'] = input('post.country');
                 $detail['u_province'] = input('post.province');
                 $detail['u_city'] = input('post.city');
@@ -248,7 +249,7 @@ class Login extends Controller
             } else {
                 $code = 400;
                 $token = NULL;
-                $user['message'] = '您所输入的手机号尚未注册';
+                $user['message'] = '当前手机号未注册过';
                 $content = input('post.');
             }
         } else {
