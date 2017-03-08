@@ -21,13 +21,13 @@ class Gift
                 $config = db('Config');
                 $where['c_type'] = 10;
                 $where['c_enabled'] = array('gt',0);
-                $msg = $config->field('c_name,c_value')->where($where)->order('c_sort asc')->select();
+                $msg = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
                 break;
             case 20:
                 $config = db('Config');
                 $where['c_type'] = 11;
                 $where['c_enabled'] = array('gt',0);
-                $msg = $config->field('c_name,c_value')->where($where)->order('c_sort asc')->select();
+                $msg = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
                 break;
             case 100:
                 $gift = db('Gift');
@@ -80,7 +80,7 @@ class Gift
             }
 
         }
-        $msg['gift'] = $this->giftList($udId);
+        $msg['gift'] = $this->giftList($udId,100);
         return $msg;
     }
 
@@ -121,7 +121,6 @@ class Gift
             }
 
         }
-        $msg['gift'] = $this->giftList($udId);
         return $msg;
     }
 
@@ -154,7 +153,6 @@ class Gift
             }
 
         }
-        $msg['gift'] = $this->giftList($udId);
         return $msg;
     }
 	
