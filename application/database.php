@@ -19,7 +19,7 @@ return [
     // 用户名
     'username'        => 'root',
     // 密码
-    'password'       => 'Live_Star-MariaDB',
+    'password'        => 'Live_Star-MariaDB',
     // 端口
     'hostport'        => '3306',
     // 连接dsn
@@ -50,9 +50,4 @@ return [
     'datetime_format' => 'Y-m-d H:i:s',
     // 是否需要进行SQL性能分析
     'sql_explain'     => false,
-    // Builder类
-    'builder'         => '',
-    // Query类
-    'query'           => '\\think\\db\\Query',
 ];
-
