@@ -16,14 +16,16 @@ use qmessage\Messages;
 class Home
 {
 
-    public function livePlayUrl($streamId){
+    public function livePlayUrl($streamId)
+    {
         $live = new Lives();
         $list = $live->getPlayUrl($streamId);
         return $list;
     }
 
 
-    public function liveList($page,$status = 1){
+    public function liveList($page,$status = 1)
+    {
         $live = db('Live');
         $liveDb = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
@@ -97,7 +99,7 @@ class Home
                 $msg['tim'] = $message->delete_group_member(array($group,(string)$udId,0));
                 break;
             default:
-                $msg['message'] = '请求状态错误';
+                $msg['message'] = '当前房间暂无直播';
         }
         return $msg;
     }
@@ -110,15 +112,17 @@ class Home
         return $list;
     }
 
-    public function starType(){
+    public function starType()
+    {
         $config = db('Config');
         $where['c_type'] = 3;
         $where['c_enabled'] = 1;
-        $configDb = $config->field('c_name,c_value,c_sort')->where($where)->order('c_sort asc')->select();
+        $configDb = $config->field('c_name,c_value')->where($where)->order('c_sort asc')->select();
         return $configDb;
     }
 
-    public function starList($type){
+    public function starList($type)
+    {
         $starList = db('Star');
         $starListDb = $starList->field('s_udid,s_name,u_avatar')
             ->alias('s')->join('UsersDetail ud','s.s_udid = ud.id')->where('s_type',$type)->select();

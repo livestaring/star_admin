@@ -11,16 +11,35 @@ namespace app\v001\model;
 
 class Gift
 {
-    public function giftList($udId)
+    public function giftList($udId,$type)
     {
-        $gift = db('Gift');
-        $giftDb = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount,g.g_use')->alias('g')
+        switch ($type){
+            /**
+             *可以开发不同等级的用户奖品不同。根据用户表的用户类型判断
+             */
+            case 10:
+                $config = db('Config');
+                $where['c_type'] = 10;
+                $where['c_enabled'] = array('gt',0);
+                $msg = $config->field('c_name,c_value')->where($where)->order('c_sort asc')->select();
+                break;
+            case 20:
+                $config = db('Config');
+                $where['c_type'] = 11;
+                $where['c_enabled'] = array('gt',0);
+                $msg = $config->field('c_name,c_value')->where($where)->order('c_sort asc')->select();
+                break;
+            case 100:
+                $gift = db('Gift');
+                $msg = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount,g.g_use')->alias('g')
                     ->join('GiftList gl','g.g_glid = gl.id')
                     ->where("g_udid = $udId AND g.g_amount > g.g_use")
                     ->limit('0,4')->select();
-        return $giftDb;
-
-
+                break;
+            default:
+                $msg['message'] = '没有符合的礼品类型';
+        }
+        return $msg;
     }
 
     public function giftSend($channel,$gid,$amount,$udId)
@@ -36,7 +55,6 @@ class Gift
             $users = $this->giftReceive($channel,$amount,$udId);
             if(!empty($users)){
                 $uID = $list = null;
-                $obtain = db('Obtain');
                 foreach ($users['user'] as $k=>$user){
                     $list[$k]['o_udid'] = $udId;
                     $list[$k]['o_receive'] = $user['p_udid'];
@@ -45,7 +63,7 @@ class Gift
                     $list[$k]['o_type'] = 10;
                     $uID[$k]['udid'] = $user['p_udid'];
                 }
-                $obtain->insertAll($list);
+                db('ObtainPrizes')->insertAll($list);
                 $message = new Message();
                 $message->msgSends($udId,$uID,30);
                 $giftList = db('GiftList');
@@ -77,10 +95,18 @@ class Gift
             $users = $this->giftReceive($channel,$amount,$udId);
             if(!empty($users)){
 				$umoneys = $this->redPacks($money, $users['num']);
+                $list = null;
                 foreach ($users['user'] as $k=>$user){
                     $users['user'][$k]['money'] = $umoneys[$k];
                     $users['user'][$k]['udid'] = $user['p_udid'];
+
+                    $list[$k]['o_udid'] = $udId;
+                    $list[$k]['o_receive'] = $user['p_udid'];
+                    $list[$k]['o_channel'] = $channel;
+                    $list[$k]['o_glid'] = $umoneys[$k];
+                    $list[$k]['o_type'] = 10;
                 }
+                db('ObtainPacks')->insertAll($list);
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],40);
                 if($users['num'] < $amount){
@@ -124,6 +150,7 @@ class Gift
                 $usersDetail->where('id',$udId)->setInc('u_balance',$money);
             }else{
                 $msg['message'] = '当前房间内没有用户';
+                $msg['code'] = 400;
             }
 
         }

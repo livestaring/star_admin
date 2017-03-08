@@ -23,8 +23,9 @@ class Gifts extends Controller
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
+                $type = input('post.type');
                 $gift = new Gift();
-                $types = $gift->giftList($udId);
+                $types = $gift->giftList($udId,$type);
                 $content = input('post.');
             }else{
                 return false;
