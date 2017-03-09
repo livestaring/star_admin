@@ -39,9 +39,9 @@ class Gifts extends Controller
     }
 
     /**
-     * 礼物发送
+     * 明星礼物发送
      */
-    public function giftSend()
+    public function starSend()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -51,8 +51,8 @@ class Gifts extends Controller
                 $gift = new Gift();
                 $channel = input('post.channel');
                 $amount = input('post.amount');
-                $gid = input('post.gid');
-                $types = $gift->giftSend($channel,$gid,$amount,$udId);
+                $gid = input('post.cid');
+                $types = $gift->starSend($channel,$gid,$amount,$udId);
                 $content = input('post.');
                 if(!empty($types['code'])){
                     $code = $types['code'];
@@ -67,7 +67,35 @@ class Gifts extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
-
+    /**
+     * 用户礼物发送
+     */
+    public function userSend()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $gift = new Gift();
+                $channel = input('post.channel');
+                $cid = input('post.cid');
+                $receive = input('post.suid');
+                $types = $gift->userSend($channel,$cid,$udId,$receive);
+                $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
     /**
      * 随机红包发送
      */

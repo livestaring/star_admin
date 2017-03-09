@@ -23,7 +23,8 @@ class Stars extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $star = new Star();
-                $types = $star->starHome($udId);
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $star->starHome($udId,$page);
                 $content = input('post.');
             }else{
                 return false;

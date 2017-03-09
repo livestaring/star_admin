@@ -21,19 +21,20 @@ class Star
         return $list;
     }
 
-    public function starHome ($udId)
+    public function starHome ($udId,$page)
     {
         $liveList = db('LiveList');
-        $where['l_udid'] = $udId;
-        $liveListDb = $liveList->where($where)->select();
+        $date = date('Y-m-d');
+        $liveListDb = $liveList->field('id as l_id,l_date,l_gift,l_package,l_startime,l_endtime')
+            ->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->limit(($page - 1)*20 .',20')
+            ->order('l_top desc,l_status asc,id desc')->select();
         return $liveListDb;
     }
 
     public function  advanceEnter($udId)
     {
         $starList = db('Star');
-        $where['s_udid'] = $udId;
-        $date = $starList->field('s_udid,s_name,s_price,s_image,s_lasttime')->where($where)->find();
+        $date = $starList->field('s_udid,s_name,s_price,s_image,s_lasttime')->where('s_udid',$udId)->find();
         if(date('Y-m-d H:i:s',strtotime('-1 month')) > $date['s_lasttime']){
             $date['edit'] = 1;
         }else{
@@ -103,7 +104,7 @@ class Star
                 $msg['tim'] = $message->destroy_group(array($group));
                 break;
             default:
-                $msg['message'] = '请求状态错误';
+                $msg['message'] = '当前房间暂无直播';
         }
         return $msg;
     }

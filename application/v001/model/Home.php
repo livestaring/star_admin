@@ -29,7 +29,10 @@ class Home
         $live = db('Live');
         $liveDb = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
-                        ->join('Star s','l.l_udid = s.s_udid')->where('l_status',$status)->order('l.l_top asc,l.id desc')->limit(($page - 1)*20 .',20')->select();
+                        ->join('Star s','l.l_udid = s.s_udid')
+                        ->where('l_status',$status)
+                        ->order('l.l_top desc,l.l_status asc,l.id desc')
+                        ->limit(($page - 1)*20 .',20')->select();
         return $liveDb;
     }
 
