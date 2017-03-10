@@ -25,10 +25,13 @@ class Star
     {
         $liveList = db('LiveList');
         $date = date('Y-m-d');
-        $liveListDb = $liveList->field('id as l_id,l_date,l_gift,l_package,l_startime,l_endtime')
+        $data['list'] = $liveList->field('id as l_id,l_date,l_gift,l_package,l_startime,l_endtime')
             ->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->limit(($page - 1)*20 .',20')
             ->order('l_top desc,l_status asc,id desc')->select();
-        return $liveListDb;
+        $num = $liveList->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
     }
 
     public function  advanceEnter($udId)
@@ -57,9 +60,9 @@ class Star
         $starList = db('Star');
         $starList->where('s_udid',$udId)->update(array('s_price'=>$price));
         if($liveList->insert($where)){
-            $msg['message'] = '信息已创建';
+            $msg['message'] = '预播信息已创建';
         }else{
-            $msg['message'] = '信息创建失败';
+            $msg['message'] = '预播信息创建失败';
         }
         return $msg;
     }
