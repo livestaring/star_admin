@@ -175,7 +175,8 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $value = input('post.value');
-                $types = $home->starList($value);
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $home->starList($value,$page);
                 $content = input('post.');
             }else{
                 return false;
