@@ -36,17 +36,11 @@ class Abouts extends Controller
     public function version()
     {
         if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $about = new About();
-                $type = input('post.type');
-                $types = $about->version($type);
-                $content = input('post.');
-            }else{
-                return false;
-            }
+            $code = 200;
+            $about = new About();
+            $type = input('post.type');
+            $types = $about->version($type);
+            $content = input('post.');
         }else{
             $code = 500;
             $types['message'] = '请求错误';
@@ -92,7 +86,9 @@ class Abouts extends Controller
         if(request()->isPost()){
             $code = 200;
             $about = new About();
-            $types = $about->advertising();
+            $type = input('post.type');
+            $digital = input('post.digital');
+            $types = $about->advertising($digital,$type);
             $content = input('post.');
         }else{
             $code = 500;
