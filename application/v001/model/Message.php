@@ -17,16 +17,19 @@ class Message
         $message = db('Message');
         $where['m_status'] = 10;
         $where['m_receive'] = $udId;
-        $messageDb['num'] = $message->where($where)->count();
-        return $messageDb;
+        $data['num'] = $message->where($where)->count();
+        return $data;
     }
 
-    public function msgMy($udId,$page)
+    public function msgList($udId,$page)
     {
         $message = db('Message');
-        $messageDb = $message->field('m.id as mid,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
+        $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
                             ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->limit(($page - 1)*20 . ',20')->select();
-        return $messageDb;
+        $num = $message->where('m_receive',$udId)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
     }
 
     public function msgInfo($udId,$mid)
