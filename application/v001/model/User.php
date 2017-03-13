@@ -22,16 +22,17 @@ class User
             foreach ($subscribeDb as $k=> $s_db){
                 $sids[$k] = $s_db['s_follow'];
             }
-            $data['list'] = $usersDetail->field('u_nickname,u_avatar,s_udid,s_name')->alias('u')
+            $detailDb = $usersDetail->field('u_nickname,u_avatar,s_udid,s_name')->alias('u')
                 ->join('Star s','s_udid = u.id')->where('u.id','in',$sids)->select();
             $num = $subscribe->where($where)->count();
-            $data['num'] = $num;
-            $data['page'] = $page;
+            $users['data'] = $detailDb;
+            $users['num'] = $num;
+            $users['page'] = $page;
         }else{
-            $data['num'] = 0;
-            $data['page'] = 1;
+            $users['num'] = 0;
+            $users['page'] = 1;
         }
-        return $data;
+        return $users;
     }
 
     public function balance($udId)
@@ -85,23 +86,18 @@ class User
     public function prizes($udId,$page)
     {
         $obtainPrizes = db('ObtainPrizes');
-        $data['list'] = $obtainPrizes->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
+        $obtainPrizesDb = $obtainPrizes->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->limit(($page - 1)*20 .',20')->select();
-
-        $data['num'] = $obtainPrizes->where('o_receive',$udId)->count();
-        $data['page'] = $page;
-        return $data;
+        return $obtainPrizesDb;
     }
 
     public function packs($udId,$page)
     {
         $obtainPacks = db('ObtainPacks');
-        $data['list'] = $obtainPacks->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_createtime')->alias('o')
+        $obtainPacksDb = $obtainPacks->field('ud.u_nickname,ud.u_avatar,o.o_createtime')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->where('o_receive',$udId)->limit(($page - 1)*20 .',20')->select();
-        $data['num'] = $obtainPacks->where('o_receive',$udId)->count();
-        $data['page'] = $page;
-        return $data;
+        return $obtainPacksDb;
     }
 }

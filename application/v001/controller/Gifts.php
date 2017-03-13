@@ -51,7 +51,7 @@ class Gifts extends Controller
                 $gift = new Gift();
                 $channel = input('post.channel');
                 $amount = input('post.amount');
-                $gid = input('post.gid');
+                $gid = input('post.cid');
                 $types = $gift->starSend($channel,$gid,$amount,$udId);
                 $content = input('post.');
                 if(!empty($types['code'])){

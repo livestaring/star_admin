@@ -27,31 +27,25 @@ class Home
     public function liveList($page,$status = 1)
     {
         $live = db('Live');
-        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
+        $liveDb = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
                         ->join('Star s','l.l_udid = s.s_udid')
                         ->where('l_status',$status)
                         ->order('l.l_top desc,l.l_status asc,l.id desc')
                         ->limit(($page - 1)*20 .',20')->select();
-        $num = $live->where('l_status',$status)->count();
-        $data['num'] = $num;
-        $data['page'] = $page;
-        return $data;
+        return $liveDb;
     }
 
     public function  advanceList($page)
     {
         $liveList = db('LiveList');
-        $data['list'] = $liveList->field('ll.l_udid,ll.l_date,ll.l_package,ll.l_gift,ll.l_startime,ll.l_endtime,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('ll')
+        $liveListDb = $liveList->field('ll.l_udid,ll.l_date,ll.l_package,ll.l_gift,ll.l_startime,ll.l_endtime,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('ll')
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('Star s','ll.l_udid = s.s_udid')
                                 ->where('ll.l_date','EGT','CURDATE()')
                                 ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
                                 ->limit(($page - 1)*20 .',20')->select();
-        $num = $liveList->where('ll.l_date','EGT','CURDATE()')->count();
-        $data['num'] = $num;
-        $data['page'] = $page;
-        return $data;
+        return $liveListDb;
     }
 
     public function verify($udId,$channel,$price)
@@ -130,15 +124,11 @@ class Home
         return $configDb;
     }
 
-    public function starList($type,$page)
+    public function starList($type)
     {
         $starList = db('Star');
-        $data['list'] = $starList->field('s_udid,s_name,u_avatar')
-            ->alias('s')->join('UsersDetail ud','s.s_udid = ud.id')->where('s_type',$type)
-            ->limit(($page - 1)*20 .',20')->select();
-        $num = $starList->where('s_type',$type)->count();
-        $data['num'] = $num;
-        $data['page'] = $page;
-        return $data;
+        $starListDb = $starList->field('s_udid,s_name,u_avatar')
+            ->alias('s')->join('UsersDetail ud','s.s_udid = ud.id')->where('s_type',$type)->select();
+        return $starListDb;
     }
 }
