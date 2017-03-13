@@ -40,7 +40,7 @@ class Messages extends Controller
     /**
      * 消息列表
      */
-    public function msgMy()
+    public function msgList()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -49,7 +49,7 @@ class Messages extends Controller
                 $code = 200;
                 $message = new Message();
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->msgMy($udId,$page);
+                $types = $message->msgList($udId,$page);
                 $content = input('post.');
             }else{
                 return false;

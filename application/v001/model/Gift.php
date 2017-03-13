@@ -115,7 +115,7 @@ class Gift
         $usersDetail = db('UsersDetail');
         $usersDetailDb = $usersDetail->where('id',$udId)->find();
         if($usersDetailDb['u_balance']  - $money <0){
-            $msg['message'] = '您账户余额不足';
+            $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
             $users = $this->giftReceive($channel,$amount,$udId);
@@ -157,7 +157,7 @@ class Gift
         $usersDetail = db('UsersDetail');
         $usersDetailDb = $usersDetail->where('id',$udId)->find();
         if($usersDetailDb['u_balance']  - ($money * $amount) <0){
-            $msg['message'] = '您账户余额不足';
+            $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
             $users = $this->giftReceive($channel,$amount,$udId);
