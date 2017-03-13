@@ -1,0 +1,163 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 2016/12/6
+ * Time: 16:08
+ */
+
+namespace app\v010\controller;
+
+use app\v010\model\User;
+
+class Users extends Controller
+{
+
+    /**
+     * 我关注的
+     */
+    public function mySubscribe()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)){
+                $code = 200;
+                $user = new User();
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $user->mySubscribe($udId,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 账户余额
+     */
+    public function balance()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $user = new User();
+                $types = $user->balance($udId);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 个人信息
+     */
+    public function info()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $user = new User();
+                $types = $user->info($udId);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 关注别人
+     */
+    public function subscribe()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $user = new User();
+                $follow = input('post.follow');
+                $types = $user->subscribe($udId,$follow);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 我的礼物
+     */
+    public function prizes()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $page = input('post.page') ? input('post.page') : 1;
+                $user = new User();
+                $types = $user->prizes($udId,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 我的红包
+     */
+    public function packs()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $user = new User();
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $user->packs($udId,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+}

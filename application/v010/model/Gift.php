@@ -1,0 +1,231 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/1/12
+ * Time: 9:24
+ * Content: 人有悲欢离合，Bug有阴晴圆缺
+ */
+
+namespace app\v010\model;
+
+class Gift
+{
+    public function giftList($udId,$type)
+    {
+        switch ($type){
+            /**
+             *可以开发不同等级的用户奖品不同。根据用户表的用户类型判断
+             */
+            case 10:
+                $config = db('Config');
+                $where['c_type'] = 10;
+                $where['c_enabled'] = array('gt',0);
+                $msg['list'] = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
+                break;
+            case 20:
+                $config = db('Config');
+                $where['c_type'] = 11;
+                $where['c_enabled'] = array('gt',0);
+                $msg['list'] = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
+                break;
+            case 100:
+                $gift = db('Gift');
+                $msg = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount,g.g_use')->alias('g')
+                    ->join('GiftList gl','g.g_glid = gl.id')
+                    ->where("g_udid = $udId AND g.g_amount > g.g_use")
+                    ->limit('0,4')->select();
+                break;
+            default:
+                $msg['message'] = '没有符合的礼品类型';
+        }
+        if($type < 100){
+            $balance = db('UsersDetail')->field('u_balance')->where('id',$udId)->find();
+            $msg['u_balance'] = $balance['u_balance'];
+        }
+        return $msg;
+    }
+
+    public function starSend($channel,$gid,$amount,$udId)
+    {
+        $gift = db('Gift');
+        $where['id'] = $gid;
+        $where['g_udid'] = $udId;
+        $giftDb = $gift->where($where)->find();
+        if($giftDb['g_amount'] - $giftDb['g_use'] - $amount <0){
+            $msg['message'] = '您所剩的礼品数量不足';
+            $msg['code'] = 400;
+        }else{
+            $users = $this->giftReceive($channel,$amount,$udId);
+            if(!empty($users)){
+                $uID = $list = null;
+                foreach ($users['user'] as $k=>$user){
+                    $list[$k]['o_udid'] = $udId;
+                    $list[$k]['o_receive'] = $user['p_udid'];
+                    $list[$k]['o_channel'] = $channel;
+                    $list[$k]['o_glid'] = $giftDb['g_glid'];
+                    $list[$k]['o_type'] = 10;
+                    $uID[$k]['udid'] = $user['p_udid'];
+                }
+                db('ObtainPrizes')->insertAll($list);
+                $message = new Message();
+                $message->msgSends($udId,$uID,30);
+                $giftList = db('GiftList');
+                $giftListDb = $giftList->where('id',$giftDb['g_glid'])->find();
+                if($users['num'] < $amount){
+                    $amount = $users['num'];
+                    $msg['message'] = '房间内共'.$amount.'个用户，已全部获得礼物';
+                }else{
+                    $msg['message'] = '已送出'.$amount.'个'.$giftListDb['g_name'];
+                }
+                $gift->where('id',$gid)->setInc('g_use',$amount);
+            }else{
+                $msg['message'] = '当前房间内没有用户';
+            }
+
+        }
+        $msg['gift'] = $this->giftList($udId,100);
+        return $msg;
+    }
+
+    public function userSend($channel,$cid,$udId,$receive)
+    {
+        $configDb = db('Config')->where('id',$cid)->find();
+        $users = db('usersDetail');
+        $usersDb = $users->where('id',$udId)->find();
+        if($usersDb['u_balance'] - $configDb['c_value'] < 0){
+            $msg['message'] = '您的账户余额不足';
+            $msg['code'] = 400;
+        }else{
+            $list['o_udid'] = $udId;
+            $list['o_receive'] = $receive;
+            $list['o_channel'] = $channel;
+            $list['o_cid'] = $configDb['id'];
+            $list['o_type'] = 10;
+            db('StarPrizes')->insert($list);
+
+            $users->where('id',$udId)->setInc('u_balance',$configDb['c_value']);
+            $msg['message'] = '已向明星送出 '.$configDb['c_name'];
+        }
+        return $msg;
+    }
+
+    public function redRandom($channel,$money,$amount,$udId)
+    {
+        $usersDetail = db('UsersDetail');
+        $usersDetailDb = $usersDetail->where('id',$udId)->find();
+        if($usersDetailDb['u_balance']  - $money <0){
+            $msg['message'] = '您的账户余额不足';
+            $msg['code'] = 400;
+        }else{
+            $users = $this->giftReceive($channel,$amount,$udId);
+            if(!empty($users)){
+				$umoneys = $this->redPacks($money, $users['num']);
+                $list = null;
+                $moneys = 0;
+                foreach ($users['user'] as $k=>$user){
+                    $users['user'][$k]['money'] = $umoneys[$k];
+                    $users['user'][$k]['udid'] = $user['p_udid'];
+                    $moneys = $moneys + $money;
+
+                    $list[$k]['o_udid'] = $udId;
+                    $list[$k]['o_receive'] = $user['p_udid'];
+                    $list[$k]['o_channel'] = $channel;
+                    $list[$k]['o_money'] = $umoneys[$k];
+                    $list[$k]['o_type'] = 10;
+                }
+                db('ObtainPacks')->insertAll($list);
+                $message = new Message();
+                $message->msgSends($udId,$users['user'],40);
+                if($users['num'] < $amount){
+                    $amount = $users['num'];
+                    $msg['message'] = '房间内共'.$amount.'个用户，已全部获得随机金额的红包';
+                }else{
+                    $msg['message'] = '主播已送出'.$amount.'个随机金额的红包';
+                }
+                $usersDetail->where('id',$udId)->setInc('u_balance',$moneys);
+            }else{
+                $msg['message'] = '当前房间内没有用户';
+            }
+
+        }
+        return $msg;
+    }
+
+    public function redFixed($channel,$money,$amount,$udId)
+    {
+        $usersDetail = db('UsersDetail');
+        $usersDetailDb = $usersDetail->where('id',$udId)->find();
+        if($usersDetailDb['u_balance']  - ($money * $amount) <0){
+            $msg['message'] = '您的账户余额不足';
+            $msg['code'] = 400;
+        }else{
+            $users = $this->giftReceive($channel,$amount,$udId);
+            $moneys = 0;
+            if(!empty($users)){
+                foreach ($users['user'] as $k=>$user){
+                    $users['user'][$k]['money'] = $money;
+                    $users['user'][$k]['udid'] = $user['p_udid'];
+                    $moneys = $moneys + $money;
+                }
+                $message = new Message();
+                $message->msgSends($udId,$users['user'],40);
+                if($users['num'] < $amount){
+                    $amount = $users['num'];
+                    $msg['message'] = '房间内共'.$amount.'个用户，已全部获得红包，每个红包为'.$money.'元';
+                }else{
+                    $msg['message'] = '主播已送出'.$amount.'个红包，每个红包为'.$money.'元';
+                }
+                $usersDetail->where('id',$udId)->setInc('u_balance',$moneys);
+            }else{
+                $msg['message'] = '当前房间内没有用户';
+                $msg['code'] = 400;
+            }
+
+        }
+        return $msg;
+    }
+	
+
+	public function redPacks($total, $num)
+	{
+		$min=0.01;//每个人最少能收到0.01元
+		for ($i=1;$i<$num;$i++)
+		{
+		    $safe_total=($total-($num-$i)*$min)/($num-$i);//随机安全上限
+		    $money=mt_rand($min*100,$safe_total*100)/100;
+		    $total=$total-$money;
+			$data[$i-1] = $money;
+		}
+			$data[$num-1] = $total;
+		return $data;
+	}
+	
+    public function giftReceive($channel,$amount,$receive)
+    {
+        $payment = db('Payment');
+        $where['p_channel'] = $channel;
+        $where['p_receive'] = $receive;
+        $count = $payment->where($where)->count();
+        if($count){
+            if($count <= $amount){
+                $msg['user'] = $payment->field('id,p_udid')->where($where)->select();
+                $msg['num'] = $count;
+            }else{
+                $rand = rand(0,$count);
+
+                if($rand >= $count - $amount){
+                    $rand = ($count-$amount);
+                }
+                $paymentDb = $payment->field('id,p_udid')->where($where)->select();
+                shuffle($paymentDb);
+                $receives['user'] = array_slice($paymentDb,$rand,$amount);
+                $receives['num'] = $count;
+                $msg = $receives;
+            }
+        }else{
+            $msg = null;
+        }
+        return $msg;
+    }
+}

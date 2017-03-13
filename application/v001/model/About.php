@@ -48,7 +48,7 @@ class About
     public function advertising($digital,$type)
     {
         $advertising = db('Advertising');
-        $where['a_digital'] = $type;
+        $where['a_digital'] = $digital;
         $where['a_type'] = $type;
         $advertisingDb = $advertising->field('a_path,a_file')->where($where)->order('a_sort asc')->select();
         return $advertisingDb;

@@ -1,0 +1,141 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/1/16
+ * Time: 18:15
+ * Content: 桃花潭水深千尺，淹死产品行不行
+ */
+
+namespace app\v010\model;
+
+class Message
+{
+
+    public function unread($udId)
+    {
+        $message = db('Message');
+        $where['m_status'] = 10;
+        $where['m_receive'] = $udId;
+        $data['num'] = $message->where($where)->count();
+        return $data;
+    }
+
+    public function msgList($udId,$page)
+    {
+        $message = db('Message');
+        $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
+                            ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->limit(($page - 1)*20 . ',20')->select();
+        $num = $message->where('m_receive',$udId)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function msgInfo($udId,$mid)
+    {
+        $message = db('Message');
+        $where['id'] = $mid;
+        $where['m_receive'] = $udId;
+        $message->where($where)->update(array('m_status'=>20));
+        $messageDb = $message->field('m_title,m_description,m_createtime,m_type')->where($where)->find();
+        return $messageDb;
+    }
+
+    public function msgSend($udId,$receive,$title,$description,$status,$type)
+    {
+        $message = db('Message');
+        $where['m_udid'] = $udId;
+        $where['m_receive'] = $receive;
+        $where['m_title'] = $title;
+        $where['m_description'] = $description;
+        $where['m_type'] = $type;
+        $where['m_status'] = $status;
+        if(!$message->where($where)->find()){
+            $message->insert($where);
+            $msg['message'] = '消息已送达。';
+        }else{
+            $msg['message'] = '请勿重复发送消息。';
+            $msg['code'] = 400;
+        }
+        return $msg;
+    }
+
+    public function haveRead($udId)
+    {
+        $message = db('Message');
+        $where['m_receive'] = $udId;
+        $where['m_status'] = 10;
+        $message->where($where)->update(array('m_status'=>20));
+        $msg['message'] = '已全部标记为已读';
+        return $msg;
+    }
+
+    public function msgSends($udId,$receives = [],$type)
+    {
+        switch ($type) {
+            /**
+             * 关注消息
+             */
+            case 10:
+                $usersDetail = db('UsersDetail');
+                $usersDetailDb = $usersDetail->where('id',$udId)->find();
+                $title = '关注通知';
+                $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚关注了您!';
+                break;
+            /**
+             * 用户私信（预留）
+             */
+            case 20:
+                $title = '用户私信';
+                $description = '预留';
+                break;
+            /**
+             * 实物中奖消息
+             */
+            case 30:
+                $star = db('Star');
+                $starDb = $star->where('s_udid',$udId)->find();
+                $title = '获奖通知';
+                $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的奖品一份。';
+                break;
+            /**
+             * 红包中奖消息
+             */
+            case 40:
+                $star = db('Star');
+                $starDb = $star->where('s_udid',$udId)->find();
+                $title = '获奖通知';
+                $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';
+                $data = null;
+				foreach($receives as $k=>$user){
+					$money = $user['money']*100;
+					$data[$user['udid']] =$money;
+				}
+				$ids = implode(',', array_keys($data));
+				$sql1 = 'UPDATE ls_users_detail SET u_balance = CASE id ';
+				$sql2 = '';
+				foreach ($data as $id => $ordinal) {
+					$sql2 =$sql2. sprintf("WHEN %d THEN u_balance+%d ",$id,$ordinal);
+				}
+				$sql3 = "END WHERE id IN ($ids)";
+				$sql = $sql1.$sql2.$sql3;
+				db()->execute($sql);
+                break;
+            default:
+                $title = '未知标题';
+                $description = '未知内容';
+        }
+        $message = db('Message');
+        $where = null;
+        foreach($receives as $k=>$receive){
+            $where[$k]['m_udid'] = $udId;
+            $where[$k]['m_receive'] = $receive['udid'];
+            $where[$k]['m_title'] = $title;
+            $where[$k]['m_description'] = $description;
+            $where[$k]['m_status'] = 10;
+            $where[$k]['m_type'] = $type;
+        }
+        $message->insertAll($where);
+    }
+}

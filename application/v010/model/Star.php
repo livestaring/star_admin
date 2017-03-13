@@ -1,0 +1,120 @@
+<?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/1/4
+ * Time: 21:01
+ * Content: 忽如一夜春风来，整个部门被全开
+ */
+
+namespace app\v010\model;
+
+use qlive\Lives;
+use qmessage\Messages;
+
+class Star
+{
+    public function livePushUrl($streamId){
+        $live = new Lives();
+        $list['rtmp'] = $live->getPushUrl($streamId, strtotime(date('Y-m-d H:i'))+86400);
+        $list['channel'] = $streamId;
+        return $list;
+    }
+
+    public function starHome ($udId,$page)
+    {
+        $liveList = db('LiveList');
+        $date = date('Y-m-d');
+        $data['list'] = $liveList->field('id as l_id,l_date,l_gift,l_package,l_startime,l_endtime')
+            ->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->limit(($page - 1)*20 .',20')
+            ->order('l_top desc,l_status asc,id desc')->select();
+        $num = $liveList->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function  advanceEnter($udId)
+    {
+        $starList = db('Star');
+        $date = $starList->field('s_udid,s_name,s_price,s_image,s_lasttime')->where('s_udid',$udId)->find();
+        if(date('Y-m-d H:i:s',strtotime('-1 month')) > $date['s_lasttime']){
+            $date['edit'] = 1;
+        }else{
+            $date['edit'] = 0;
+        }
+        return $date;
+    }
+
+    public function  advance($udId,$date,$star,$end,$price,$package,$gift)
+    {
+        $liveList = db('LiveList');
+        $where['l_udid'] = $udId;
+        $where['l_date'] = $date;
+        $where['l_package'] = $package;
+        $where['l_gift'] = $gift;
+        $where['l_status'] = 10;
+        $where['l_top'] = 10;
+        $where['l_startime'] = $star;
+        $where['l_endtime'] = $end;
+        $starList = db('Star');
+        $starList->where('s_udid',$udId)->update(array('s_price'=>$price));
+        if($liveList->insert($where)){
+            $msg['message'] = '预播信息已创建';
+        }else{
+            $msg['message'] = '预播信息创建失败';
+        }
+        return $msg;
+    }
+
+    public function openPlay($udId)
+    {
+        $channel = microtime(true)*10000;
+        $list = $this->livePushUrl($channel);
+        $message = new Messages();
+        $list['tim'] = $message->create_group(array('ChatRoom',(string)$channel,(string)$udId));
+        $where['l_channel'] = $channel;
+        $where['l_group'] = $list['tim']['GroupId'];
+        $where['l_udid'] = $udId;
+        $where['l_status'] = 0;
+        $where['l_top'] = 10;
+        $live = db('Live');
+        if(!$live->where($where)->find()){
+            $live->insert($where);
+        }
+        return $list;
+
+    }
+
+    public function editRoom($udId,$channel,$group,$status=0)
+    {
+        $message = new Messages();
+        $liveSet = new Lives();
+        $live = db('Live');
+        switch ($status) {
+            case 1:
+                $where['l_udid'] = $udId;
+                $where['l_channel'] = $channel;
+                $msg['message'] = '已经开始直播';
+                $live->where($where)->update(array('l_status'=>1));
+                break;
+            case 3:
+                $liveSet->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$channel,0);
+                $where['l_udid'] = $udId;
+                $where['l_channel'] = $channel;
+                $live->where($where)->update(array('l_status'=>3));
+                $msg['message'] = '关闭直播，退出房间';
+                $msg['tim'] = $message->destroy_group(array($group));
+                break;
+            default:
+                $msg['message'] = '当前房间暂无直播';
+        }
+        return $msg;
+    }
+
+    public function liveGetStatus($sTime,$channel){
+        $live = new Lives();
+        $list = $live->channelGetStatus($sTime+300,$channel);
+        return $list;
+    }
+}
