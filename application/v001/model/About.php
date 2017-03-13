@@ -15,16 +15,16 @@ class About
     public function bulletin()
     {
         $bulletin = db('Bulletin');
-        $where['b_type'] = 10;
-        $bulletinDB = $bulletin->where($where)->order('id desc')->find();
+        $bulletinDB = $bulletin->field('b_title,b_description,b_lasttime')
+        					->where('b_type',10)->order('id desc')->find();
         return $bulletinDB;
     }
 
     public function version($type)
     {
         $version = db('Version');
-        $where['v_type'] = $type;
-        $versionDB = $version->where($where)->order('id desc')->find();
+        $versionDB = $version->field('v_description,v_number,v_digital,v_forcibly,v_link,v_createtime')
+        			->where('v_type',$type)->order('id desc')->find();
         return $versionDB;
     }
 
@@ -45,8 +45,12 @@ class About
         return $msg;
     }
 		
-    public function advertising()
+    public function advertising($digital,$type)
     {
-        return null;
+        $advertising = db('Advertising');
+        $where['a_digital'] = $type;
+        $where['a_type'] = $type;
+        $advertisingDb = $advertising->field('a_path,a_file')->where($where)->order('a_sort asc')->select();
+        return $advertisingDb;
     }
 }
