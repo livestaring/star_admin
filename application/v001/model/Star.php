@@ -72,9 +72,9 @@ class Star
         $channel = microtime(true)*10000;
         $list = $this->livePushUrl($channel);
         $message = new Messages();
-        $list['tim'] = $message->create_group(array('ChatRoom',(string)$channel,(string)$udId));
+        $list['tim'] = $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
         $where['l_channel'] = $channel;
-        $where['l_group'] = $list['tim']['GroupId'];
+        $where['l_group'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
         $where['l_top'] = 10;

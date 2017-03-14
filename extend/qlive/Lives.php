@@ -156,7 +156,7 @@ class Lives
             'interface' => self::LIVE_CHANNEL_GETCHANNELLIST,
             't' => $time,
             'sign' => md5(self::APIKEY.$time),
-            'Param.n.statu' => $status,
+            'Param.n.status' => $status,
             'Param.n.page_no' => $no,
             'Param.n.page_size' => $size
         ));

@@ -922,7 +922,7 @@ class Restapi extends Restinterface
 
 		#构造高级接口所需参数
 		$info_set = array(
-				'group_id' => null,
+				'group_id' => $group_name,
 				'introduction' => null,
 				'notification' => null,
 				'face_url' => null,
