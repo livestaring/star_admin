@@ -16,7 +16,6 @@ class Callbak
     public function liveList()
     {
         $lives = new Lives();
-        $group = null;
         $lists = $lives->channelList(strtotime(date('Y-m-d H:i'))+300,null,0);
         if(!empty($lists)){
             foreach($lists as $k => $list){
