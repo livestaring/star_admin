@@ -16,16 +16,19 @@ class Callbak
     public function liveList()
     {
         $lives = new Lives();
-        $where = $group = null;
+        $group = null;
         $lists = $lives->channelList(strtotime(date('Y-m-d H:i'))+300,null,0);
         if(!empty($lists)){
             foreach($lists as $k => $list){
-                $where[$k]['l_channel'] = $list['channel_id'];
-                $group[$k] = substr($list['channel_id'],5);
+                $groups[$k] = substr($list['channel_id'],5);
             }
+            db('Live')->where('l_channel','in',$groups)->update(array('l_status'=>3));
             $message = new Messages();
-            db('Live')->where($where)->update(array('l_status'=>3));
-            $message->destroy_group($group);
+            foreach ($groups as $group ){
+                $lives->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$group,0);
+                $message->destroy_group(array($group));
+                sleep(3);
+            }
         }
     }
 }
