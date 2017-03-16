@@ -90,22 +90,19 @@ class Home
         return $msg;
     }
 
-    public function editRoom($udId,$channel,$group,$status=0)
+    public function editRoom($channel,$status=0)
     {
         $live = db('Live');
-//        $message = new Messages();
         switch ($status) {
             case 1:
                 $live->where('l_channel',$channel)->setInc('l_click');
                 $live->where('l_channel',$channel)->setInc('l_viewing');
                 $msg['url'] = $this->livePlayUrl($channel);
                 $msg['message'] = '成功进入房间';
-//                $msg['tim'] = $message->add_group_member(array($group,(string)$udId,0));
                 break;
             case 3:
                 $live->where('l_channel',$channel)->setDec('l_click');
                 $msg['message'] = '成功退出房间';
-//                $msg['tim'] = $message->delete_group_member(array($group,(string)$udId,0));
                 break;
             default:
                 $msg['message'] = '当前房间暂无直播';
