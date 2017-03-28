@@ -121,6 +121,7 @@ class Home
     public function starType()
     {
         $config = db('Config');
+        $where['c_parent'] = 30;
         $where['c_type'] = 3;
         $where['c_enabled'] = 1;
         $configDb = $config->field('c_name,c_value')->where($where)->order('c_sort asc')->select();

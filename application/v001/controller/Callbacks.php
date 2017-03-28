@@ -14,7 +14,14 @@ class Callbacks extends Controller
 {
     public function liveLists()
     {
-        $live = new Callbak();
-        $live->liveList();
+        $call = new Callbak();
+        $call->liveList();
+    }
+
+    public function aliPay()
+    {
+        $call = new Callbak();
+        $data = $call->aliPay(input('post.'));
+        dump($data);
     }
 }

@@ -19,12 +19,14 @@ class Gift
              */
             case 10:
                 $config = db('Config');
+                $where['c_parent'] = 100;
                 $where['c_type'] = 10;
                 $where['c_enabled'] = array('gt',0);
                 $msg['list'] = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
                 break;
             case 20:
                 $config = db('Config');
+                $where['c_parent'] = 100;
                 $where['c_type'] = 11;
                 $where['c_enabled'] = array('gt',0);
                 $msg['list'] = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
