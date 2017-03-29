@@ -26,27 +26,88 @@ class Recharge
     {
         $user = $this->user($udId);
         $commodity = $this->commodity($cid,$amount);
-        if(empty($order)){
+        if(!empty($order)){
             $msg['message'] = '您所购买的商品不存在';
             $msg['code'] = 400;
+            return $msg;
         }
+
+        $uid = $user['id'] + 10000000;
+        $cid = $commodity['id'] + 100000;
+        $number = date('ymd').$uid.$cid.date('His');
+        $description = $user['u_nickname'].' 购买了 '.$commodity['c_name'].$commodity['c_description'];
+        $order = db('Order');
+        $where['o_number'] = $number;
+        $where['o_udid'] = $user['id'];
+        $where['o_cid'] = $commodity['id'];
+        $where['o_money'] = $commodity['c_value'];
+        $where['o_type'] = $type;
+        $where['o_status'] = 10;
+        $where['o_description'] = $description;
+        $oid = $order->insertGetId($where);
+
         switch ($type)
         {
             case 10:
-                $order = $this->weChat($user,$commodity);
+                $msg = $this->weChat($user,$commodity);
+                $order->where('id',$oid)->update(array('o_status',20));
+                $content = array(
+                    'timeout_express'=>'30m',
+
+                    'seller_id'=>$user['id'],
+
+                    'product_code'=>'QUICK_MSECURITY_PAY',
+
+                    'total_amount'=>round($commodity['c_value'],2),
+
+                    'subject'=>'LiveStar 用户账户充值',
+
+                    'body'=>$description,
+
+                    'out_trade_no'=> $number
+
+                );
                 break;
             case 20:
                 $aop = new AopClient;
-                $order = $aop->pay($user,$commodity);
+                $content = array(
+                    'timeout_express'=>'30m',
+                    'seller_id'=>$user['id'],
+                    'product_code'=>'QUICK_MSECURITY_PAY',
+                    'total_amount'=>round($commodity['c_value'],2),
+                    'subject'=>'LiveStar 用户账户充值',
+                    'body'=>$description,
+                    'out_trade_no'=> $number
+                );
+                $order->where('id',$oid)->update(array('o_status',20));
+                $msg = $aop->pay($content);
+                $order->where('id',$oid)->update(array('o_status',30));
                 break;
             case 30:
-                $order = $this->apple($user,$commodity);
+                $msg = $this->apple($user,$commodity);
+                $order->where('id',$oid)->update(array('o_status',20));
+                $content = array(
+                    'timeout_express'=>'30m',
+
+                    'seller_id'=>$user['id'],
+
+                    'product_code'=>'QUICK_MSECURITY_PAY',
+
+                    'total_amount'=>round($commodity['c_value'],2),
+
+                    'subject'=>'LiveStar 用户账户充值',
+
+                    'body'=>$description,
+
+                    'out_trade_no'=> $number
+
+                );
                 break;
             default:
-                $order['msg'] =  '请选择支付类型';
+                $msg['msg'] =  '请选择支付类型';
 
         }
-        return $order;
+        return $msg;
     }
 
     public function weChat($user,$order)

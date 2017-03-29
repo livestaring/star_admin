@@ -68,29 +68,10 @@ class AopClient extends AopEncrypt
     . "\"product_code\":\"QUICK_MSECURITY_PAY\""
     . "}";
      */
-	public function pay($user,$commodity)
+	public function pay($content)
     {
         $this->rsaPrivateKeyFilePath = EXTEND_PATH.'alipay/key/rsa_private_key.pem';
         $request = new AlipayTradeAppPayRequest();
-        $uid = $user['id'] + 10000000;
-        $cid = $commodity['id'] + 100000;
-
-        $content = array(
-            'timeout_express'=>'30m',
-
-            'seller_id'=>$user['id'],
-
-            'product_code'=>'QUICK_MSECURITY_PAY',
-
-            'total_amount'=>round($commodity['c_value'],2),
-
-            'subject'=>'LiveStar 用户账户充值',
-
-            'body'=>$user['u_nickname'].' 购买了 '.$commodity['c_name'].$commodity['c_description'],
-
-            'out_trade_no'=> date('ymd').$uid.$cid.date('His')
-
-        );
         $request->setNotifyUrl($_SERVER['HTTP_HOST'].'/v001/Callbacks/aliPay');
         $request->setBizContent(json_encode($content));
         $response = $this->sdkExecute($request);
