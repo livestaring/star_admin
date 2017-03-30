@@ -5,6 +5,8 @@
  * @author widyhu
  *
  */
+namespace wxpay;
+
 class WxPayNotify extends WxPayNotifyReply
 {
 	/**

@@ -9,6 +9,7 @@
 namespace app\v001\model;
 
 use alipay\AopClient;
+use wxpay\WxPayApi;
 
 class Recharge
 {
@@ -45,10 +46,10 @@ class Recharge
         $where['o_status'] = 10;
         $where['o_description'] = $description;
         $oid = $order->insertGetId($where);
-
         switch ($type)
         {
             case 10:
+                $wxpay = new WxPayApi();
                 $msg = $this->weChat($user,$commodity);
                 $order->where('id',$oid)->update(array('o_status',20));
                 $content = array(
@@ -79,9 +80,8 @@ class Recharge
                     'body'=>$description,
                     'out_trade_no'=> $number
                 );
-                $order->where('id',$oid)->update(array('o_status',20));
                 $msg = $aop->pay($content);
-                $order->where('id',$oid)->update(array('o_status',30));
+                $order->where('id',$oid)->update(array('o_status'=>30,'o_content'=>json_encode($content)));
                 break;
             case 30:
                 $msg = $this->apple($user,$commodity);
@@ -117,6 +117,15 @@ class Recharge
     public function apple($user,$order)
     {
         return null;
+    }
+
+    public function recording($udId,$page)
+    {
+        $order = db('Order');
+        $data = $order->field('o.id as o_id,o_number,c_name,o_money,o_type,o_status,o_createtime,o_lasttime,o_description')->alias('o')
+            ->join('Config c','o.o_cid = c.id')
+            ->where('o.o_udid',$udId)->limit(($page - 1)*20 .',20')->order('o.id desc')->select();
+        return $data;
     }
 
     public function commodity($cid,$amount)

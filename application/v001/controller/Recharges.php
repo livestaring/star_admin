@@ -62,4 +62,29 @@ class Recharges extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+
+    public function recording()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $recharge = new Recharge();
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $recharge->recording($udId,$page);
+                $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
 }
