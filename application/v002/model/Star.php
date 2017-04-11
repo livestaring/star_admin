@@ -2,15 +2,16 @@
 /**
  * Created by PhpStorm.
  * User: Powerless
- * Date: 17/1/4
- * Time: 21:01
+ * Date: 17/4/11
+ * Time: 10:05
  * Content: 忽如一夜春风来，整个部门被全开
  */
 
-namespace app\v010\model;
+namespace app\v002\model;
 
 use qlive\Lives;
 use qmessage\Messages;
+use think\Db;
 
 class Star
 {
@@ -23,7 +24,7 @@ class Star
 
     public function starHome ($udId,$page)
     {
-        $liveList = db('LiveList');
+        $liveList = Db::name('LiveList');
         $date = date('Y-m-d');
         $data['list'] = $liveList->field('id as l_id,l_date,l_gift,l_package,l_startime,l_endtime')
             ->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->limit(($page - 1)*20 .',20')
@@ -36,7 +37,7 @@ class Star
 
     public function  advanceEnter($udId)
     {
-        $starList = db('Star');
+        $starList = Db::name('Star');
         $date = $starList->field('s_udid,s_name,s_price,s_image,s_lasttime')->where('s_udid',$udId)->find();
         if(date('Y-m-d H:i:s',strtotime('-1 month')) > $date['s_lasttime']){
             $date['edit'] = 1;
@@ -48,7 +49,7 @@ class Star
 
     public function  advance($udId,$date,$star,$end,$price,$package,$gift)
     {
-        $liveList = db('LiveList');
+        $liveList = Db::name('LiveList');
         $where['l_udid'] = $udId;
         $where['l_date'] = $date;
         $where['l_package'] = $package;
@@ -57,7 +58,7 @@ class Star
         $where['l_top'] = 10;
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
-        $starList = db('Star');
+        $starList = Db::name('Star');
         $starList->where('s_udid',$udId)->update(array('s_price'=>$price));
         if($liveList->insert($where)){
             $msg['message'] = '预播信息已创建';
@@ -72,13 +73,13 @@ class Star
         $channel = microtime(true)*10000;
         $list = $this->livePushUrl($channel);
         $message = new Messages();
-        $list['tim'] = $message->create_group(array('ChatRoom',(string)$channel,(string)$udId));
+        $list['tim'] = $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
         $where['l_channel'] = $channel;
-        $where['l_group'] = $list['tim']['GroupId'];
+        $where['l_group'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
         $where['l_top'] = 10;
-        $live = db('Live');
+        $live = Db::name('Live');
         if(!$live->where($where)->find()){
             $live->insert($where);
         }
@@ -90,7 +91,7 @@ class Star
     {
         $message = new Messages();
         $liveSet = new Lives();
-        $live = db('Live');
+        $live = Db::name('Live');
         switch ($status) {
             case 1:
                 $where['l_udid'] = $udId;

@@ -2,19 +2,21 @@
 /**
  * Created by PhpStorm.
  * User: Powerless
- * Date: 17/1/16
- * Time: 18:15
+ * Date: 17/4/11
+ * Time: 10:05
  * Content: 桃花潭水深千尺，淹死产品行不行
  */
 
-namespace app\v010\model;
+namespace app\v002\model;
+
+use think\Db;
 
 class Message
 {
 
     public function unread($udId)
     {
-        $message = db('Message');
+        $message = Db::name('Message');
         $where['m_status'] = 10;
         $where['m_receive'] = $udId;
         $data['num'] = $message->where($where)->count();
@@ -23,7 +25,7 @@ class Message
 
     public function msgList($udId,$page)
     {
-        $message = db('Message');
+        $message = Db::name('Message');
         $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
                             ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->limit(($page - 1)*20 . ',20')->select();
         $num = $message->where('m_receive',$udId)->count();
@@ -34,7 +36,7 @@ class Message
 
     public function msgInfo($udId,$mid)
     {
-        $message = db('Message');
+        $message = Db::name('Message');
         $where['id'] = $mid;
         $where['m_receive'] = $udId;
         $message->where($where)->update(array('m_status'=>20));
@@ -44,7 +46,7 @@ class Message
 
     public function msgSend($udId,$receive,$title,$description,$status,$type)
     {
-        $message = db('Message');
+        $message = Db::name('Message');
         $where['m_udid'] = $udId;
         $where['m_receive'] = $receive;
         $where['m_title'] = $title;
@@ -63,7 +65,7 @@ class Message
 
     public function haveRead($udId)
     {
-        $message = db('Message');
+        $message = Db::name('Message');
         $where['m_receive'] = $udId;
         $where['m_status'] = 10;
         $message->where($where)->update(array('m_status'=>20));
@@ -78,7 +80,7 @@ class Message
              * 关注消息
              */
             case 10:
-                $usersDetail = db('UsersDetail');
+                $usersDetail = Db::name('UsersDetail');
                 $usersDetailDb = $usersDetail->where('id',$udId)->find();
                 $title = '关注通知';
                 $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚关注了您!';
@@ -94,7 +96,7 @@ class Message
              * 实物中奖消息
              */
             case 30:
-                $star = db('Star');
+                $star = Db::name('Star');
                 $starDb = $star->where('s_udid',$udId)->find();
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的奖品一份。';
@@ -103,7 +105,7 @@ class Message
              * 红包中奖消息
              */
             case 40:
-                $star = db('Star');
+                $star = Db::name('Star');
                 $starDb = $star->where('s_udid',$udId)->find();
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';
@@ -120,13 +122,13 @@ class Message
 				}
 				$sql3 = "END WHERE id IN ($ids)";
 				$sql = $sql1.$sql2.$sql3;
-				db()->execute($sql);
+                Db::name()->execute($sql);
                 break;
             default:
                 $title = '未知标题';
                 $description = '未知内容';
         }
-        $message = db('Message');
+        $message = Db::name('Message');
         $where = null;
         foreach($receives as $k=>$receive){
             $where[$k]['m_udid'] = $udId;

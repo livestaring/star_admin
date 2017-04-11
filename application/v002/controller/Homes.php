@@ -2,30 +2,60 @@
 /**
  * Created by PhpStorm.
  * User: Administrator
- * Date: 17/1/12
- * Time: 9:24
- * Content: 人有悲欢离合，Bug有阴晴圆缺
+ * Date: 17/4/11
+ * Time: 10:05
  */
 
-namespace app\v010\controller;
+namespace app\v002\controller;
 
-use app\v010\model\Gift;
+use app\v002\model\Home;
 
-class Gifts extends Controller
+class Homes extends Controller
 {
     /**
-     * 礼物列表
+     * 首页列表
      */
-    public function giftList()
+    public function homeList()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $type = input('post.type');
-                $gift = new Gift();
-                $types = $gift->giftList($udId,$type);
+                $home = new Home();
+                $live = input('post.live') ? input('post.live') : 10;
+                $advance = input('post.advance') ? input('post.advance') : 10;
+                $play = input('post.play') ? input('post.play') : 10;
+                $page = input('post.page') ? input('post.page') : 1;
+                $types['live'] = $home->liveList($page,$live);
+                $types['advance'] = $home->advanceList($page,$advance);
+                $types['play'] = $home->playBack($page,$play);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+
+    }
+
+    /**
+     * 点赞直播
+     */
+    public function likeRoom()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $channel = input('post.channel');
+                $types = $home->likeRoom($channel);
                 $content = input('post.');
             }else{
                 return false;
@@ -39,78 +69,19 @@ class Gifts extends Controller
     }
 
     /**
-     * 明星礼物发送
+     * 直播支付
      */
-    public function starSend()
+    public function payment()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $gift = new Gift();
+                $home = new Home();
                 $channel = input('post.channel');
-                $amount = input('post.amount');
-                $gid = input('post.gid');
-                $types = $gift->starSend($channel,$gid,$amount,$udId);
-                $content = input('post.');
-                if(!empty($types['code'])){
-                    $code = $types['code'];
-                }
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-    /**
-     * 用户礼物发送
-     */
-    public function userSend()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $gift = new Gift();
-                $channel = input('post.channel');
-                $cid = input('post.cid');
-                $receive = input('post.suid');
-                $types = $gift->userSend($channel,$cid,$udId,$receive);
-                $content = input('post.');
-                if(!empty($types['code'])){
-                    $code = $types['code'];
-                }
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-    /**
-     * 随机红包发送
-     */
-    public function redRandom()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $gift = new Gift();
-                $channel = input('post.channel');
-                $amount = input('post.amount');
-                $money = input('post.money');
-                $types = $gift->redRandom($channel,$money,$amount,$udId);
+                $price = input('post.price');
+                $types = $home->verify($udId,$channel,$price);
                 $content = input('post.');
                 if(!empty($types['code'])){
                     $code = $types['code'];
@@ -127,24 +98,45 @@ class Gifts extends Controller
     }
 
     /**
-     * 固定红包发送
+     * 操作房间
      */
-    public function redFixed()
+    public function editRoom()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $gift = new Gift();
+                $home = new Home();
                 $channel = input('post.channel');
-                $amount = input('post.amount');
-                $money = input('post.money');
-                $types = $gift->redFixed($channel,$money,$amount,$udId);
+                $status = input('post.status');
+                $types = $home->editRoom($channel,$status);
                 $content = input('post.');
-                if(!empty($types['code'])){
-                    $code = $types['code'];
-                }
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 分类明星列表
+     */
+    public function starList()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $home->starList($page);
+                $content = input('post.');
             }else{
                 return false;
             }

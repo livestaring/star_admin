@@ -2,11 +2,11 @@
 /**
  * Created by PhpStorm.
  * User: Administrator
- * Date: 17/1/3
- * Time: 13:44
+ * Date: 17/4/11
+ * Time: 10:05
  */
 
-namespace app\v010\controller;
+namespace app\v002\controller;
 
 class Tests
 {
@@ -16,12 +16,9 @@ class Tests
      */
     function index()
     {
-        $url = $_SERVER['HTTP_HOST'].'/v001/Messages/msgSend';
-        $date['udid'] = '14';
-        $date['token'] = '3fde96cc510fe5c875a3c8b15e27123409fae49d';
-        $date['receive'] = '22';
-        $date['title'] = '粉丝的祝福';
-        $date['消息内容'] = '今天的直播表现真好，希望以后越来越好';
+        $url = $_SERVER['HTTP_HOST'].'/v002/homes/homeList';
+        $date['udid'] = '11';
+        $date['token'] = 'f52b84cfae7bbce3b400e7e62127be8a167539d8';
         echo $this->httpPost($url,$date);
     }
 

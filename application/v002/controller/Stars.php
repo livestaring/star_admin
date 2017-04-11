@@ -2,56 +2,29 @@
 /**
  * Created by PhpStorm.
  * User: Administrator
- * Date: 16/12/16
- * Time: 9:28
+ * Date: 17/4/11
+ * Time: 10:05
  */
 
-namespace app\v010\controller;
+namespace app\v002\controller;
 
-use app\v010\model\Home;
+use app\v002\model\Star;
 
-class Homes extends Controller
+class Stars extends Controller
 {
     /**
-     * 直播列表
+     * 明星首页
      */
-    public function liveList()
+    public function starHome()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $home = new Home();
+                $star = new Star();
                 $page = input('post.page') ? input('post.page') : 1;
-                $status = input('post.status') ? input('post.status') : 1;
-                $types = $home->liveList($page,$status);
-                $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-
-    }
-
-    /**
-     * 预播列表
-     */
-    public function advanceList()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $page = input('post.page') ? input('post.page') : 1;
-                $code = 200;
-                $home = new Home();
-                $types = $home->advanceList($page);
+                $types = $star->starHome($udId,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -65,18 +38,17 @@ class Homes extends Controller
     }
 
     /**
-     * 点赞直播
+     * 进入创建预播
      */
-    public function likeRoom()
+    public function advanceEnter()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $home = new Home();
-                $channel = input('post.channel');
-                $types = $home->likeRoom($channel);
+                $star = new Star();
+                $types = $star->advanceEnter($udId);
                 $content = input('post.');
             }else{
                 return false;
@@ -90,23 +62,48 @@ class Homes extends Controller
     }
 
     /**
-     * 直播支付
+     * 创建提交
      */
-    public function payment()
+    public function advance()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $home = new Home();
-                $channel = input('post.channel');
+                $date = input('post.date');
+                $stars = input('post.star');
+                $end = input('post.end');
                 $price = input('post.price');
-                $types = $home->verify($udId,$channel,$price);
+                $package = input('post.package');
+                $gift = input('post.gift');
+                $star = new Star();
+                $types = $star->advance($udId,$date,$stars,$end,$price,$package,$gift);
                 $content = input('post.');
-                if(!empty($types['code'])){
-                    $code = $types['code'];
-                }
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 开播
+     */
+    public function openPlay()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $star = new Star();
+                $types = $star->openPlay($udId);
+                $content = input('post.');
             }else{
                 return false;
             }
@@ -128,55 +125,11 @@ class Homes extends Controller
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $home = new Home();
+                $star = new Star();
                 $channel = input('post.channel');
                 $group = input('post.group');
                 $status = input('post.status');
-                $types = $home->editRoom($udId,$channel,$group,$status);
-                $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    /**
-     * 分类类型
-     */
-    public function starType()
-    {
-        if(request()->isPost()){
-            $code = 200;
-            $home = new Home();
-            $types = $home->starType();
-            $content = input('post.');
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    /**
-     * 分类明星
-     */
-    public function starList()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $value = input('post.value');
-                $page = input('post.page') ? input('post.page') : 1;
-                $types = $home->starList($value,$page);
+                $types = $star->editRoom($udId,$channel,$group,$status);
                 $content = input('post.');
             }else{
                 return false;

@@ -2,13 +2,13 @@
 /**
  * Created by PhpStorm.
  * User: Powerless
- * Date: 2016/12/6
- * Time: 16:08
+ * Date: 17/4/11
+ * Time: 10:05
  */
 
-namespace app\v010\controller;
+namespace app\v002\controller;
 
-use app\v010\model\User;
+use app\v002\model\User;
 
 class Users extends Controller
 {

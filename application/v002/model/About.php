@@ -2,35 +2,37 @@
 /**
  * Created by PhpStorm.
  * User: Powerless
- * Date: 17/1/13
- * Time: 15:13
+ * Date: 17/4/11
+ * Time: 10:05
  * Content: 自古逢秋多寂寞，尼玛我却干通宵
  */
 
-namespace app\v010\model;
+namespace app\v002\model;
+
+use think\Db;
 
 class About
 {
 
     public function bulletin()
     {
-        $bulletin = db('Bulletin');
-        $bulletinDB = $bulletin->field('b_title,b_description,b_lasttime')
+        $bulletin = Db::name('Bulletin');
+        $data = $bulletin->field('b_title,b_description,b_lasttime')
         					->where('b_type',10)->order('id desc')->find();
-        return $bulletinDB;
+        return $data;
     }
 
     public function version($type)
     {
-        $version = db('Version');
-        $versionDB = $version->field('v_description,v_number,v_digital,v_forcibly,v_link,v_createtime')
+        $version = Db::name('Version');
+        $data = $version->field('v_description,v_number,v_digital,v_forcibly,v_link,v_createtime')
         			->where('v_type',$type)->order('id desc')->find();
-        return $versionDB;
+        return $data;
     }
 
     public function feedback($udId,$title,$description,$type)
     {
-        $bulletin = db('Bulletin');
+        $bulletin = Db::name('Bulletin');
         $where['b_udid'] = $udId;
         $where['b_title'] = $title;
         $where['b_description'] = $description;
@@ -47,10 +49,11 @@ class About
 		
     public function advertising($digital,$type)
     {
-        $advertising = db('Advertising');
+        $advertising = Db::name('Advertising');
         $where['a_digital'] = $digital;
         $where['a_type'] = $type;
-        $advertisingDb = $advertising->field('a_path,a_file')->where($where)->order('a_sort asc')->select();
-        return $advertisingDb;
+        $data = $advertising->field('a_path,a_file')->where($where)->order('a_sort asc')->select();
+        return $data;
     }
+
 }

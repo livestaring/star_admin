@@ -2,13 +2,13 @@
 /**
  * Created by PhpStorm.
  * User: Administrator
- * Date: 17/1/13
- * Time: 15:13
+ * Date: 17/4/11
+ * Time: 10:05
  */
 
-namespace app\v010\controller;
+namespace app\v002\controller;
 
-use app\v010\model\About;
+use app\v002\model\About;
 
 class Abouts extends Controller
 {

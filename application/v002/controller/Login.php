@@ -2,14 +2,15 @@
 /**
  * Created by PhpStorm.
  * User: Powerless
- * Date: 2016/12/6
- * Time: 16:08
+ * Date: 17/4/11
+ * Time: 10:05
  */
 
-namespace app\v010\controller;
+namespace app\v002\controller;
 
 use bamikeji\Sms;
 use qmessage\Messages;
+use think\Db;
 
 class Login extends Controller
 {
@@ -19,8 +20,8 @@ class Login extends Controller
     public function registOther()
     {
         if(request()->isPost()){
-            $usersAccount = db('UsersAccount');
-            $usersDetail = db('UsersDetail');
+            $usersAccount = Db::name('UsersAccount');
+            $usersDetail = Db::name('UsersDetail');
 
             $account['u_openid'] = input('post.openid');
 
@@ -43,7 +44,7 @@ class Login extends Controller
                 $user['u_balance'] = $users['u_balance'];
                 $user['u_type'] = $users['u_type'];
                 if($users['u_type'] == 100){
-                    $star = db('Star')->field('s_name,s_image')->where('s_udid',$detail_id)->find();
+                    $star = Db::name('Star')->field('s_name,s_image')->where('s_udid',$detail_id)->find();
                     $user['s_name'] = $star['s_name'];
                     $user['s_image'] = $star['s_image'];
                 }
@@ -94,7 +95,7 @@ class Login extends Controller
             $phone = input('post.phone');
             $code = input('post.code');
             $codes = cache($phone.'-'.$code);
-            $usersDetail = db('UsersDetail');
+            $usersDetail = Db::name('UsersDetail');
             $detail['u_phone'] = $phone;
             $DetailDb = $usersDetail->where($detail)->find();
             if(!$DetailDb){
@@ -150,7 +151,7 @@ class Login extends Controller
     public function signIn()
     {
         if(request()->isPost()){
-            $usersDetail = db('UsersDetail');
+            $usersDetail = Db::name('UsersDetail');
             $detail['u_phone'] = input('post.phone');
             $detail['u_password'] = $this->spPassword(input('post.password'));
             $detailDb = $usersDetail->where($detail)->find();
@@ -165,7 +166,7 @@ class Login extends Controller
                 $user['u_balance'] = $detailDb['u_balance'];
                 $user['u_type'] = $detailDb['u_type'];
                 if($detailDb['u_type'] == 100){
-                    $star = db('Star')->field('s_name,s_image')->where('s_udid',$detailDb['id'])->find();
+                    $star = Db::name('Star')->field('s_name,s_image')->where('s_udid',$detailDb['id'])->find();
                     $user['s_name'] = $star['s_name'];
                     $user['s_image'] = $star['s_image'];
                 }
@@ -229,7 +230,7 @@ class Login extends Controller
         if (request()->isPost()) {
             $phone = input('post.phone');
             $codes = session($phone);
-            $usersDetail = db('UsersDetail');
+            $usersDetail = Db::name('UsersDetail');
             $detail['u_phone'] = $phone;
             $detailDb = $usersDetail->where($detail)->find();
             if ($detailDb) {

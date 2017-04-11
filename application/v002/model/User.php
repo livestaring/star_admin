@@ -2,19 +2,21 @@
 /**
  * Created by PhpStorm.
  * User: Powerless
- * Date: 17/1/6
- * Time: 10:41
+ * Date: 17/4/11
+ * Time: 10:05
  * Content: 高楼大厦平地起，代码还得字字敲
  */
 
-namespace app\v010\model;
+namespace app\v002\model;
+
+use think\Db;
 
 class User
 {
     public function mySubscribe($udId,$page)
     {
-        $subscribe = db('Subscribe');
-        $usersDetail = db('UsersDetail');
+        $subscribe = Db::name('Subscribe');
+        $usersDetail = Db::name('UsersDetail');
         $where['s_udid'] = $udId;
         $where['s_status'] = 10;
         $subscribeDb = $subscribe->where($where)->limit(($page - 1)*20 .',20')->order('id desc')->select();
@@ -36,21 +38,21 @@ class User
 
     public function balance($udId)
     {
-        $usersDetail = db('UsersDetail');
+        $usersDetail = Db::name('UsersDetail');
         $usersDetailDb = $usersDetail->field('u_balance')->where('id',$udId)->find();
         return $usersDetailDb;
     }
 
     public function info($udId)
     {
-        $usersDetail = db('UsersDetail');
+        $usersDetail = Db::name('UsersDetail');
         $usersDetailDb = $usersDetail->field('u_username,u_nickname,u_phone,u_avatar,u_sex,u_balance,u_createtime,u_lasttime')->where('id',$udId)->find();
         return $usersDetailDb;
     }
 
     public function subscribe($udId,$follow)
     {
-        $subscribe = db('Subscribe');
+        $subscribe = Db::name('Subscribe');
         $where['s_udid'] = $udId;
         $where['s_follow'] = $follow;
         $Subscribe = $subscribe->where($where)->find();
@@ -84,7 +86,7 @@ class User
 
     public function prizes($udId,$page)
     {
-        $obtainPrizes = db('ObtainPrizes');
+        $obtainPrizes = Db::name('ObtainPrizes');
         $data['list'] = $obtainPrizes->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->limit(($page - 1)*20 .',20')->select();
@@ -96,7 +98,7 @@ class User
 
     public function packs($udId,$page)
     {
-        $obtainPacks = db('ObtainPacks');
+        $obtainPacks = Db::name('ObtainPacks');
         $data['list'] = $obtainPacks->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_createtime')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->where('o_receive',$udId)->limit(($page - 1)*20 .',20')->select();

@@ -2,11 +2,11 @@
 /**
  * Created by PhpStorm.
  * User: Powerless
- * Date: 17/1/6
- * Time: 11:28
+ * Date: 17/4/11
+ * Time: 10:05
  */
 
-namespace app\v010\model;
+namespace app\v002\model;
 
 class Model
 {

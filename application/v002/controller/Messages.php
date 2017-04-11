@@ -2,13 +2,13 @@
 /**
  * Created by PhpStorm.
  * User: Administrator
- * Date: 17/1/16
- * Time: 18:14
+ * Date: 17/4/11
+ * Time: 10:05
  */
 
-namespace app\v010\controller;
+namespace app\v002\controller;
 
-use app\v010\model\Message;
+use app\v002\model\Message;
 
 class Messages extends Controller
 {
