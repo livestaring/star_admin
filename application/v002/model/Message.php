@@ -124,6 +124,15 @@ class Message
 				$sql = $sql1.$sql2.$sql3;
                 Db::name()->execute($sql);
                 break;
+            /**
+             * 预播消息
+             */
+            case 50:
+                $usersDetail = Db::name('UsersDetail');
+                $usersDetailDb = $usersDetail->where('id',$udId)->find();
+                $title = '订阅通知';
+                $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚订阅了您发布的预播!';
+                break;
             default:
                 $title = '未知标题';
                 $description = '未知内容';
