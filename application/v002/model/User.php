@@ -16,23 +16,37 @@ class User
     public function mySubscribe($udId,$page)
     {
         $subscribe = Db::name('Subscribe');
-        $usersDetail = Db::name('UsersDetail');
-        $where['s_udid'] = $udId;
-        $where['s_status'] = 10;
-        $subscribeDb = $subscribe->where($where)->limit(($page - 1)*20 .',20')->order('id desc')->select();
-        if($subscribeDb){
-            foreach ($subscribeDb as $k=> $s_db){
-                $sids[$k] = $s_db['s_follow'];
-            }
-            $data['list'] = $usersDetail->field('u_nickname,u_avatar,s_udid,s_name')->alias('u')
-                ->join('Star s','s_udid = u.id')->where('u.id','in',$sids)->select();
-            $num = $subscribe->where($where)->count();
-            $data['num'] = $num;
-            $data['page'] = $page;
-        }else{
-            $data['num'] = 0;
-            $data['page'] = 1;
-        }
+        $where['su.s_udid'] = $udId;
+        $where['su.s_status'] = 10;
+        $where['su.s_type'] = 10;
+        $data['list'] = $subscribe->field('ud.u_nickname,ud.u_avatar,s.s_udid,s.s_name')->alias('su')
+            ->join('UsersDetail ud','su.s_follow = ud.id')
+            ->join('Star s','su.s_follow = s.s_udid')
+            ->where($where)
+            ->order('su.id desc')
+            ->limit(($page - 1)*20 .',20')->select();
+        $num = $subscribe->alias('su')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function myBooked($udId,$page)
+    {
+        $subscribe = Db::name('Subscribe');
+        $where['su.s_udid'] = $udId;
+        $where['su.s_status'] = 10;
+        $where['su.s_type'] = 20;
+        $data['list'] = $subscribe->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('su')
+            ->join('LiveList ll','ll.id = su.s_follow')
+            ->join('UsersDetail ud','ll.l_udid = ud.id')
+            ->join('Star s','ll.l_udid = s.s_udid')
+            ->where($where)
+            ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
+            ->limit(($page - 1)*20 .',20')->select();
+        $num = $subscribe->alias('su')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
         return $data;
     }
 
@@ -55,6 +69,7 @@ class User
         $subscribe = Db::name('Subscribe');
         $where['s_udid'] = $udId;
         $where['s_follow'] = $follow;
+        $where['s_type'] = 10;
         $Subscribe = $subscribe->where($where)->find();
         $status = 0;
         if($Subscribe){
