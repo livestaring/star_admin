@@ -12,7 +12,6 @@ namespace app\v002\model;
 use qlive\Lives;
 use think\Db;
 
-
 class Home
 {
 
@@ -27,12 +26,12 @@ class Home
     public function liveList($page,$amount= 20)
     {
         $live = Db::name("Live");
-        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
+        $data['list'] = $live->field("l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as l_createtime,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price")->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
                         ->join('Star s','l.l_udid = s.s_udid')
                         ->where('l_status',1)
                         ->order('l.l_top desc,l.l_status asc,l.id desc')
-                        ->limit(($page - 1)*20 .','.$amount)->select();
+                        ->limit(($page - 1)*$amount .','.$amount)->select();
         $num = $live->where('l_status',1)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -47,7 +46,7 @@ class Home
             ->join('Star s','l.l_udid = s.s_udid')
             ->where('l_status',3)
             ->order('l.l_top desc,l.l_status asc,l.id desc')
-            ->limit(($page - 1)*20 .','.$amount)->select();
+            ->limit(($page - 1)*$amount .','.$amount)->select();
         $num = $live->where('l_status',3)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -57,12 +56,12 @@ class Home
     public function  advanceList($page,$amount= 20)
     {
         $liveList = Db::name('LiveList');
-        $data['list'] = $liveList->field('ll.l_udid,ll.l_date,ll.l_package,ll.l_gift,ll.l_startime,ll.l_endtime,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('ll')
+        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('ll')
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('Star s','ll.l_udid = s.s_udid')
                                 ->where('ll.l_date','EGT','CURDATE()')
                                 ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
-                                ->limit(($page - 1)*20 .','.$amount)->select();
+                                ->limit(($page - 1)*$amount .','.$amount)->select();
         $num = $liveList->where('l_date','EGT','CURDATE()')->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -153,5 +152,47 @@ class Home
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
+    }
+
+    public function booked($udId,$follow)
+    {
+        $subscribe = Db::name('Subscribe');
+        $where['s_udid'] = $udId;
+        $where['s_follow'] = $follow;
+        $where['s_type'] = 20;
+        $Subscribe = $subscribe->where($where)->find();
+        $status = 0;
+        if($Subscribe){
+            $status = $Subscribe['s_status'];
+        }
+        switch ($status){
+            case 10:
+                $msg['message'] = '您已取消订阅';
+                $msg['status'] = '20';
+                $subscribe->where($where)->setField('s_status', 20);
+                $liveList = Db::name('LiveList');
+                $liveList->where('id',$follow)->setDec('l_booked');
+                break;
+            case 20:
+                $msg['message'] = '订阅成功';
+                $msg['status'] = '10';
+                $subscribe->where($where)->setField('s_status', 10);
+                $liveList = Db::name('LiveList');
+                $liveList->where('id',$follow)->setInc('l_booked');
+                break;
+            default:
+                $msg['message'] = '订阅成功';
+                $msg['status'] = '10';
+                $where['s_status'] = 10;
+                $subscribe->insert($where);
+                $liveList = Db::name('LiveList');
+                $liveList->where('id',$follow)->setInc('l_booked');
+                break;
+        }
+        $liveListDb = $liveList->where('id',$follow)->find();
+        $message = new Message();
+        $receives[]['udid'] =$liveListDb['l_udid'];
+        $message->msgSends($udId,$receives,50);
+        return $msg;
     }
 }

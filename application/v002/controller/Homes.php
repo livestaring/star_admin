@@ -44,6 +44,85 @@ class Homes extends Controller
     }
 
     /**
+     * 直播列表
+     */
+    public function liveList()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $page = input('post.page') ? input('post.page') : 1;
+                $amount = input('post.amount') ? input('post.amount') : 20;
+                $types = $home->liveList($page,$amount);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+
+    }
+
+    /**
+     * 预播列表
+     */
+    public function advanceList()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $page = input('post.page') ? input('post.page') : 1;
+                $amount = input('post.amount') ? input('post.amount') : 20;
+                $types = $home->advanceList($page,$amount);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 回放列表
+     */
+    public function playBack()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $page = input('post.page') ? input('post.page') : 1;
+                $amount = input('post.amount') ? input('post.amount') : 20;
+                $types = $home->playBack($page,$amount);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
      * 点赞直播
      */
     public function likeRoom()
@@ -124,7 +203,7 @@ class Homes extends Controller
     }
 
     /**
-     * 分类明星列表
+     * 明星列表
      */
     public function starList()
     {
@@ -146,5 +225,31 @@ class Homes extends Controller
             $content = input('param.');
         }
         $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 订阅预播
+     */
+    public function booked()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $follow = input('post.follow');
+                $types = $home->booked($udId,$follow);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+
     }
 }
