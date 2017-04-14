@@ -97,9 +97,11 @@ class Home
             $where['p_receive'] = $receive;
             $payment->insert($where);
             $usersDetail = Db::name('UsersDetail');
+            $star = $usersDetail->where('id',$receive)->find();
             $usersDetail->where('id',$udId)->setDec('u_balance',$price);
-            $usersDetail->where('id',$udId)->setInc('u_score',$price);
-            $usersDetail->where('id',$receive)->setInc('u_balance',$price);
+            $usersDetail->where('id',$udId)->setInc('u_use',$price);
+            $usersDetail->where('id',$receive)->setInc('u_balance',$price * ($star['u_ratio']/100));
+            $usersDetail->where('id',$receive)->setInc('u_obtain',$price);
             $msg['message'] = '支付成功';
         }
         return $msg;

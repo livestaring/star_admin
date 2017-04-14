@@ -108,23 +108,27 @@ class User
 
     public function prizes($udId,$page)
     {
+    	$where['o_receive'] = $udId;
+    	$where['o_type'] = 20;
         $obtain = Db::name('Obtain');
         $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->page($page,20)->select();
+            ->join('GiftList gl','o.o_glid = gl.id')->where($where)->page($page,20)->select();
 
-        $data['num'] = $obtain->where('o_receive',$udId)->count();
+        $data['num'] = $obtain->where($where)->count();
         $data['page'] = $page;
         return $data;
     }
 
     public function packs($udId,$page)
     {
+    	$where['o_receive'] = $udId;
+    	$where['o_type'] = 20;
         $obtain = Db::name('Obtain');
         $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_createtime')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->where('o_receive',$udId)->page($page,20)->select();
-        $data['num'] = $obtain->where('o_receive',$udId)->count();
+            ->where($where)->page($page,20)->select();
+        $data['num'] = $obtain->where($where)->count();
         $data['page'] = $page;
         return $data;
     }

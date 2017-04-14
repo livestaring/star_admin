@@ -97,7 +97,7 @@ class Message
              */
             case 30:
                 $starList = Db::name('StarList');
-                $starDb = $star->where('s_udid',$udId)->find();
+                $starDb = $starList->where('s_udid',$udId)->find();
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的奖品一份。';
                 break;
@@ -106,7 +106,7 @@ class Message
              */
             case 40:
                 $starList = Db::name('StarList');
-                $starDb = $star->where('s_udid',$udId)->find();
+                $starDb = $starList->where('s_udid',$udId)->find();
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';
                 $data = null;
@@ -122,7 +122,7 @@ class Message
 				}
 				$sql3 = "END WHERE id IN ($ids)";
 				$sql = $sql1.$sql2.$sql3;
-                Db::name()->execute($sql);
+                Db::execute($sql);
                 break;
             /**
              * 预播消息

@@ -67,8 +67,8 @@ class Gift
                     $list[$k]['o_udid'] = $udId;
                     $list[$k]['o_receive'] = $user['p_udid'];
                     $list[$k]['o_channel'] = $channel;
-                    $list[$k]['o_glid'] = $giftDb['g_glid'];
-                    $list[$k]['o_type'] = 10;
+                    $list[$k]['o_money'] = $giftDb['g_glid'];
+                    $list[$k]['o_type'] = 20;
                     $uID[$k]['udid'] = $user['p_udid'];
                 }
                 Db::name('Obtain')->insertAll($list);
@@ -101,6 +101,11 @@ class Gift
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
+            $star = $users->where('id',$receive)->find();
+            $users->where('id',$udId)->setDec('u_balance',$configDb['c_value']);
+            $users->where('id',$udId)->setInc('u_use',$configDb['c_value']);
+            $users->where('id',$receive)->setInc('u_balance',$configDb['c_value'] * ($star['u_ratio']/100));
+            $users->where('id',$receive)->setInc('u_obtain',$configDb['c_value']);
             $list['o_udid'] = $udId;
             $list['o_receive'] = $receive;
             $list['o_channel'] = $channel;
@@ -108,7 +113,6 @@ class Gift
             $list['o_type'] = 10;
             Db::name('StarPrizes')->insert($list);
 
-            $users->where('id',$udId)->setInc('u_balance',$configDb['c_value']);
             $msg['message'] = '已向明星送出 '.$configDb['c_name'];
         }
         return $msg;
@@ -147,7 +151,8 @@ class Gift
                 }else{
                     $msg['message'] = '主播已送出'.$amount.'个随机金额的红包';
                 }
-                $usersDetail->where('id',$udId)->setInc('u_balance',$moneys);
+                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys);
+                $usersDetail->where('id',$udId)->setInc('u_use',$moneys);
             }else{
                 $msg['message'] = '当前房间内没有用户';
             }
@@ -180,7 +185,8 @@ class Gift
                 }else{
                     $msg['message'] = '主播已送出'.$amount.'个红包，每个红包为'.$money.'元';
                 }
-                $usersDetail->where('id',$udId)->setInc('u_balance',$moneys);
+                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys);
+                $usersDetail->where('id',$udId)->setInc('u_use',$moneys);
             }else{
                 $msg['message'] = '当前房间内没有用户';
                 $msg['code'] = 400;
