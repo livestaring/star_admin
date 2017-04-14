@@ -71,7 +71,7 @@ class Gift
                     $list[$k]['o_type'] = 10;
                     $uID[$k]['udid'] = $user['p_udid'];
                 }
-                Db::name('ObtainPrizes')->insertAll($list);
+                Db::name('Obtain')->insertAll($list);
                 $message = new Message();
                 $message->msgSends($udId,$uID,30);
                 $giftList = Db::name('GiftList');
@@ -138,7 +138,7 @@ class Gift
                     $list[$k]['o_money'] = $umoneys[$k];
                     $list[$k]['o_type'] = 10;
                 }
-                Db::name('ObtainPacks')->insertAll($list);
+                Db::name('Obtain')->insertAll($list);
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],40);
                 if($users['num'] < $amount){

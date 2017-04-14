@@ -27,7 +27,7 @@ class Message
     {
         $message = Db::name('Message');
         $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
-                            ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->limit(($page - 1)*20 . ',20')->select();
+                            ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->page($page,20)->select();
         $num = $message->where('m_receive',$udId)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -96,7 +96,7 @@ class Message
              * 实物中奖消息
              */
             case 30:
-                $star = Db::name('Star');
+                $starList = Db::name('StarList');
                 $starDb = $star->where('s_udid',$udId)->find();
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的奖品一份。';
@@ -105,7 +105,7 @@ class Message
              * 红包中奖消息
              */
             case 40:
-                $star = Db::name('Star');
+                $starList = Db::name('StarList');
                 $starDb = $star->where('s_udid',$udId)->find();
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';

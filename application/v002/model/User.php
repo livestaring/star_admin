@@ -19,12 +19,12 @@ class User
         $where['su.s_udid'] = $udId;
         $where['su.s_status'] = 10;
         $where['su.s_type'] = 10;
-        $data['list'] = $subscribe->field('ud.u_nickname,ud.u_avatar,s.s_udid,s.s_name')->alias('su')
+        $data['list'] = $subscribe->field('ud.u_nickname,ud.u_avatar,sl.s_udid,sl.s_name,sl.s_booked')->alias('su')
             ->join('UsersDetail ud','su.s_follow = ud.id')
-            ->join('Star s','su.s_follow = s.s_udid')
+            ->join('StarList sl','su.s_follow = sl.s_udid')
             ->where($where)
             ->order('su.id desc')
-            ->limit(($page - 1)*20 .',20')->select();
+            ->page($page,20)->select(false);
         $num = $subscribe->alias('su')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -37,13 +37,13 @@ class User
         $where['su.s_udid'] = $udId;
         $where['su.s_status'] = 10;
         $where['su.s_type'] = 20;
-        $data['list'] = $subscribe->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('su')
+        $data['list'] = $subscribe->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('su')
             ->join('LiveList ll','ll.id = su.s_follow')
             ->join('UsersDetail ud','ll.l_udid = ud.id')
-            ->join('Star s','ll.l_udid = s.s_udid')
+            ->join('StarList sl','ll.l_udid = sl.s_udid')
             ->where($where)
             ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
-            ->limit(($page - 1)*20 .',20')->select();
+            ->page($page,20)->select();
         $num = $subscribe->alias('su')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -90,34 +90,41 @@ class User
                 $msg['message'] = '关注成功';
                 $msg['status'] = '10';
                 $where['s_status'] = 10;
+                $where['s_type'] = 10;
                 $subscribe->insert($where);
                 break;
         }
-        $message = new Message();
-        $receives[]['udid'] =$follow;
-        $message->msgSends($udId,$receives,10);
+        $starList = Db::name('StarList');
+        if($status != 10){
+            $starList->where('id',$follow)->setInc('s_booked');
+            $message = new Message();
+            $receives[]['udid'] =$follow;
+            $message->msgSends($udId,$receives,10);
+        }else{
+            $starList->where('id',$follow)->setDec('s_booked');
+        }
         return $msg;
     }
 
     public function prizes($udId,$page)
     {
-        $obtainPrizes = Db::name('ObtainPrizes');
-        $data['list'] = $obtainPrizes->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
+        $obtain = Db::name('Obtain');
+        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->limit(($page - 1)*20 .',20')->select();
+            ->join('GiftList gl','o.o_glid = gl.id')->where('o_receive',$udId)->page($page,20)->select();
 
-        $data['num'] = $obtainPrizes->where('o_receive',$udId)->count();
+        $data['num'] = $obtain->where('o_receive',$udId)->count();
         $data['page'] = $page;
         return $data;
     }
 
     public function packs($udId,$page)
     {
-        $obtainPacks = Db::name('ObtainPacks');
-        $data['list'] = $obtainPacks->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_createtime')->alias('o')
+        $obtain = Db::name('Obtain');
+        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_createtime')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->where('o_receive',$udId)->limit(($page - 1)*20 .',20')->select();
-        $data['num'] = $obtainPacks->where('o_receive',$udId)->count();
+            ->where('o_receive',$udId)->page($page,20)->select();
+        $data['num'] = $obtain->where('o_receive',$udId)->count();
         $data['page'] = $page;
         return $data;
     }

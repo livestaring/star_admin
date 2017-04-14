@@ -28,7 +28,7 @@ class Homes extends Controller
                 $play = input('post.play') ? input('post.play') : 10;
                 $page = input('post.page') ? input('post.page') : 1;
                 $types['live'] = $home->liveList($page,$live);
-                $types['advance'] = $home->advanceList($page,$advance);
+                $types['advance'] = $home->advanceList($udId,$page,$advance);
                 $types['play'] = $home->playBack($page,$play);
                 $content = input('post.');
             }else{
@@ -83,7 +83,7 @@ class Homes extends Controller
                 $home = new Home();
                 $page = input('post.page') ? input('post.page') : 1;
                 $amount = input('post.amount') ? input('post.amount') : 20;
-                $types = $home->advanceList($page,$amount);
+                $types = $home->advanceList($udId,$page,$amount);
                 $content = input('post.');
             }else{
                 return false;
@@ -214,7 +214,7 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $home->starList($page);
+                $types = $home->starList($udId,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -250,6 +250,80 @@ class Homes extends Controller
             $content = input('param.');
         }
         $this->returnApi($types,$code,false,$content);
+    }
 
+    /**
+     * 呼唤明星
+     */
+    public function shout()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $shout = input('post.shout');
+                $types = $home->shout($udId,$shout);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 呼唤列表
+     */
+    public function shoutList()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $home->shoutList($udId,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 呼唤列表
+     */
+    public function star()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $sid = input('post.star');
+                $types = $home->star($udId,$sid);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
     }
 }

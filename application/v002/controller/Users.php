@@ -185,4 +185,5 @@ class Users extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+
 }
