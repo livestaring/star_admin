@@ -43,7 +43,7 @@ class Login extends Controller
                 $user['u_balance'] = $users['u_balance'];
                 $user['u_type'] = $users['u_type'];
                 if($users['u_type'] == 100){
-                    $star = db('Star')->field('s_name,s_image')->where('s_udid',$detail_id)->find();
+                    $star = db('StarList')->field('s_name,s_image')->where('s_udid',$detail_id)->find();
                     $user['s_name'] = $star['s_name'];
                     $user['s_image'] = $star['s_image'];
                 }
@@ -165,7 +165,7 @@ class Login extends Controller
                 $user['u_balance'] = $detailDb['u_balance'];
                 $user['u_type'] = $detailDb['u_type'];
                 if($detailDb['u_type'] == 100){
-                    $star = db('Star')->field('s_name,s_image')->where('s_udid',$detailDb['id'])->find();
+                    $star = db('StarList')->field('s_name,s_image')->where('s_udid',$detailDb['id'])->find();
                     $user['s_name'] = $star['s_name'];
                     $user['s_image'] = $star['s_image'];
                 }

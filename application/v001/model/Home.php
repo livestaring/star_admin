@@ -28,7 +28,7 @@ class Home
         $live = db('Live');
         $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
-                        ->join('Star s','l.l_udid = s.s_udid')
+                        ->join('StarList s','l.l_udid = s.s_udid')
                         ->where('l_status',$status)
                         ->order('l.l_top desc,l.l_status asc,l.id desc')
                         ->limit(($page - 1)*20 .',20')->select();
@@ -43,7 +43,7 @@ class Home
         $liveList = db('LiveList');
         $data['list'] = $liveList->field('ll.l_udid,ll.l_date,ll.l_package,ll.l_gift,ll.l_startime,ll.l_endtime,ll.l_description,ud.u_nickname,ud.u_avatar,s.s_name,s.s_image,s.s_price')->alias('ll')
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
-                                ->join('Star s','ll.l_udid = s.s_udid')
+                                ->join('StarList s','ll.l_udid = s.s_udid')
                                 ->where('ll.l_date','EGT','CURDATE()')
                                 ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
                                 ->limit(($page - 1)*20 .',20')->select();
@@ -57,7 +57,7 @@ class Home
     {
         $live = db('Live');
         $liveDb = $live->where('l_channel',$channel)->find();
-        $star = db('Star');
+        $star = db('StarList');
         $where['s_udid'] = $liveDb['l_udid'];
         $where['s_price'] = $price;
         if($star->where($where)->find()){
@@ -129,7 +129,7 @@ class Home
 
     public function starList($type,$page)
     {
-        $starList = db('Star');
+        $starList = db('StarList');
         $data['list'] = $starList->field('s_udid,s_name,u_avatar')
             ->alias('s')->join('UsersDetail ud','s.s_udid = ud.id')->where('s_type',$type)
             ->limit(($page - 1)*20 .',20')->select();

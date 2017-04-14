@@ -36,7 +36,7 @@ class Star
 
     public function  advanceEnter($udId)
     {
-        $starList = db('Star');
+        $starList = db('StarList');
         $date = $starList->field('s_udid,s_name,s_price,s_image,s_lasttime')->where('s_udid',$udId)->find();
         if(date('Y-m-d H:i:s',strtotime('-1 month')) > $date['s_lasttime']){
             $date['edit'] = 1;
@@ -57,7 +57,7 @@ class Star
         $where['l_top'] = 10;
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
-        $starList = db('Star');
+        $starList = db('StarList');
         $starList->where('s_udid',$udId)->update(array('s_price'=>$price));
         if($liveList->insert($where)){
             $msg['message'] = '预播信息已创建';

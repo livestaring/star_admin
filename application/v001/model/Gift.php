@@ -69,7 +69,7 @@ class Gift
                     $list[$k]['o_type'] = 10;
                     $uID[$k]['udid'] = $user['p_udid'];
                 }
-                db('ObtainPrizes')->insertAll($list);
+                db('Obtain')->insertAll($list);
                 $message = new Message();
                 $message->msgSends($udId,$uID,30);
                 $giftList = db('GiftList');
@@ -136,7 +136,7 @@ class Gift
                     $list[$k]['o_money'] = $umoneys[$k];
                     $list[$k]['o_type'] = 10;
                 }
-                db('ObtainPacks')->insertAll($list);
+                db('Obtain')->insertAll($list);
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],40);
                 if($users['num'] < $amount){

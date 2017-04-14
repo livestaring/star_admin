@@ -94,7 +94,7 @@ class Message
              * 实物中奖消息
              */
             case 30:
-                $star = db('Star');
+                $star = db('StarList');
                 $starDb = $star->where('s_udid',$udId)->find();
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的奖品一份。';
@@ -103,7 +103,7 @@ class Message
              * 红包中奖消息
              */
             case 40:
-                $star = db('Star');
+                $star = db('StarList');
                 $starDb = $star->where('s_udid',$udId)->find();
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';
