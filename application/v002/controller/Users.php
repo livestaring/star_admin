@@ -186,4 +186,27 @@ class Users extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
+    /**
+     * 我的获得
+     */
+    public function obtain()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $user = new User();
+                $types = $user->obtain($udId);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
 }

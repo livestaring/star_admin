@@ -60,7 +60,7 @@ class User
     public function info($udId)
     {
         $usersDetail = Db::name('UsersDetail');
-        $usersDetailDb = $usersDetail->field('u_username,u_nickname,u_phone,u_avatar,u_sex,u_balance,u_createtime,u_lasttime')->where('id',$udId)->find();
+        $usersDetailDb = $usersDetail->field('u_username,u_nickname,u_phone,u_avatar,u_sex,u_country,u_province,u_city,u_region,u_balance,u_createtime,u_lasttime')->where('id',$udId)->find();
         return $usersDetailDb;
     }
 
@@ -80,29 +80,35 @@ class User
                 $msg['message'] = '您已取消关注';
                 $msg['status'] = '20';
                 $subscribe->where($where)->setField('s_status', 20);
+                $starList = Db::name('StarList');
+                $starList->where('s_udid',$follow)->setDec('s_booked');
                 break;
             case 20:
                 $msg['message'] = '关注成功';
                 $msg['status'] = '10';
                 $subscribe->where($where)->setField('s_status', 10);
+                $starList = Db::name('StarList');
+                $starList->where('s_udid',$follow)->setInc('s_booked');
                 break;
             default:
                 $msg['message'] = '关注成功';
                 $msg['status'] = '10';
                 $where['s_status'] = 10;
-                $where['s_type'] = 10;
                 $subscribe->insert($where);
+                $starList = Db::name('StarList');
+                $starList->where('s_udid',$follow)->setInc('s_booked');
                 break;
         }
-        $starList = Db::name('StarList');
+        $starListDb = $starList->where('s_udid',$follow)->find();
         if($status != 10){
-            $starList->where('id',$follow)->setInc('s_booked');
             $message = new Message();
             $receives[]['udid'] =$follow;
             $message->msgSends($udId,$receives,10);
-        }else{
-            $starList->where('id',$follow)->setDec('s_booked');
         }
+        $msg['sid'] = $starListDb['s_udid'];
+        $msg['number'] = $starListDb['s_booked'];
+        $mySubscribe = $this->mySubscribe($udId,1);
+        $msg['num'] = $mySubscribe['num'];
         return $msg;
     }
 
@@ -113,7 +119,8 @@ class User
         $obtain = Db::name('Obtain');
         $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->join('GiftList gl','o.o_glid = gl.id')->where($where)->page($page,20)->select();
+            ->join('GiftList gl','o.o_money = gl.id')
+            ->where($where)->page($page,20)->select();
 
         $data['num'] = $obtain->where($where)->count();
         $data['page'] = $page;
@@ -123,13 +130,21 @@ class User
     public function packs($udId,$page)
     {
     	$where['o_receive'] = $udId;
-    	$where['o_type'] = 20;
+    	$where['o_type'] = 10;
         $obtain = Db::name('Obtain');
         $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_createtime')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->where($where)->page($page,20)->select();
         $data['num'] = $obtain->where($where)->count();
         $data['page'] = $page;
+        $data['obtain'] = $obtain->where($where)->sum('o_money');
+        return $data;
+    }
+
+    public function obtain($udId)
+    {
+        $data['prizes'] = $this->prizes($udId,1);
+        $data['packs'] = $this->packs($udId,1);
         return $data;
     }
 }
