@@ -27,7 +27,7 @@ class Star
         $liveList = Db::name('LiveList');
         $date = date('Y-m-d');
         $data['list'] = $liveList->field('id as l_id,l_date,l_gift,l_package,l_startime,l_endtime')
-            ->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->limit(($page - 1)*20 .',20')
+            ->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->page($page,20)
             ->order('l_top desc,l_status asc,id desc')->select();
         $num = $liveList->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->count();
         $data['num'] = $num;
@@ -117,5 +117,30 @@ class Star
         $live = new Lives();
         $list = $live->channelGetStatus($sTime+300,$channel);
         return $list;
+    }
+
+    public function guard($udId,$page){
+        $starPrizes = Db::name('StarPrizes');
+        $data['list'] = $starPrizes->field('count(sp.o_udid) as num,sp.o_udid,ud.u_nickname,ud.u_avatar')->alias('sp')
+            ->join('UsersDetail ud','sp.o_udid = ud.id')
+            ->where('sp.o_receive',$udId)
+            ->group('sp.o_udid')
+            ->order('num desc')
+            ->page($page,20)
+            ->select();
+        $num = $starPrizes->where('o_receive',$udId)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function resume($udId){
+        $starList = Db::name('StarList');
+        $data = $starList->field('sl.s_name,ud.u_nickname,ud.u_country,ud.u_province,ud.u_city,ud.u_region,sl.s_language,sl.s_agency,sl.s_musictype,sl.s_debut,sl.s_works,sl.s_record')
+            ->alias('sl')
+            ->join('UsersDetail ud','sl.s_udid = ud.id')
+            ->where('s_udid',$udId)
+            ->find();
+        return $data;
     }
 }
