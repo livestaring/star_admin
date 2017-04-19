@@ -56,10 +56,10 @@ class Home
     public function  advanceList($udId,$page,$amount= 20)
     {
         $liveList = Db::name('LiveList');
-        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(su.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('ll')
+        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('ll')
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('StarList sl','ll.l_udid = sl.s_udid')
-                                ->join('Subscribe su','ll.id = su.s_follow AND `su`.`s_udid` = '.$udId.' AND `su`.`s_type` = 20','LEFT')
+                                ->join('Subscribe s','ll.l_udid = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
                                 ->where('ll.l_date','EGT','CURDATE()')
                                 ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
                                 ->page($page,$amount)->select();
@@ -148,10 +148,10 @@ class Home
     public function starList($udId,$page)
     {
         $starList = Db::name('StarList');
-        $data['list'] = $starList->field('sl.s_udid,sl.s_name,sl.s_booked,ud.u_avatar,ifnull(su.s_status, 20) as booked,ifnull(l.l_status, 0) as live,count(ll.id) advance')
+        $data['list'] = $starList->field('sl.s_udid,sl.s_name,sl.s_booked,ud.u_avatar,ifnull(s.s_status, 20) as booked,ifnull(l.l_status, 0) as live,count(ll.id) advance')
             ->alias('sl')
             ->join('UsersDetail ud','sl.s_udid = ud.id')
-            ->join('Subscribe su','sl.s_udid = su.s_follow AND `su`.`s_udid` = '.$udId.' AND `su`.`s_type` = 10','LEFT')
+            ->join('Subscribe s','sl.s_udid = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 10','LEFT')
             ->join('Live l','l.l_status = 1 AND sl.s_udid = l.l_udid','LEFT')
             ->join('LiveList ll','sl.s_udid = ll.l_udid AND concat(ll.l_date, '."' '".',ll.l_endtime) > NOW()','LEFT')
             ->group('sl.s_udid')
@@ -159,6 +159,9 @@ class Home
         $num = $starList->count();
         $data['num'] = $num;
         $data['page'] = $page;
+        $user = new User();
+        $mySubscribe = $user->mySubscribe($udId,1);
+        $data['subscribe'] = $mySubscribe['num'];
         return $data;
     }
 
@@ -178,30 +181,33 @@ class Home
                 $msg['message'] = '您已取消订阅';
                 $msg['status'] = '20';
                 $subscribe->where($where)->setField('s_status', 20);
+                $liveList = Db::name('LiveList');
+                $liveList->where('id',$follow)->setDec('l_booked');
                 break;
             case 20:
                 $msg['message'] = '订阅成功';
                 $msg['status'] = '10';
                 $subscribe->where($where)->setField('s_status', 10);
+                $liveList = Db::name('LiveList');
+                $liveList->where('id',$follow)->setInc('l_booked');
                 break;
             default:
                 $msg['message'] = '订阅成功';
                 $msg['status'] = '10';
                 $where['s_status'] = 10;
-                $where['s_type'] = 20;
                 $subscribe->insert($where);
+                $liveList = Db::name('LiveList');
+                $liveList->where('id',$follow)->setInc('l_booked');
                 break;
         }
-        $liveList = Db::name('LiveList');
+        $liveListDb = $liveList->where('id',$follow)->find();
         if($status != 10){
-            $liveList->where('id',$follow)->setInc('l_booked');
-            $liveListDb = $liveList->where('id',$follow)->find();
             $message = new Message();
             $receives[]['udid'] =$liveListDb['l_udid'];
             $message->msgSends($udId,$receives,50);
-        }else{
-            $liveList->where('id',$follow)->setDec('l_booked');
         }
+        $msg['lid'] = $liveListDb['id'];
+        $msg['number'] = $liveListDb['l_booked'];
         return $msg;
     }
 
@@ -210,21 +216,58 @@ class Home
         $subscribe = Db::name('Subscribe');
         $where['s_udid'] = $udId;
         $where['s_follow'] = $shout;
-        $where['s_status'] = 10;
         $where['s_type'] = 30;
-        $subscribe->insert($where);
-        return null;
+        $Subscribe = $subscribe->where($where)->find();
+        $status = 0;
+        if($Subscribe){
+            $status = $Subscribe['s_status'];
+        }
+        switch ($status){
+            case 10:
+                $msg['message'] = '您已取消点亮';
+                $msg['status'] = '20';
+                $subscribe->where($where)->setField('s_status', 20);
+                $shoutList = Db::name('ShoutList');
+                $shoutList->where('id',$shout)->setDec('s_number');
+                break;
+            case 20:
+                $msg['message'] = '点亮成功';
+                $msg['status'] = '10';
+                $subscribe->where($where)->setField('s_status', 10);
+                $shoutList = Db::name('ShoutList');
+                $shoutList->where('id',$shout)->setInc('s_number');
+                break;
+            default:
+                $msg['message'] = '点亮成功';
+                $msg['status'] = '10';
+                $where['s_status'] = 10;
+                $subscribe->insert($where);
+                $shoutList = Db::name('ShoutList');
+                $shoutList->where('id',$shout)->setInc('s_number');
+                break;
+        }
+        $shoutListDb = $shoutList->where('id',$shout)->find();
+        $msg['sid'] = $shoutListDb['id'];
+        $msg['number'] = $shoutListDb['s_number'];
+        return $msg;
     }
 
     public function shoutList($udId,$page)
     {
         $shoutList = Db::name('ShoutList');
-        $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,sl.s_number,ifnull(su.s_status, 20) as booked')->alias('sl')
-            ->join('Subscribe su','sl.id = su.s_follow AND `su`.`s_udid` = '.$udId.' AND `su`.`s_type` = 30','LEFT')
+        $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,sl.s_number,ifnull(s.s_status, 20) as booked')->alias('sl')
+            ->join('Subscribe s','sl.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 30','LEFT')
             ->page($page,20)->select();
         $num = $shoutList->count();
+        $data['number'] = 100;
         $data['num'] = $num;
         $data['page'] = $page;
+        return $data;
+    }
+
+    public function star($udId)
+    {
+        $data = null;
         return $data;
     }
 }

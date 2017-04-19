@@ -303,7 +303,7 @@ class Homes extends Controller
     }
 
     /**
-     * 呼唤列表
+     * 明星主页
      */
     public function star()
     {
