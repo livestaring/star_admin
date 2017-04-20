@@ -197,7 +197,38 @@ class Users extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $user = new User();
-                $types = $user->obtain($udId);
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $user->obtain($udId,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 修改信息
+     */
+    public function edit()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $user = new User();
+                $nickname = input('post.nickname');
+                $sex = input('post.sex');
+                $province = input('post.province');
+                $city = input('post.city');
+                $region = input('post.region');
+                $age = input('post.age');
+                $types = $user->edit($udId,$nickname,$sex,$province,$city,$region,$age);
                 $content = input('post.');
             }else{
                 return false;

@@ -60,7 +60,7 @@ class User
     public function info($udId)
     {
         $usersDetail = Db::name('UsersDetail');
-        $usersDetailDb = $usersDetail->field('u_username,u_nickname,u_phone,u_avatar,u_sex,u_country,u_province,u_city,u_region,u_balance,u_createtime,u_lasttime')->where('id',$udId)->find();
+        $usersDetailDb = $usersDetail->field('u_nickname,u_phone,u_avatar,u_sex,u_age,u_province,u_city,u_region,u_balance,u_createtime,u_lasttime')->where('id',$udId)->find();
         return $usersDetailDb;
     }
 
@@ -117,10 +117,11 @@ class User
     	$where['o_receive'] = $udId;
     	$where['o_type'] = 20;
         $obtain = Db::name('Obtain');
-        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
+        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_type,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->join('GiftList gl','o.o_money = gl.id')
-            ->where($where)->page($page,20)->select();
+            ->where($where)->page($page,20)
+            ->order('o.o_createtime desc')->select();
 
         $data['num'] = $obtain->where($where)->count();
         $data['page'] = $page;
@@ -132,19 +133,42 @@ class User
     	$where['o_receive'] = $udId;
     	$where['o_type'] = 10;
         $obtain = Db::name('Obtain');
-        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_createtime')->alias('o')
+        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_type,o.o_createtime')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->where($where)->page($page,20)->select();
+            ->where($where)->page($page,20)
+            ->order('o.o_createtime desc')->select();
         $data['num'] = $obtain->where($where)->count();
         $data['page'] = $page;
         $data['obtain'] = $obtain->where($where)->sum('o_money');
         return $data;
     }
 
-    public function obtain($udId)
+    public function obtain($udId,$page)
     {
-        $data['prizes'] = $this->prizes($udId,1);
-        $data['packs'] = $this->packs($udId,1);
+        $prizes = $this->prizes($udId,$page);
+        $packs = $this->packs($udId,$page);
+        $list = array_merge($prizes['list'], $packs['list']);
+        $model = new Model();
+        $data['list'] = $model->listOrder($list,'o_createtime','desc');
+        $data['num'] = count($data['list']);
+        $data['page'] = $page;
         return $data;
+    }
+
+    public function edit($udId,$nickname,$sex,$province,$city,$region,$age)
+    {
+        $data['u_nickname'] = $nickname;
+        $data['u_sex'] = $sex;
+        $data['u_age'] = $age;
+        $data['u_province'] = $province;
+        $data['u_city'] = $city;
+        $data['u_region'] = $region;
+        $usersDetail = Db::name('UsersDetail');
+        if($usersDetail->where('id',$udId)->update($data)){
+            $msg['message'] = '用户资料更新成功';
+        }else{
+            $msg['message'] = '用户资料更新失败';
+        }
+        return $msg;
     }
 }
