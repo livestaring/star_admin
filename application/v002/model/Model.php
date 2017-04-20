@@ -10,7 +10,12 @@ namespace app\v002\model;
 
 class Model
 {
-
+    /**
+     * 用户Token生成并储存
+     *
+     * @param string $name 用户ID
+     * @param string $type 算法
+     */
     public function tokenProduce($name, $type = 'sha1')
     {
         $type  = is_callable($type) ? $type : 'md5';
@@ -19,11 +24,21 @@ class Model
         return $token;
     }
 
+    /**
+     * 销毁对应用户的Token
+     *
+     * @param string $name 用户ID
+     */
     public function tokenDestroy($name)
     {
         cache('User-'.$name,null);
     }
 
+    /**
+     * 密码加密算法
+     *
+     * @param string $password 密码
+     */
     public function spPassword($password)
     {
         $prefix = config('database.prefix');
@@ -31,10 +46,41 @@ class Model
         return $result;
     }
 
+    /**
+     * 生成验证码并返回
+     *
+     * @param string $phone 需要的手机号
+     */
     public function verifyCode($phone)
     {
         $code = rand(1000,9999);
         cache($phone.'-'.$code, $code,15*60);
         return $code;
+    }
+
+    /**
+     * 对二维数组进行排序
+     * 模拟 数据表记录按字段排序
+     *
+     * <code>
+     *  @list_order($list, $get['orderKey'], $get['orderType']);
+     * </code>
+     * @param array $array 要排序的数组
+     * @param string $orderKey 排序关键字/字段
+     * @param string $orderType 排序方式，'asc':升序，'desc':降序
+     * @param string $orderValueType 排序字段值类型，'number':数字，'string':字符串
+     */
+    public function listOrder($array, $orderKey, $orderType = 'asc', $orderValueType = 'string')
+    {
+        if (is_array($array)) {
+            $orderArr = array();
+            foreach ($array as $val) {
+                $orderArr[] = $val[$orderKey];
+            }
+            $orderType = ($orderType == 'asc') ? SORT_ASC : SORT_DESC;
+            $orderValueType = ($orderValueType == 'string') ? SORT_STRING : SORT_NUMERIC;
+            array_multisort($orderArr, $orderType, $orderValueType, $array);
+            return $array;
+        }
     }
 }
