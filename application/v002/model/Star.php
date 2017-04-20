@@ -26,7 +26,7 @@ class Star
     {
         $liveList = Db::name('LiveList');
         $date = date('Y-m-d');
-        $data['list'] = $liveList->field('id as l_id,l_date,l_gift,l_package,l_startime,l_endtime')
+        $data['list'] = $liveList->field('id as l_id,l_udid,l_date,l_gift,l_package,l_startime,l_endtime')
             ->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->page($page,20)
             ->order('l_top desc,l_status asc,id desc')->select();
         $num = $liveList->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->count();
