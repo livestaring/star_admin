@@ -9,6 +9,7 @@
 namespace app\v002\controller;
 
 use app\v002\model\Home;
+use app\v002\model\Star;
 
 class Homes extends Controller
 {
@@ -29,7 +30,7 @@ class Homes extends Controller
                 $page = input('post.page') ? input('post.page') : 1;
                 $types['live'] = $home->liveList($page,$live);
                 $types['advance'] = $home->advanceList($udId,$page,$advance);
-                $types['play'] = $home->playBack($page,$play);
+                $types['play'] = $home->playBackList($page,$play);
                 $content = input('post.');
             }else{
                 return false;
@@ -99,7 +100,7 @@ class Homes extends Controller
     /**
      * 回放列表
      */
-    public function playBack()
+    public function playBackList()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -109,7 +110,7 @@ class Homes extends Controller
                 $home = new Home();
                 $page = input('post.page') ? input('post.page') : 1;
                 $amount = input('post.amount') ? input('post.amount') : 20;
-                $types = $home->playBack($page,$amount);
+                $types = $home->playBackList($page,$amount);
                 $content = input('post.');
             }else{
                 return false;
@@ -290,6 +291,58 @@ class Homes extends Controller
                 $home = new Home();
                 $page = input('post.page') ? input('post.page') : 1;
                 $types = $home->shoutList($udId,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 明星预播
+     */
+    public function advance()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $star = new Star();
+                $suid = input('post.suid');
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $star->starHome($suid,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 明星回放
+     */
+    public function playBack()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $suid = input('post.suid');
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $home->playBack($suid,$page);
                 $content = input('post.');
             }else{
                 return false;

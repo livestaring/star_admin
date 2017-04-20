@@ -38,7 +38,7 @@ class Home
         return $data;
     }
 
-    public function playBack($page,$amount= 20)
+    public function playBackList($page,$amount= 20)
     {
         $live = Db::name("Live");
         $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('l')
@@ -96,11 +96,13 @@ class Home
             $where['p_price'] = $price;
             $where['p_receive'] = $receive;
             $payment->insert($where);
+            $starList = Db::name('StarList');
+            $star = $starList->where('s_udid',$receive)->find();
+
             $usersDetail = Db::name('UsersDetail');
-            $star = $usersDetail->where('id',$receive)->find();
             $usersDetail->where('id',$udId)->setDec('u_balance',$price);
             $usersDetail->where('id',$udId)->setInc('u_use',$price);
-            $usersDetail->where('id',$receive)->setInc('u_balance',$price * ($star['u_ratio']/100));
+            $usersDetail->where('id',$receive)->setInc('u_balance',$price * ($star['s_ratio']/100));
             $usersDetail->where('id',$receive)->setInc('u_obtain',$price);
             $msg['message'] = '支付成功';
         }
@@ -259,13 +261,30 @@ class Home
             ->join('Subscribe s','sl.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 30','LEFT')
             ->page($page,20)->select();
         $num = $shoutList->count();
-        $data['number'] = 100;
+        $data['number'] = 1000;
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
     }
 
-    public function star($udId)
+    public function playBack ($suid,$page)
+    {
+        $live = Db::name("Live");
+        $where['l.l_status'] = 3;
+        $where['l.l_udid'] = $suid;
+        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('l')
+            ->join('UsersDetail ud','l.l_udid = ud.id')
+            ->join('StarList sl','l.l_udid = sl.s_udid')
+            ->where($where)
+            ->order('l.l_top desc,l.l_status asc,l.id desc')
+            ->page($page,20)->select();
+        $num = $live->alias('l')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function star($udId,$sid)
     {
         $data = null;
         return $data;
