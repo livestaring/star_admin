@@ -14,11 +14,14 @@ use think\Db;
 class About
 {
 
-    public function bulletin()
+    public function bulletin($page)
     {
         $bulletin = Db::name('Bulletin');
-        $data = $bulletin->field('b_title,b_description,b_lasttime')
-        					->where('b_type',10)->order('id desc')->find();
+        $data['list'] = $bulletin->field('b_title,b_description,b_lasttime')
+        					->where('b_type',10)->order('id desc')->page($page,20)->select();
+        $num = $bulletin->where('b_type',10)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
         return $data;
     }
 

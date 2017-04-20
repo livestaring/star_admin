@@ -20,7 +20,8 @@ class Abouts extends Controller
         if(request()->isPost()){
             $code = 200;
             $about = new About();
-            $types = $about->bulletin();
+            $page = input('post.page') ? input('post.page') : 1;
+            $types = $about->bulletin($page);
             $content = input('post.');
         }else{
             $code = 500;
