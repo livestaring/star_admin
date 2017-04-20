@@ -53,7 +53,6 @@ class Login extends Controller
                 $detail['u_avatar'] = input('post.icon');
                 $gender = input('post.gender') ? input('post.gender') : 0;
                 $detail['u_sex'] = $gender;
-                $detail['u_country'] = input('post.country');
                 $detail['u_province'] = input('post.province');
                 $detail['u_city'] = input('post.city');
                 $detail['u_region'] = input('post.region');
