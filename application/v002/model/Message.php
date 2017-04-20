@@ -23,12 +23,17 @@ class Message
         return $data;
     }
 
-    public function msgList($udId,$page)
+    public function msgList($udId,$type,$page,$status)
     {
+        $where['m.m_receive'] = $udId;
+        $where['m.m_type'] = $type;
+        if($status){
+            $where['m.m_status'] = $status;
+        }
         $message = Db::name('Message');
         $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
-                            ->join('UsersDetail ud','m.m_udid = ud.id')->where('m_receive',$udId)->order('m.id desc')->page($page,20)->select();
-        $num = $message->where('m_receive',$udId)->count();
+                            ->join('UsersDetail ud','m.m_udid = ud.id')->where($where)->order('m.id desc')->page($page,20)->select();
+        $num = $message->alias('m')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
@@ -44,15 +49,26 @@ class Message
         return $messageDb;
     }
 
-    public function msgSend($udId,$receive,$title,$description,$status,$type)
+    public function msgSend($udId,$receive,$description,$type)
     {
         $message = Db::name('Message');
+        switch($type){
+            case 20:
+                $title = '用户私信';
+                break;
+            case 60:
+                $title = '粉丝留言';
+                break;
+            default:
+                $msg['message'] = '消息类型不正确。';
+                return $msg;
+        }
         $where['m_udid'] = $udId;
         $where['m_receive'] = $receive;
         $where['m_title'] = $title;
         $where['m_description'] = $description;
         $where['m_type'] = $type;
-        $where['m_status'] = $status;
+        $where['m_status'] = 10;
         if(!$message->where($where)->find()){
             $message->insert($where);
             $msg['message'] = '消息已送达。';
@@ -63,11 +79,12 @@ class Message
         return $msg;
     }
 
-    public function haveRead($udId)
+    public function haveRead($udId,$type)
     {
         $message = Db::name('Message');
         $where['m_receive'] = $udId;
         $where['m_status'] = 10;
+        $where['m_type'] = $type;
         $message->where($where)->update(array('m_status'=>20));
         $msg['message'] = '已全部标记为已读';
         return $msg;

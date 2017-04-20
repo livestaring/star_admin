@@ -9,6 +9,8 @@
 namespace app\v002\controller;
 
 use app\v002\model\Message;
+use app\v002\model\About;
+use app\v002\model\User;
 
 class Messages extends Controller
 {
@@ -48,8 +50,10 @@ class Messages extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $message = new Message();
+                $type = input('post.type');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->msgList($udId,$page);
+                $status = input('post.status') ? input('post.status') : 0;
+                $types = $message->msgList($udId,$type,$page,$status);
                 $content = input('post.');
             }else{
                 return false;
@@ -99,9 +103,9 @@ class Messages extends Controller
                 $code = 200;
                 $message = new Message();
                 $receive = input('post.receive');
-                $title = input('post.title');
                 $description = input('post.description');
-                $types = $message->msgSend($udId,$receive,$title,$description,10,20);
+                $type = input('post.type');
+                $types = $message->msgSend($udId,$receive,$description,$type);
                 $content = input('post.');
                 if(!empty($types['code'])){
                     $code = $types['code'];
@@ -128,7 +132,41 @@ class Messages extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $message = new Message();
-                $types = $message->haveRead($udId);
+                $type = input('post.type');
+                $types = $message->haveRead($udId,$type);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 消息中心
+     */
+    public function center()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $about = new About();
+                $types['bulletin'] = $about->bulletin(1);
+                $user = new User();
+                $types['obtain'] = $user->obtain($udId,1);
+                $message = new Message();
+                $types['subscribe'] = $message->msgList($udId,10,1,10);
+                $types['private'] = $message->msgList($udId,20,1,10);
+                $types['prizes'] = $message->msgList($udId,30,1,10);
+                $types['packs'] = $message->msgList($udId,40,1,10);
+                $types['booked'] = $message->msgList($udId,50,1,10);
+                $types['stay'] = $message->msgList($udId,60,1,10);
                 $content = input('post.');
             }else{
                 return false;
