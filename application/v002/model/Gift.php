@@ -35,7 +35,7 @@ class Gift
                 break;
             case 100:
                 $gift = Db::name('Gift');
-                $msg = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount,g.g_use')->alias('g')
+                $msg['list'] = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount,g.g_use')->alias('g')
                     ->join('GiftList gl','g.g_glid = gl.id')
                     ->where("g_udid = $udId AND g.g_amount > g.g_use")
                     ->limit('0,4')->select();
@@ -43,8 +43,9 @@ class Gift
             default:
                 $msg['message'] = '没有符合的礼品类型';
         }
-        if($type < 100){
-            $balance = Db::name('UsersDetail')->field('u_balance')->where('id',$udId)->find();
+        if($type <= 100){
+            $user = new User();
+            $balance = $user->balance($udId);
             $msg['u_balance'] = $balance['u_balance'];
         }
         return $msg;
@@ -97,15 +98,15 @@ class Gift
         $configDb = Db::name('Config')->where('id',$cid)->find();
         $users = Db::name('usersDetail');
         $usersDb = $users->where('id',$udId)->find();
-        if($usersDb['u_balance'] - $configDb['c_value'] < 0){
+        if($usersDb['u_balance'] - $configDb['c_value']*100 < 0){
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
             $star = $users->where('id',$receive)->find();
-            $users->where('id',$udId)->setDec('u_balance',$configDb['c_value']);
-            $users->where('id',$udId)->setInc('u_use',$configDb['c_value']);
-            $users->where('id',$receive)->setInc('u_balance',$configDb['c_value'] * ($star['u_ratio']/100));
-            $users->where('id',$receive)->setInc('u_obtain',$configDb['c_value']);
+            $users->where('id',$udId)->setDec('u_balance',$configDb['c_value']*100);
+            $users->where('id',$udId)->setInc('u_use',$configDb['c_value']*100);
+            $users->where('id',$receive)->setInc('u_balance',($configDb['c_value']*100) * ($star['u_ratio']/100));
+            $users->where('id',$receive)->setInc('u_obtain',$configDb['c_value']*100);
             $list['o_udid'] = $udId;
             $list['o_receive'] = $receive;
             $list['o_channel'] = $channel;
@@ -122,12 +123,18 @@ class Gift
     {
         $usersDetail = Db::name('UsersDetail');
         $usersDetailDb = $usersDetail->where('id',$udId)->find();
-        if($usersDetailDb['u_balance']  - $money <0){
+        if($usersDetailDb['u_balance']  - ($money*100) <0){
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
             $users = $this->giftReceive($channel,$amount,$udId);
             if(!empty($users)){
+                $data['i_udid'] = $udId;
+                $data['i_number'] = $amount;
+                $data['i_amount'] = $money*100;
+                $data['i_channel'] = $channel;
+                $data['i_type'] = 10;
+                $issue = Db::name('Issue')->insertGetId($data);
 				$umoneys = $this->redPacks($money, $users['num']);
                 $list = null;
                 $moneys = 0;
@@ -136,12 +143,15 @@ class Gift
                     $users['user'][$k]['udid'] = $user['p_udid'];
                     $moneys = $moneys + $money;
 
+                    $list[$k]['o_iid'] = $issue;
                     $list[$k]['o_udid'] = $udId;
                     $list[$k]['o_receive'] = $user['p_udid'];
                     $list[$k]['o_channel'] = $channel;
                     $list[$k]['o_money'] = $umoneys[$k];
                     $list[$k]['o_type'] = 10;
+                    $list[$k]['o_description'] = '随机红包'.$money;
                 }
+
                 Db::name('Obtain')->insertAll($list);
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],40);
@@ -151,8 +161,8 @@ class Gift
                 }else{
                     $msg['message'] = '主播已送出'.$amount.'个随机金额的红包';
                 }
-                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys);
-                $usersDetail->where('id',$udId)->setInc('u_use',$moneys);
+                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys*100);
+                $usersDetail->where('id',$udId)->setInc('u_use',$moneys*100);
             }else{
                 $msg['message'] = '当前房间内没有用户';
             }
@@ -165,33 +175,48 @@ class Gift
     {
         $usersDetail = Db::name('UsersDetail');
         $usersDetailDb = $usersDetail->where('id',$udId)->find();
-        if($usersDetailDb['u_balance']  - ($money * $amount) <0){
+        if($usersDetailDb['u_balance']  - ($money *100 * $amount) <0){
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
             $users = $this->giftReceive($channel,$amount,$udId);
             $moneys = 0;
             if(!empty($users)){
+                $data['i_udid'] = $udId;
+                $data['i_number'] = $amount;
+                $data['i_amount'] = $money*100;
+                $data['i_channel'] = $channel;
+                $data['i_type'] = 10;
+                $issue = Db::name('Issue')->insertGetId($data);
+                $list = null;
                 foreach ($users['user'] as $k=>$user){
                     $users['user'][$k]['money'] = $money;
                     $users['user'][$k]['udid'] = $user['p_udid'];
                     $moneys = $moneys + $money;
+
+                    $list[$k]['o_iid'] = $issue;
+                    $list[$k]['o_udid'] = $udId;
+                    $list[$k]['o_receive'] = $user['p_udid'];
+                    $list[$k]['o_channel'] = $channel;
+                    $list[$k]['o_money'] = $money;
+                    $list[$k]['o_type'] = 10;
+                    $list[$k]['o_description'] = '固定红包'.$money;
                 }
+                Db::name('Obtain')->insertAll($list);
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],40);
                 if($users['num'] < $amount){
                     $amount = $users['num'];
-                    $msg['message'] = '房间内共'.$amount.'个用户，已全部获得红包，每个红包为'.$money.'元';
+                    $msg['message'] = '房间内共'.$amount.'个用户，已全部获得红包，每个红包为'. $money .'元';
                 }else{
-                    $msg['message'] = '主播已送出'.$amount.'个红包，每个红包为'.$money.'元';
+                    $msg['message'] = '主播已送出'.$amount.'个红包，每个红包为'. $money .'元';
                 }
-                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys);
-                $usersDetail->where('id',$udId)->setInc('u_use',$moneys);
+                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys*100);
+                $usersDetail->where('id',$udId)->setInc('u_use',$moneys*100);
             }else{
                 $msg['message'] = '当前房间内没有用户';
                 $msg['code'] = 400;
             }
-
         }
         return $msg;
     }

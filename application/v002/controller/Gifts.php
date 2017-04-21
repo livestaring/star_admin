@@ -39,7 +39,7 @@ class Gifts extends Controller
     }
 
     /**
-     * 明星礼物发送
+     * 明星送礼
      */
     public function starSend()
     {
@@ -68,7 +68,7 @@ class Gifts extends Controller
         $this->returnApi($types,$code,false,$content);
     }
     /**
-     * 用户礼物发送
+     * 用户送礼
      */
     public function userSend()
     {
