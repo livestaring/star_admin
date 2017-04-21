@@ -54,13 +54,14 @@ class User
     {
         $usersDetail = Db::name('UsersDetail');
         $usersDetailDb = $usersDetail->field('u_balance')->where('id',$udId)->find();
+        $usersDetailDb['u_balance'] =$usersDetailDb['u_balance']/100;
         return $usersDetailDb;
     }
 
     public function info($udId)
     {
         $usersDetail = Db::name('UsersDetail');
-        $usersDetailDb = $usersDetail->field('u_nickname,u_phone,u_avatar,u_sex,u_age,u_province,u_city,u_region,u_balance,u_createtime,u_lasttime')->where('id',$udId)->find();
+        $usersDetailDb = $usersDetail->field('u_nickname,u_phone,u_avatar,u_sex,u_age,u_province,u_city,u_region,(u_balance/100) as u_balance,u_createtime,u_lasttime')->where('id',$udId)->find();
         return $usersDetailDb;
     }
 

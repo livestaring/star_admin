@@ -41,7 +41,6 @@ class Homes extends Controller
             $content = input('param.');
         }
         $this->returnApi($types,$code,false,$content);
-
     }
 
     /**
@@ -161,7 +160,7 @@ class Homes extends Controller
                 $home = new Home();
                 $channel = input('post.channel');
                 $price = input('post.price');
-                $types = $home->verify($udId,$channel,$price);
+                $types = $home->verify($udId,$channel,$price*100);
                 $content = input('post.');
                 if(!empty($types['code'])){
                     $code = $types['code'];

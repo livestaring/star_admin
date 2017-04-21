@@ -128,8 +128,8 @@ class Message
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';
                 $data = null;
 				foreach($receives as $k=>$user){
-					$money = $user['money']*100;
-					$data[$user['udid']] =$money;
+					$money = $user['money'];
+					$data[$user['udid']] =$money*100;
 				}
 				$ids = implode(',', array_keys($data));
 				$sql1 = 'UPDATE ls_users_detail SET u_balance = CASE id ';
