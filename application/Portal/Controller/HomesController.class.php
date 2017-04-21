@@ -19,7 +19,7 @@ class HomesController extends HomebaseController {
         $date['token'] = session('token');
         $postList = $this->httpPost(HTTP_WEB.'Homes/liveList',$date);
         if($postList['code'] == 200){
-            $this->assign('lives', $postList['data']);
+            $this->assign('lives', $postList['data']['list']);
             $this->display(":liveList");
         }else{
             $msg = $postList['data']['message'];
