@@ -17,14 +17,11 @@ class IndexController extends HomebaseController
     }
 
     public function postData() {
-        if(I("post.url")){
+        if(I("post.url") && I("post.data")){
             $url = I("post.url");
             $data = I("post.data");
-        }else{
-            $url = 'Tests';
-            $data = [];
+            $postData = $this->httpPost(HTTP_WEB.$url,$data);
+            echo json_encode($postData);
         }
-        $postData = $this->httpPost(HTTP_WEB.$url,$data);
-        echo json_encode($postData);
     }
 }

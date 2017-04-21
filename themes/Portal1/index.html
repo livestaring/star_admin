@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+</head>
+<body>
+<script type="text/javascript" src="__TMPL__portal/js/jquery.min.js"></script>
+<script type="text/javascript">
+    $.ajax({
+        type:'post',
+        url:"index/postData",
+        dataType:'json',
+        data:{
+            url:'Login/registPhone',
+            data:{
+                phone:'13800138001',
+                password:'123456'
+            }
+        },
+        success:function(data){
+            console.log(data);
+        },
+        error:function(){
+            alert('请求错误')
+        }
+    });
+</script>
+</body>
+</html>
