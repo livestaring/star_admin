@@ -1,15 +1,29 @@
-<div class="navbar navbar-fixed-top">
-   <div class="navbar-inner">
-     <div class="container">
-       <a class="brand" href="__ROOT__/"><img src="__TMPL__Public/assets/images/logo.png"/></a>
-       <div class="nav-collapse collapse" id="main-menu">
-		<div class="pull-right">
-        	<form method="post" class="form-inline" action="{:U('portal/search/index')}" style="margin:18px 0;">
-				 <input type="text" class="" placeholder="Search" name="keyword" value="{:I('get.keyword')}"/>
-				 <input type="submit" class="btn btn-info" value="Go" style="margin:0"/>
-			</form>
-		</div>
-       </div>
-     </div>
-   </div>
- </div>
+<div class="navWrapper">
+    <div id="headerWrapper" class="clearfix">
+        <img id="logo" class="fl" src="__TMPL__Public/assets/img/logo.png" alt="">
+        <ul class="fl">
+            <li><a href="{:U('index/index')}">首页</a><i class="nav_trangle displayNone"></i></li>
+            <li><a class="active" href="{:U('advance/index')}">直播预告</a><i class="nav_trangle displayNone"></i></li>
+            <li><a href="{:U('starCircle/index')}">星友圈</a><i class="nav_trangle displayNone"></i></li>
+            <li><a href="{:U('starGroup/index')}">星部落</a><i class="nav_trangle displayNone"></i></li>
+        </ul>
+        <ul class="fr">
+            <li class="searchWrapper">
+                <i class="searchIcon"></i>
+                <input id="search" type="text" placeholder="明星">
+            </li>
+            <li><a href="{:U('Download/index')}">app下载</a><i class="nav_trangle displayNone"></i></li>
+            <li><a href="{:U('recharge/index')}">充值</a><i class="nav_trangle displayNone"></i></li>
+            <li style="vertical-align: middle">
+                <a href="{:U('message/index')}">
+                    <img class="user_mess" src="__TMPL__Public/assets/img/message.png" alt="" style="vertical-align: middle">
+                </a>
+            </li>
+            <li>
+                <a href="{:U('personal/index')}">
+                    <img class="user_img" src="__TMPL__Public/assets/img/user_img.png" alt="" style="vertical-align: middle">
+                </a>
+            </li>
+        </ul>
+    </div>
+</div>
