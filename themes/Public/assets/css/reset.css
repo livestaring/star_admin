@@ -11,8 +11,8 @@ th, td { /* table elements 表格元素 */
     padding: 0;
 }
 
-h1 ,h2 ,h3 ,h4, h5, h6 { font-size: 100%; }
-
+h1 ,h2 ,h3 ,h4, h5, h6 { font-size: 100%; font-weight: 200; }
+b{ font-weight: 200;}
 address, cite, dfn, var { font-style: normal; } /* 将斜体扶正 */
 code, kbd, pre, samp, tt { font-family: "Courier New", Courier, monospace; } /* 统一等宽字体 */
 small { font-size: 12px; } /* 小于 12px 的中文很难阅读，让 small 正常化 */
@@ -74,17 +74,6 @@ input{
 
 
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 
