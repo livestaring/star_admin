@@ -12,11 +12,13 @@ use Common\Controller\HomebaseController;
 
 class IndexController extends HomebaseController
 {
-    public function index() {
+    public function index()
+    {
         $this->display(":index");
     }
 
-    public function postData() {
+    public function postData()
+    {
         if(I("post.url") && I("post.data")){
             $url = I("post.url");
             $data = I("post.data");
