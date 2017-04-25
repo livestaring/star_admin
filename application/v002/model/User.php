@@ -16,16 +16,19 @@ class User
     public function mySubscribe($udId,$page)
     {
         $subscribe = Db::name('Subscribe');
-        $where['su.s_udid'] = $udId;
-        $where['su.s_status'] = 10;
-        $where['su.s_type'] = 10;
-        $data['list'] = $subscribe->field('ud.u_nickname,ud.u_avatar,sl.s_udid,sl.s_name,sl.s_booked')->alias('su')
-            ->join('UsersDetail ud','su.s_follow = ud.id')
-            ->join('StarList sl','su.s_follow = sl.s_udid')
+        $where['s.s_udid'] = $udId;
+        $where['s.s_status'] = 10;
+        $where['s.s_type'] = 10;
+
+
+        $data['list'] = $subscribe->field('ud.u_nickname,ud.u_avatar,ifnull(l.l_status, 0) as live,sl.s_udid,sl.s_name,sl.s_booked')->alias('s')
+            ->join('UsersDetail ud','s.s_follow = ud.id')
+            ->join('StarList sl','s.s_follow = sl.s_udid')
+            ->join('Live l','l.l_status = 1 AND s.s_follow = l.l_udid','LEFT')
             ->where($where)
-            ->order('su.id desc')
-            ->page($page,20)->select();
-        $num = $subscribe->alias('su')->where($where)->count();
+            ->order('s.id desc')
+            ->page($page,20)->select(false);
+        $num = $subscribe->alias('s')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
@@ -34,17 +37,17 @@ class User
     public function myBooked($udId,$page)
     {
         $subscribe = Db::name('Subscribe');
-        $where['su.s_udid'] = $udId;
-        $where['su.s_status'] = 10;
-        $where['su.s_type'] = 20;
-        $data['list'] = $subscribe->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('su')
-            ->join('LiveList ll','ll.id = su.s_follow')
+        $where['s.s_udid'] = $udId;
+        $where['s.s_status'] = 10;
+        $where['s.s_type'] = 20;
+        $data['list'] = $subscribe->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('s')
+            ->join('LiveList ll','ll.id = s.s_follow')
             ->join('UsersDetail ud','ll.l_udid = ud.id')
             ->join('StarList sl','ll.l_udid = sl.s_udid')
             ->where($where)
             ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
             ->page($page,20)->select();
-        $num = $subscribe->alias('su')->where($where)->count();
+        $num = $subscribe->alias('s')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
