@@ -25,7 +25,7 @@ class User
             ->join('Live l','l.l_status = 1 AND s.s_follow = l.l_udid','LEFT')
             ->where($where)
             ->order('s.id desc')
-            ->page($page,20)->select(false);
+            ->page($page,20)->select();
         $num = $subscribe->alias('s')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
