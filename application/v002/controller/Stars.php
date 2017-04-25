@@ -190,4 +190,30 @@ class Stars extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+
+    /**
+     * 发送记录
+     */
+    public function sendList()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $star = new Star();
+                $type = input('post.type');
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $star->sendList($udId,$type,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
 }
