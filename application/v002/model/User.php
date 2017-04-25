@@ -59,13 +59,6 @@ class User
         return $usersDetailDb;
     }
 
-    public function info($udId)
-    {
-        $usersDetail = Db::name('UsersDetail');
-        $usersDetailDb = $usersDetail->field('u_nickname,u_phone,u_avatar,u_sex,u_age,u_province,u_city,u_region,(u_balance/100) as u_balance,u_createtime,u_lasttime')->where('id',$udId)->find();
-        return $usersDetailDb;
-    }
-
     public function subscribe($udId,$follow)
     {
         $subscribe = Db::name('Subscribe');
