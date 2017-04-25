@@ -19,8 +19,6 @@ class User
         $where['s.s_udid'] = $udId;
         $where['s.s_status'] = 10;
         $where['s.s_type'] = 10;
-
-
         $data['list'] = $subscribe->field('ud.u_nickname,ud.u_avatar,ifnull(l.l_status, 0) as live,sl.s_udid,sl.s_name,sl.s_booked')->alias('s')
             ->join('UsersDetail ud','s.s_follow = ud.id')
             ->join('StarList sl','s.s_follow = sl.s_udid')
