@@ -301,15 +301,4 @@ class Home
         $data['guard'] = $star->guard($sid,1);
         return $data;
     }
-
-    public function sendList($udId,$type,$page){
-        $issue = Db::name('Issue');
-        $where['i_udid'] = $udId;
-        $where['i_type'] = $type;
-        $data['list'] = $issue->where($where)->page($page,20)->order('id desc')->select();
-        $num = $issue->where($where)->count();
-        $data['num'] = $num;
-        $data['page'] = $page;
-        return $data;
-    }
 }
