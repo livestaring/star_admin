@@ -63,8 +63,18 @@ class Gift
         }else{
             $users = $this->giftReceive($channel,$amount,$udId);
             if(!empty($users)){
+
+                $data['i_udid'] = $udId;
+                $data['i_number'] = $amount;
+                $data['i_amount'] = $gid;
+                $data['i_channel'] = $channel;
+                $data['i_type'] = 20;
+                $issue = Db::name('Issue')->insertGetId($data);
+
+
                 $uID = $list = null;
                 foreach ($users['user'] as $k=>$user){
+                    $list[$k]['o_iid'] = $issue;
                     $list[$k]['o_udid'] = $udId;
                     $list[$k]['o_receive'] = $user['p_udid'];
                     $list[$k]['o_channel'] = $channel;

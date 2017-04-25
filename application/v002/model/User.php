@@ -24,7 +24,7 @@ class User
             ->join('StarList sl','su.s_follow = sl.s_udid')
             ->where($where)
             ->order('su.id desc')
-            ->page($page,20)->select(false);
+            ->page($page,20)->select();
         $num = $subscribe->alias('su')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;

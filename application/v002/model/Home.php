@@ -284,9 +284,32 @@ class Home
         return $data;
     }
 
-    public function star($udId,$sid)
+    public function star($sid)
     {
-        $data = null;
+        $starList = Db::name('StarList');
+        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked,sl.s_musictype')->where('s_udid',$sid)->alias('sl')
+            ->join('UsersDetail ud','sl.s_udid = ud.id')->find();
+        $live = Db::name("Live");
+        $where['l_udid'] = $sid;
+        $where['l_status'] = 1;
+        $data['live'] = $live->where('l_udid',$sid)->count();
+        $star = new Star();
+        $advance = $star->starHome($sid,1);
+        $data['advance'] = $advance['num'];
+        $playBack = $this->playBack($sid,1);
+        $data['playBack'] = $playBack['num'];
+        $data['guard'] = $star->guard($sid,1);
+        return $data;
+    }
+
+    public function sendList($udId,$type,$page){
+        $issue = Db::name('Issue');
+        $where['i_udid'] = $udId;
+        $where['i_type'] = $type;
+        $data['list'] = $issue->where($where)->page($page,20)->order('id desc')->select();
+        $num = $issue->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
         return $data;
     }
 }
