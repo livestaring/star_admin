@@ -83,4 +83,10 @@ class Model
             return $array;
         }
     }
+
+
+    public function upName()
+    {
+        return date('Y/m/') .(microtime (true)*10000);
+    }
 }

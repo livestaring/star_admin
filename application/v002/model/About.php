@@ -10,6 +10,7 @@
 namespace app\v002\model;
 
 use think\Db;
+use think\Request;
 
 class About
 {
@@ -58,5 +59,37 @@ class About
         $data = $advertising->field('a_path,a_file')->where($where)->order('a_sort asc')->select();
         return $data;
     }
+
+    public function upload($type,$files)
+    {
+        $root = ROOT_PATH.'../testimg_livestar/v002/';
+        switch ($type){
+            case 1:
+                $path = $root.'User/';
+                break;
+            case 2:
+                $path = $root.'Star/';
+                break;
+            case 3:
+                $path = $root.'Circle/';
+                break;
+            default:
+                $path = $root.'Default/';
+        }
+        // 获取表单上传文件 例如上传了001.jpg
+        $file =  Request::instance()->file('img');
+        $width =  \think\Image::open($file)->width();
+        echo $width;
+        $model = new Model();
+        $info = $file->move($path,$model->upName());
+        if($info){
+            echo $info->getSaveName();
+        }else{
+            // 上传失败获取错误信息
+            echo $file->getError();
+        }
+        return $info;
+    }
+
 
 }

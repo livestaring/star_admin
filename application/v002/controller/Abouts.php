@@ -98,4 +98,27 @@ class Abouts extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+
+
+    public function upload()
+    {
+        $file = input('file.');
+        $type = input('post.type');
+            $about = new About();
+        $types = $about->upload($type,$file);
+        dump($types);
+//        if(request()->isPost()){
+//            $code = 200;
+//            $about = new About();
+//            $file = input('file.');
+//            $type = input('post.type');
+//            $types = $about->upload($file,$type);
+//            $content = input('post.');
+//        }else{
+//            $code = 500;
+//            $types['message'] = '请求错误';
+//            $content = input('param.');
+//        }
+//        $this->returnApi($types,$code,false,$content);
+    }
 }

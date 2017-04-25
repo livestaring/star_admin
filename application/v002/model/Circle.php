@@ -11,5 +11,8 @@ namespace app\v002\model;
 
 class Circle
 {
-
+    public function release($udId)
+    {
+        return null;
+    }
 }
