@@ -129,6 +129,8 @@ class Star
             ->page($page,20)
             ->select();
         $num = $starPrizes->where('o_receive',$udId)->count();
+        $obtain = Db::name('UsersDetail')->field('u_obtain')->where('id',$udId)->find();
+        $data['obtain'] = $obtain['u_obtain'];
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
