@@ -261,7 +261,7 @@ class Home
             ->join('Subscribe s','sl.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 30','LEFT')
             ->page($page,20)->select();
         $num = $shoutList->count();
-        $data['number'] = 1000;
+        $data['number'] = 99999;
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
