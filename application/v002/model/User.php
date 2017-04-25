@@ -141,7 +141,11 @@ class User
             ->order('o.o_createtime desc')->select();
         $data['num'] = $obtain->where($where)->count();
         $data['page'] = $page;
-        $data['obtain'] = $obtain->where($where)->sum('o_money');
+        $money = $obtain->where($where)->sum('o_money');
+        if(!$money){
+            $money = 0;
+        }
+        $data['obtain'] = $money;
         return $data;
     }
 
