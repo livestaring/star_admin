@@ -65,30 +65,35 @@ class About
         $root = ROOT_PATH.'../testimg_livestar/v002/';
         switch ($type){
             case 1:
-                $path = $root.'User/';
+                $path = 'User/';
                 break;
             case 2:
-                $path = $root.'Star/';
+                $path = 'Star/';
                 break;
             case 3:
-                $path = $root.'Circle/';
+                $path = 'Circle/';
                 break;
             default:
-                $path = $root.'Default/';
+                $path = 'Default/';
         }
-        // 获取表单上传文件 例如上传了001.jpg
-        $file =  Request::instance()->file('img');
-        $width =  \think\Image::open($file)->width();
-        echo $width;
         $model = new Model();
-        $info = $file->move($path,$model->upName());
+        $request = Request::instance();
+        $file =  $request->file('img');
+        $paths = $root.$path.$model->upPath().'original/';
+        $info = $file->move($paths,$model->upName());
+
         if($info){
-            echo $info->getSaveName();
+            $fileName = $info->getSaveName();
+            $model->thumb($paths,$fileName,128);
+            $model->thumb($paths,$fileName,256);
+            $model->thumb($paths,$fileName,512);
+            $data['model'] = $path;
+            $data['path'] = $model->upPath();
+            $data['file'] = $fileName;
+            return $data;
         }else{
-            // 上传失败获取错误信息
-            echo $file->getError();
+            return $file->getError();
         }
-        return $info;
     }
 
 
