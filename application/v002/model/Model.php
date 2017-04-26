@@ -8,6 +8,8 @@
 
 namespace app\v002\model;
 
+use think\Image;
+
 class Model
 {
     /**
@@ -81,6 +83,39 @@ class Model
             $orderValueType = ($orderValueType == 'string') ? SORT_STRING : SORT_NUMERIC;
             array_multisort($orderArr, $orderType, $orderValueType, $array);
             return $array;
+        }
+    }
+
+    public function upPath()
+    {
+        return 'Default/'.date('Y/m/');
+    }
+
+    public function upName()
+    {
+        return (microtime (true)*10000);
+    }
+
+    public function thumb($path,$file,$width)
+    {
+        $image = Image::open($path.$file);
+        $path = $path.'../thumb-'.$width.'/';
+        if($this->checkPath($path)){
+            $image->thumb($width,$image->height(),Image::THUMB_SCALING)->save($path.$file);
+        }
+
+    }
+
+    protected function checkPath($path)
+    {
+        if (is_dir($path)) {
+            return true;
+        }
+        if (mkdir($path, 0755, true)) {
+            return true;
+        } else {
+            $this->error = "目录 {$path} 创建失败！";
+            return false;
         }
     }
 }

@@ -257,8 +257,9 @@ class Home
     public function shoutList($udId,$page)
     {
         $shoutList = Db::name('ShoutList');
-        $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,sl.s_number,ifnull(s.s_status, 20) as booked')->alias('sl')
+        $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,sl.s_number + sl.s_virtual as s_number,ifnull(s.s_status, 20) as booked')->alias('sl')
             ->join('Subscribe s','sl.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 30','LEFT')
+            ->order('sl.s_number desc')
             ->page($page,20)->select();
         $num = $shoutList->count();
         $data['number'] = 99999;

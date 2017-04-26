@@ -10,6 +10,7 @@
 namespace app\v002\model;
 
 use think\Db;
+use think\Request;
 
 class About
 {
@@ -56,6 +57,26 @@ class About
         $where['a_digital'] = $digital;
         $where['a_type'] = $type;
         $data = $advertising->field('a_path,a_file')->where($where)->order('a_sort asc')->select();
+        return $data;
+    }
+
+    public function upload($files)
+    {
+        $version = Db::name('Version');
+        $root = ROOT_PATH.'../testimg_livestar/v002/';
+        $model = new Model();
+        $request = Request::instance();
+        $file =  $request->file('img');
+        $paths = $root.$model->upPath();
+        $info = $file->move($paths,$model->upName());
+
+        if($info){
+            $fileName = $info->getSaveName();
+            $data['path'] = $model->upPath();
+            $data['file'] = $fileName;
+        }else{
+            $data['error'] = $file->getError();
+        }
         return $data;
     }
 
