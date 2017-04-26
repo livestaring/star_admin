@@ -88,7 +88,7 @@ class Model
 
     public function upPath()
     {
-        return date('Y/m/');
+        return 'Default/'.date('Y/m/');
     }
 
     public function upName()
