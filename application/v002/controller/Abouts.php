@@ -99,18 +99,19 @@ class Abouts extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-
+    /**
+     * 图片上传
+     */
     public function upload()
     {
+
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $about = new About();
-                $file = input('file.');
-                $type = input('post.type');
-                $types = $about->upload($type,$file);
+                $types = $about->upload(input('file.'));
                 $content = input('post.');
             }else{
                 return false;
@@ -121,5 +122,6 @@ class Abouts extends Controller
             $content = input('param.');
         }
         $this->returnApi($types,$code,false,$content);
+
     }
 }

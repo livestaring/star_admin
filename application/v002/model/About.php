@@ -60,41 +60,24 @@ class About
         return $data;
     }
 
-    public function upload($type,$files)
+    public function upload($files)
     {
+        $version = Db::name('Version');
         $root = ROOT_PATH.'../testimg_livestar/v002/';
-        switch ($type){
-            case 1:
-                $path = 'User/';
-                break;
-            case 2:
-                $path = 'Star/';
-                break;
-            case 3:
-                $path = 'Circle/';
-                break;
-            default:
-                $path = 'Default/';
-        }
         $model = new Model();
         $request = Request::instance();
         $file =  $request->file('img');
-        $paths = $root.$path.$model->upPath().'original/';
+        $paths = $root.$model->upPath();
         $info = $file->move($paths,$model->upName());
 
         if($info){
             $fileName = $info->getSaveName();
-            $model->thumb($paths,$fileName,128);
-            $model->thumb($paths,$fileName,256);
-            $model->thumb($paths,$fileName,512);
-            $data['model'] = $path;
             $data['path'] = $model->upPath();
             $data['file'] = $fileName;
-            return $data;
         }else{
-            return $file->getError();
+            $data['error'] = $file->getError();
         }
+        return $data;
     }
-
 
 }
