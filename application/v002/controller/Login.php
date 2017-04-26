@@ -41,8 +41,13 @@ class Login extends Controller
                 $user['u_nickname'] = $users['u_nickname'];
                 $user['u_avatar'] = $users['u_avatar'];
                 $user['u_sex'] = $users['u_sex'];
-                $user['u_balance'] = $users['u_balance'];
+                $user['u_age'] = $users['u_age'];
+                $user['u_province'] = $users['u_province'];
+                $user['u_city'] = $users['u_city'];
+                $user['u_region'] = $users['u_region'];
+                $user['u_balance'] = $users['u_balance']/100;
                 $user['u_type'] = $users['u_type'];
+
                 if($users['u_type'] == 100){
                     $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detail_id)->find();
                     $user['s_name'] = $starList['s_name'];
@@ -162,8 +167,13 @@ class Login extends Controller
                 $user['u_nickname'] = $detailDb['u_nickname'];
                 $user['u_avatar'] = $detailDb['u_avatar'];
                 $user['u_sex'] = $detailDb['u_sex'];
-                $user['u_balance'] = $detailDb['u_balance'];
+                $user['u_age'] = $detailDb['u_age'];
+                $user['u_province'] = $detailDb['u_province'];
+                $user['u_city'] = $detailDb['u_city'];
+                $user['u_region'] = $detailDb['u_region'];
+                $user['u_balance'] = $detailDb['u_balance']/100;
                 $user['u_type'] = $detailDb['u_type'];
+
                 if($detailDb['u_type'] == 100){
                     $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detailDb['id'])->find();
                     $user['s_name'] = $starList['s_name'];
