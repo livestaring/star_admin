@@ -106,26 +106,26 @@ class Model
 
     }
 
-    public function moveImg($pathFile,$type)
+    public function moveImg($path,$file,$type)
     {
         $root = ROOT_PATH.IMG_LIVESTAR.VERSION.DS;
-        $original = $root.'Default/'.$pathFile;
+        $original = $root.'Default/'.$path.$file;
         switch ($type){
             case 1:
-                $path = $root.'Users/';
+                $address = $root.'Users/'.$path;
                 break;
             case 2:
-                $path = $root.'Stars/';
+                $address = $root.'Stars/'.$path;
                 break;
             case 3:
-                $path = $root.'Circles/';
+                $address = $root.'Circles/'.$path;
                 break;
             default:
-                $path = $root;
+                $address = $root;
                 break;
         }
-        $this->checkPath($path);
-        $new = $path.$pathFile;
+        $this->checkPath($address);
+        $new = $address.$file;
         rename($original, $new);
     }
 

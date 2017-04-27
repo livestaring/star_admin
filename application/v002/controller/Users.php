@@ -204,8 +204,9 @@ class Users extends Controller
                 $city = input('post.city');
                 $region = input('post.region');
                 $age = input('post.age');
+                $path = input('post.path') ? input('post.path') : 0;
                 $file = input('post.file') ? input('post.file') : 0;
-                $types = $user->edit($udId,$nickname,$sex,$province,$city,$region,$age,$file);
+                $types = $user->edit($udId,$nickname,$sex,$province,$city,$region,$age,$path,$file);
                 $content = input('post.');
             }else{
                 return false;

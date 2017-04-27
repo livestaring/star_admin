@@ -70,7 +70,8 @@ class About
         $info = $file->move($paths,$model->upName());
         if($info){
             $fileName = $info->getSaveName();
-            $data['file'] = $model->upPath().$fileName;
+            $data['path'] = $model->upPath();
+            $data['file'] = $fileName;
         }else{
             $data['code'] = 400;
             $data['error'] = $file->getError();

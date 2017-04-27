@@ -47,7 +47,7 @@ class Star
         return $date;
     }
 
-    public function  advance($udId,$date,$star,$end,$price,$package,$gift,$file)
+    public function  advance($udId,$date,$star,$end,$price,$package,$gift,$path,$file)
     {
         $liveList = Db::name('LiveList');
         $where['l_udid'] = $udId;
@@ -58,7 +58,7 @@ class Star
         $where['l_top'] = 10;
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
-        if($file){
+        if($path && $file){
             $model = new Model();
             $image = $liveList->field('s_image')->where('s_udid',$udId)->find();
             $imgUrl = parse_url($image['s_image']);
@@ -66,8 +66,8 @@ class Star
             if($imgUrl['host'] == $hostUrl['host']){
                 $model->deleteImg($imgUrl['path']);
             }
-            $model->moveImg($file,1);
-            $data['s_image'] = HTTP_WEB.DS.$file;
+            $model->moveImg($path,$file,1);
+            $data['s_image'] = HTTP_WEB.DS.$path.$file;
         }
         $data['s_price'] = $price;
         $starList = Db::name('StarList');
