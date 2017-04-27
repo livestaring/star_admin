@@ -77,8 +77,9 @@ class Stars extends Controller
                 $price = input('post.price');
                 $package = input('post.package');
                 $gift = input('post.gift');
+                $file = input('post.file') ? input('post.file') : 0;
                 $star = new Star();
-                $types = $star->advance($udId,$date,$stars,$end,$price,$package,$gift);
+                $types = $star->advance($udId,$date,$stars,$end,$price,$package,$gift,$file);
                 $content = input('post.');
             }else{
                 return false;
