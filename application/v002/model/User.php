@@ -154,15 +154,26 @@ class User
         return $data;
     }
 
-    public function edit($udId,$nickname,$sex,$province,$city,$region,$age)
+    public function edit($udId,$nickname,$sex,$province,$city,$region,$age,$file)
     {
+        $usersDetail = Db::name('UsersDetail');
         $data['u_nickname'] = $nickname;
         $data['u_sex'] = $sex;
         $data['u_age'] = $age;
         $data['u_province'] = $province;
         $data['u_city'] = $city;
         $data['u_region'] = $region;
-        $usersDetail = Db::name('UsersDetail');
+        if($file){
+            $model = new Model();
+            $avatar = $usersDetail->field('u_avatar')->where('id',$udId)->find();
+            $imgUrl = parse_url($avatar['u_avatar']);
+            $hostUrl = parse_url(HTTP_WEB);
+            if($imgUrl['host'] == $hostUrl['host']){
+                $model->deleteImg($imgUrl['path']);
+            }
+            $model->moveImg($file,1);
+            $data['u_avatar'] = HTTP_WEB.DS.$file;
+        }
         if($usersDetail->where('id',$udId)->update($data)){
             $msg['message'] = '用户资料更新成功';
         }else{
