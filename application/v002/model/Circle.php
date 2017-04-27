@@ -11,7 +11,12 @@ namespace app\v002\model;
 
 class Circle
 {
-    public function release($udId)
+    public function movingList()
+    {
+        return null;
+    }
+
+    public function release($udId,$description)
     {
         return null;
     }
