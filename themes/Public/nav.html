@@ -3,7 +3,7 @@
         <img id="logo" class="fl" src="__TMPL__Public/assets/img/logo.png" alt="">
         <ul class="fl">
             <li><a href="{:U('index/index')}">首页</a><i class="nav_trangle displayNone"></i></li>
-            <li><a class="active" href="{:U('advance/index')}">直播预告</a><i class="nav_trangle displayNone"></i></li>
+            <li><a href="{:U('advance/index')}">直播预告</a><i class="nav_trangle displayNone"></i></li>
             <li><a href="{:U('starCircle/index')}">星友圈</a><i class="nav_trangle displayNone"></i></li>
             <li><a href="{:U('starGroup/index')}">星部落</a><i class="nav_trangle displayNone"></i></li>
         </ul>
@@ -19,10 +19,14 @@
                     <img class="user_mess" src="__TMPL__Public/assets/img/message.png" alt="" style="vertical-align: middle">
                 </a>
             </li>
-            <li>
+            <li id="personal">
                 <a href="{:U('personal/index')}">
                     <img class="user_img" src="__TMPL__Public/assets/img/user_img.png" alt="" style="vertical-align: middle">
                 </a>
+                <div class="displayNone">
+                    <a class="user_name" href="{:U('personal/index')}">贝贝猫</a>
+                    <a href="">退出登录</a>
+                </div>
             </li>
         </ul>
     </div>

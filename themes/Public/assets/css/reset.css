@@ -70,13 +70,18 @@ body{
 }
 
 input{
+    -webkit-appearance:none;
     outline: none;
 
 
 }
+label{
+    cursor: pointer;
+}
 
-
-
+input[type=checkbox]{
+    cursor: pointer;
+}
 
 
 

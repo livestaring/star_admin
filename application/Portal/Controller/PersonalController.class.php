@@ -26,4 +26,39 @@ class PersonalController extends HomebaseController
             echo json_encode($postData);
         }
     }
+
+    public function focus()
+    {
+        $this->display("focus");
+    }
+
+    public function gift()
+    {
+        $this->display("gift");
+    }
+
+    public function imgChange()
+    {
+        $this->display("imgChange");
+    }
+
+    public function infoChange()
+    {
+        $this->display("infoChange");
+    }
+
+    public function leval()
+    {
+        $this->display("leval");
+    }
+
+    public function money()
+    {
+        $this->display("money");
+    }
+
+    public function packege()
+    {
+        $this->display("packege");
+    }
 }

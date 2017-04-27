@@ -2,6 +2,7 @@
  * Created by asus on 2017/4/24.
  */
 
+/*
 var getHeader = function(index){
     var headerHtml =
         '<div class="navWrapper">'+
@@ -46,4 +47,32 @@ var getHeader = function(index){
     var user_addr = '<p class="user_addr">您的位置：<span>'+nav.eq(index).html()+'</span></p>';
     $(user_addr).prependTo(".center");
 
+};
+*/
+
+var headerMove = function(index){
+    var nav = $("#headerWrapper ul li a");
+    nav.eq(index).addClass("active").siblings("i").removeClass("displayNone");
+    nav.hover(function(){
+        $(this).siblings("i").stop().removeClass("displayNone");
+        $(this).addClass("active");
+        //$(this).siblings("i").stop().fadeIn("fast").animateCss("fadeInDown");
+    },function(){
+        $(this).siblings("i").stop().addClass("displayNone");
+        $(this).removeClass("active");
+        nav.eq(index).addClass("active").siblings("i").removeClass("displayNone");
+    });
+    var addr_info = nav.eq(index).html();
+    if(index==6){
+        addr_info = "消息中心";
+    }else if(index==7){
+        addr_info = "个人中心";
+    }
+    var user_addr = '<p class="user_addr">您的位置：<span>'+addr_info+'</span></p>';
+    $(user_addr).prependTo(".center");
+    $("#headerWrapper").find("#personal").hover(function(){
+        $(this).find("div").stop().slideDown("fast");
+    },function(){
+        $(this).find("div").stop().slideUp("fast");
+    });
 };

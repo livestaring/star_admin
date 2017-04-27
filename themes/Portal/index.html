@@ -19,7 +19,7 @@
         <div class="listBox">
             <div class="listPic">
                 <a href="#">
-                    <img src="__TMPL__Portal/img/star.jpg" alt="">
+                    <img src="__TMPL__Public/assets/img/star.jpg" alt="">
                     <p class="time">已开播1小时25分</p>
                     <span class="play_layer"><i></i></span>
                 </a>
@@ -40,40 +40,12 @@
 
     </div>
     <a class="back_more" href="javascript:void(0)">加载更多</a>
-
 </div>
+<tc_include file="Public:footer" />
+<tc_include file="Public:scripts" />
 
-
-<!--引入webim sdk-->
-<script type="text/javascript" src="__TMPL__Public/assets/sdk/webim.js?v=1"></script>
-<script type="text/javascript" src="__TMPL__Public/assets/sdk/json2.js"></script>
-<!--webim demo js-->
-<script type="text/javascript" src="__TMPL__Public/assets/js/im_base.js"></script>
-<script type="text/javascript" src="__TMPL__Public/assets/js/im_group_notice.js"></script>
-
-<script type="text/javascript" src="__TMPL__Portal/js/jquery.min.js"></script>
-<script src="__TMPL__Portal/js/jrrpc.js"></script>
-<script type="text/javascript" src="__TMPL__Portal/js/main.js"></script>
-
-<script type="text/javascript">
-    getHeader(0)
-   /* var param = {
-        url:'Homes/homeList',
-        data:{
-            /!*  udid:'12',
-             token:'e661ac84b480997cbf24fe9a9bc5c9d861c19812',*!/
-            page:1,
-            live:2,
-            advance:'0',
-            play:'0'
-        }
-    };
-
-    $.JsonRpc(param,function(data){
-        var result = data;
-       console.log(result)
-    });*/
+<script>
+    headerMove(0);
 </script>
-
 </body>
 </html>

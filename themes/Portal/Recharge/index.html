@@ -11,11 +11,67 @@
 <body>
 <tc_include file="Public:nav" />
 
-Recharge
+<div class="center rcWrapper clearfix">
+    <div class="rc_top">
+        <h2>账户余额：2L币</h2>
+        <p>2L币=1元</p>
+    </div>
+
+    <div class="rc_pay_wra">
+        <h4>选择充值数量</h4>
+        <ul class="rc_pay_num clearfix">
+            <li data-pay-lb="20">
+                20L币
+            </li>
+            <li data-pay-lb="20">
+                20L币
+            </li>
+            <li data-pay-lb="20" class="tripleBox">
+                20L币
+            </li>
+            <li data-pay-lb="20">
+                20L币
+            </li>
+            <li data-pay-lb="20">
+                20L币
+            </li>
+            <li data-pay-lb="" class="active tripleBox">
+                自定义数量
+            </li>
+        </ul>
+        <div class="rc_money_input clearfix">
+            <span class="fl" style="font-size: 16px;">充值数量</span>
+            <input class="fl" type="text" placeholder="">
+            <span class="rc_money_unit fl">元</span>
+        </div>
+        <div class="rc_payable">
+            应付金额：300元
+        </div>
+        <h4>选择支付方式</h4>
+        <div class="rc_pay_way">
+            <p></p>
+            <input checked name="pay_list" class="pay_radio" id="pay_zfb" type="radio">
+            <label for="pay_zfb">支付宝支付</label>
+            <input name="pay_list" class="pay_radio" id="pay_wx" type="radio">
+            <label for="pay_wx">微信支付</label>
+        </div>
+
+        <a href="javascript:void(0)" class="paySubmit">立即支付</a>
+        <div class="rc_agree">
+            <input class="agree_checkbox" type="checkbox" id="rc_agree">
+            <label for="">我已阅读并同意<a href="#">《livestar用户充值协议》</a></label>
+        </div>
+
+    </div>
+
+</div>
 
 <tc_include file="Public:footer" />
 
 <tc_include file="Public:scripts" />
 
+<script>
+    headerMove(5);
+</script>
 </body>
 </html>

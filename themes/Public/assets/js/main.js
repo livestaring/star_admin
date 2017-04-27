@@ -3,8 +3,8 @@
  */
 
 
-$(function(){
 
+$(function(){
 
     //直播列表动效
     var listMove = function(){
@@ -39,7 +39,7 @@ $(function(){
 
     };
 
-    var getLiveData = function(pageNum,ListNum){
+    var getLiveData = function(pageNum,ListNum,navIndex){
         //var url = 'http://192.168.1.111:8080/v002/Homes/homeList';
         var param = {
             url:'Homes/homeList',
@@ -54,8 +54,10 @@ $(function(){
         };
 
         $.JsonRpc(param,function(data){
+            //console.log(data);
             var result = data;
             var liveHtml = "";
+            var liveNum= result.data.live.num;
             var liveData = result.data.live.list;
             if(liveData.length==0){
                 $(".live_more").html("已经加载全部");
@@ -64,32 +66,75 @@ $(function(){
             }
             $.each(liveData,function(i){
                 var liveTime = String(liveData[i].l_createtime).split(":");
-                liveHtml +=
-                    '<div class="listBox">'+
-                    '<div class="listPic">'+
-                    '<a href="#">'+
-                    '<img src="'+liveData[i].s_image+'" alt="">'+
-                    '<p class="time">已开播'+liveTime[0]+'小时'+liveTime[1]+'分</p>'+
-                    '<span class="play_layer"><i></i></span>'+
-                    '</a>'+
-                    '</div>'+
-                    '<div class="list_user_info clearfix">'+
-                    '<span class="fl list_user_name">'+liveData[i].s_name+'</span>'+
-                    '<p class="fr num">'+
-                    '<span>26657</span>'+
-                    '<i></i>'+
-                    '</p>'+
-                    '</div>'+
-                    '</div>';
+                if(navIndex==1){
+                    //直播预告右侧边栏
+                    var page_len = $(".liveTitle .page_len");
+                    page_len.html(pageNum+'/'+Math.ceil(liveNum/ListNum));
+                    var l_createtime = String(liveData[i].l_createtime).split(":");
+                    liveHtml +=
+                        '<li>'+
+                        '<img class="fl" src="'+liveData[i].u_avatar+'" alt="">'+
+                        '<div class="fl">'+
+                        '<h4 class="star_name">'+liveData[i].s_name+'</h4>'+
+                        '<p class="live_time">已开播'+l_createtime[0]+'小时'+l_createtime[1]+'分</p>'+
+                        '</div>'+
+                        '<span class="fr live_but">直播中</span>'+
+                        '</li>';
+                    $(liveHtml).prependTo(".livingWrapper");
+                }else {
+                    liveHtml +=
+                        '<div class="listBox">'+
+                        '<div class="listPic">'+
+                        '<a href="#">'+
+                        '<img src="'+liveData[i].s_image+'" alt="">'+
+                        '<p class="time">已开播'+liveTime[0]+'小时'+liveTime[1]+'分</p>'+
+                        '<span class="play_layer"><i></i></span>'+
+                        '</a>'+
+                        '</div>'+
+                        '<div class="list_user_info clearfix">'+
+                        '<span class="fl list_user_name">'+liveData[i].s_name+'</span>'+
+                        '<p class="fr num">'+
+                        '<span>26657</span>'+
+                        '<i></i>'+
+                        '</p>'+
+                        '</div>'+
+                        '</div>';
+                }
+
             });
-            $(liveHtml).appendTo(".livingBox ");
+
+            //    分页
+            var getLivePage = function(){
+                var nowPage = pageNum;
+                $(".liveTitle .page_next,.liveTitle .page_prev").off("click");
+                $(".liveTitle .page_next").on("click",function(){
+                    if(nowPage >= Math.ceil(liveNum/ListNum)){
+                        return false;
+                    }else {
+                        $(".livingWrapper li").remove();
+                        nowPage += 1;
+                        getLiveData(nowPage,ListNum,navIndex);
+                    }
+                });
+                $(".liveTitle .page_prev").on("click",function(){
+                    if(nowPage <= 1){
+                        return false;
+                    }else {
+                        $(".livingWrapper li").remove();
+                        console.log(1);
+                        nowPage -= 1;
+                        getLiveData(nowPage,ListNum,navIndex);
+                    }
+                });
+            };
+            getLivePage();
+
+            $(liveHtml).appendTo(".livingBox");
             listMove();
         });
-
     };
 
-    var getPlayData = function(pageNum,ListNum){
-
+    var getPlayData = function(pageNum,ListNum,navIndex){
         var param = {
             url:'Homes/homeList',
             data:{
@@ -97,19 +142,13 @@ $(function(){
                 play:ListNum
             }
         };
-
         $.JsonRpc(param,function(data){
             console.log(data);
             var result = data;
             var liveHtml = "";
             var playHtml = "";
-            if(result.code=="300"){
-                //清除浏览器缓存数据 跳转登录页面，
-                alert(result.data.message);
-                return false;
-            }
             var playData = result.data.play.list;
-
+            var playNum = result.data.play.num;
             if(playData.length==0){
                 $(".back_more").html("已经加载全部");
             }else {
@@ -118,24 +157,70 @@ $(function(){
 
             $.each(playData,function(i){
                 //var liveTime = String(liveData[i].l_createtime).split(":");
-                playHtml +=
-                    '<div class="listBox">'+
-                    '<div class="listPic">'+
-                    '<a href="#">'+
-                    '<img src="'+playData[i].s_image+'" alt="">'+
-                    '<p class="time">回放</p>'+
-                    '<span class="play_layer"><i></i></span>'+
-                    '</a>'+
-                    '</div>'+
-                    '<div class="list_user_info clearfix">'+
-                    '<span class="fl list_user_name">'+playData[i].s_name+'</span>'+
-                    '<p class="fr num">'+
-                    '<span>26657</span>'+
-                    '<i></i>'+
-                    '</p>'+
-                    '</div>'+
-                    '</div>';
+
+                if(navIndex==1){
+                    //直播预告右侧边栏 精彩回放
+                    var tripleBox ="";
+                    ((i+1)%3 == 0)?tripleBox="tripleBox":tripleBox="";
+                    var page_len = $(".playTitle .page_len");
+                    page_len.html(pageNum+'/'+Math.ceil(playNum/ListNum));
+                    //var l_createtime = String(playData[i].l_createtime).split(":");
+                    playHtml +=
+                        '<li class="'+tripleBox+'">'+
+                        '<a href="#">'+
+                        '<img src="'+playData[i].s_image+'" alt="">'+
+                        '<i></i>'+
+                        '</a>'+
+                        '<b>'+playData[i].s_name+'</b>'+
+                        '</li>';
+                }else {
+                    playHtml +=
+                        '<div class="listBox">'+
+                        '<div class="listPic">'+
+                        '<a href="#">'+
+                        '<img src="'+playData[i].s_image+'" alt="">'+
+                        '<p class="time">回放</p>'+
+                        '<span class="play_layer"><i></i></span>'+
+                        '</a>'+
+                        '</div>'+
+                        '<div class="list_user_info clearfix">'+
+                        '<span class="fl list_user_name">'+playData[i].s_name+'</span>'+
+                        '<p class="fr num">'+
+                        '<span>26657</span>'+
+                        '<i></i>'+
+                        '</p>'+
+                        '</div>'+
+                        '</div>';
+                }
             });
+            $(playHtml).prependTo(".playWrapper");
+
+            //    分页
+            var getPlayPage = function(){
+                var nowPage = pageNum;
+                $(".playTitle .page_next,.playTitle .page_prev").off("click");
+                $(".playTitle .page_next").on("click",function(){
+                    if(nowPage >= Math.ceil(playNum/ListNum)){
+                        return false;
+                    }else {
+                        $(".playWrapper li").remove();
+                        nowPage += 1;
+                        getPlayData(nowPage,ListNum,navIndex);
+                    }
+                });
+                $(".playTitle .page_prev").on("click",function(){
+                    if(nowPage <= 1){
+                        return false;
+                    }else {
+                        $(".playWrapper li").remove();
+                        console.log(1);
+                        nowPage -= 1;
+                        getPlayData(nowPage,ListNum,navIndex);
+                    }
+                });
+            };
+            getPlayPage();
+
             $(playHtml).appendTo(".backBox ");
             listMove();
         });
@@ -153,13 +238,6 @@ $(function(){
             }
         };
 
-        /*var url = 'http://192.168.1.111:8080/v002/Homes/advanceList';
-        var param = {
-            udid:'12',
-            token:'e661ac84b480997cbf24fe9a9bc5c9d861c19812',
-            page:advancePageNum,
-            amount:'10'
-        };*/
 
         $.JsonRpc(param,function(data){
             var result = data.data.advance.list;
@@ -179,6 +257,10 @@ $(function(){
                 var booked;
                 //booked,20没有预定,10已预定
                 (result[i].booked==10)?booked="已订阅":booked="订阅";
+                var l_package="";
+                var l_gift = "";
+                (result[i].l_package==10)?l_package = '<span class="l_package fl"><i></i>红包</span>':l_package="";
+                (result[i].l_gift==10)?l_gift = '<span class="l_gift fl"><i></i>礼品</span>':l_gift="";
 
                 timeHtml +=
                     '<li>'+
@@ -186,17 +268,18 @@ $(function(){
                         '<i></i>'+
                         '<span class="week">'+week+'</span>'+
                     '</li>';
+
+                var start_time = String(result[i].l_startime).split(":");
                 advanceHtml +=
                     '<li>'+
-                    '<span class="fl time">'+result[i].l_startime+'</span>'+
+                    '<span class="fl time">'+start_time[0]+":"+start_time[1]+'</span>'+
                     '<img class="fl starImg" src="'+result[i].s_image+'" alt="头像">'+
                     '<div class="fl txtInfo">'+
                     '<h4 class="">'+result[i].s_name+'</h4>'+
-                    '<span class="fl">'+result[i].l_booked+'人已订阅</span>'+
-                    '<span class="fl"><img src="" alt="">红包</span>'+
-                    '<span class="fl"><img src="" alt="">礼品</span>'+
+                    '<span class="fl booked_num">'+result[i].l_booked+'人已订阅</span>'+
+                    l_package+l_gift+
                     '</div>'+
-                    '<span class="fr viewPlace" data-l_id="'+result[i].l_id+'">'+booked+'</span>'+
+                    '<span class="fr viewPlace" data-l_id="'+result[i].l_id+'" data-status="'+result[i].booked+'">'+booked+'</span>'+
                     '</li>';
             });
 
@@ -207,28 +290,53 @@ $(function(){
 
             if(advanceNum<=param.advance||advanceNum<=$(".advanceList li").length){
                 advance_more.html("更多预告敬请期待");
+                advance_more.off("click");
             }else {
                 advance_more.html("加载更多");
             }
+
+            $(".viewPlace").hover(function(){
+                //$(this).addClass("viewPlace_hover");
+                //$(this).animate({width:"100px"},500,"linear");
+            },function(){
+                //$(this).removeClass("viewPlace_hover");
+                //$(this).animate({width:"82px"},500,"linear");
+            });
+
+            //已经订阅的status为10，否则为20，悬浮效果，以后分别写两个方法再引用
+            var bookHover = function(){
+                $(".viewPlace").each(function(){
+                    if($(this).data("status")==10){
+                        var thisView = $(this);
+                        thisView.addClass("viewPlace_add");
+                        thisView.hover(function(){
+                            thisView.html("取消订阅");
+                        },function(){
+                            thisView.html("已订阅");
+                        });
+                    }
+                })
+            };
+            bookHover();
 
             $(".viewPlace").on("click",function(){
                 var l_id = $(this).data("l_id");
                 var thisView = $(this);
                 console.log(l_id);
-
-                var view_url = "http://192.168.1.111:8080/v002/Homes/booked";
                 var req = {
-                    udid:"12",
-                    token:"e661ac84b480997cbf24fe9a9bc5c9d861c19812",
-                    follow:$(this).data("l_id")
+                    url:'Homes/booked',
+                    data:{
+                        udid:"12",
+                        token:"e661ac84b480997cbf24fe9a9bc5c9d861c19812",
+                        follow:$(this).data("l_id")
+                    }
                 };
-                $.JsonRpc(view_url,req,function(data){
+                $.JsonRpc(req,function(data){
                     var status = data.data.status;
                     console.log(data);
                     thisView.unbind('mouseenter').unbind('mouseleave');
                     if(status==10){
                         //订阅成功
-
                         thisView.html("已订阅");
                         thisView.addClass("viewPlace_add");
                         thisView.hover(function(){
@@ -273,33 +381,33 @@ $(function(){
             advancePageNum = 1;
             advanceListNum = 10;
             livePageNum = 1;
-            liveListNum = 5;
+            liveListNum = 1;
             playPageNum = 1;
             playListNum = 6;
             getAdvanceData(advancePageNum,advanceListNum);
         }
 
-        getLiveData(livePageNum,liveListNum);
-        getPlayData(playPageNum,playListNum);
+        getLiveData(livePageNum,liveListNum,navIndex);
+        getPlayData(playPageNum,playListNum,navIndex);
         listMove();
+
         advance_more.on("click",function(){
             advancePageNum += 1;
             getAdvanceData(advancePageNum,advanceListNum);
         });
+
         live_more.on("click",function(){
             livePageNum += 1;
             getLiveData(livePageNum,liveListNum);
         });
+
         back_more.on("click",function(){
             playPageNum += 1;
             getPlayData(playPageNum,playListNum);
         });
     };
-
     init();
-
 });
-
 
 //直播预告
 
