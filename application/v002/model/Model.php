@@ -88,7 +88,7 @@ class Model
 
     public function upPath()
     {
-        return 'Default/'.date('Y/m/');
+        return date('Y/m/');
     }
 
     public function upName()
@@ -104,6 +104,35 @@ class Model
             $image->thumb($width,$image->height(),Image::THUMB_SCALING)->save($path.$file);
         }
 
+    }
+
+    public function moveImg($pathFile,$type)
+    {
+        $root = ROOT_PATH.IMG_LIVESTAR.VERSION.DS;
+        $original = $root.'Default/'.$pathFile;
+        switch ($type){
+            case 1:
+                $path = $root.'Users/';
+                break;
+            case 2:
+                $path = $root.'Stars/';
+                break;
+            case 3:
+                $path = $root.'Circles/';
+                break;
+            default:
+                $path = $root;
+                break;
+        }
+        $this->checkPath($path);
+        $new = $path.$pathFile;
+        rename($original, $new);
+    }
+
+    public function deleteImg($pathFile)
+    {
+        $root = ROOT_PATH.IMG_LIVESTAR.$pathFile;
+        unlink($root);
     }
 
     protected function checkPath($path)
