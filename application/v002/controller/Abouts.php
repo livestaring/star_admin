@@ -104,7 +104,6 @@ class Abouts extends Controller
      */
     public function upload()
     {
-
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
@@ -113,6 +112,10 @@ class Abouts extends Controller
                 $about = new About();
                 $types = $about->upload(input('file.'));
                 $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                    $types = $types['error'];
+                }
             }else{
                 return false;
             }

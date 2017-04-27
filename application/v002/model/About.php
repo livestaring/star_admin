@@ -62,19 +62,17 @@ class About
 
     public function upload($files)
     {
-        $version = Db::name('Version');
-        $root = ROOT_PATH.'../testimg_livestar/v002/';
+        $root = ROOT_PATH.IMG_LIVESTAR.VERSION.DS;
         $model = new Model();
         $request = Request::instance();
         $file =  $request->file('img');
-        $paths = $root.$model->upPath();
+        $paths = $root.'Default/'.$model->upPath();
         $info = $file->move($paths,$model->upName());
-
         if($info){
             $fileName = $info->getSaveName();
-            $data['path'] = $model->upPath();
-            $data['file'] = $fileName;
+            $data['file'] = $model->upPath().$fileName;
         }else{
+            $data['code'] = 400;
             $data['error'] = $file->getError();
         }
         return $data;
