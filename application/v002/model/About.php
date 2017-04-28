@@ -79,11 +79,13 @@ class About
         return $data;
     }
 
-    public function search($content)
+    public function search($udId,$content)
     {
         $starList = Db::name('StarList');
-        $data['list'] = $starList->field('id as sid,s_name,s_booked')
-             ->where('s_name','like','%'.$content.'%')
+        $data['list'] = $starList->field('sl.id as sid,sl.s_name,sl.s_booked,ud.u_avatar,ifnull(s.s_status, 20) as s_status')->alias('sl')
+            ->join('UsersDetail ud','sl.s_udid = ud.id')
+            ->join('Subscribe s','sl.s_udid = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 10','LEFT')
+             ->where('sl.s_name','like','%'.$content.'%')
             ->select();
         $data['num'] = count($data['list']);
         return $data;

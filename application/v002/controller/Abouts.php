@@ -140,7 +140,7 @@ class Abouts extends Controller
                 $code = 200;
                 $about = new About();
                 $content = input('post.content');
-                $types = $about->search($content);
+                $types = $about->search($udId,$content);
                 $content = input('post.');
             }else{
                 return false;
