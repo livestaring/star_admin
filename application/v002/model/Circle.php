@@ -8,12 +8,28 @@
 
 namespace app\v002\model;
 
+use think\Db;
 
 class Circle
 {
-    public function movingList()
+    public function CircleList($page)
     {
-        return null;
+        $circle = Db::name('Circle');
+        $data['list'] = $circle->where('c_status',10)->page($page,20)->select();
+        $num = $circle->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function CircleInfo($page)
+    {
+        $circle = Db::name('Circle');
+        $data['list'] = $circle->page($page,20)->select();
+        $num = $circle->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
     }
 
     public function release($udId,$description,$path,$file)
@@ -29,5 +45,13 @@ class Circle
             $model->moveImg($path,$file,1);
             $data['s_image'] = HTTP_WEB.DS.$path.$file;
         }
+    }
+
+    public function likeCircle($cid)
+    {
+        $circle = Db::name('Live');
+        $circle->where('id',$cid)->setInc('l_like');
+        $list = $circle->where('id',$cid)->find();
+        return $list;
     }
 }
