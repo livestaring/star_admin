@@ -140,7 +140,7 @@ class Star
             ->order('num desc')
             ->page($page,20)
             ->select();
-        $num = $starPrizes->where('o_receive',$udId)->count();
+        $num = $starPrizes->where('o_receive',$udId)->group('o_udid')->count();
         $obtain = Db::name('UsersDetail')->field('u_obtain')->where('id',$udId)->find();
         $data['obtain'] = $obtain['u_obtain'];
         $data['num'] = $num;
