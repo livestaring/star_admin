@@ -53,7 +53,8 @@ class Messages extends Controller
                 $type = input('post.type');
                 $page = input('post.page') ? input('post.page') : 1;
                 $status = input('post.status') ? input('post.status') : 0;
-                $types = $message->msgList($udId,$type,$page,$status);
+                $follow = input('post.follow') ? input('post.follow') : 0;
+                $types = $message->msgList($udId,$type,$page,$status,$follow);
                 $content = input('post.');
             }else{
                 return false;

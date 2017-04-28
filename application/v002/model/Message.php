@@ -23,12 +23,15 @@ class Message
         return $data;
     }
 
-    public function msgList($udId,$type,$page,$status)
+    public function msgList($udId,$type,$page,$status,$follow=0)
     {
         $where['m.m_receive'] = $udId;
         $where['m.m_type'] = $type;
         if($status){
             $where['m.m_status'] = $status;
+        }
+        if($follow){
+            $where['m.m_udid'] = $follow;
         }
         $message = Db::name('Message');
         $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
@@ -107,7 +110,7 @@ class Message
              */
             case 20:
                 $title = '用户私信';
-                $description = '预留';
+                $description = '外部完成';
                 break;
             /**
              * 实物中奖消息
@@ -149,6 +152,22 @@ class Message
                 $usersDetailDb = $usersDetail->where('id',$udId)->find();
                 $title = '订阅通知';
                 $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚订阅了您发布的预播!';
+                break;
+            /**
+             * 用户留言
+             */
+            case 60:
+                $title = '用户留言';
+                $description = '外部完成';
+                break;
+            /**
+             * 动态消息
+             */
+            case 70:
+                $usersDetail = Db::name('UsersDetail');
+                $usersDetailDb = $usersDetail->where('id',$udId)->find();
+                $title = '回复通知';
+                $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚回复了您发布的动态信息!';
                 break;
             default:
                 $title = '未知标题';
