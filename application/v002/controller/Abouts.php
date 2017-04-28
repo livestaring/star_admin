@@ -127,4 +127,29 @@ class Abouts extends Controller
         $this->returnApi($types,$code,false,$content);
 
     }
+
+    /**
+     * 搜索
+     */
+    public function search()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $about = new About();
+                $content = input('post.content');
+                $types = $about->search($content);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
 }

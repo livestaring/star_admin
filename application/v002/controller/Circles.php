@@ -12,7 +12,10 @@ use app\v002\model\Circle;
 
 class Circles extends Controller
 {
-    public function movingList()
+    /**
+     * 圈子列表
+     */
+    public function circleList()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -20,7 +23,8 @@ class Circles extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $circle = new Circle();
-                $types = $circle->movingList();
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $circle->circleList($page);
                 $content = input('post.');
             }else{
                 return false;
@@ -33,7 +37,10 @@ class Circles extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    public function send()
+    /**
+     * 点赞圈子
+     */
+    public function likeCircle()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -41,10 +48,88 @@ class Circles extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $circle = new Circle();
+                $cid = input('post.cid');
+                $types = $circle->likeCircle($udId,$cid);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 圈子评论
+     */
+    public function comSend()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $circle = new Circle();
+                $cid = input('post.cid');
                 $description = input('post.description');
-                $path = input('post.path') ? input('post.path') : 0;
-                $file = input('post.file') ? input('post.file') : 0;
-                $types = $circle->release($udId,$description,$path,$file);
+                $types = $circle->comSend($udId,$description,$cid);
+                $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 评论列表
+     */
+    public function comList()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $circle = new Circle();
+                $cid = input('post.cid');
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $circle->comList($cid,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 分享圈子
+     */
+    public function shareCircle()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $circle = new Circle();
+                $cid = input('post.cid');
+                $types = $circle->shareCircle($udId,$cid);
                 $content = input('post.');
             }else{
                 return false;

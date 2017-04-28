@@ -150,7 +150,7 @@ class Star
 
     public function resume($udId){
         $starList = Db::name('StarList');
-        $data = $starList->field('sl.s_name,ud.u_nickname,ud.u_country,ud.u_province,ud.u_city,ud.u_region,sl.s_language,sl.s_agency,sl.s_musictype,sl.s_debut,sl.s_works,sl.s_record')
+        $data = $starList->field('sl.s_name,ud.u_nickname,ud.u_province,ud.u_city,ud.u_region,sl.s_language,sl.s_agency,sl.s_musictype,sl.s_debut,sl.s_works,sl.s_record')
             ->alias('sl')
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('s_udid',$udId)
