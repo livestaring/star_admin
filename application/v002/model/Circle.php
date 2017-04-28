@@ -16,7 +16,7 @@ class Circle
     {
         $circle = Db::name('Circle');
         $data['list'] = $circle->field('id as cid,c_udid,c_content,c_images,c_like,c_share,c_comment,c_createtime')->where('c_status',10)->page($page,20)->select();
-        $num = $circle->count();
+        $num = $circle->where('c_status',10)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
@@ -77,6 +77,7 @@ class Circle
         $where['c_udid'] = $udId;
         $where['c_content'] = $description;
         $where['c_status'] = 10;
+        $where['c_type'] = 20;
 
         if(!$comment->where($where)->find()){
             $comment->insert($where);
@@ -95,6 +96,7 @@ class Circle
         $comment = Db::name('Comment');
         $where['c.c_cid'] = $cid;
         $where['c.c_status'] = 10;
+        $where['c.c_type'] = 20;
         $data['list'] = $comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')
             ->where($where)->page($page,20)->select();
