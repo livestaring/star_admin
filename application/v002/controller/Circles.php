@@ -42,7 +42,9 @@ class Circles extends Controller
                 $code = 200;
                 $circle = new Circle();
                 $description = input('post.description');
-                $types = $circle->release($udId,$description);
+                $path = input('post.path') ? input('post.path') : 0;
+                $file = input('post.file') ? input('post.file') : 0;
+                $types = $circle->release($udId,$description,$path,$file);
                 $content = input('post.');
             }else{
                 return false;
