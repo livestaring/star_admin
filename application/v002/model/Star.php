@@ -180,4 +180,17 @@ class Star
         $data['page'] = $page;
         return $data;
     }
+
+    public function circle($udId,$page){
+        $where['c_udid'] = $udId;
+        $where['c_status'] = 10;
+        $circle = Db::name('Circle');
+        $data['list'] = $circle->field('id as cid,c_udid,c_content,c_images,c_like,c_share,c_comment,c_createtime')
+            ->where($where)
+            ->page($page,20)->select();
+        $num = $circle->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
 }
