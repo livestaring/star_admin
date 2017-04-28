@@ -39,14 +39,14 @@ class Circle
                 $msg['status'] = '20';
                 $subscribe->where($where)->setField('s_status', 20);
                 $circle = Db::name('Circle');
-                $circle->where('id',$cid)->setDec('l_like');
+                $circle->where('id',$cid)->setDec('c_like');
                 break;
             case 20:
                 $msg['message'] = '点赞成功';
                 $msg['status'] = '10';
                 $subscribe->where($where)->setField('s_status', 10);
                 $circle = Db::name('Circle');
-                $circle->where('id',$cid)->setInc('l_like');
+                $circle->where('id',$cid)->setInc('c_like');
                 break;
             default:
                 $msg['message'] = '点赞成功';
@@ -54,7 +54,7 @@ class Circle
                 $where['s_status'] = 40;
                 $subscribe->insert($where);
                 $circle = Db::name('Circle');
-                $circle->where('id',$cid)->setInc('l_like');
+                $circle->where('id',$cid)->setInc('c_like');
                 break;
         }
         $circleDb = $circle->where('id',$cid)->find();
@@ -81,6 +81,8 @@ class Circle
         if(!$comment->where($where)->find()){
             $comment->insert($where);
             $msg['message'] = '评论已发送。';
+            $circle = Db::name('Circle');
+            $circle->where('id',$cid)->setInc('c_comment');
         }else{
             $msg['message'] = '请勿重复发送消息。';
             $msg['code'] = 400;
@@ -100,5 +102,14 @@ class Circle
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
+    }
+
+
+    public function shareCircle($cid)
+    {
+        $circle = Db::name('Circle');
+        $circle->where('id',$cid)->setDec('c_share');
+        return $msg['msg'] = '分享成功';
+
     }
 }

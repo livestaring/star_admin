@@ -116,4 +116,29 @@ class Circles extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+
+    /**
+     * 分享圈子
+     */
+    public function shareCircle()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $circle = new Circle();
+                $cid = input('post.cid');
+                $types = $circle->shareCircle($udId,$cid);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
 }
