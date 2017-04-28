@@ -75,7 +75,7 @@ class Home
         $liveDb = $live->where('l_channel',$channel)->find();
         $starList = Db::name('StarList');
         $where['s_udid'] = $liveDb['l_udid'];
-        $where['s_price'] = $price;
+        $where['s_price'] = $price/100;
         if($starList->where($where)->find()){
             $msg = $this->payment($udId,$channel,$price,$liveDb['l_udid']);
         }else{
