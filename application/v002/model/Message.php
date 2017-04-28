@@ -175,9 +175,18 @@ class Message
                 $description = '外部完成';
                 break;
             /**
-             * 动态消息
+             * 动态点赞
              */
             case 70:
+                $usersDetail = Db::name('UsersDetail');
+                $usersDetailDb = $usersDetail->where('id',$udId)->find();
+                $title = '回复通知';
+                $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚攒了您发布的动态信息!';
+                break;
+            /**
+             * 动态回复
+             */
+            case 80:
                 $usersDetail = Db::name('UsersDetail');
                 $usersDetailDb = $usersDetail->where('id',$udId)->find();
                 $title = '回复通知';
