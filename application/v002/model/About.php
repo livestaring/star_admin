@@ -79,4 +79,13 @@ class About
         return $data;
     }
 
+    public function search($content)
+    {
+        $starList = Db::name('StarList');
+        $data['list'] = $starList->field('id as sid,s_name,s_booked')
+             ->where('s_name','like','%'.$content.'%')
+            ->select();
+        $data['num'] = count($data['list']);
+        return $data;
+    }
 }
