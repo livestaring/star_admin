@@ -303,6 +303,61 @@ class Homes extends Controller
     }
 
     /**
+     * 已发布的呼唤列表
+     */
+    public function shoutCom()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $shout = input('post.shout');
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $home->shoutCom($shout,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 发布呼唤
+     */
+    public function shoutSend()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $shout = input('post.shout');
+                $description = input('post.description');
+                $types = $home->shoutSend($udId,$shout,$description);
+                $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
      * 明星预播
      */
     public function advance()
@@ -366,7 +421,7 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $suid = input('post.suid');
-                $types = $home->star($suid);
+                $types = $home->star($udId,$suid);
                 $content = input('post.');
             }else{
                 return false;

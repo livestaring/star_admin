@@ -268,6 +268,42 @@ class Home
         return $data;
     }
 
+    public function shoutCom($shout,$page)
+    {
+        $shoutList = Db::name('Comment');
+        $where['c.c_cid'] = $shout;
+        $where['c.c_status'] = 10;
+        $where['c.c_type'] = 10;
+        $data['list'] = $shoutList->field('c.c_comment,c.c_createrime,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')
+            ->where($where)
+            ->order('c.id desc')
+            ->page($page,20)->select();
+        $num = $shoutList->alias('c')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+    public function shoutSend($udId,$shout,$description)
+    {
+        $comment = Db::name('Comment');
+
+        $where['c_cid'] = $shout;
+        $where['c_udid'] = $udId;
+        $where['c_content'] = $description;
+        $where['c_status'] = 10;
+        $where['c_type'] = 10;
+
+        if(!$comment->where($where)->find()){
+            $comment->insert($where);
+            $msg['message'] = '评论已发送。';
+        }else{
+            $msg['message'] = '请勿重复发送消息。';
+            $msg['code'] = 400;
+        }
+        return $msg;
+    }
+
     public function playBack ($suid,$page)
     {
         $live = Db::name("Live");
@@ -285,11 +321,13 @@ class Home
         return $data;
     }
 
-    public function star($sid)
+    public function star($udId,$sid)
     {
         $starList = Db::name('StarList');
-        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked,sl.s_musictype')->where('s_udid',$sid)->alias('sl')
-            ->join('UsersDetail ud','sl.s_udid = ud.id')->find();
+        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked,sl.s_musictype,ifnull(s.s_status, 20) as s_status')->alias('sl')
+            ->join('Subscribe s','sl.s_udid = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 10','LEFT')
+            ->join('UsersDetail ud','sl.s_udid = ud.id')
+            ->where('sl.s_udid',$sid)->select();
         $live = Db::name("Live");
         $where['l_udid'] = $sid;
         $where['l_status'] = 1;
@@ -300,6 +338,8 @@ class Home
         $playBack = $this->playBack($sid,1);
         $data['playBack'] = $playBack['num'];
         $data['guard'] = $star->guard($sid,1);
+        $circle = $star->circle($sid,1);
+        $data['circle'] = $circle['num'];
         return $data;
     }
 }
