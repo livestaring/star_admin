@@ -35,7 +35,21 @@ class Message
         }
         $message = Db::name('Message');
         $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
-                            ->join('UsersDetail ud','m.m_udid = ud.id')->where($where)->order('m.id desc')->page($page,20)->select();
+            ->join('UsersDetail ud','m.m_udid = ud.id')->where($where)->order('m.id desc')->page($page,20)->select();
+        $num = $message->alias('m')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+
+    public function leaveList($receive,$page)
+    {
+        $where['m.m_receive'] = $receive;
+        $where['m.m_type'] = 60;
+        $message = Db::name('Message');
+        $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_description')->alias('m')
+            ->join('UsersDetail ud','m.m_udid = ud.id')->where($where)->order('m.id desc')->page($page,20)->select();
         $num = $message->alias('m')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
