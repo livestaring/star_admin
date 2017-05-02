@@ -53,6 +53,23 @@ class Home
         return $data;
     }
 
+    public function playBack ($suid,$page)
+    {
+        $live = Db::name("Live");
+        $where['l.l_status'] = 3;
+        $where['l.l_udid'] = $suid;
+        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('l')
+            ->join('UsersDetail ud','l.l_udid = ud.id')
+            ->join('StarList sl','l.l_udid = sl.s_udid')
+            ->where($where)
+            ->order('l.l_top desc,l.l_status asc,l.id desc')
+            ->page($page,20)->select();
+        $num = $live->alias('l')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
     public function  advanceList($udId,$page,$amount= 20)
     {
         $liveList = Db::name('LiveList');
@@ -64,6 +81,24 @@ class Home
                                 ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
                                 ->page($page,$amount)->select();
         $num = $liveList->where('l_date','EGT','CURDATE()')->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function  advance($udId,$suid,$page)
+    {
+        $where['ll.l_date'] = ['EGT','CURDATE()'];
+        $where['ll.l_udid'] = $suid;
+        $liveList = Db::name('LiveList');
+        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('ll')
+            ->join('UsersDetail ud','ll.l_udid = ud.id')
+            ->join('StarList sl','ll.l_udid = sl.s_udid')
+            ->join('Subscribe s','ll.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
+            ->where($where)
+            ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
+            ->page($page,20)->select();
+        $num = $liveList->alias('ll')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
@@ -135,16 +170,6 @@ class Home
         $live->where('l_channel',$channel)->setInc('l_like');
         $list = $live->field('l_channel,l_like,l_click')->where('l_channel',$channel)->find();
         return $list;
-    }
-
-    public function starType()
-    {
-        $config = Db::name('Config');
-        $where['c_parent'] = 30;
-        $where['c_type'] = 3;
-        $where['c_enabled'] = 1;
-        $configDb = $config->field('c_name,c_value')->where($where)->order('c_sort asc')->select();
-        return $configDb;
     }
 
     public function starList($udId,$page)
@@ -257,12 +282,13 @@ class Home
     public function shoutList($udId,$page)
     {
         $shoutList = Db::name('ShoutList');
-        $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,sl.s_number + sl.s_virtual as s_number,ifnull(s.s_status, 20) as booked')->alias('sl')
+        $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,s_image,s_comment,sl.s_number + sl.s_virtual as s_number')->alias('sl')
             ->join('Subscribe s','sl.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 30','LEFT')
+            ->where('s_image','eq',10)
             ->order('sl.s_number desc')
             ->page($page,20)->select();
         $num = $shoutList->count();
-        $data['number'] = 99999;
+        $data['number'] = 100;
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
@@ -287,7 +313,6 @@ class Home
     public function shoutSend($udId,$shout,$description)
     {
         $comment = Db::name('Comment');
-
         $where['c_cid'] = $shout;
         $where['c_udid'] = $udId;
         $where['c_content'] = $description;
@@ -296,6 +321,8 @@ class Home
 
         if(!$comment->where($where)->find()){
             $comment->insert($where);
+            $shoutList = Db::name('ShoutList');
+            $shoutList->where('id',$shout)->setInc('s_comment');
             $msg['message'] = '评论已发送。';
         }else{
             $msg['message'] = '请勿重复发送消息。';
@@ -304,30 +331,13 @@ class Home
         return $msg;
     }
 
-    public function playBack ($suid,$page)
-    {
-        $live = Db::name("Live");
-        $where['l.l_status'] = 3;
-        $where['l.l_udid'] = $suid;
-        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('l')
-            ->join('UsersDetail ud','l.l_udid = ud.id')
-            ->join('StarList sl','l.l_udid = sl.s_udid')
-            ->where($where)
-            ->order('l.l_top desc,l.l_status asc,l.id desc')
-            ->page($page,20)->select();
-        $num = $live->alias('l')->where($where)->count();
-        $data['num'] = $num;
-        $data['page'] = $page;
-        return $data;
-    }
-
     public function star($udId,$sid)
     {
         $starList = Db::name('StarList');
         $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked,sl.s_musictype,ifnull(s.s_status, 20) as s_status')->alias('sl')
             ->join('Subscribe s','sl.s_udid = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 10','LEFT')
             ->join('UsersDetail ud','sl.s_udid = ud.id')
-            ->where('sl.s_udid',$sid)->select();
+            ->where('sl.s_udid',$sid)->find();
         $live = Db::name("Live");
         $where['l_udid'] = $sid;
         $where['l_status'] = 1;

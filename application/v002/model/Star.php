@@ -63,11 +63,11 @@ class Star
             $image = $liveList->field('s_image')->where('s_udid',$udId)->find();
             $imgUrl = parse_url($image['s_image']);
             $hostUrl = parse_url(HTTP_WEB);
-            if($imgUrl['host'] == $hostUrl['host']){
+            if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
                 $model->deleteImg($imgUrl['path']);
             }
-            $model->moveImg($path,$file,1);
-            $data['s_image'] = HTTP_WEB.DS.$path.$file;
+            $filePath = $model->moveImg($path,$file,2);
+            $data['s_image'] = $filePath;
         }
         $data['s_price'] = $price;
         $starList = Db::name('StarList');
@@ -155,29 +155,6 @@ class Star
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('s_udid',$udId)
             ->find();
-        return $data;
-    }
-
-    public function sendList($udId,$type,$page){
-        $issue = Db::name('Issue');
-        $where['i.i_udid'] = $udId;
-        $where['i.i_type'] = $type;
-        switch ($type){
-            case 10:
-                $data['list'] = $issue->field('i.i_number,i.i_amount,i.i_channel,i.i_createtime')->alias('i')
-                    ->where($where)->page($page,20)->order('id desc')->select();
-                break;
-            case 20:
-                $data['list'] = $issue->field('i.i_number,i.i_amount,gl.g_name,i.i_channel,i.i_createtime')->alias('i')
-                    ->join('GiftList gl','i.i_amount = gl.id')
-                    ->where($where)->page($page,20)->order('i.id desc')->select();
-                break;
-            default:
-                $data['list'] = null;
-        }
-        $num = $issue->where($where)->alias('i')->count();
-        $data['num'] = $num;
-        $data['page'] = $page;
         return $data;
     }
 

@@ -107,55 +107,9 @@ class User
         return $msg;
     }
 
-    public function prizes($udId,$page)
-    {
-    	$where['o_receive'] = $udId;
-    	$where['o_type'] = 20;
-        $obtain = Db::name('Obtain');
-        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_type,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
-            ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->join('GiftList gl','o.o_money = gl.id')
-            ->where($where)->page($page,20)
-            ->order('o.o_createtime desc')->select();
-
-        $data['num'] = $obtain->where($where)->count();
-        $data['page'] = $page;
-        return $data;
-    }
-
-    public function packs($udId,$page)
-    {
-    	$where['o_receive'] = $udId;
-    	$where['o_type'] = 10;
-        $obtain = Db::name('Obtain');
-        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_type,o.o_createtime')->alias('o')
-            ->join('UsersDetail ud','o.o_udid = ud.id')
-            ->where($where)->page($page,20)
-            ->order('o.o_createtime desc')->select();
-        $data['num'] = $obtain->where($where)->count();
-        $data['page'] = $page;
-        $money = $obtain->where($where)->sum('o_money');
-        if(!$money){
-            $money = 0;
-        }
-        $data['obtain'] = $money;
-        return $data;
-    }
-
-    public function obtain($udId,$page)
-    {
-        $prizes = $this->prizes($udId,$page);
-        $packs = $this->packs($udId,$page);
-        $list = array_merge($prizes['list'], $packs['list']);
-        $model = new Model();
-        $data['list'] = $model->listOrder($list,'o_createtime','desc');
-        $data['num'] = count($data['list']);
-        $data['page'] = $page;
-        return $data;
-    }
-
     public function edit($udId,$nickname,$sex,$province,$city,$region,$age,$path,$file)
     {
+        $data = null;
         $usersDetail = Db::name('UsersDetail');
         if(!empty($nickname)){
             $data['u_nickname'] = $nickname;
@@ -176,11 +130,12 @@ class User
             $avatar = $usersDetail->field('u_avatar')->where('id',$udId)->find();
             $imgUrl = parse_url($avatar['u_avatar']);
             $hostUrl = parse_url(HTTP_WEB);
-            if($imgUrl['host'] == $hostUrl['host']){
+            if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
                 $model->deleteImg($imgUrl['path']);
             }
-            $model->moveImg($path,$file,1);
-            $data['u_avatar'] = HTTP_WEB.DS.$path.$file;
+            $filePath = $model->moveImg($path,$file,1);
+            $data['u_avatar'] = $filePath;
+            $msg['u_avatar'] = $data['u_avatar'];
         }
         if($usersDetail->where('id',$udId)->update($data)){
             $msg['message'] = '用户资料更新成功';

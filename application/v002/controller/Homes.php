@@ -367,10 +367,10 @@ class Homes extends Controller
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $star = new Star();
+                $home = new Home();
                 $suid = input('post.suid');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $star->starHome($suid,$page);
+                $types = $home->advance($udId,$suid,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -460,30 +460,4 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    /**
-     * 发送记录
-     */
-    public function sendList()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $star = new Star();
-                $type = input('post.type');
-                $suid = input('post.suid');
-                $page = input('post.page') ? input('post.page') : 1;
-                $types = $star->sendList($suid,$type,$page);
-                $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
 }

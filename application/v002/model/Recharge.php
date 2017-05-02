@@ -120,14 +120,6 @@ class Recharge
         return null;
     }
 
-    public function recording($udId,$page)
-    {
-        $order = Db::name('Order');
-        $data = $order->field('o.id as o_id,o_number,c_name,o_money,o_type,o_status,o_createtime,o_lasttime,o_description')->alias('o')
-            ->join('Config c','o.o_cid = c.id')
-            ->where('o.o_udid',$udId)->page($page,20)->order('o.id desc')->select();
-        return $data;
-    }
 
     public function commodity($cid,$amount)
     {
