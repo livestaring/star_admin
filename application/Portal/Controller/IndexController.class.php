@@ -27,6 +27,29 @@ class IndexController extends HomebaseController
         $this->display(":register");
     }
 
+    public function verify()
+    {
+        $verify = I("post.verify");
+        if(empty($verify)){
+            $code = 0;
+            $data = '验证码不能为空';
+        }elseif(!sp_check_verify_code()){
+            $code = 0;
+            $data = '验证码填写错误';
+        }else{
+            $code = 1;
+            $data = '验证通过';
+        }
+        $result = [
+            'data' => $data,
+            'code' => $code,
+            'token' => 'null',
+            'time' => $_SERVER['REQUEST_TIME'],
+            'content'  => $verify,
+        ];
+        echo json_encode($result);
+    }
+
     public function postData()
     {
         if(I("post.url") && I("post.data")){
