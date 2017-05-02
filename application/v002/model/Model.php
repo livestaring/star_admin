@@ -109,30 +109,35 @@ class Model
     public function moveImg($path,$file,$type)
     {
         $root = ROOT_PATH.IMG_LIVESTAR.VERSION.DS;
-        $original = $root.'Default/'.$path.$file;
+        $original = $root.'Default'.DS.$path.$file;
         switch ($type){
             case 1:
-                $address = $root.'Users/'.$path;
+                $address = $root.'Users'.DS.$path;
+                $filePath = HTTP_WEB.VERSION.'/Users/'.$path.$file;
                 break;
             case 2:
-                $address = $root.'Stars/'.$path;
+                $address = $root.'Stars'.DS.$path;
+                $filePath = HTTP_WEB.VERSION.'/Stars/'.$path.$file;
                 break;
             case 3:
-                $address = $root.'Circles/'.$path;
+                $address = $root.'Circles'.DS.$path;
+                $filePath = HTTP_WEB.VERSION.'/Circles/'.$path.$file;
                 break;
             default:
-                $address = $root;
+                $address = $root.'Default'.DS.$path;
+                $filePath = HTTP_WEB.VERSION.'/Default/'.$path.$file;
                 break;
         }
         $this->checkPath($address);
         $new = $address.$file;
         rename($original, $new);
+        return $filePath;
     }
 
     public function deleteImg($pathFile)
     {
         $root = ROOT_PATH.IMG_LIVESTAR.$pathFile;
-        unlink($root);
+        @unlink($root);
     }
 
     protected function checkPath($path)
