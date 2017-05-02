@@ -45,7 +45,7 @@ class IndexController extends HomebaseController
             'code' => $code,
             'token' => 'null',
             'time' => $_SERVER['REQUEST_TIME'],
-            'content'  => $verify,
+            'content'  => I("param."),
         ];
         echo json_encode($result);
     }
