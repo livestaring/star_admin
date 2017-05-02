@@ -3,27 +3,19 @@
  * Created by PhpStorm.
  * User: Powerless
  * Date: 2017-5-02
- * Time: 14:15
+ * Time: 09:45
  */
 
 namespace Portal\Controller;
-use Common\Controller\HomebaseController;
-/**
- * 首页
- */
-class LoginController extends HomebaseController {
-	public function index() {
-    	$this->display(":index");
-    }
+use Common\Controller\HomebaseController; 
 
-    public function signOut() {
-        $this->display(":index");
-    }
+class HomeController extends HomebaseController
+{
 
-    public function register() {
-        $this->display(":register");
+    public function index()
+    {
+        $this->display("index");
     }
-
 
     public function postData()
     {

@@ -12,9 +12,16 @@ use Common\Controller\HomebaseController;
 
 class IndexController extends HomebaseController
 {
-    public function index()
-    {
+    public function index() {
         $this->display(":index");
+    }
+
+    public function signOut() {
+        $this->display(":index");
+    }
+
+    public function register() {
+        $this->display(":register");
     }
 
     public function postData()
