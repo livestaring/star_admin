@@ -1,11 +1,44 @@
-<div class="navWrapper">
-    <div id="headerWrapper" class="clearfix">
-        <img id="logo" class="fl" src="__TMPL__Public/assets/img/logo.png" alt="">
-        <ul class="fl">
-            <li><a href="{:U('Personal/focus')}">首页</a><i class="nav_trangle displayNone"></i></li>
-            <li><a href="{:U('Personal/index')}">直播预告</a><i class="nav_trangle displayNone"></i></li>
-            <li><a href="{:U('Personal/index')}">星友圈</a><i class="nav_trangle displayNone"></i></li>
-            <li><a href="{:U('Personal/index')}">星部落</a><i class="nav_trangle displayNone"></i></li>
-        </ul>
+<div class="nav_left fl">
+    <div class="user_card">
+        <img src="__TMPL__Public/assets/img/user_img.png" alt="用户头像">
+        <p class="user_box"><span class="user_leval">用户等级</span><span class="user_name">贝贝猫</span></p>
+        <p class="user_bar clearfix">
+            <a class="fl" href="{:U('Personal/infoChange')}">修改资料</a>
+            <a class="fr" href="">修改头像</a>
+        </p>
     </div>
+    <ul class="nav_left_wra">
+        <li>
+            <a href="{:U('Personal/money')}">
+                <span class="nav_title">我的L币</span>
+                <span class="nav_bg fr"></span>
+                <!--<a style="color: #ff6666;" class="fr" href="{:U('recharge/index')}">充值</a>-->
+                <span style="color: #999;" class="fr user_money">100L币</span>
+            </a>
+        </li>
+        <li>
+            <a href="{:U('Personal/leval')}">
+                <span class="nav_title">我的等级</span>
+                <span class="nav_bg fr"></span>
+            </a>
+        </li>
+        <li>
+            <a href="{:U('Personal/focus')}">
+                <span class="nav_title">我的关注</span>
+                <span class="nav_bg fr"></span>
+            </a>
+        </li>
+        <li>
+            <a href="{:U('Personal/package')}">
+                <span class="nav_title">收到的红包</span>
+                <span class="nav_bg fr"></span>
+            </a>
+        </li>
+        <li>
+            <a href="{:U('Personal/gift')}">
+                <span class="nav_title">收到的礼品</span>
+                <span class="nav_bg fr"></span>
+            </a>
+        </li>
+    </ul>
 </div>

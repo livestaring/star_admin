@@ -2,10 +2,7 @@
  * Created by asus on 2017/4/19.
  */
 
-
-
 $(function(){
-
     //直播列表动效
     var listMove = function(){
         var listPic = $(".listPic");

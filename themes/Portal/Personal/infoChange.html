@@ -2,7 +2,7 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>{$site_name}</title>
+    <title>修改资料</title>
     <meta name="keywords" content="{$site_seo_keywords}" />
     <meta name="description" content="{$site_seo_description}">
     <tc_include file="Public:head" />
@@ -11,12 +11,47 @@
 <body>
 <tc_include file="Public:nav" />
 
-<div class="center cirWrapper clearfix">
+<div class="center pnWrapper clearfix">
+    <tc_include file="Public:persnav" />
 
+    <div class="pn_right_wra fr">
+        <h3>
+            修改资料
+        </h3>
+        <div class="ic_edit_wra">
+            <p class="tips">Hi，贝贝猫</p>
+            <div class="item">
+                <span>昵称:</span>
+                <input name="user_nickname" class="user_nickname" type="text" placeholder="请输入新昵称">
+            </div>
+            <div class="item">
+                <span>性别:</span>
+                <input checked="" name="user_sex" class="sex_radio" id="man" type="radio">
+                <label for="man">男</label>
+                <input name="user_sex" class="sex_radio" id="woman" type="radio">
+                <label for="woman">女</label>
+            </div>
+
+
+
+
+            <div class="item">
+                <span>年龄:</span>
+                <input name="user_age" class="user_age" type="text" placeholder="请输入年龄">
+            </div>
+            <div class="item">
+                <span>城市:</span>
+                <input name="user_addr" class="user_addr" type="text" placeholder="请输入城市">
+            </div>
+        </div>
+        <a id="user_card_save" href="javascript:void(0)">保存</a>
+    </div>
 </div>
 
 <tc_include file="Public:footer" />
 <tc_include file="Public:scripts" />
+
+<script src="__TMPL__Public/assets/js/personal.js"></script>
 <script>
     headerMove(7);
 </script>

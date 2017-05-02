@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{$site_name}</title>
+    <meta name="keywords" content="{$site_seo_keywords}" />
+    <meta name="description" content="{$site_seo_description}">
+    <tc_include file="Public:head" />
+
+</head>
+<body>
+<tc_include file="Public:nav" />
+
+<div class="center cirWrapper clearfix">
+    <tc_include file="Public:persnav" />
+    <div class="pn_right_wra fr">
+        <h3>
+            收到的红包
+        </h3>
+        <h1 class="pg_total_wra">红包总额：<span class="pg_total">156元</span></h1>
+
+        <ul class="pk_list">
+            <li class="title">
+                <span>商家</span>
+                <span>礼品</span>
+                <span>时间</span>
+            </li>
+            <li>
+                <span>京东商城</span>
+                <span>iphonePlus</span>
+                <span>5.15</span>
+            </li>
+        </ul>
+
+
+    </div>
+</div>
+
+<tc_include file="Public:footer" />
+<tc_include file="Public:scripts" />
+<script>
+    headerMove(7);
+</script>
+</body>
+</html>

@@ -57,8 +57,8 @@ class PersonalController extends HomebaseController
         $this->display("money");
     }
 
-    public function packege()
+    public function package()
     {
-        $this->display("packege");
+        $this->display("package");
     }
 }

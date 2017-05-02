@@ -44,8 +44,11 @@ body{
 .user_img{
     width: 48px;
     height: 48px;
+    /*border: 1px solid green;*/
     border-radius: 24px;
+    /*behavior: url(ie-css3.htc)*/
 }
+
 .nav_trangle{
     width: 12px;
     height: 7px;
@@ -100,7 +103,10 @@ body{
     color: #ccc;
 
 }
-.user_addr{ margin-bottom: 42px;}
+.user_site{
+    width: 960px;
+    margin: 24px auto 42px;
+}
 #personal{
     position: relative;
     width: 68px;
@@ -145,13 +151,14 @@ body{
 
 
 /*精灵图*/
-.liveTitle .page_prev,.liveTitle .page_next,.playTitle .page_prev, .playTitle .page_next,.livingWrapper .live_all_but span, .play_all_but span,.user_addr{
+.liveTitle .page_prev,.liveTitle .page_next,.playTitle .page_prev, .playTitle .page_next,.livingWrapper .live_all_but span, .play_all_but span,.user_site,
+.nav_left_wra li .nav_bg, #follow_wra .star_page, .follow_btn .ic_follow,.item_focus .star_status_bg{
     background: url('../img/sprite.png') no-repeat;
     cursor: pointer;
 
 }
 
-.user_addr{
+.user_site{
     background-position: -36px -95px;
     text-indent: 16px;
     height: 22px;
@@ -160,7 +167,7 @@ body{
     cursor: default;
     color: #999;
 }
-.user_addr span{
+.user_site span{
     color: #3f3f3f;
 }
 
@@ -173,7 +180,7 @@ body{
 .center{
     width: 960px;
     margin: 0 auto;
-    padding-top: 24px;
+    /*padding-top: 24px;*/
 }
 
 .Live_Wrapper h2{
@@ -186,7 +193,7 @@ body{
 }
 
 .Live_Wrapper .livingBox, .Live_Wrapper .backBox{
-    margin-bottom: 34px;
+    /*margin-bottom: 34px;*/
 }
 
 
@@ -299,15 +306,17 @@ p.time{
     background: url("../img/eye.png");
 }
 
-a.live_more, a.back_more{
+a.live_more, a.back_more,a.star_group_more{
     display: inline-block;
-    width: 960px;
+    /*width: 960px;*/
     height: 40px;
     line-height: 40px;
     background: #f5f5f5;
     text-align: center;
     font-size: 14px;
     color: #333;
+    width: 100%;
+    margin: 34px 0 48px 0;
 }
 
 
@@ -446,6 +455,7 @@ a.live_more, a.back_more{
     border-radius: 17px;
     margin-right: 6px;
 }
+
 .livingWrapper li{ height: 50px; }
 .livingWrapper .live_time{ font-size: 12px; color: #999;}
 .livingWrapper .star_name{ color: #666;}
@@ -464,12 +474,12 @@ a.live_more, a.back_more{
 
 
 .liveTitle,.playTitle{
-    height: 46px;
-    line-height: 46px;
+    height: 30px;
+    /*line-height: 46px;*/
     border-bottom: 1px solid #ebebeb;
     color: #333;
     font-weight: 200;
-    margin: 10px 0;
+    margin-bottom: 10px;
 }
 
 
@@ -478,12 +488,12 @@ a.live_more, a.back_more{
 }
 .liveTitle .page_prev,.playTitle .page_prev{
     background-position: -4px -0px; width: 24px; height: 19px;
-    margin-top: 14px;
+    margin-top: 2px;
 }
 
 .liveTitle .page_next,.playTitle .page_next{
     background-position: -29px -0px; width: 25px; height: 19px;
-    margin-top: 14px;
+    margin-top: 2px;
 }
 
 .livingWrapper .live_all_but, .play_all_but{
@@ -571,6 +581,334 @@ a.live_more, a.back_more{
     height: 50px;
     line-height: 50px;
 }
+
+.sc_title .star_img{
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+
+}
+
+.sc_title div.fl{
+    margin-left:12px;
+
+}
+.sc_title div.fl h4.star_name{
+    font-size: 16px;
+    color: #333;
+
+}
+.sc_title div.fl h4.star_publish_time{
+    font-size: 12px;
+    color: #999;
+}
+.sc_list_box{
+    border-bottom: 1px solid #ebebeb;
+}
+.sc_list_box .star_publish_txt{
+    line-height: 22px;
+    margin: 8px 0;
+    font-size: 14px;
+    color: #666;
+    text-align: justify;
+    text-indent: 2em;
+}
+
+.sc_list_box .sc_row_line li{
+    height: 44px;
+    line-height: 44px;
+    margin-right: 46px;
+
+}
+
+.sc_row_line i{
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.sc_row_line span{
+    vertical-align: middle;
+
+}
+
+
+.imgWra img{
+    float: left;
+    width: 158px;
+    height: 120px;
+    margin: 0 6px 6px 0;
+}
+
+.sc_row_line li{
+    float: left;
+
+
+}
+.publish_wrap{
+    width: 632px;
+    height: 40px;
+    border-radius: 5px;
+    position: relative;
+    border: 1px solid #ccc;
+    padding: 2px;
+
+}
+.publish_wrap .user_img{
+    position: absolute;
+    top: 4px;
+    left: 10px;
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+}
+
+.publish_wrap .user_input{
+    outline: none;
+    resize:none;
+    border-style: none;
+    box-shadow: none;
+    text-decoration: none;
+    /*border-width: 0px;*/
+    word-wrap: break-word;
+    /*line-height: 18px;*/
+    overflow: hidden;
+    padding-left: 60px;
+    width: 570px;
+    height: 100%;
+    line-height: 44px;
+}
+/*focus时候加上如下两个class名*/
+.publish_wrap_focus{
+    height: 200px;
+}
+.publish_wrap .user_input_focus{
+    line-height: 28px;
+}
+.sc_row_line .ic_praise{
+    display: inline-block;
+    background: url("../img/sprite.png");
+    background-position: -29px -60px; width: 16px; height: 17px;
+}
+
+.sc_row_line .ic_comment{
+    display: inline-block;
+    background: url("../img/sprite.png");
+    background-position: -24px -81px; width: 15px; height: 15px;
+}
+.sc_row_line .ic_share{
+    display: inline-block;
+    background: url("../img/sprite.png");
+    background-position: -4px -71px; width: 16px; height: 18px;
+}
+
+.sc_list_box a.comments_submit_btn{
+    display: block;
+    width: 100px;
+    height: 36px;
+    line-height: 36px;
+    border-radius: 18px;
+    background: #5cdb96;
+    margin: 6px 6px 0 520px;
+    color: #fff;
+    text-align: center;
+
+}
+
+.comments_view_wra .view_more_btn{
+    display: inline-block;
+    color: #666;
+    font-size: 12px;
+    margin-left: 40px;
+}
+
+.comments_view_wra .view_more_btn .ic_more_bg{
+    display: inline-block;
+    background: url(../img/sprite.png) no-repeat;
+    cursor: pointer;
+    background-position: -43px -81px;
+    width: 7px;
+    height: 10px;
+    margin: 10px 0 0 10px;
+}
+
+ul.comments_wra{
+    margin: 20px 0 26px 0;
+}
+ul.comments_wra p.user_comments {
+    width: 506px;
+    margin-left: 18px;
+    line-height: 22px;
+
+}
+
+.comments_wra .lv_user_mark{
+    display: inline-block;
+    width: 25px;
+    height: 12px;
+    background: url("../img/leval1.png") no-repeat;
+    background-size: cover;
+    margin: 0 6px;
+
+
+}
+
+.comments_wra li{
+    margin-bottom: 16px;
+}
+.comments_wra .user_info .user_name{
+    color: #333;
+    font-size: 14px;
+}
+
+.comments_wra .user_info .user_comments_time{
+    color: #ccc;
+    font-size: 12px;
+
+}
+
+
+
+
+
+
+/*------endendendendendendendendendendend-----*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*星部落*/
+.sg_Wrapper .sg_list_wra{
+    width: 154px;
+    height: 182px;
+    border-radius: 8px;
+    background: #f5f5f5;
+    float: left;
+    text-align: center;
+    /*position: relative;*/
+    margin-right: 8px;
+
+
+
+}
+.sg_list_wra .star_img{
+    width: 70px;
+    height: 70px;
+    border-radius: 35px;
+    margin-top: -20px;
+
+}
+
+.sg_list_wra h4.star_name{
+    font-size: 16px;
+    color: #000;
+    margin: 6px 0 8px 0;
+
+}
+
+
+.sg_list_wra p.follow_num{
+    font-size: 12px;
+    color: #9f9f9f;
+
+}
+.follow_btn{
+    display: inline-block;
+    width: 82px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 16px;
+    color: #fff;
+    font-size: 16px;
+    background: #04dd98;
+    margin-top: 36px;
+}
+
+.follow_btn .ic_follow{
+    width: 8px;
+    height: 12px;
+    display: inline-block;
+    background-position: -22px -109px;
+
+}
+
+
+#follow_wra h4.star_name{
+    height: 50px;
+    line-height: 50px;
+}
+
+#follow_wra .star_page{
+    background-position: -43px -81px; width: 7px; height: 10px;
+    margin: 20px 14px 0 0;
+}
+
+#follow_wra li a{
+    display: block;
+    height: 100%;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 /*充值中心*/
@@ -707,6 +1045,420 @@ a.live_more, a.back_more{
 .rc_agree label a{
     color: #209958;
 }
+
+
+/*个人中心*/
+.pnWrapper{
+
+}
+.nav_left{
+    width: 292px;
+    background: #fcfcfc;
+    border: 1px solid #ccc;
+}
+.nav_left .nav_head{
+    height: 182px;
+    border-bottom: 1px solid #ccc;
+}
+.nav_left_wra{
+    padding: 0 14px;
+    font-size: 14px;
+    color: #333;
+    padding-bottom: 68px;
+}
+.nav_left_wra li{
+    height: 60px;
+    line-height: 60px;
+    border-bottom: 1px solid #e7e7e7;
+}
+
+.nav_left_wra li a{
+    color: #333;
+    display: block;
+}
+.nav_left_wra li .nav_bg{
+    width: 7px;
+    height: 10px;
+    background-position: -43px -81px;
+    margin: 24px 6px 0 0;
+}
+
+.pn_right_wra{
+    border: 1px solid #ccc;
+    padding-bottom: 68px;
+    width: 650px;
+}
+.user_card{
+    padding: 30px 48px 18px;
+    border-bottom: 1px solid #e6e6e6;
+
+
+}
+.user_card img{
+    width: 56px;
+    height: 56px;
+    border-radius: 28px;
+    display: block;
+    margin: 0 auto 12px;
+
+}
+.user_card .user_box{
+    text-align: center;
+    margin-bottom: 34px;
+    color: #333;
+}
+
+.user_bar{
+width:194px;
+    margin: 0 auto ;
+}
+.user_bar a{
+    color: #669966;
+    font-size: 12px;
+}
+
+.nav_left_wra .user_money{
+    color: #999;
+    margin-right: 16px;
+}
+
+.pn_right_wra h3{
+    height: 48px;
+    line-height: 48px;
+    border-bottom: 1px solid #5cdb96;
+    text-align: center;
+    color: #333;
+    background: #f4faf7;
+    font-size: 14px;
+}
+
+.ic_edit_wra{
+    padding: 18px 0 0 18px;
+}
+.ic_edit_wra .item{
+    height: 60px;
+    line-height: 60px;
+}
+.ic_edit_wra .item span{
+    margin-right: 18px;
+}
+.ic_edit_wra input[type=text]{
+    height: 32px;
+    line-height: 32px;
+    border: 1px solid #ccc;
+    text-indent: 10px;
+}
+.user_nickname{
+    width: 322px;
+}
+.user_age,.user_addr{
+    width: 204px;
+}
+.ic_edit_wra .tips{
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 16px;
+}
+
+#user_card_save{
+    display: block;
+    width: 140px;
+    height: 40px;
+    line-height: 40px;
+    border-radius: 20px;
+    background: #5cdb96;
+    margin: 42px auto 0;
+    text-align: center;
+    color: #fff;
+    font-size: 16px;
+}
+
+/*我的等级*/
+.lv_now_wra{
+    height: 102px;
+    text-align: center;
+    border-bottom: 1px solid #ccc;
+}
+.dev_center{
+    display: inline-block;
+    margin-top: 24px;
+}
+.lv_now_logo{
+    width: 60px;
+    height: 28px;
+    background: url("../img/leval1.png") no-repeat;
+    margin: 10px 22px 0 0;
+}
+
+.dev_item p{
+    text-align: left;
+    color: #333;
+    font-size: 16px;
+}
+.dev_item .dev_val{
+    line-height: 24px;
+}
+
+.lv_introduce{
+    height: 150px;
+    padding-left: 12px;
+}
+.lv_quick,.lv_vip{
+    padding-left: 12px;
+}
+
+.lv_introduce h4,.lv_quick h4,.lv_vip h4{
+    margin-top: 20px;
+    font-size: 12px;
+    color: #666;
+}
+.lv_dev_show{
+    width: 480px;
+    height: 80px;
+    margin: 32px auto 16px;
+    background: url("../img/lv_bot_bg.png") -8px 34px no-repeat;
+}
+.lv_dev_show li{
+    width: 50px;
+    height: 24px;
+    float: left;
+    position: relative;
+    background: url("../img/lv1_logo.png") no-repeat;
+    margin-right:32px;
+
+
+}
+
+.lv_dev_show .lv_cir{
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: url("../img/lv_cir.png") -8px 0 no-repeat;
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    margin-left: -4px;
+}
+.lv_dev_show .lv_cir_pass{
+    background: url("../img/lv_cir.png") 0 0 no-repeat;
+}
+.lv_dev_show .lv_cir_now{
+    width: 17px;
+    height:17px;
+    background: url("../img/lv_cir_now.png") no-repeat;
+    top: 28px;
+    margin-left: -8px;
+}
+.lv_dev_show .lv_val{
+    width: 68px;
+    position: absolute;
+    top:56px;
+    left: 50%;
+    margin-left: -34px;
+    text-align: center;
+    font-size: 12px;
+}
+
+.lv1_logo{
+    background: url("../img/lv1_logo.png") no-repeat;
+}
+
+
+.lv_grow_way{
+    padding: 26px 0 0 62px;
+}
+.lv_grow_way li{
+    line-height: 28px;
+    color: #666;
+}
+
+.lv_grow_way li i{
+    color: #222;
+    margin-right: 12px;
+    font-style:italic;
+}
+
+
+.vip1_mark{
+    width: 49px;
+    height: 55px;
+    margin-left: -66px;
+    background: url("../img/vip1_m.png") no-repeat;
+}
+.vip_enjoy{
+    width: 480px;
+    margin: 20px 0 22px 60px;
+}
+.vip_enjoy li{
+    padding: 0 18px 0 42px;
+    height: 54px;
+    background: #efefef;
+    margin-bottom: 10px;
+}
+.vip_enjoy .left_box,.vip_enjoy .right_box{
+    padding-top: 6px;
+}
+.vip_enjoy .left_box b{
+    font-size: 14px;
+    color: #333;
+    line-height: 24px;
+}
+.vip_enjoy .left_box p{
+    color:#a5a5a5;
+    font-size: 14px;
+}
+
+.vip_enjoy .right_box .le_des{
+    color:#333;
+    display: block;
+    font-size: 12px;
+    line-height: 24px;
+}
+
+
+.vip_enjoy .right_box .vip_status{
+    display: block;
+    color:#04dd98;
+    font-size: 12px;
+    line-height: 24px;
+}
+
+
+p.vip_forward{
+    color: #999;
+    font-size: 12px;
+    margin-left: 100px;
+}
+
+
+/*我的关注*/
+.pn_right_wra .item_focus{
+    float: right;
+    width: 624px;
+    height: 70px;
+    padding: 18px 0 12px 0;
+    border-bottom: 1px solid #ebebeb;
+}
+.item_focus .star_name{
+    font-size: 16px;
+    color: #333;
+    margin: 12px 0 16px 0;
+}
+.item_focus .star_status_bg{
+    display: inline-block;
+    width: 7px;
+    height: 10px;
+    background-position: -43px -81px;
+    margin: 0 20px 0 8px;
+}
+
+.star_status li{
+    float: left;
+    font-size: 12px;
+}
+
+.item_focus .user_img{
+    width: 70px;
+    height: 70px;
+    border-radius: 35px;
+    margin: 0 10px 0 -4px;
+
+
+}
+
+.star_status li .num{
+    margin-right: 4px;
+    color: #04dd98;
+}
+.star_status li a{
+    color: #999;
+}
+.star_status li .living_btn{
+    color: #04dd98;
+
+}
+
+
+.item_focus .item{
+    padding-left: 12px;
+}
+/*收到的红包和礼品*/
+.pn_right_wra ul.pk_list,.pn_right_wra ul.gift_list{
+    width: 544px;
+    margin: 14px auto;
+    border-right: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+}
+.pn_right_wra ul.gift_list{
+    margin-top: 30px;
+}
+.pn_right_wra ul.pk_list li,.pn_right_wra ul.gift_list li{
+    height: 40px;
+    line-height: 40px;
+    text-align: center;
+    color: #666;
+    border-top: 1px solid #ccc;
+}
+.pn_right_wra ul.pk_list li.title,.pn_right_wra ul.gift_list li.title{
+    background: #f5f5f5;
+    color: #999;
+}
+
+ul.pk_list li span,ul.gift_list li span{
+    display: inline-block;
+    width: 180px;
+    height: 40px;
+    float: left;
+    border-left: 1px solid #ccc;
+    /*border-top: 1px solid #ccc;*/
+
+}
+
+.pn_right_wra h1.pg_total_wra{
+    margin-top: 30px;
+    color: #666;
+    font-size: 16px;
+    text-align: center;
+}
+
+.pg_total_wra .pg_total{
+    color: #ff3366;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

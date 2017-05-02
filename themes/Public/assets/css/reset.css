@@ -83,7 +83,9 @@ input[type=checkbox]{
     cursor: pointer;
 }
 
-
+i{
+    font-style: normal;
+}
 
 
 

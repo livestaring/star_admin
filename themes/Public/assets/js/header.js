@@ -68,8 +68,9 @@ var headerMove = function(index){
     }else if(index==7){
         addr_info = "个人中心";
     }
-    var user_addr = '<p class="user_addr">您的位置：<span>'+addr_info+'</span></p>';
-    $(user_addr).prependTo(".center");
+    var user_addr = '<p class="user_site">您的位置：<span>'+addr_info+'</span></p>';
+    $(".navWrapper").after(user_addr);
+    //$(user_addr).prependTo(".navWrapper");
     $("#headerWrapper").find("#personal").hover(function(){
         $(this).find("div").stop().slideDown("fast");
     },function(){
