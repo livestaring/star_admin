@@ -40,14 +40,6 @@ class Controller
      */
     public function returnApi($data = [], $code = 100, $token = '',$content = [])
     {
-//        return ['data'=>$data,'code'=>$code,'token' => $this->tokenProduce($token),'time' => $_SERVER['REQUEST_TIME'],'content'  => $content];
-        /**
-         * header部分解决web端ajax跨域问题。后期需要在web端项目写自己的请求方式。不使用ajax跨域
-         */
-        header("Access-Control-Allow-Origin: *");
-        header('Access-Control-Allow-Methods: POST');
-        header('Access-Control-Max-Age: 3600');
-
         $result = [
             'data' => $data,
             'code' => $code,
