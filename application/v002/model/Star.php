@@ -38,7 +38,7 @@ class Star
     public function  advanceEnter($udId)
     {
         $starList = Db::name('StarList');
-        $date = $starList->field('s_udid,s_name,s_price,s_image,s_lasttime')->where('s_udid',$udId)->find();
+        $date = $starList->field('s_udid,s_name,s_price/100,s_image,s_lasttime')->where('s_udid',$udId)->find();
         if(date('Y-m-d H:i:s',strtotime('-1 month')) > $date['s_lasttime']){
             $date['edit'] = 1;
         }else{
@@ -69,7 +69,7 @@ class Star
             $filePath = $model->moveImg($path,$file,2);
             $data['s_image'] = $filePath;
         }
-        $data['s_price'] = $price;
+        $data['s_price'] = $price*100;
         $starList = Db::name('StarList');
         $starList->where('s_udid',$udId)->update($data);
         if($liveList->insert($where)){
