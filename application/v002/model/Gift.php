@@ -198,21 +198,21 @@ class Gift
                 $data['i_channel'] = $channel;
                 $data['i_type'] = 10;
                 $issue = Db::name('Issue')->insertGetId($data);
-                $list = null;
+                $obtain = null;
                 foreach ($users['user'] as $k=>$user){
                     $users['user'][$k]['money'] = $money;
                     $users['user'][$k]['udid'] = $user['p_udid'];
                     $moneys = $moneys + $money;
 
-                    $list[$k]['o_iid'] = $issue;
-                    $list[$k]['o_udid'] = $udId;
-                    $list[$k]['o_receive'] = $user['p_udid'];
-                    $list[$k]['o_channel'] = $channel;
-                    $list[$k]['o_money'] = $money;
-                    $list[$k]['o_type'] = 10;
-                    $list[$k]['o_description'] = '固定红包'.$money;
+                    $obtain[$k]['o_iid'] = $issue;
+                    $obtain[$k]['o_udid'] = $udId;
+                    $obtain[$k]['o_receive'] = $user['p_udid'];
+                    $obtain[$k]['o_channel'] = $channel;
+                    $obtain[$k]['o_money'] = $money;
+                    $obtain[$k]['o_type'] = 10;
+                    $obtain[$k]['o_description'] = '固定红包'.$money;
                 }
-                Db::name('Obtain')->insertAll($list);
+                Db::name('Obtain')->insertAll($obtain);
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],40);
                 if($users['num'] < $amount){
