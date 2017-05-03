@@ -2,6 +2,8 @@
 
 namespace alipay ;
 
+use think\Exception;
+
 class AopClient extends AopEncrypt
 {
 	//应用ID
@@ -72,10 +74,11 @@ class AopClient extends AopEncrypt
     {
         $this->rsaPrivateKeyFilePath = EXTEND_PATH.'alipay/key/rsa_private_key.pem';
         $request = new AlipayTradeAppPayRequest();
-        $request->setNotifyUrl($_SERVER['HTTP_HOST'].'/v001/Callbacks/aliPay');
+        $request->setNotifyUrl($_SERVER['HTTP_HOST'].'/'.VERSION.'/Callbacks/aliPay');
         $request->setBizContent(json_encode($content));
         $response = $this->sdkExecute($request);
-        return htmlspecialchars($response);
+        return $response;
+
 
     }
 
