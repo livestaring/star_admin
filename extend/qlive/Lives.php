@@ -1,7 +1,7 @@
 <?php
 /**
  * Created by PhpStorm.
- * User: Administrator
+ * User: Powerless
  * Date: 16/12/30
  * Time: 14:37
  */
@@ -17,6 +17,7 @@ class Lives
     const APIKEY = '6dc130c3f562646591398c51bff3399c';//API鉴权Key
     const PAGE_NO = 1; //page_no
     const PAGE_SIZE = 20; //page_size
+    const BID = 100; //count
     const LIST_STATUS = 1;//0表示断流，1表示开启，3表示关闭
     const SET_STATUS = 0;//0:关闭； 1:开启
     //文档地址
@@ -31,6 +32,7 @@ class Lives
     const LIVE_TAPE_GETFILELIST = 'Live_Tape_GetFilelist'; //查询某条流在直播过程中的录制文件列表
     const LIVE_QUEUE_GET = 'Live_Queue_Get'; //查询某条流在直播过程中的截图文件列表
     const LIVE_CHANNEL_GETCHANNELLIST = 'Live_Channel_GetChannelList'; //查询频道列表
+    const LIVE_CHANNEL_GETLIVECHANNELLIST = 'Live_Channel_GetLiveChannelList'; //查询直播中频道列表
 
     /**
      * GET 请求
@@ -133,11 +135,12 @@ class Lives
     public function getPlayUrl($streamId,$bizId = self::BIZID)
     {
         $livecode = $bizId.'_'.$streamId; //直播码
-        return array(
+        $url = array(
             'rtmp://'.$bizId.'.liveplay.myqcloud.com/live/'.$livecode,
             'http://'.$bizId.'.liveplay.myqcloud.com/live/'.$livecode.'.flv',
             'http://'.$bizId.'.liveplay.myqcloud.com/live/'.$livecode.'.m3u8'
         );
+        return $url;
     }
 
     /**
@@ -159,6 +162,34 @@ class Lives
             'Param.n.status' => $status,
             'Param.n.page_no' => $no,
             'Param.n.page_size' => $size
+        ));
+        $result = $this->httpGet(self::API_BASE_LIVE_URL_PREFIX . $url);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['ret']) {
+                return $json['message'];
+            }
+            return $json['output']['channel_list'];
+        }
+        return false;
+    }
+
+    /**
+     * 查询直播中频道列表
+     * @param int $time 时间戳
+     * @param int $status 状态
+     * @param int $no 页码
+     * @param int $size 每页数量
+     * @return string $json 返回结果
+     */
+    public function channeLivelList($time, $no = self::PAGE_NO, $status = self::LIST_STATUS, $size = self::PAGE_SIZE)
+    {
+        if (!$this->checkAuth()) return false;
+        $url = http_build_query(array(
+            'cmd' => self::APPID,
+            'interface' => self::LIVE_CHANNEL_GETLIVECHANNELLIST,
+            't' => $time,
+            'sign' => md5(self::APIKEY.$time)
         ));
         $result = $this->httpGet(self::API_BASE_LIVE_URL_PREFIX . $url);
         if ($result) {
@@ -227,4 +258,63 @@ class Lives
         return false;
     }
 
+    /**
+     * 查询录制文件
+     * @param int $time 时间戳
+     * @param int $channelId 直播码
+     * @param int $no 页码
+     * @param int $size 每页数量
+     * @return string $json 返回结果
+     */
+    public function channelGetFilelist($time,$channelId, $no = self::PAGE_NO, $size = self::PAGE_SIZE)
+    {
+        if (!$this->checkAuth()) return false;
+        $url = http_build_query(array(
+            'cmd' => self::APPID,
+            'interface' => self::LIVE_TAPE_GETFILELIST,
+            't' => $time,
+            'sign' => md5(self::APIKEY.$time),
+            'Param.s.channel_id' => self::BIZID .'_'. $channelId,
+            'Param.n.page_no' => $no,
+            'Param.n.page_size' => $size
+        ));
+        $result = $this->httpGet(self::API_BASE_LIVE_URL_PREFIX . $url);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['ret']) {
+                return $json['message'];
+            }
+            return $json['output'];
+        }
+        return false;
+    }
+
+    /**
+     * 查询截图文件
+     * @param int $time 时间戳
+     * @param int $bid 消息队列id
+     * @param int $size 一次获取的消息数量
+     * @return string $json 返回结果
+     */
+    public function channelQueueGet($time, $bid = self::BID, $size = self::PAGE_SIZE)
+    {
+        if (!$this->checkAuth()) return false;
+        $url = http_build_query(array(
+            'cmd' => self::APPID,
+            'interface' => self::LIVE_QUEUE_GET,
+            't' => $time,
+            'sign' => md5(self::APIKEY.$time),
+            'Param.n.bid' => $bid,
+            'Param.n.count' => $size
+        ));
+        $result = $this->httpGet(self::API_BASE_LIVE_URL_PREFIX . $url);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['ret']) {
+                return $json['message'];
+            }
+            return $json['output'];
+        }
+        return false;
+    }
 }
