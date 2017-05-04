@@ -10,7 +10,7 @@ namespace app\v002\controller;
 
 use app\v002\model\Message;
 use app\v002\model\About;
-use app\v002\model\User;
+use app\v002\model\Record;
 
 class Messages extends Controller
 {
@@ -159,8 +159,8 @@ class Messages extends Controller
                 $code = 200;
                 $about = new About();
                 $types['bulletin'] = $about->bulletin(1);
-                $user = new User();
-                $types['obtain'] = $user->obtain($udId,1);
+                $record = new Record();
+                $types['obtain'] = $record->obtain($udId,1);
                 $message = new Message();
                 $types['subscribe'] = $message->msgList($udId,10,1,10);
                 $types['private'] = $message->msgList($udId,20,1,10);
