@@ -45,4 +45,10 @@ class Callbak
         return $flag;
 
     }
+
+    public function wxPay($content)
+    {
+        return 0;
+
+    }
 }
