@@ -1,4 +1,10 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay;
 
 use wxpay\database\WxPayBizPayUrl;
@@ -8,7 +14,6 @@ use wxpay\database\WxPayBizPayUrl;
  *
  * Class NativePay
  * @package wxpay
- * @author goldeagle
  */
 class NativePay
 {

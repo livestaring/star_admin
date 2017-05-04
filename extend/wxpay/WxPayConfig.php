@@ -1,4 +1,10 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay;
 
 /**
@@ -6,7 +12,6 @@ namespace wxpay;
  *
  * Class WxPayConfig
  * @package wxpay
- * @author goldeagle
  */
 class WxPayConfig
 {
@@ -30,7 +35,7 @@ class WxPayConfig
     public static $APPID = 'wxfbabc1b09e267f31';
     public static $MCHID = '123123';
     public static $KEY = '123123';
-    public static $APPSECRET = '123123';
+    public static $APPSECRET = 'd8745ba9b90b6255c330025baf28fe45';
     public static $NOTIFY_URL = HTTP_LIVESTAR.'/'.VERSION_LIVESTAR.'/Callbacks/wxPay';
 
     //=======【证书路径设置】=====================================

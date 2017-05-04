@@ -1,11 +1,16 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay\database;
 
 /**
  * 短链转换输入对象
  * Class WxPayShortUrl
  * @package wxpay\database
- * @author goldeagle
  */
 class WxPayShortUrl extends WxPayDataBase
 {

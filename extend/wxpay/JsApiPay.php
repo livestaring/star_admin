@@ -1,4 +1,10 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay;
 
 use wxpay\database\WxPayJsApiPay;
@@ -11,7 +17,6 @@ use wxpay\database\WxPayJsApiPay;
  *
  * Class JsApiPay
  * @package wxpay
- * @author goldeagle
  */
 class JsApiPay
 {

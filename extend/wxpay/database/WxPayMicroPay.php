@@ -1,9 +1,14 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay\database;
 
 /**
  * 提交被扫输入对象
- * @author goldeagle
  */
 class WxPayMicroPay extends WxPayDataBase
 {

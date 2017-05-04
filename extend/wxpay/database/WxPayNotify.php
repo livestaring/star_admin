@@ -1,11 +1,16 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay\database;
 
 use wxpay\WxPayApi;
 
 /**
  * 回调基础类
- * @author goldeagle
  */
 class WxPayNotify extends WxPayNotifyReply
 {

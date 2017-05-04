@@ -1,4 +1,10 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay\database;
 
 use wxpay\WxPayConfig;
@@ -7,7 +13,6 @@ use wxpay\WxPayException;
 /**
  * 数据对象基础类，该类中定义数据类最基本的行为，包括：
  * 计算/设置/获取签名、输出xml格式的参数、从xml读取数据对象等
- * @author goldeagle
   */
 class WxPayDataBase
 {

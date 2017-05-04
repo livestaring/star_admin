@@ -1,4 +1,10 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay\database;
 
 /**
@@ -6,7 +12,6 @@ namespace wxpay\database;
  *
  * Class WxPayCloseOrder
  * @package wxpay\database
- * @author goldeagle
  */
 class WxPayCloseOrder extends WxPayDataBase
 {

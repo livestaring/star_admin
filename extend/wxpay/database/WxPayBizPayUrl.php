@@ -1,9 +1,14 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay\database;
 
 /**
  * 扫码支付模式一生成二维码参数
- * @author goldeagle
  */
 class WxPayBizPayUrl extends WxPayDataBase
 {

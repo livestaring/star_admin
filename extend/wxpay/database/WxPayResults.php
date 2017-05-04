@@ -1,4 +1,10 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/5/4
+ * Time: 14:05
+ */
 namespace wxpay\database;
 
 use wxpay\WxPayException;
@@ -8,7 +14,6 @@ use wxpay\WxPayException;
  *
  * Class WxPayResults
  * @package wxpay\database
- * @author goldeagle
  */
 class WxPayResults extends WxPayDataBase
 {
