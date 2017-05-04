@@ -1,18 +1,16 @@
 <?php
 namespace wxpay;
 /**
- * 
  * 微信支付API异常类
- * @author widyhu
  *
+ * Class WxPayException
+ * @package wxpay
+ * @author goldeagle
  */
-
-use think\Exception;
-
-class WxPayException{
-	public function errorMessage()
-	{
-	    $exp = new Exception;
-		return $exp->getMessage();
-	}
+class WxPayException extends \Exception
+{
+    public function errorMessage()
+    {
+        return $this->getMessage();
+    }
 }

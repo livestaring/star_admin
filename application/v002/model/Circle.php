@@ -15,7 +15,9 @@ class Circle
     public function circleList($page)
     {
         $circle = Db::name('Circle');
-        $data['list'] = $circle->field('id as cid,c_udid,c_content,c_images,c_like,c_share,c_comment,c_createtime')->where('c_status',10)->page($page,20)->select();
+        $data['list'] = $circle->field('c.id as cid,c_udid,c_content,c_images,c_like,c_share,c_comment,c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')
+            ->where('c_status',10)->page($page,20)->select();
         $num = $circle->where('c_status',10)->count();
         $data['num'] = $num;
         $data['page'] = $page;
