@@ -282,9 +282,9 @@ class Home
     public function shoutList($udId,$page)
     {
         $shoutList = Db::name('ShoutList');
-        $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,s_image,s_comment,sl.s_number + sl.s_virtual as s_number')->alias('sl')
+        $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,s_image,s_comment,ifnull(s.s_status, 20) as booked,sl.s_number + sl.s_virtual as s_number')->alias('sl')
             ->join('Subscribe s','sl.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 30','LEFT')
-            ->where('s_image','eq',10)
+            ->where('sl.s_status','eq',10)
             ->order('sl.s_number desc')
             ->page($page,20)->select();
         $num = $shoutList->count();
