@@ -11,19 +11,20 @@ namespace qvideo;
 class Videos
 {
 
+    //个人 API 密钥
     const SECRETID = 'AKIDtgYUGtVaisvoaU8CVt6tWzIfGl5TMuyr';
-    const SECRETKEY = '';
+    const SECRETKEY = 'uegcT9f09JNGyX0ITTJzUoMWXcYL0Ubg';
+    /*
+    //项目密钥
+    const SECRETID = 'AKIDhcOhifyN2f9Ueh4JtIXr6KQM7jAQqgfT';
+    const SECRETKEY = 'nPzFHFTYUWRBpaQfpcpxxmflyOGSo8Hd';
+    */
     const SIGNATURE = '';
-    const PAGE_NO = 1; //page_no
-    const PAGE_SIZE = 20; //page_size
-    const BID = 100; //count
-    const LIST_STATUS = 1;//0表示断流，1表示开启，3表示关闭
-    const SET_STATUS = 0;//0:关闭； 1:开启
     //文档地址
     //https://www.qcloud.com/document/product/267/6110
-    const API_BASE_LIVE_URL_PREFIX = 'https://vod.api.qcloud.com/v2/index.php?';//
+    const API_BASE_LIVE_URL_PREFIX = 'https://vod.api.qcloud.com/v2/index.php?';//视频转码
     const CONVERTVODFILE = 'ConvertVodFile'; //视频转码
-    const CONVERTVIDEO = 'ConcatVideo'; //视频转码
+    const CONVERTVIDEO = 'ConcatVideo'; //视频拼接
 
     /**
      * GET 请求
@@ -89,38 +90,40 @@ class Videos
     public function checkAuth ()
     {
         $date = [
-            'Region' => 'bj',
-            'Nonce' => rand(1000,9999),
             'SecretId' => self::SECRETID,
-            'Signature' =>  self::SIGNATURE
+            'Timestamp' => strtotime(date('Y-m-d H:i'))+300,
+            'Nonce' => rand(1000,9999),
+            'Region' => 'bj',
+            'SignatureMethod' => 'HmacSHA256',
         ];
         return $date;
     }
 
-    /**签名
-     * https://www.qcloud.com/document/api/377/4214
-     * @param int $time 时间戳
-     * @param int $status 状态
-     * @param int $no 页码
-     * @param int $size 每页数量
+    /**
+     * 视频转码
      * @return string $json 返回结果
      */
-    public function convertVodFile($time)
+    public function convertVodFile($fileId)
     {
-        if (!$this->checkAuth()) return false;
         $data = array(
             'Action' => self::CONVERTVODFILE,
-            'Timestamp' => $time,
         );
         $data =array_merge($this->checkAuth(),$data);
-
+        ksort($data);
+        $str = 'POSTvod.api.qcloud.com/v2/index.php?'.http_build_query($data);
+        $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
+        $data2 = array(
+            'Signature' => $signature,
+        );
+        $data =array_merge($data,$data2);
         $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
         if ($result) {
             $json = json_decode($result, true);
-            return $json;
+            dump($json);
         }
         return false;
     }
+
 
 
 }
