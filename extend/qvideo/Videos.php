@@ -25,6 +25,8 @@ class Videos
     const API_BASE_LIVE_URL_PREFIX = 'https://vod.api.qcloud.com/v2/index.php?';//视频转码
     const CONVERTVODFILE = 'ConvertVodFile'; //视频转码
     const CONVERTVIDEO = 'ConcatVideo'; //视频拼接
+    const GETVIDEOINFO = 'GetVideoInfo'; //获取视频信息
+    const DESCRIBEVODPLAYINFO = 'DescribeVodPlayInfo'; //依照视频名称前缀获取视频信息
 
     /**
      * GET 请求
@@ -107,6 +109,7 @@ class Videos
     {
         $data = array(
             'Action' => self::CONVERTVODFILE,
+            'fileId' =>$fileId,
         );
         $data =array_merge($this->checkAuth(),$data);
         ksort($data);
@@ -125,5 +128,55 @@ class Videos
     }
 
 
+    /**
+     * 获取视频信息V2
+     * @return string $json 返回结果
+     */
+    public function getVideoInfo($fileId)
+    {
+        $data = array(
+            'Action' => self::GETVIDEOINFO,
+            'fileId' =>$fileId,
+        );
+        $data =array_merge($this->checkAuth(),$data);
+        ksort($data);
+        $str = 'POSTvod.api.qcloud.com/v2/index.php?'.http_build_query($data);
+        $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
+        $data2 = array(
+            'Signature' => $signature,
+        );
+        $data =array_merge($data,$data2);
+        $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
+        if ($result) {
+            $json = json_decode($result, true);
+            dump($json);
+        }
+        return false;
+    }
 
+    /**
+     * 获取视频信息V2
+     * @return string $json 返回结果
+     */
+    public function describeVodPlayInfo($fileId)
+    {
+        $data = array(
+            'Action' => self::DESCRIBEVODPLAYINFO,
+            'fileId' =>$fileId,
+        );
+        $data =array_merge($this->checkAuth(),$data);
+        ksort($data);
+        $str = 'POSTvod.api.qcloud.com/v2/index.php?'.http_build_query($data);
+        $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
+        $data2 = array(
+            'Signature' => $signature,
+        );
+        $data =array_merge($data,$data2);
+        $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
+        if ($result) {
+            $json = json_decode($result, true);
+            dump($json);
+        }
+        return false;
+    }
 }
