@@ -238,7 +238,7 @@ class Gift
 		for ($i=1;$i<$num;$i++)
 		{
 		    $safe_total=($total-($num-$i)*$min)/($num-$i);//随机安全上限
-		    $money=mt_rand($min*100,$safe_total*100)/100;
+		    $money=rand($min*100,$safe_total*100)/100;
 		    $total=$total-$money;
 			$data[$i-1] = $money;
 		}

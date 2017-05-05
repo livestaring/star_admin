@@ -24,4 +24,11 @@ class Callbacks extends Controller
         $data = $call->aliPay(input('post.'));
         dump($data);
     }
+
+    public function wxPay()
+    {
+        $call = new Callbak();
+        $data = $call->wxPay(input('post.'));
+        dump($data);
+    }
 }

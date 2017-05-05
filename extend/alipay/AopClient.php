@@ -1,4 +1,10 @@
 <?php
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/4/11
+ * Time: 11:16
+ */
 
 namespace alipay ;
 
@@ -74,7 +80,7 @@ class AopClient extends AopEncrypt
     {
         $this->rsaPrivateKeyFilePath = EXTEND_PATH.'alipay/key/rsa_private_key.pem';
         $request = new AlipayTradeAppPayRequest();
-        $request->setNotifyUrl($_SERVER['HTTP_HOST'].'/'.VERSION.'/Callbacks/aliPay');
+        $request->setNotifyUrl(HTTP_LIVESTAR.'/'.VERSION_LIVESTAR.'/Callbacks/aliPay');
         $request->setBizContent(json_encode($content));
         $response = $this->sdkExecute($request);
         return $response;

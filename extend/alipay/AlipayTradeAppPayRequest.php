@@ -1,9 +1,9 @@
 <?php
 /**
- * ALIPAY API: alipay.trade.app.pay request
- *
- * @author auto create
- * @since 1.0, 2017-01-13 19:11:40
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 17/4/11
+ * Time: 11:16
  */
 namespace alipay ;
 

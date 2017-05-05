@@ -1,7 +1,7 @@
 <?php
 /**
  * Created by PhpStorm.
- * User: Administrator
+ * User: Powerless
  * Date: 17/4/11
  * Time: 10:05
  */
@@ -9,6 +9,7 @@
 namespace app\v002\model;
 
 use alipay\AopClient;
+use wxpay\database\WxPayUnifiedOrder;
 use wxpay\WxPayApi;
 use think\Db;
 
@@ -52,12 +53,11 @@ class Recharge
             case 10:
                 $wxpay = new WxPayApi();
                 $content = array(
-                    'out_trade_no'=>$number,
                     'body'=>$description,
-                    'total_fee'=>round($commodity['c_value'],2),
-                    'trade_type'=>'APP'
+                    'trade'=> $number,
+                    'total'=>round($commodity['c_value'],2),
                 );
-                $msg = $wxpay->unifiedOrder($content);
+                $msg = $wxpay->pay($content);
                 $order->where('id',$oid)->update(array('o_status'=>30,'o_content'=>$msg));
                 break;
 
@@ -80,7 +80,7 @@ class Recharge
                 $order->where('id',$oid)->update(array('o_status',20));
                 break;
             default:
-                $msg['msg'] =  '请选择支付类型';
+                $msg =  '请选择支付类型';
 
         }
         return $msg;

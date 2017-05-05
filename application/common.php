@@ -11,6 +11,8 @@
 
 // 应用公共文件
 
-define('VERSION', 'v002');
+define('HTTP_LIVESTAR', $_SERVER['HTTP_HOST']);
+define('VERSION_LIVESTAR', 'v002');
 define('IMG_LIVESTAR', '..\testimg_livestar'.DS);
 define('HTTP_WEB', 'http://192.168.1.111:8083/');
+
