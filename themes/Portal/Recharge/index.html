@@ -13,14 +13,14 @@
 
 <div class="center rcWrapper clearfix">
     <div class="rc_top">
-        <h2>账户余额：2L币</h2>
-        <p>2L币=1元</p>
+        <h2>账户余额： <span class="u_balance">2</span>L币</h2>
+        <p>100L币=1元</p>
     </div>
 
     <div class="rc_pay_wra">
         <h4>选择充值数量</h4>
         <ul class="rc_pay_num clearfix">
-            <li data-pay-lb="20">
+           <!-- <li data-pay-lb="20">
                 20L币
             </li>
             <li data-pay-lb="20">
@@ -37,15 +37,15 @@
             </li>
             <li data-pay-lb="" class="active tripleBox">
                 自定义数量
-            </li>
+            </li>-->
         </ul>
-        <div class="rc_money_input clearfix">
+       <!-- <div class="rc_money_input clearfix">
             <span class="fl" style="font-size: 16px;">充值数量</span>
             <input class="fl" type="text" placeholder="">
             <span class="rc_money_unit fl">元</span>
-        </div>
+        </div>-->
         <div class="rc_payable">
-            应付金额：300元
+            应付金额： <span class="rc_u_money"></span>
         </div>
         <h4>选择支付方式</h4>
         <div class="rc_pay_way">
@@ -67,9 +67,8 @@
 </div>
 
 <tc_include file="Public:footer" />
-
 <tc_include file="Public:scripts" />
-
+<script type="text/javascript" src="__TMPL__Public/assets/js/recharge.js"></script>
 <script>
     headerMove(5);
 </script>

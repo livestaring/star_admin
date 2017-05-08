@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>{$site_name}</title>
+    <meta name="keywords" content="{$site_seo_keywords}" />
+    <meta name="description" content="{$site_seo_description}">
+    <tc_include file="Public:head" />
+
+</head>
+<body>
+<tc_include file="Public:nav" />
+
+<div class="center cirWrapper clearfix">
+    <tc_include file="Public:messnav" />
+    <div class="an_right_wra fr">
+        <h3>福利</h3>
+        <ul class="wf_list">
+            <li class="gm_wra">
+                <div>
+                    <h4 class="gm_amount active">50元红包</h4>
+                    <p>已折换为50L币，并存入你的账户</p>
+                </div>
+                <div class="last_item">
+                    <h4 class="gm_amount">胡歌</h4>
+                    <p>2017.3.22-13:35</p>
+                </div>
+            </li>
+            <li class="gp_wra">
+                <div>
+                    <h4 class="gm_amount active">50元红包</h4>
+                    <p class="p_lasttime">有效期：2017.2.23-2017.3.23</p>
+                </div>
+                <div>
+                    <h4 class="gm_amount">胡歌</h4>
+                    <p>2017.3.22-13:35</p>
+                </div>
+                <div class="last_item">
+                    <h5 class="info_receive">关于领取</h5>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>
+
+<tc_include file="Public:footer" />
+<tc_include file="Public:scripts" />
+<script type="text/javascript" src="__TMPL__Public/assets/js/message.js"></script>
+<script>
+    headerMove(6);
+</script>
+</body>
+</html>

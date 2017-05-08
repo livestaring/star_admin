@@ -2,32 +2,68 @@
     <div id="headerWrapper" class="clearfix">
         <img id="logo" class="fl" src="__TMPL__Public/assets/img/logo.png" alt="">
         <ul class="fl">
-            <li><a href="{:U('home/index')}">首页</a><i class="nav_trangle displayNone"></i></li>
-            <li><a href="{:U('advance/index')}">直播预告</a><i class="nav_trangle displayNone"></i></li>
-            <li><a href="{:U('starCircle/index')}">星友圈</a><i class="nav_trangle displayNone"></i></li>
-            <li><a href="{:U('starGroup/index')}">星部落</a><i class="nav_trangle displayNone"></i></li>
+            <li class="nav_click"><a href="{:U('home/index')}">首页</a><i class="nav_trangle displayNone"></i></li>
+            <li class="nav_click"><a href="{:U('advance/index')}">直播预告</a><i class="nav_trangle displayNone"></i></li>
+            <li class="nav_click"><a href="{:U('starCircle/index')}">星友圈</a><i class="nav_trangle displayNone"></i></li>
+            <li class="nav_click"><a href="{:U('starGroup/index')}">星部落</a><i class="nav_trangle displayNone"></i></li>
         </ul>
         <ul class="fr">
             <li class="searchWrapper">
                 <i class="searchIcon"></i>
-                <input id="search" type="text" placeholder="明星">
+                <input id="search" autocomplete="off" type="text" placeholder="明星" />
             </li>
-            <li><a href="{:U('Download/index')}">app下载</a><i class="nav_trangle displayNone"></i></li>
-            <li><a href="{:U('recharge/index')}">充值</a><i class="nav_trangle displayNone"></i></li>
-            <li style="vertical-align: middle">
-                <a href="{:U('message/index')}">
-                    <img class="user_mess" src="__TMPL__Public/assets/img/message.png" alt="" style="vertical-align: middle">
+            <li  class="nav_click" id="down_load_btn">
+                <!--<a href="{:U('Download/index')}">app下载</a>-->
+                <a href="javascript:void(0)">app下载</a>
+                <div class="displayNone">
+                    <img class="user_mess" src="__TMPL__Public/assets/img/code.png" alt="" style="vertical-align: middle" />
+                    <a href="#">iOS</a>
+                    <a href="#">Android</a>
+                </div>
+            </li>
+            <li class="nav_click"><a href="{:U('recharge/index')}">充值</a><i class="nav_trangle displayNone"></i></li>
+            <li class="nav_click" id="message_btn" style="vertical-align: middle">
+                <a id="icon_message" class="ic_no_message" href="{:U('message/index')}">
+                    <span class="ic_cir displayNone"></span>
+                    <!--<img class="user_mess" src="__TMPL__Public/assets/img/message.png" alt="" style="vertical-align: middle">-->
                 </a>
+                <div class="displayNone">
+                    <a href="">公告<span class="ic_circle"></span></a>
+                    <a href="">福利<span class="ic_circle"></span></a>
+                    <a href="">私信回复<span class="ic_circle"></span></a>
+                    <a href="">留言回复<span class="ic_circle"></span></a>
+                    <a href="">评论回复<span class="ic_circle"></span></a>
+                </div>
             </li>
-            <li id="personal">
+            <li class="nav_click" id="personal">
                 <a href="{:U('personal/index')}">
-                    <img class="user_img" src="__TMPL__Public/assets/img/user_img.png" alt="" style="vertical-align: middle">
+                    <img class="user_img" src="__TMPL__Public/assets/img/user_img.png" alt="" style="vertical-align: middle" />
                 </a>
                 <div class="displayNone">
                     <a class="user_name" href="{:U('personal/index')}">贝贝猫</a>
-                    <a href="">退出登录</a>
+                    <a class="logout" href="javascript:void(0)">退出登录</a>
                 </div>
             </li>
         </ul>
     </div>
 </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

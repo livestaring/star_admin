@@ -23,18 +23,55 @@ $(function(){
         listPic.hover(function(){
             $(this).find(".play_layer").stop().show();
             //$(this).find("img").animate({width:"340px"});
-
             $(this).find("img").addClass("big")
-
-
         },function(){
             $(this).find(".play_layer").stop().hide();
             //$(this).find("img").animate({width:"340px"});
             $(this).find("img").removeClass("big")
 
         });
-
     };
+    var Live_Wrapper = $(".Live_Wrapper");
+    var layer_pay_index;
+    Live_Wrapper.on("click",".listPic",function(){
+
+        var pay_info_html =
+            '<div class="pay_info_wra">'+
+            '<span class="close_btn fr"></span>'+
+            '<h4 class="LB_num">5</h4>'+
+            '<p class="LB_tip">观看直播将消耗你5L币</p>'+
+            '<p class="balance_acc">账户余额：12L币</p>'+
+            '<a class="view_btn" href="##">确认观看</a>'+
+            '</div>';
+        //<!--<p class="balance_acc_no">余额不足</p>-->
+        //<!--<a class="view_btn" href="##">L币充值</a>-->
+        //layer.ready(function(){
+        layer_pay_index = layer.open({
+            type: 1,
+            title: false,
+            closeBtn: 0,
+            shadeClose: false, //开启遮罩关闭
+            area: ['434px', '324px'],
+            skin: 'layui-layer-molv',
+            content: pay_info_html,
+            resize:true,
+            //fixed:true,
+            //scrollbar:false,
+            offset:'150px',
+            id:"212"
+        });
+        //console.log(layer_pay_index);
+
+        $(".close_btn").on("click",function(){
+            layer.close(layer_pay_index);
+            //index = null;
+        });
+    });
+
+
+
+
+
 
     var getLiveData = function(pageNum,ListNum,navIndex){
         //var url = 'http://192.168.1.111:8080/v002/Homes/homeList';

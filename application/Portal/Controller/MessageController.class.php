@@ -26,4 +26,29 @@ class MessageController extends HomebaseController
             echo json_encode($postData);
         }
     }
+
+    public function announce()
+    {
+        $this->display("announce");
+    }
+
+    public function welfare()
+    {
+        $this->display("welfare");
+    }
+
+    public function secret()
+    {
+        $this->display("secret");
+    }
+
+    public function messLeave()
+    {
+        $this->display("messLeave");
+    }
+
+    public function comments()
+    {
+        $this->display("comments");
+    }
 }
