@@ -239,7 +239,6 @@ class Videos
             if ($json['code']) {
                 return $json['message'];
             }
-            dump($json);
             return '删除成功';
         }
         return false;

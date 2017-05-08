@@ -48,13 +48,16 @@ class Callbacks extends Controller
     {
         $call = new Callbak();
         $call->aliPay(input('post.'));
-        Log::record(json(input('post.')));
+        $data['Callbacks/aliPay'] = input('post.');
+        Log::record(json($data));
     }
 
     public function wxPay()
     {
         $call = new Callbak();
         $call->wxPay(input('post.'));
+        $data['Callbacks/wxPay'] = input('post.');
+        Log::record(json($data));
     }
 
 }
