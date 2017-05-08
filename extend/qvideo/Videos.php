@@ -11,6 +11,7 @@ namespace qvideo;
 class Videos
 {
 
+    const BIZID = '5853'; //bizid您在腾讯云分配到的bizid
     //个人 API 密钥
     const SECRETID = 'AKIDtgYUGtVaisvoaU8CVt6tWzIfGl5TMuyr';
     const SECRETKEY = 'uegcT9f09JNGyX0ITTJzUoMWXcYL0Ubg';
@@ -21,12 +22,23 @@ class Videos
     */
     const SIGNATURE = '';
     //文档地址
-    //https://www.qcloud.com/document/product/267/6110
+    //https://www.qcloud.com/document/product/266/7788
     const API_BASE_LIVE_URL_PREFIX = 'https://vod.api.qcloud.com/v2/index.php?';//视频转码
-    const CONVERTVODFILE = 'ConvertVodFile'; //视频转码
-    const CONVERTVIDEO = 'ConcatVideo'; //视频拼接
+    const API_BASE_LIVE_URL_POST = 'POSTvod.api.qcloud.com/v2/index.php?';//生成请求签名的提交地址
+
+
+    //视频管理
     const GETVIDEOINFO = 'GetVideoInfo'; //获取视频信息
     const DESCRIBEVODPLAYINFO = 'DescribeVodPlayInfo'; //依照视频名称前缀获取视频信息
+    const MODIFYVODINFO = 'ModifyVodInfo'; //修改视频属性
+    const DELETEVODFILE = 'DeleteVodFile'; //删除视频
+
+    //视频处理
+    const CONVERTVODFILE = 'ConvertVodFile'; //视频转码
+    const CONCATVIDEO = 'ConcatVideo'; //视频拼接
+
+    //视频分类管理
+    const CREATECLASS = 'CreateClass'; //创建视频分类
 
     /**
      * GET 请求
@@ -101,35 +113,15 @@ class Videos
         return $date;
     }
 
-    /**
-     * 视频转码
-     * @return string $json 返回结果
-     */
-    public function convertVodFile($fileId)
-    {
-        $data = array(
-            'Action' => self::CONVERTVODFILE,
-            'fileId' =>$fileId,
-        );
-        $data =array_merge($this->checkAuth(),$data);
-        ksort($data);
-        $str = 'POSTvod.api.qcloud.com/v2/index.php?'.http_build_query($data);
-        $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
-        $data2 = array(
-            'Signature' => $signature,
-        );
-        $data =array_merge($data,$data2);
-        $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
-        if ($result) {
-            $json = json_decode($result, true);
-            dump($json);
-        }
-        return false;
-    }
-
+    /**********************************************
+     *
+     * 视频管理
+     *
+     **********************************************/
 
     /**
      * 获取视频信息V2
+     * @param string $fileId 希望获取的视频的ID
      * @return string $json 返回结果
      */
     public function getVideoInfo($fileId)
@@ -140,7 +132,7 @@ class Videos
         );
         $data =array_merge($this->checkAuth(),$data);
         ksort($data);
-        $str = 'POSTvod.api.qcloud.com/v2/index.php?'.http_build_query($data);
+        $str = self::API_BASE_LIVE_URL_POST.http_build_query($data);
         $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
         $data2 = array(
             'Signature' => $signature,
@@ -149,24 +141,62 @@ class Videos
         $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
         if ($result) {
             $json = json_decode($result, true);
-            dump($json);
+            if ($json['code']) {
+                return $json['message'];
+            }
+            return $json['transcodeInfo'];
+        }
+        return false;
+    }
+
+
+    /**
+     * 依照视频名称前缀获取视频信息
+     * @param string $fileName 可用开播房间号获取到
+     * @return string $json 返回结果
+     */
+    public function describeVodPlayInfo($fileName,$bizId = self::BIZID)
+    {
+        $liveCode = $bizId."_".$fileName; //直播码
+        $data = array(
+            'Action' => self::DESCRIBEVODPLAYINFO,
+            'fileName' =>$liveCode,
+        );
+        $data =array_merge($this->checkAuth(),$data);
+        ksort($data);
+        $str = self::API_BASE_LIVE_URL_POST.http_build_query($data);
+        $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
+        $data2 = array(
+            'Signature' => $signature,
+        );
+        $data =array_merge($data,$data2);
+        $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['code']) {
+                return $json['message'];
+            }
+            return $json['fileSet'];
         }
         return false;
     }
 
     /**
-     * 获取视频信息V2
+     * 修改视频属性
+     * @param string $fileId 视频ID
+     * @param string $classId 分类ID
      * @return string $json 返回结果
      */
-    public function describeVodPlayInfo($fileId)
+    public function modifyVodInfo($fileId,$classId)
     {
         $data = array(
-            'Action' => self::DESCRIBEVODPLAYINFO,
+            'Action' => self::MODIFYVODINFO,
             'fileId' =>$fileId,
+            'classId' =>$classId,
         );
         $data =array_merge($this->checkAuth(),$data);
         ksort($data);
-        $str = 'POSTvod.api.qcloud.com/v2/index.php?'.http_build_query($data);
+        $str = self::API_BASE_LIVE_URL_POST.http_build_query($data);
         $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
         $data2 = array(
             'Signature' => $signature,
@@ -175,7 +205,157 @@ class Videos
         $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
         if ($result) {
             $json = json_decode($result, true);
+            if ($json['code']) {
+                return $json['message'];
+            }
+            return '修改成功';
+        }
+        return false;
+    }
+
+    /**
+     * 删除视频
+     * @param string $fileId 视频ID
+     * @return string $json 返回结果
+     */
+    public function deleteVodFile($fileId)
+    {
+        $data = array(
+            'Action' => self::DELETEVODFILE,
+            'fileId' =>$fileId,
+            'priority' =>0,
+        );
+        $data =array_merge($this->checkAuth(),$data);
+        ksort($data);
+        $str = self::API_BASE_LIVE_URL_POST.http_build_query($data);
+        $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
+        $data2 = array(
+            'Signature' => $signature,
+        );
+        $data =array_merge($data,$data2);
+        $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['code']) {
+                return $json['message'];
+            }
             dump($json);
+            return '删除成功';
+        }
+        return false;
+    }
+
+
+    /**********************************************
+     *
+     * 视频处理
+     *
+     **********************************************/
+    /**
+     * 视频转码
+     * @param string $fileId 视频ID
+     * @return string $json 返回结果
+     */
+    public function convertVodFile($fileId)
+    {
+        $data = array(
+            'Action' => self::CONVERTVODFILE,
+            'fileId' =>$fileId,
+        );
+        $data =array_merge($this->checkAuth(),$data);
+        ksort($data);
+        $str = self::API_BASE_LIVE_URL_POST.http_build_query($data);
+        $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
+        $data2 = array(
+            'Signature' => $signature,
+        );
+        $data =array_merge($data,$data2);
+        $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['code']) {
+                return $json['message'];
+            }
+            return $json['vodTaskId'];
+        }
+        return false;
+    }
+
+    /**
+     * 视频拼接
+     * @param array $files 视频ID
+     * @param string $name 保存名称
+     * @return string $json 返回结果
+     */
+    public function concatVideo($files,$name)
+    {
+        $file = null;
+        $data = array(
+            'Action' => self::CONCATVIDEO,
+            'name' =>$name,
+            'dstType.0' =>'m3u8',
+        );
+        foreach ($files as $k => $v){
+            $file['srcFileList.'.$k.'.fileId'] = $v['fileId'];
+        }
+        $data =array_merge($file,$data);
+        $data =array_merge($this->checkAuth(),$data);
+        ksort($data);
+        $str = self::API_BASE_LIVE_URL_POST.http_build_query($data);
+        $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
+        $data2 = array(
+            'Signature' => $signature,
+        );
+        $data =array_merge($data,$data2);
+        $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['code']) {
+                return $json['message'];
+            }
+            return $json['vodTaskId'];
+        }
+        return false;
+    }
+
+    /**********************************************
+     *
+     * 视频分类管理
+     *
+     **********************************************/
+    /**
+     * 创建视频分类
+     * @param string $className 分类信息
+     * @param string $parentId 父ID
+     * @return string $json 返回结果
+     */
+    public function createClass($className,$parentId = null)
+    {
+        $data = array(
+            'Action' => self::CREATECLASS,
+            'className' =>$className,
+        );
+        if($parentId){
+            $data2 = array(
+                'parentId'=>$parentId,
+            );
+            $data =array_merge($data,$data2);
+        }
+        $data =array_merge($this->checkAuth(),$data);
+        ksort($data);
+        $str = self::API_BASE_LIVE_URL_POST.http_build_query($data);
+        $signature = base64_encode(hash_hmac('sha256', $str, self::SECRETKEY, true));
+        $data2 = array(
+            'Signature' => $signature,
+        );
+        $data =array_merge($data,$data2);
+        $result = $this->httpPost(self::API_BASE_LIVE_URL_PREFIX , $data);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['code']) {
+                return $json['message'];
+            }
+            return $json['newClassId'];
         }
         return false;
     }
