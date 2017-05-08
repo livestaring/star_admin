@@ -10,7 +10,6 @@
 namespace app\v002\model;
 
 use qlive\Lives;
-use qmessage\Messages;
 use think\Db;
 
 class Star
@@ -84,8 +83,6 @@ class Star
     {
         $channel = microtime(true)*10000;
         $list = $this->livePushUrl($channel);
-        $message = new Messages();
-        $list['tim'] = $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
         $where['l_channel'] = $channel;
         $where['l_group'] = $channel;
         $where['l_udid'] = $udId;
@@ -99,10 +96,8 @@ class Star
 
     }
 
-    public function editRoom($udId,$channel,$group,$status=0)
+    public function editRoom($udId,$channel,$status=0)
     {
-        $message = new Messages();
-        $liveSet = new Lives();
         $live = Db::name('Live');
         switch ($status) {
             case 1:
@@ -112,12 +107,11 @@ class Star
                 $live->where($where)->update(array('l_status'=>1));
                 break;
             case 3:
-                $liveSet->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$channel,0);
                 $where['l_udid'] = $udId;
                 $where['l_channel'] = $channel;
                 $live->where($where)->update(array('l_status'=>3));
                 $msg['message'] = '关闭直播，退出房间';
-                $msg['tim'] = $message->destroy_group(array($group));
+                $msg['tim'] = '聊天室已被解散';
                 break;
             default:
                 $msg['message'] = '当前房间暂无直播';
