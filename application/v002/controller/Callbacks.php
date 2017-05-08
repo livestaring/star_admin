@@ -32,13 +32,6 @@ class Callbacks extends Controller
         $call->liveList();
     }
 
-    public function videoList()
-    {
-        $call = new Callbak();
-        $call->videoList(input('post.'));
-
-    }
-
     public function video()
     {
         $call = new Callbak();
@@ -55,6 +48,7 @@ class Callbacks extends Controller
     {
         $call = new Callbak();
         $call->aliPay(input('post.'));
+        Log::record(json(input('post.')));
     }
 
     public function wxPay()
