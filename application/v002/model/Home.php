@@ -10,6 +10,7 @@
 namespace app\v002\model;
 
 use qlive\Lives;
+use qvideo\Videos;
 use think\Db;
 
 class Home
@@ -41,10 +42,10 @@ class Home
     public function playBackList($page,$amount= 20)
     {
         $live = Db::name("Live");
-        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('l')
+        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,l.l_image,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image')->alias('l')
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
-            ->where('l_status',3)
+            ->where('l_status',9)
             ->order('l.l_top desc,l.l_status asc,l.id desc')
             ->page($page,$amount)->select();
         $num = $live->where('l_status',3)->count();
@@ -56,9 +57,9 @@ class Home
     public function playBack ($suid,$page)
     {
         $live = Db::name("Live");
-        $where['l.l_status'] = 3;
+        $where['l.l_status'] = 9;
         $where['l.l_udid'] = $suid;
-        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('l')
+        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,l.l_image,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image')->alias('l')
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
             ->where($where)
@@ -104,6 +105,16 @@ class Home
         return $data;
     }
 
+    public function video($channel)
+    {
+        $live = Db::name('Live');
+        $live->where('l_channel',$channel)->setInc('l_viewing');
+        $liveDb = $live->where('l_channel',$channel)->find();
+        $video = new Videos();
+        $msg = $video->getVideoInfo($liveDb['l_video']);
+        return $msg;
+    }
+
     public function verify($udId,$channel,$price)
     {
         $live = Db::name('Live');
@@ -119,7 +130,6 @@ class Home
         }
         return $msg;
     }
-
     public function payment($udId,$channel,$price,$receive)
     {
         $payment = Db::name('Payment');
