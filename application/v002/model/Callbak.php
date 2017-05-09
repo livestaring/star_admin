@@ -44,15 +44,19 @@ class Callbak
         $message->destroy_group(array($array['group']));//解散群组
 
         $video = new Videos();
-        $plays = $video->describeVodPlayInfo($array['channel']);//依照视频名称前缀获取视频信息
-        $TaskId = $video->concatVideo($plays,$array['group']);//视频拼接
+        $plays = $video->describeVodPlayInfo((string)$array['channel']);//依照视频名称前缀获取视频信息
+        if(is_array($plays)) {
+            $TaskId = $video->concatVideo($plays, $array['group']);//视频拼接
+        }else{
+            $TaskId = '依照视频名称获取的视频信息不是数组。无法进行视频拼接';
+        }
         if(!empty($TaskId)){
             $live = Db::name('Live');
             $where['l_udid'] = $array['udid'];
             $where['l_channel'] = $array['channel'];
-            $data['l_task'] = $TaskId;
-            $data['l_status'] = 5;
-            $live->where($where)->update($data);
+            $upData['l_task'] = $TaskId;
+            $upData['l_status'] = 5;
+            $live->where($where)->update($upData);
         }
 
     }
@@ -68,17 +72,20 @@ class Callbak
             $where['l_status'] = 5;
             $liveDb = $live->where($where)->find();
             $video = new Videos();
-            $TaskId = $video->convertVodFile($data['fileInfo'][0]['fileId']);//视频转码
+            $fileId = $data['fileInfo'][0]['fileId'];
+            $TaskId = $video->convertVodFile($fileId);//视频转码
             if($data['vodTaskId'] == $liveDb['l_task'])
             {
                 $where['id'] = $liveDb['id'];
-                $data['l_status'] = 7;
-                $data['l_task'] = $TaskId;
-                $live->where($where)->update($data);
+                $upData['l_status'] = 7;
+                $upData['l_task'] = $TaskId;
+                $live->where($where)->update($upData);
             }
-            $plays = $video->describeVodPlayInfo($liveDb['l_channel']);//依照视频名称前缀获取视频信息
-            foreach ($plays as$k=>$v) {
-                $video->deleteVodFile($v['fileId']);//删除视频
+            $plays = $video->describeVodPlayInfo((string)$liveDb['l_channel']);//依照视频名称前缀获取视频信息
+            if(is_array($plays)) {
+                foreach ($plays as $k => $v) {
+                    $video->deleteVodFile($v['fileId']);//删除视频
+                }
             }
         }
     }
@@ -95,10 +102,10 @@ class Callbak
         if($data['vodTaskId'] == $liveDb['l_task'])
         {
             $where['id'] = $liveDb['id'];
-            $data['l_status'] = 9;
-            $data['l_image'] = $data['coverUrl'];
-            $data['l_video'] = $data['fileId'];
-            $live->where($where)->update($data);
+            $upData['l_status'] = 9;
+            $upData['l_image'] = $data['coverUrl'];
+            $upData['l_video'] = $data['fileId'];
+            $live->where($where)->update($upData);
         }
         $video = new Videos();
         $starList = Db::name('StarList');
@@ -123,9 +130,11 @@ class Callbak
                 $lives->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$group,0);
                 $message->destroy_group(array($group));
                 $video = new Videos();
-                $plays = $video->describeVodPlayInfo($group);//依照视频名称前缀获取视频信息
-                foreach ($plays as$k=>$v) {
-                    $video->deleteVodFile($v['fileId']);//删除视频
+                $plays = $video->describeVodPlayInfo((string)$group);//依照视频名称前缀获取视频信息
+                if(is_array($plays)) {
+                    foreach ($plays as $k => $v) {
+                        $video->deleteVodFile($v['fileId']);//删除视频
+                    }
                 }
                 sleep(3);
             }

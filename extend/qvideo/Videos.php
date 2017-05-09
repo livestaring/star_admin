@@ -294,6 +294,7 @@ class Videos
             'name' =>$name,
             'dstType.0' =>'m3u8',
         );
+        $file = null;
         foreach ($files as $k => $v){
             $file['srcFileList.'.$k.'.fileId'] = $v['fileId'];
         }
