@@ -12,7 +12,7 @@
 
 <div class="center starPageWrapper clearfix">
     <div class="fl leftBox">
-        <div class="sp_top">
+        <div class="sp_top clearfix">
             <div id="sp_info_wra" class="fl">
                 <img class="sp_back_pic" src="__TMPL__Public/assets/img/star.jpg" alt="背景图片">
                 <span class="sp_shade"></span>
@@ -39,6 +39,243 @@
                 <li><a href="##">我要留言<span class="arrow_r fr"></span></a></li>
             </ul>
         </div>
+        <div class="layui-tab layui-tab-brief" lay-filter="tab_star">
+            <ul class="layui-tab-title">
+                <li class="layui-this">预告</li>
+                <li>回放</li>
+                <li>动态</li>
+                <li>送礼</li>
+                <li>星档案</li>
+            </ul>
+            <div class="layui-tab-content">
+                <div class="layui-tab-item layui-show">
+                    <ul class="sp_advance_wra">
+                        <li class="clearfix">
+                            <img class="fl sp_star_pic" src="__TMPL__Public/assets/img/star.jpg" alt="">
+                            <div class="fl sp_info">
+                                <h4 class="sp_star_name">王凯</h4>
+                                <p class="sp_gift_info">将有礼品发放</p>
+                                <p class="sp_booked_num">3000人已订阅</p>
+                                <div class="sp_start_time">
+                                    <span class="sp_date">1月23日</span>
+                                    <span class="sp_hour">14:30开始</span>
+                                </div>
+                            </div>
+                            <a href="javascript:void(0)" class="fr viewPlace viewPlace_add">订阅</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="layui-tab-item">
+                    <div class="sp_back_wra clearfix">
+                        <div class="listBox">
+                            <div class="listPic">
+                                <a href="#">
+                                    <img src="__TMPL__Public/assets/img/star.jpg" alt="">
+                                    <p class="time">回放</p>
+                                    <span class="play_layer"><i></i></span>
+                                </a>
+                            </div>
+                            <div class="list_user_info clearfix">
+                                <span class="fl list_user_name">刘诗诗</span>
+                                <p class="fr num">
+                                    <span>26657</span>
+                                    <i></i>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="listBox tripleBox">
+                            <div class="listPic">
+                                <a href="#">
+                                    <img src="__TMPL__Public/assets/img/star.jpg" alt="">
+                                    <p class="time">回放</p>
+                                    <span class="play_layer"><i></i></span>
+                                </a>
+                            </div>
+                            <div class="list_user_info clearfix">
+                                <span class="fl list_user_name">刘诗诗</span>
+                                <p class="fr num">
+                                    <span>26657</span>
+                                    <i></i>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="layui-tab-item">
+                    <div class="sp_dynamic_wra">
+                        <div class="sc_list_box">
+                            <div class="sc_title clearfix">
+                                <a href="javascript:void(0)"><img class="star_img fl" src="/themes//Public/assets/img/user_img.png" alt=""></a>
+                                <div class="fl">
+                                    <h4 class="star_name">韩雪</h4>
+                                    <p class="star_publish_time">2小时前</p>
+                                </div>
+                                <!--<a class="fr live_but star_page" href="javascript:void(0)">直播中</a>-->
+                            </div>
+                            <p class="star_publish_txt">新的一年～是不是该把头发留长了？ </p>
+                            <div class="imgWra clearfix">
+                                <img src="/themes//Public/assets/img/user_img.png" alt="">
+                                <img src="/themes//Public/assets/img/user_img.png" alt="">
+                                <img src="/themes//Public/assets/img/user_img.png" alt="">
+                            </div>
+                            <ul class="sc_row_line clearfix">
+                                <li>
+                                    <span>2.3万</span>
+                                    <i class="ic_praise"></i>
+                                </li>
+                                <li>
+                                    <span>320</span>
+                                    <i class="ic_comment"></i>
+                                </li>
+                                <li>
+                                    <span>2.3万</span>
+                                    <i class="ic_share"></i>
+                                </li>
+                            </ul>
+                            <div class="publish_wrap publish_wrap_focus">
+                                <img class="user_img" src="https://ss1.baidu.com/6ONXsjip0QIZ8tyhnq/it/u=3733189204,1573432604&amp;fm=58" alt="">
+                                <textarea name="" id="" class="user_input user_input_focus" cols="30" rows="10"></textarea>
+                            </div>
+                            <a class="comments_submit_btn" href="javascript:void(0)">发布</a>
+                            <div class="comments_view_wra">
+                                查看评论
+                                <a class="view_more_btn" href="">更多 <i class="ic_more_bg"></i></a>
+                            </div>
+
+                            <ul class="comments_wra">
+                                <li class="clearfix">
+                                    <div class="user_info fl">
+                                        <p class="user_name">测试用户5</p>
+                                        <p class="user_comments_time">2小时前</p>
+                                    </div>
+                                    <p class="user_comments fl">
+                                        测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字测试文字
+                                    </p>
+                                </li>
+                            </ul>
+
+                        </div>
+                    </div>
+                </div>
+                <div class="layui-tab-item">
+                    <div id="sp_gift_wra" class="layui-tab layui-tab-brief" lay-filter="tab_gift">
+                        <ul class="layui-tab-title">
+                            <li class="layui-this">发出的红包</li>
+                            <li>送出的礼品</li>
+                        </ul>
+                        <div class="layui-tab-content">
+                            <div class="layui-tab-item layui-show">
+                                <ul class="sp_money_list">
+                                    <li class="clearfix">
+                                        <div class="sp_money_info fl">
+                                            <p class="sp_money_date">5.15&nbsp;&nbsp;13:00-15:00</p>
+                                            <div class="sp_money_amount">
+                                                <img src="__TMPL__Public/assets/img/icon_redPack.png" alt="">
+                                                <span>5000元</span>
+                                            </div>
+                                        </div>
+                                        <a class="sp_star_play fr" href="##">
+                                            <img src="__TMPL__Public/assets/img/star.jpg" alt="">
+                                            <i></i>
+                                        </a>
+                                    </li>
+                                    <li class="clearfix">
+                                        <div class="sp_money_info fl">
+                                            <p class="sp_money_date">5.15&nbsp;&nbsp;13:00-15:00</p>
+                                            <div class="sp_money_amount">
+                                                <img src="__TMPL__Public/assets/img/icon_redPack.png" alt="">
+                                                <span>5000元</span>
+                                            </div>
+                                        </div>
+                                        <a class="sp_star_play fr" href="##">
+                                            <img src="__TMPL__Public/assets/img/star.jpg" alt="">
+                                            <i></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="layui-tab-item">
+                                <ul class="sp_actual_list">
+                                    <li class="clearfix">
+                                        <div class="sp_actual_info fl">
+                                            <p class="sp_actual_date">5.15&nbsp;&nbsp;13:00-15:00</p>
+                                            <div class="sp_actual_amount">
+                                                <img src="__TMPL__Public/assets/img/movie.png" alt="">
+                                                <span>5000</span>
+                                            </div>
+                                        </div>
+                                        <a class="sp_star_play fr" href="##">
+                                            <img src="__TMPL__Public/assets/img/star.jpg" alt="">
+                                            <i></i>
+                                        </a>
+                                    </li>
+                                    <li class="clearfix">
+                                        <div class="sp_actual_info fl">
+                                            <p class="sp_actual_date">5.15&nbsp;&nbsp;13:00-15:00</p>
+                                            <div class="sp_actual_amount">
+                                                <span class="sp_actual">iPhone 7 plus</span>
+                                                <span>2000</span>
+                                            </div>
+                                        </div>
+                                        <a class="sp_star_play fr" href="##">
+                                            <img src="__TMPL__Public/assets/img/star.jpg" alt="">
+                                            <i></i>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="layui-tab-item">
+                    <ul class="sp_profile_wra">
+                        <li class="clearfix">
+                            <span class="fl">中文名</span>
+                            <p class="fl">
+                                刘诗诗
+                            </p>
+                        </li>
+                        <li class="clearfix">
+                            <span class="fl">粉丝名</span>
+                            <p class="fl">
+                                小狮子
+                            </p>
+                        </li>
+                        <li class="clearfix">
+                            <span class="fl">星座</span>
+                            <p class="fl">
+                                白羊座
+                            </p>
+                        </li>
+                        <li class="clearfix">
+                            <span class="fl">出生地</span>
+                            <p class="fl">
+                                北京市
+                            </p>
+                        </li>
+                        <li class="clearfix">
+                            <span class="fl">代表作品</span>
+                            <p class="fl">
+                                步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心
+                            </p>
+                        </li>
+                        <li class="clearfix">
+                            <span class="fl">主要成就</span>
+                            <p class="fl">
+                                年度最佳演员<br />
+                                年度最佳演员<br />
+                                年度最佳演员<br />
+                                年度最佳演员<br />
+                                年度最佳演员<br />
+                                年度最佳演员<br />
+                                年度最佳演员<br />
+                            </p>
+                        </li>
+
+                    </ul>
+                </div>
+            </div>
+        </div>
     </div>
     <div class="fr rightBox">
         <div class="guardTitle clearfix">
@@ -53,7 +290,7 @@
                 <img class="fl fans_head" src="../__TMPL__Public/assets/img/user_img.png" alt=""/>
                 <div class="fl fans_info">
                     <h4 class="fans_name">自由</h4>
-                    <span class="user_leval_f fans_leval"></span>
+                    <span class="user_leval_mark fans_leval"></span>
                 </div>
                 <span class="fr fans_lb_num">5654654L币</span>
             </li>
@@ -62,7 +299,7 @@
                 <img class="fl fans_head" src="../__TMPL__Public/assets/img/user_img.png" alt=""/>
                 <div class="fl fans_info">
                     <h4 class="fans_name">自由</h4>
-                    <span class="user_leval_f fans_leval"></span>
+                    <span class="user_leval_mark fans_leval"></span>
                 </div>
                 <span class="fr fans_lb_num">5654654L币</span>
             </li>
@@ -71,7 +308,7 @@
                 <img class="fl fans_head" src="../__TMPL__Public/assets/img/user_img.png" alt=""/>
                 <div class="fl fans_info">
                     <h4 class="fans_name">自由</h4>
-                    <span class="user_leval_f fans_leval"></span>
+                    <span class="user_leval_mark fans_leval"></span>
                 </div>
                 <span class="fr fans_lb_num">5654654L币</span>
             </li>

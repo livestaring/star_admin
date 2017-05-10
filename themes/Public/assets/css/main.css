@@ -641,7 +641,7 @@ a.live_more, a.back_more,a.star_group_more{
     margin-right: 14px;
 }
 
-.advanceList .viewPlace{
+.advanceList .viewPlace,.sp_advance_wra .viewPlace{
     width: 82px;
     height: 32px;
     line-height: 32px;
@@ -652,7 +652,7 @@ a.live_more, a.back_more,a.star_group_more{
     cursor: pointer;
     color: #fff;
 }
-.advanceList .viewPlace_add{
+.advanceList .viewPlace_add,.sp_advance_wra .viewPlace_add{
     border: 1px solid #8c8c8c;
     background: none!important;
     color: #8c8c8c;
@@ -1192,6 +1192,173 @@ ul.sp_list_btn li a:hover{
     margin-top: 12px;
 }
 
+/*覆盖layui tab切换原有样式*/
+.layui-tab-content{
+    padding: 0;
+}
+.layui-tab-title{
+    padding-left: 12px;
+    border-bottom: 1px solid #ebebeb;
+    color: #999;
+    margin-bottom: 20px;
+}
+.layui-tab-title li{
+    font-size: 16px;
+    min-width: inherit;
+    padding: 0 20px;
+}
+.layui-tab-brief > .layui-tab-title .layui-this:after, .layui-tab-brief > .layui-tab-more li.layui-this:after{
+    border-bottom: 1px solid #333;
+
+}
+
+.layui-tab-brief > .layui-tab-title .layui-this {
+    color: #333;
+}
+
+.sp_back_wra .listBox:nth-child(3n) {
+    margin-right: 8px;
+}
+
+/*明星主页预告*/
+.sp_advance_wra li{
+    padding: 16px 0;
+    border-bottom: 1px solid #e6e6e6;
+}
+.sp_advance_wra li img.sp_star_pic{
+    width: 126px;
+    height: 126px;
+    margin-right: 16px;
+}
+.sp_advance_wra .sp_info .sp_star_name{
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 4px;
+    height: 22px;
+}
+.sp_advance_wra .sp_gift_info{
+    font-size: 14px;
+    color: #666;
+    height: 18px;
+}
+.sp_advance_wra .sp_booked_num{
+    font-size: 12px;
+    color: #999;
+    margin: 24px 0 8px 0;
+}
+.sp_advance_wra .sp_start_time{
+    height: 30px;
+    line-height: 30px;
+    border: 1px solid #000;
+    padding: 0 10px 0;
+}
+.sp_advance_wra .sp_start_time span{
+    color: #000;
+    font-size: 16px;
+
+}
+.sp_advance_wra .sp_date{
+    padding-right: 30px;
+}
+.sp_advance_wra .viewPlace{
+    margin-top: 46px;
+
+}
+/*送礼*/
+#sp_gift_wra .layui-tab-title{
+    background: #fafafa;
+    border: none;
+    color: #ccc;
+    font-size: 14px;
+}
+#sp_gift_wra > .layui-tab-title .layui-this {
+    background: #fff;
+    color: #666;
+    /*border-top: 1px solid #ccc;*/
+}
+#sp_gift_wra > .layui-tab-title .layui-this:after, .layui-tab-brief > .layui-tab-more li.layui-this:before {
+    border-top: 1px solid #ccc;
+}
+#sp_gift_wra > .layui-tab-title .layui-this:after, .layui-tab-brief > .layui-tab-more li.layui-this:after {
+    border-bottom: none;
+}
+.sp_money_list li,.sp_actual_list li{
+    background: url("../img/icon_gift_bg.png") no-repeat 0 16px;
+    padding: 16px 0 30px 0;
+    border-bottom: 1px solid #e6e6e6;
+}
+.sp_money_list li .sp_money_info,.sp_actual_list li .sp_actual_info{
+    padding-left: 34px;
+}
+.sp_money_list li .sp_money_info p.sp_money_date,.sp_actual_list li .sp_actual_info p.sp_actual_date{
+    font-size: 12px;
+    color: #999;
+    margin-bottom: 22px;
+}
+.sp_money_list li .sp_money_info .sp_money_amount,.sp_actual_list li .sp_actual_info .sp_actual_amount{
+    font-size: 14px;
+    color: #999;
+    vertical-align: bottom;
+}
+.sp_actual_list li .sp_actual_info .sp_actual_amount{
+    margin-bottom: 16px;
+}
+.sp_actual_list li .sp_actual_info .sp_actual_amount .sp_actual{
+    color: #333;
+    width: 360px;
+}
+.sp_actual_list li .sp_actual_info .sp_actual_amount img{
+    margin-right: 156px;
+}
+.sp_money_list li .sp_money_info .sp_money_amount span,.sp_actual_list li .sp_actual_info .sp_actual_amount span{
+    display: inline-block;
+    vertical-align: bottom;
+    margin-bottom: 2px;
+}
+.sp_money_list li a.sp_star_play,.sp_actual_list li a.sp_star_play{
+    position: relative;
+    width: 92px;
+    height: 92px;
+}
+.sp_money_list li a.sp_star_play img,.sp_actual_list li a.sp_star_play img{
+    width: 92px;
+    height: 92px;
+}
+.sp_money_list li a.sp_star_play i,.sp_actual_list li a.sp_star_play i{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    margin-top: -12px;
+    margin-left: -12px;
+    width: 24px;
+    height: 24px;
+    background: url(../img/sprite.png);
+    background-position: 0 -116px;
+}
+
+
+/*星档案*/
+
+.sp_profile_wra li{
+    min-height: 34px;
+    font-size: 14px;
+}
+
+
+.sp_profile_wra li span{
+    width: 94px;
+    height: 100%;
+    line-height: 34px;
+    color: #999;
+}
+.sp_profile_wra li p{
+    max-width: 440px;
+    color: #666;
+    line-height: 24px;
+    margin-top: 6px;
+}
+
+/*呼唤明星列表*/
 .guardTitle{
     height: 36px;
     line-height: 36px;
@@ -1244,43 +1411,88 @@ ul.sp_list_btn li a:hover{
 }
 
 /*粉丝等级图标引入*/
-.user_leval_f{
+/*用户等级图标*/
+.user_leval_mark{
     display: inline-block;
     width: 30px;
     height: 14px;
+}
+.user_leval_1{
     background: url(../img/leval1.png) no-repeat;
     background-size: cover;
-    /*margin: 0 26px 0 14px;*/
+}
+/*.user_leval_2{
+    background: url(../img/leval1.png) no-repeat;
+    background-size: cover;
 }
 
+.user_leval_3{
+    background: url(../img/leval1.png) no-repeat;
+    background-size: cover;
+}
+
+.user_leval_4{
+    background: url(../img/leval1.png) no-repeat;
+    background-size: cover;
+}
+.user_leval_5{
+    background: url(../img/leval1.png) no-repeat;
+    background-size: cover;
+}*/
 
 .fans_info .fans_leval{
     line-height: 20px;
 }
 
+/*进入明星主页 发私信或者留言*/
+.sl_all_wra{
+    padding-bottom: 70px;
+}
+.sl_all_wra p.tips{
+    padding: 26px 0 0 20px;
+    font-size: 14px;
+    color: #999;
+}
+.sl_list_wra li{
+    padding: 26px 0 0 16px;
+}
+.sl_list_wra .fans_head{
+    width: 40px;
+    height: 40px;
+    border-radius: 20px;
+}
+.sl_list_wra .fans_info{
+    margin: 0 14px 0 12px;
+    line-height: 20px;
+}
+.sl_list_wra .fans_info h4{
+    font-size: 14px;
+    color: #333;
+}
+.sl_list_wra .fans_info span{
+    color: #ccc;
+    font-size: 12px;
+}
+.sl_list_wra .user_leval_mark{
+    margin-right: 4px;
+    vertical-align: middle;
+}
+.sl_list_wra .sl_content{
+    padding: 14px 0;
+    margin-left: 50px;
+    line-height: 24px;
+    border-bottom: 1px solid #ebebeb;
+}
+.lastBox{
+    border-bottom: none!important;
+}
 
 
 
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-    /*充值中心*/
+/*充值中心*/
 .pay_radio{
     -webkit-appearance: none;
     width: 32px;
@@ -1688,7 +1900,7 @@ ul.sp_list_btn li a:hover{
     border-radius: 20px;
     margin-right:12px;
 }
-.ml_user_info .user_leval_f,.cm_user_info .user_leval_f{
+.ml_user_info .user_leval_mark,.cm_user_info .user_leval_mark{
     display: inline-block;
     width: 30px;
     height: 14px;
@@ -1814,6 +2026,7 @@ ul.sp_list_btn li a:hover{
     width: 292px;
     background: #fcfcfc;
     border: 1px solid #ccc;
+    min-height: 560px;
 }
 .nav_left .nav_head{
     height: 182px;
@@ -1824,6 +2037,7 @@ ul.sp_list_btn li a:hover{
     font-size: 14px;
     color: #333;
     padding-bottom: 68px;
+    /*min-height: 500px;*/
 }
 .nav_left_wra li{
     height: 60px;
@@ -1846,14 +2060,17 @@ ul.sp_list_btn li a:hover{
 
 .pn_right_wra,.an_right_wra{
     border: 1px solid #ccc;
-    padding-bottom: 68px;
+    padding-bottom: 30px;
     width: 650px;
+    min-height: 530px;
 }
 .user_card{
     padding: 30px 48px 18px;
     border-bottom: 1px solid #e6e6e6;
-
-
+}
+.user_card .user_leval_mark{
+    vertical-align: middle;
+    margin-right: 4px;
 }
 .user_card img{
     width: 56px;
@@ -1892,34 +2109,80 @@ width:194px;
     background: #f4faf7;
     font-size: 14px;
 }
+/*
+.form-control{
+    box-sizing: border-box;
+    width:100%;height:34px;padding:6px 12px;font-size:14px;line-height:1.42857143;color:#555;background-color:#fff;background-image:none;border:1px solid #ccc;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.075);box-shadow:inset 0 1px 1px rgba(0,0,0,.075);-webkit-transition:border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;-o-transition:border-color ease-in-out .15s,box-shadow ease-in-out .15s;transition:border-color ease-in-out .15s,box-shadow ease-in-out .15s}
+.form-control:focus{border-color:#66afe9;outline:0;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6);box-shadow:inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6)}
+*/
 
 .ic_edit_wra{
-    padding: 18px 0 0 18px;
+    padding-top: 18px;
+}
+.ic_edit_wra div.item{
+    padding: 6px 18px;
+    margin: 6px 0;
+}
+.ic_user_info_wra{
+    padding-left: 18px;
 }
 .ic_edit_wra .item{
     height: 60px;
     line-height: 60px;
 }
+.ic_edit_wra #distpicker{
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.ic_edit_wra #distpicker .layui-inline{
+    width: 140px;
+    margin-right:16px
+}
+.ic_edit_wra #distpicker select{
+    float: left;
+    width: 140px;
+    margin-right:16px
+}
+.ic_edit_wra #lay_birthday_wra{
+    width: 140px;
+}
+.ic_edit_wra #sex_wra{
+    display: inline-block;
+}
 .ic_edit_wra .item span{
     margin-right: 18px;
 }
 .ic_edit_wra input[type=text]{
-    height: 32px;
-    line-height: 32px;
+    height: 38px;
+    line-height: 38px;
     border: 1px solid #ccc;
-    text-indent: 10px;
+    display: inline-block;
 }
 .user_nickname{
     width: 322px;
 }
 .user_age,.user_addr{
     width: 204px;
+    display: inline-block;
 }
 .ic_edit_wra .tips{
     font-size: 12px;
     color: #999;
     margin-bottom: 16px;
+    padding-left: 18px;
 }
+ul.ic_user_info_wra{
+    background: #fafafa;
+}
+ul.ic_user_info_wra li{
+    height: 30px;
+    line-height: 30px;
+    font-size: 14px;
+    color: #999;
+}
+
+
 
 #user_card_save{
     display: block;
@@ -1928,7 +2191,7 @@ width:194px;
     line-height: 40px;
     border-radius: 20px;
     background: #5cdb96;
-    margin: 42px auto 0;
+    margin: 120px auto 0;
     text-align: center;
     color: #fff;
     font-size: 16px;

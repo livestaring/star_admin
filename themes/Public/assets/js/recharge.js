@@ -2,14 +2,27 @@
  * Created by asus on 2017/5/3.
  */
 
-var login_cookie = $.cookie("get", {
+/*var login_cookie = $.cookie("get", {
     name: 'login'
 });
 login_cookie = $.parseJSON(login_cookie);
 console.log(login_cookie);
 
 var user_info = login_cookie.data;
-$(".u_balance").html(user_info.u_balance);
+$(".u_balance").html(user_info.u_balance);*/
+
+
+
+
+//用户余额
+var balance_param = {
+    url:'Users/balance'
+};
+$.JsonRpc(balance_param,function(data) {
+    var　u_balance_val =  data.data.u_balance;
+    var u_balance = $(".u_balance");
+    u_balance.html(u_balance_val);
+});
 
 
 var req = {

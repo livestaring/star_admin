@@ -101,7 +101,7 @@ $(function(){
                     name: 'login_flag',
                     value: 0
                 });
-                img_code_verify_flag = img_code_verify()
+                img_code_verify_flag = img_code_verify();
             }
             return false;
         }

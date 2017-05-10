@@ -84,7 +84,6 @@ var headerMove = function(index){
     },function(){
         $(this).find("div").stop().slideUp("fast");
     });
-
 };
 
 //取出用户信息
@@ -110,6 +109,50 @@ $(function(){
             });
         }
     });
+
+    //用户L币余额
+
+    /*var u_balance = $(".u_balance");
+    u_balance.html(login_cookie.data.u_balance);*/
+
+    //用户经验
+    var score_param = {
+        url:'Users/score'
+    };
+    $.JsonRpc(score_param,function(data) {
+        var　u_score =  data.data.u_score;
+        //用户等级
+        // 1    3000   18000  40000   100000
+        // 1     2      3       4       5
+        var u_leval = null;
+        var u_leval_mark = null;
+        if(u_score<3000){
+            u_leval = 1;
+            u_leval_mark = "user_leval_1";
+        }else if(u_score>=3000&&u_score<18000){
+            u_leval = 2;
+            u_leval_mark = "user_leval_2";
+        }else if(u_score>=18000&&u_score<40000){
+            u_leval = 3;
+            u_leval_mark = "user_leval_3";
+        }else if(u_score>=40000&&u_score<100000){
+            u_leval = 4;
+            u_leval_mark = "user_leval_4";
+        }else if(u_score>=100000){
+            u_leval = 5;
+            u_leval_mark = "user_leval_5";
+        }
+        var user_leval_mark = $(".user_leval_mark");
+        user_leval_mark.addClass(u_leval_mark);
+
+    });
+
+
+
+
+
+
+
 
     //是否有新的消息
     var param = {

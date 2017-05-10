@@ -61,4 +61,8 @@ class PersonalController extends HomebaseController
     {
         $this->display("package");
     }
+    public function headPicChange()
+    {
+        $this->display("headPicChange");
+    }
 }
