@@ -88,6 +88,30 @@ class Users extends Controller
     }
 
     /**
+     * 账户经验
+     */
+    public function score()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $user = new User();
+                $types = $user->score($udId);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
      * 关注别人
      */
     public function subscribe()

@@ -59,6 +59,13 @@ class User
         return $usersDetailDb;
     }
 
+    public function score($udId)
+    {
+        $usersDetail = Db::name('UsersDetail');
+        $usersDetailDb = $usersDetail->field('u_score')->where('id',$udId)->find();
+        return $usersDetailDb;
+    }
+
     public function subscribe($udId,$follow)
     {
         $subscribe = Db::name('Subscribe');
