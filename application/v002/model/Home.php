@@ -48,7 +48,7 @@ class Home
             ->where('l_status',9)
             ->order('l.l_top desc,l.l_status asc,l.id desc')
             ->page($page,$amount)->select();
-        $num = $live->where('l_status',3)->count();
+        $num = $live->where('l_status',9)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
@@ -349,8 +349,6 @@ class Home
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('sl.s_udid',$sid)->find();
         $live = Db::name("Live");
-        $where['l_udid'] = $sid;
-        $where['l_status'] = 1;
         $data['live'] = $live->where('l_udid',$sid)->count();
         $star = new Star();
         $advance = $star->starHome($sid,1);
