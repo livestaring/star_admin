@@ -12,13 +12,17 @@ use think\Db;
 
 class Circle
 {
-    public function circleList($page)
+    public function circleList($suid,$page)
     {
         $circle = Db::name('Circle');
+        if($suid){
+            $where['c_udid'] = $suid;
+        }
+        $where['c_status'] = 10;
         $data['list'] = $circle->field('c.id as cid,c_udid,c_content,c_images,c_like,c_share,c_comment,c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')
-            ->where('c_status',10)->page($page,20)->select();
-        $num = $circle->where('c_status',10)->count();
+            ->where($where)->page($page,20)->select();
+        $num = $circle->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
@@ -139,6 +143,20 @@ class Circle
         return $data;
     }
 
+    public function myCom($cid,$page)
+    {
+        $comment = Db::name('Comment');
+        $where['c.c_cid'] = $cid;
+        $where['c.c_status'] = 10;
+        $where['c.c_type'] = 20;
+        $data['list'] = $comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')
+            ->where($where)->page($page,20)->select();
+        $num = $comment->alias('c')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
 
     public function shareCircle($cid)
     {
