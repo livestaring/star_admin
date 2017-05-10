@@ -216,7 +216,7 @@ class Star
     public function  business()
     {
         $giftList = Db::name('GiftList');
-        $data = $giftList->where('g_deltime IS NULL')->select();
+        $data = $giftList->field('g_name,g_sponsor,g_description,g_addtime,g_edittime')->where('g_deltime IS NULL')->select();
         return $data;
     }
 
