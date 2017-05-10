@@ -62,7 +62,7 @@ class Circle
         $circleDb = $circle->where('id',$cid)->find();
         if($status != 10){
             $message = new Message();
-            $receives[]['udid'] =$cid;
+            $receives[]['udid'] =$circleDb['c_udid'];
             $message->msgSends($udId,$receives,70);
         }
         $msg['cid'] = $circleDb['id'];
@@ -71,12 +71,40 @@ class Circle
 
     }
 
-    public function comSend($udId,$description,$cid)
+    public function dynamic($udId,$description,$path,$file)
+    {
+        $circle = Db::name('Circle');
+
+        $where['c_udid'] = $udId;
+        $where['c_content'] = $description;
+        $where['c_status'] = 10;
+
+        if(!$circle->where($where)->find()){
+            if($path && $file){
+                $model = new Model();
+                $filePath = null;
+                foreach ($path as $k => $v){
+                    $filePath[$k] = $model->moveImg($v,$file[$k],3);
+                }
+                $where['c_images'] = implode($filePath);
+            }
+            $circle->insert($where);
+            $msg['message'] = '评论已发送。';
+        }else{
+            $msg['message'] = '请勿重复发送消息。';
+            $msg['code'] = 400;
+        }
+        return $msg;
+    }
+
+    public function comSend($udId,$description,$cid,$parent,$pudid)
     {
         $comment = Db::name('Comment');
 
         $where['c_cid'] = $cid;
         $where['c_udid'] = $udId;
+        $where['c_parent'] = $parent;
+        $where['c_parudid'] = $pudid;
         $where['c_content'] = $description;
         $where['c_status'] = 10;
         $where['c_type'] = 20;
@@ -85,7 +113,10 @@ class Circle
             $comment->insert($where);
             $msg['message'] = '评论已发送。';
             $circle = Db::name('Circle');
-            $circle->where('id',$cid)->setInc('c_comment');
+            $circleDb = $circle->where('id',$cid)->setInc('c_comment');
+                $message = new Message();
+                $receives[]['udid'] =$circleDb['c_udid'];
+                $message->msgSends($udId,$receives,80);
         }else{
             $msg['message'] = '请勿重复发送消息。';
             $msg['code'] = 400;
@@ -112,7 +143,7 @@ class Circle
     public function shareCircle($cid)
     {
         $circle = Db::name('Circle');
-        $circle->where('id',$cid)->setDec('c_share');
+        $circle->where('id',$cid)->setInc('c_share');
         return $msg['msg'] = '分享成功';
 
     }
