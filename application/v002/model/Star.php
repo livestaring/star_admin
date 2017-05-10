@@ -10,7 +10,6 @@
 namespace app\v002\model;
 
 use qlive\Lives;
-use qmessage\Messages;
 use think\Db;
 
 class Star
@@ -84,8 +83,6 @@ class Star
     {
         $channel = microtime(true)*10000;
         $list = $this->livePushUrl($channel);
-        $message = new Messages();
-        $list['tim'] = $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
         $where['l_channel'] = $channel;
         $where['l_group'] = $channel;
         $where['l_udid'] = $udId;
@@ -99,10 +96,8 @@ class Star
 
     }
 
-    public function editRoom($udId,$channel,$group,$status=0)
+    public function editRoom($udId,$channel,$status=0)
     {
-        $message = new Messages();
-        $liveSet = new Lives();
         $live = Db::name('Live');
         switch ($status) {
             case 1:
@@ -112,12 +107,11 @@ class Star
                 $live->where($where)->update(array('l_status'=>1));
                 break;
             case 3:
-                $liveSet->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$channel,0);
                 $where['l_udid'] = $udId;
                 $where['l_channel'] = $channel;
                 $live->where($where)->update(array('l_status'=>3));
                 $msg['message'] = '关闭直播，退出房间';
-                $msg['tim'] = $message->destroy_group(array($group));
+                $msg['tim'] = '聊天室已被解散';
                 break;
             default:
                 $msg['message'] = '当前房间暂无直播';
@@ -148,6 +142,25 @@ class Star
         return $data;
     }
 
+    public function star($udId)
+    {
+        $starList = Db::name('StarList');
+        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked,sl.s_musictype')->alias('sl')
+            ->join('UsersDetail ud','sl.s_udid = ud.id')
+            ->where('sl.s_udid',$udId)->find();
+        $live = Db::name("Live");
+        $data['live'] = $live->where('l_udid',$udId)->count();
+        $advance = $this->starHome($udId,1);
+        $data['advance'] = $advance['num'];
+        $data['guard'] = $this->guard($udId,1);
+        $circle = $this->circle($udId,1);
+        $data['circle'] = $circle['num'];
+        $home = new Home();
+        $playBack = $home->playBack($udId,1);
+        $data['playBack'] = $playBack['num'];
+        return $data;
+    }
+
     public function resume($udId){
         $starList = Db::name('StarList');
         $data = $starList->field('sl.s_name,ud.u_nickname,ud.u_province,ud.u_city,ud.u_region,sl.s_language,sl.s_agency,sl.s_musictype,sl.s_debut,sl.s_works,sl.s_record')
@@ -155,6 +168,55 @@ class Star
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('s_udid',$udId)
             ->find();
+        return $data;
+    }
+
+    public function account($udId){
+        $usersDetail = Db::name('UsersDetail');
+        $data = $usersDetail->field('u_balance,u_use,u_obtain')
+            ->where('id',$udId)
+            ->find();
+        return $data;
+    }
+
+    public function playBackList($udId,$page)
+    {
+        $where['l.l_status'] = 9;
+        $where['l.l_udid'] = $udId;
+        $live = Db::name("Live");
+        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,l.l_image,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image')->alias('l')
+            ->join('UsersDetail ud','l.l_udid = ud.id')
+            ->join('StarList sl','l.l_udid = sl.s_udid')
+            ->where($where)
+            ->order('l.l_top desc,l.l_status asc,l.id desc')
+            ->page($page,20)->select();
+        $num = $live->alias('l')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function  advanceList($udId,$page)
+    {
+        $where['ll.l_udid'] = $udId;
+        $where['ll.l_date'] = ['EGT','CURDATE()'];
+        $liveList = Db::name('LiveList');
+        $data['list'] = $liveList->field('ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image')->alias('ll')
+            ->join('UsersDetail ud','ll.l_udid = ud.id')
+            ->join('StarList sl','ll.l_udid = sl.s_udid')
+            ->where($where)
+            ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
+            ->page($page,20)->select();
+        $num = $liveList->alias('ll')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function  business()
+    {
+        $giftList = Db::name('GiftList');
+        $data = $giftList->where('g_deltime IS NULL')->select();
         return $data;
     }
 

@@ -62,7 +62,7 @@ class About
 
     public function upload($files)
     {
-        $root = ROOT_PATH.IMG_LIVESTAR.VERSION.DS;
+        $root = ROOT_PATH.IMG_LIVESTAR.VERSION_LIVESTAR.DS;
         $model = new Model();
         $request = Request::instance();
         $file =  $request->file('img');
@@ -89,5 +89,11 @@ class About
             ->select();
         $data['num'] = count($data['list']);
         return $data;
+    }
+
+    public function grade($udid,$exp)
+    {
+        $usersDetail = Db::name('UsersDetail');
+        $usersDetail->where('id',$udid)->setInc('u_score',$exp);
     }
 }

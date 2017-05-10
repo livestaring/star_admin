@@ -148,6 +148,31 @@ class Homes extends Controller
     }
 
     /**
+     * 回放直播
+     * 如果要收费暂时做不了
+     */
+    public function video()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $channel = input('post.channel');
+                $types = $home->video($channel);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+    /**
      * 直播支付
      */
     public function payment()
@@ -434,6 +459,30 @@ class Homes extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
+    /**
+     * 明星档案
+     */
+    public function resume()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $star = new Star();
+                $suid = input('post.suid');
+                $types = $star->resume($suid);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
     /**
      * 守护榜
      */
