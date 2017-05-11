@@ -82,22 +82,20 @@ class Circle
         $where['c_udid'] = $udId;
         $where['c_content'] = $description;
         $where['c_status'] = 10;
-
-        if(!$circle->where($where)->find()){
-            if($path && $file){
+        if($path && $file){
+            $path = json_decode($path,true);
+            $file = json_decode($file,true);
+            $filePath = null;
+            if(count($path) && count($file)){
                 $model = new Model();
-                $filePath = null;
                 foreach ($path as $k => $v){
                     $filePath[$k] = $model->moveImg($v,$file[$k],3);
                 }
-                $where['c_images'] = implode($filePath);
+                $where['c_images'] = implode(',',$filePath);
             }
-            $circle->insert($where);
-            $msg['message'] = '评论已发送。';
-        }else{
-            $msg['message'] = '请勿重复发送消息。';
-            $msg['code'] = 400;
         }
+        $circle->insert($where);
+        $msg['message'] = '动态已发送。';
         return $msg;
     }
 
@@ -133,11 +131,32 @@ class Circle
         $comment = Db::name('Comment');
         $where['c.c_cid'] = $cid;
         $where['c.c_status'] = 10;
+        $where['c.c_parent'] = 0;
         $where['c.c_type'] = 20;
-        $data['list'] = $comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')
-            ->where($where)->page($page,20)->select();
         $num = $comment->alias('c')->where($where)->count();
+        $comment1=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->page($page,20)->select();
+        /*
+        foreach ($comment1 as $k => $v){
+            $parent[$k] = $v['cid'];
+        }
+        $where['c.c_parent'] = ['in',$parent];
+        */
+        $where['c.c_parent'] = ['neq',0];
+        $comment2=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->select();
+        if(!empty($comment1)){
+            foreach ($comment1 as $k1=>$v1){
+                $data['list'][$k1] = $v1;
+                if(!empty($comment2)) {
+                    foreach ($comment2 as$k2 => $v2) {
+                        if ($v1['cid'] == $v2['c_parent']) {
+                            $data['list'][$k1]['children'][] = $v2;
+                        }
+                    }
+                }
+            }
+        }
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
