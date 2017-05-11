@@ -87,9 +87,28 @@ i{
     font-style: normal;
 }
 
+/*.btn_confirm{
+    box-sizing: border-box;
+    width: 82px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 16px;
+    background: #0dde9c;
+    text-align: center;
+    margin-top: 22px;
+    cursor: pointer;
+    color: #fff;
+}
 
-
-
+.btn_confirm:hover{
+    background: #11c38b;
+    color: #fff;
+}
+.btn_cancel{
+    border: 1px solid #8c8c8c;
+    background: none;
+    color: #8c8c8c;
+}*/
 
 
 

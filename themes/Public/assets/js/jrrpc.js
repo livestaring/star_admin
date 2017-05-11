@@ -48,7 +48,6 @@ jQuery.extend({
             url: param.url,
             data: $.extend(param.data, param_c)
         };
-        console.log(param);
         $.ajax({
             type: "post",
             url: 'postData',

@@ -22,7 +22,7 @@
         <div class="lv_wra">
             <div class="lv_now_wra">
                 <div class="dev_center clearfix">
-                    <span class="lv_now_logo fl"></span>
+                    <span class="user_leval_mark fl"></span>
                     <div class="dev_item fl">
                         <p class="dev_val">发展值 ：1300</p>
                         <p class="grow_space">距离升级还差1700发展值</p>
@@ -34,7 +34,7 @@
                     等级说明
                 </h4>
                 <ul class="lv_dev_show clearfix">
-                    <li class="lv1_logo">
+                    <!--<li class="lv1_logo">
                         <i class="lv_cir lv_cir_pass"></i>
                         <span class="lv_val">213232</span>
                     </li>
@@ -57,7 +57,7 @@
                     <li class="lv1_logo tripleBox">
                         <i class="lv_cir"></i>
                         <span class="lv_val">213232</span>
-                    </li>
+                    </li>-->
                 </ul>
             </div>
             <div class="lv_quick">
@@ -137,6 +137,41 @@
 <script type="text/javascript" src="__TMPL__Public/assets/js/personal.js"></script>
 <script>
     headerMove(7);
+    var u_score = localStorage.u_score;
+    var u_score_all = [0,3000,18000,40000,100000];
+    var u_score_next;
+    for(var i=0;i<u_score_all.length-1;i++){
+        if(u_score>=u_score_all[i]&&u_score<u_score_all[i+1]){
+            u_score_next = u_score_all[i+1] - u_score;
+        }
+    }
+    $(".dev_val").html("发展值 ："+u_score);
+    $(".grow_space").html("距离升级还差"+u_score_next+"发展值");
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

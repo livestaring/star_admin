@@ -92,10 +92,10 @@ $(function(){
         name: 'login'
     });
     login_cookie = $.parseJSON(login_cookie);
-    console.log(login_cookie);
     $(".user_name").html(login_cookie.data.u_nickname);
     $(".user_img").attr("src",login_cookie.data.u_avatar);
 
+    //退出登录
     $(".logout").on("click",function(){
         $.cookie("delete", {
             name: 'login'
@@ -108,58 +108,14 @@ $(function(){
                 name: 'login_flag'
             });
         }
+        localStorage.clear();
     });
-
-    //用户L币余额
-
-    /*var u_balance = $(".u_balance");
-    u_balance.html(login_cookie.data.u_balance);*/
-
-    //用户经验
-    var score_param = {
-        url:'Users/score'
-    };
-    $.JsonRpc(score_param,function(data) {
-        var　u_score =  data.data.u_score;
-        //用户等级
-        // 1    3000   18000  40000   100000
-        // 1     2      3       4       5
-        var u_leval = null;
-        var u_leval_mark = null;
-        if(u_score<3000){
-            u_leval = 1;
-            u_leval_mark = "user_leval_1";
-        }else if(u_score>=3000&&u_score<18000){
-            u_leval = 2;
-            u_leval_mark = "user_leval_2";
-        }else if(u_score>=18000&&u_score<40000){
-            u_leval = 3;
-            u_leval_mark = "user_leval_3";
-        }else if(u_score>=40000&&u_score<100000){
-            u_leval = 4;
-            u_leval_mark = "user_leval_4";
-        }else if(u_score>=100000){
-            u_leval = 5;
-            u_leval_mark = "user_leval_5";
-        }
-        var user_leval_mark = $(".user_leval_mark");
-        user_leval_mark.addClass(u_leval_mark);
-
-    });
-
-
-
-
-
-
-
 
     //是否有新的消息
     var param = {
         url:'Messages/unread'
     };
     $.JsonRpc(param,function(data){
-        console.log(data);
         if(data.data.num!=0){
             $("#icon_message").children(".ic_cir").show();
         }else {
@@ -174,87 +130,174 @@ $(function(){
         }
     };*/
 
-    var open_search_wra = function(){
-        var searchHtml =
-            '<div id="search_list_wra">'+
-            '<div class="search_top clearfix">'+
-            '<div id="form_wra" class="fl">'+
-            '<form id="search_form" action="#" onsubmit="return false;">'+
-            '<input class="secrch_key fl" type="search" name="search" autocomplete="off"id="J_search" placeholder="搜索" value="">'+
-            '<input type="submit" class="submit fr" value="">'+
-            '</form>'+
-            '</div>'+
-            '<span class="cancel_btn fr">取消</span>'+
-            '</div>'+
-            '<div class="search_title">搜索</div>'+
-            '<ul class="search_list">'+
-            '<li class="clearfix">'+
-            '<a href="##"><img class="star_img fl" src="" alt=""></a>'+
-            '<a href="##" class="info fl">'+
-            '<h5>刘涛</h5>'+
-            '<p>10000人关注</p>'+
-            '</a>'+
-            '<a class="focus_btn fr" href="javascript:void(0)">'+
-            '<i class="ic_follow"></i>关注'+
-            '</a>'+
-            '</li>'+
-            '</ul>'+
-            '</div>';
+    //关注
+    var focus_Fun = function(that){
+        //Users/subscribe
+        var that = $(that);
+        sid = that.data("sid");
+        s_status = that.data("s_status");
 
-        layer.ready(function(){
-            var index = layer.open({
-                type: 1,
-                title: false,
-                closeBtn: 0,
-                shadeClose: false, //开启遮罩关闭
-                area: ['560px', ''],
-                skin: 'layui-layer-molv',
-                content: searchHtml,
-                resize:true,
-                offset:'150px'
-            });
-            //  layer.close(index);
-            //  console.log(index);
-            $(".cancel_btn").on("click",function(){
-                  layer.close(index);
-            });
+        var search_param = {
+            url:'Users/subscribe',
+            data:{
+                follow:sid
+            }
+        };
+        $.JsonRpc(search_param,function(data){
+            if(data.data.status==10){
+                that.html("已关注")
+                    .addClass("btn_cancel")
+                    .removeClass("btn_confirm");
+            }else if(data.data.status==20){
+                that.html("关注")
+                    .addClass("btn_confirm")
+                    .removeClass("btn_cancel");
+            }
+
+          /*  $(".focus_btn.btn_cancel").hover(function(){
+                $(this).html("取消关注");
+            },function(){
+                $(this).html("已关注");
+            });*/
 
         });
+
     };
 
 
 
-    $('#search').keydown(function(e) {
-        if (e.keyCode == 13) {
-            open_search_wra();
-            console.log("enter");
-            //$('#FormId).submit(); //处理事件
-        }
-    });
-
-    $(".searchIcon").on("click",function(){
-        open_search_wra();
-    });
-
-
-  /*  layer.ready(function(){
-        var search_layer = function(){
-            var index = layer.open({
-                type: 1,
-                title: false,
-                closeBtn: 0,
-                shadeClose: false, //开启遮罩关闭
-                area: ['560px', '264px'],
-                skin: 'layui-layer-molv',
-                content: $("#search_list_wra").html()
+    //搜索
+    var search_fun = function(){
+        var open_search_wra = function(input_val){
+            var searchHtml =
+                '<div id="search_list_wra">'+
+                '<div class="search_top clearfix">'+
+                '<div id="form_wra" class="fl">'+
+                '<form id="search_form" action="#" onsubmit="return false;">'+
+                '<input class="secrch_key fl" type="search" name="search" autocomplete="off"id="J_search" placeholder="搜索" value="'+input_val+'">'+
+                '<input type="submit" class="submit fr" id="" value="">'+
+                '</form>'+
+                '</div>'+
+                '<span class="cancel_btn fr">取消</span>'+
+                '</div>'+
+                '<div class="search_title">搜索：'+input_val+'</div>'+
+                '<ul class="search_list">'+
+                '<li class="clearfix">'+
+                '<a href="##"><img class="star_img fl" src="" alt=""></a>'+
+                '<a href="##" class="info fl">'+
+                '<h5>刘涛</h5>'+
+                '<p>10000人关注</p>'+
+                '</a>'+
+                '<a class="focus_btn fr" href="javascript:void(0)">'+
+                '<i class="ic_follow"></i>关注'+
+                '</a>'+
+                '</li>'+
+                '</ul>'+
+                '</div>';
+            layer.ready(function(){
+                var index = layer.open({
+                    type: 1,
+                    title: false,
+                    closeBtn: 0,
+                    shadeClose: false, //开启遮罩关闭
+                    area: ['560px', ''],
+                    skin: 'layui-layer-molv',
+                    content: searchHtml,
+                    resize:true,
+                    offset:'150px'
+                });
+                //  layer.close(index);
+                //  console.log(index);
+                $(".cancel_btn").on("click",function(){
+                    layer.close(index);
+                });
             });
+
+            function get_searchs(content){
+                var search_param = {
+                    url:'Abouts/search',
+                    data:{
+                        content:content
+                    }
+                };
+                $.JsonRpc(search_param,function(data){
+                    if(data.data.list.length==0){
+                        var prompt_info = "<li>未搜索到相关明星</li>";
+                        $(".search_list").html(prompt_info);
+                        return false;
+                    }
+                    data = data.data.list;
+                    var tpl="";
+                    $.each(data,function(k){
+                        tpl+=
+                            '<li class="clearfix">'+
+                            '<a href="##"><img class="star_img fl" src="'+data[k].u_avatar+'" alt=""></a>'+
+                            '<a href="##" class="info fl">'+
+                            '<h5>'+data[k].s_name+'</h5>'+
+                            '<p>'+data[k].s_booked+'人关注</p>'+
+                            '</a>';
+                        if(data[k].s_status==10){
+                            tpl+=
+                                '<a data-s_status="'+data[k].s_status+'" data-sid = "'+data[k].sid+'" class="focus_btn btn_cancel fr" href="javascript:void(0)">'+
+                                '已关注'+
+                                '</a>';
+                        }else if(data[k].s_status==20){
+                            tpl+=
+                                '<a data-s_status="'+data[k].s_status+'" data-sid = "'+data[k].sid+'" class="focus_btn btn_confirm fr" href="javascript:void(0)">'+
+                                '关注'+
+                                '</a>';
+                        }
+                        tpl+='</li>';
+                    });
+
+                    $(".search_list").html(tpl);
+                    $(".focus_btn").on("click",function(){
+                        focus_Fun(this);
+                    });
+                    $(".search_list").on("mouseover mouseout",".btn_cancel",function(event){
+                        if(event.type == "mouseover"){
+                            //鼠标悬浮
+                            $(this).html("取消关注");
+                        }else if(event.type == "mouseout"){
+                            //鼠标离开
+                            $(this).html("已关注");
+                        }
+                    });
+                   /*
+                    $(".focus_btn.btn_cancel").hover(function(){
+                        $(this).html("取消关注");
+                    },function(){
+                        $(this).html("已关注");
+                    });*/
+                });
+            }
+            get_searchs(input_val);
+            var $search_input_ac = $("#J_search");
+            var $search_submit = $("#search_form").children(".submit");
+            $search_input_ac.keydown(function(e) {
+                if (e.keyCode == 13) {
+                    get_searchs($search_input_ac.val());
+                }
+            });
+            $search_submit.on("click",function(){
+                get_searchs($($search_input_ac).val());
+            });
+
         };
-//  layer.close(index);
-//  console.log(index);
-
-    });
-*/
-
+        var nav_search_input =$('#search'),
+            searchIcon = $(".searchIcon");
+        nav_search_input.keydown(function(e) {
+            if (e.keyCode == 13) {
+                $(this).blur();
+                open_search_wra($(nav_search_input).val());
+                //$('#FormId).submit(); //处理事件
+            }
+        });
+        searchIcon.on("click",function(){
+            open_search_wra($(nav_search_input).val());
+        });
+    };
+    search_fun();
 
 
 });

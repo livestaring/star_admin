@@ -156,7 +156,6 @@ $(function(){
                         result = $.parseJSON(obj);
                     }
                 console.log(result);*/
-
                 console.log(obj);
                 var result_txt = obj;
                 var result =  $.parseJSON(result_txt);
@@ -166,6 +165,9 @@ $(function(){
                         name: 'login',
                         value: result_txt
                     });
+                    //经验值和余额
+                    localStorage.u_score = result.data.u_score;
+                    localStorage.u_balance = result.data.u_balance;
                     window.location.href = "home/index";
                 }else {
                     //设置是否需要登录时有图片验证码

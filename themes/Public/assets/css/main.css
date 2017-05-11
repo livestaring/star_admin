@@ -125,6 +125,7 @@ body{
     width:296px;
     height:36px;
     border: none;
+    background: none;
 }
 
 #search_list_wra #form_wra input[type=submit]{
@@ -1414,23 +1415,21 @@ ul.sp_list_btn li a:hover{
 /*用户等级图标*/
 .user_leval_mark{
     display: inline-block;
-    width: 30px;
-    height: 14px;
+    width: 22px;
+    height: 22px;
 }
 .user_leval_1{
     background: url(../img/leval1.png) no-repeat;
     background-size: cover;
 }
-/*.user_leval_2{
+.user_leval_2{
     background: url(../img/leval1.png) no-repeat;
     background-size: cover;
 }
-
 .user_leval_3{
     background: url(../img/leval1.png) no-repeat;
     background-size: cover;
 }
-
 .user_leval_4{
     background: url(../img/leval1.png) no-repeat;
     background-size: cover;
@@ -1438,12 +1437,19 @@ ul.sp_list_btn li a:hover{
 .user_leval_5{
     background: url(../img/leval1.png) no-repeat;
     background-size: cover;
-}*/
-
+}
 .fans_info .fans_leval{
     line-height: 20px;
 }
-
+.fans_info .user_leval_mark{
+    width: 18px;
+    height: 18px;
+}
+.lv_now_wra .user_leval_mark{
+    width: 42px;
+    height: 42px;
+    margin-right: 10px;
+}
 /*进入明星主页 发私信或者留言*/
 .sl_all_wra{
     padding-bottom: 70px;
@@ -2230,17 +2236,19 @@ ul.ic_user_info_wra li{
 .lv_quick,.lv_vip{
     padding-left: 12px;
 }
-
 .lv_introduce h4,.lv_quick h4,.lv_vip h4{
     margin-top: 20px;
     font-size: 12px;
     color: #666;
 }
 .lv_dev_show{
-    width: 480px;
-    height: 80px;
+    /*width: 480px;
+    height: 80px;*/
+    width: 501px;
+    height: 97px;
     margin: 32px auto 16px;
-    background: url("../img/lv_bot_bg.png") -8px 34px no-repeat;
+    background: url("../img/ic_leval.png") no-repeat;
+    /*background: url("../img/lv_bot_bg.png") -8px 34px no-repeat;*/
 }
 .lv_dev_show li{
     width: 50px;
@@ -2453,9 +2461,47 @@ ul.pk_list li span,ul.gift_list li span{
 
 
 
-
-
-
+/*按钮公共样式*/
+.btn_confirm{
+    font-size: 14px;
+    box-sizing: border-box;
+    width: 82px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 16px;
+    background: #0dde9c;
+    text-align: center;
+    cursor: pointer;
+    color: #fff;
+}
+.btn_confirm:before{
+    content:"+";
+    font-size: 18px;
+    position: relative;
+    top: 1px;
+    right: 2px;
+}
+.btn_confirm:hover{
+    background: #14ce93;
+    color: #fff;
+}
+.btn_cancel{
+    font-size: 14px;
+    box-sizing: border-box;
+    width: 82px;
+    height: 32px;
+    line-height: 32px;
+    border-radius: 16px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #8c8c8c;
+    background: none;
+    color: #8c8c8c;
+}
+.btn_cancel:hover{
+    background: none;
+    color: #8c8c8c;
+}
 
 
 

@@ -38,6 +38,30 @@
 <script type="text/javascript" src="__TMPL__Public/assets/js/personal.js"></script>
 <script>
     headerMove(7);
+    //收到的礼品
+    var prize_param = {
+        url:'Records/prizes',
+        data:{
+            page:1
+        }
+    };
+    $.JsonRpc(prize_param,function(data){
+        console.log(data);
+        data =  data.data.list;
+        var tpl="";
+        $.each(data,function(i){
+            var o_createtime = data[i].o_createtime.substr(0,10).split("-");
+            var time = o_createtime[1]+"."+o_createtime[2];
+            tpl+=
+                    '<li>'+
+                    '<span>'+data[i].u_nickname+'</span>'+
+                    '<span>'+data[i].g_name+'</span>'+
+                    '<span>'+time+'</span>'+
+                    '</li>';
+        });
+        $(tpl).appendTo(".gift_list");
+    });
+
 </script>
 </body>
 </html>
