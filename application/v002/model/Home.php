@@ -149,12 +149,14 @@ class Home
             $usersDetail->where('id',$udId)->setInc('u_use',$price);
             $usersDetail->where('id',$receive)->setInc('u_balance',$price * ($star['s_ratio']/100));
             $usersDetail->where('id',$receive)->setInc('u_obtain',$price);
+            $usersDetail = Db::name('UsersDetail');
+            $usersDetail->where('id',$udId)->setInc('u_score',$price/100*30);
             $msg['message'] = '支付成功';
         }
         return $msg;
     }
 
-    public function editRoom($channel,$status=0)
+    public function editRoom($udId,$channel,$status=0)
     {
         $live = Db::name('Live');
         switch ($status) {
@@ -163,6 +165,8 @@ class Home
                 $live->where('l_channel',$channel)->setInc('l_viewing');
                 $msg['url'] = $this->livePlayUrl($channel);
                 $msg['message'] = '成功进入房间';
+                $usersDetail = Db::name('UsersDetail');
+                $usersDetail->where('id',$udId)->setInc('u_score',20);
                 break;
             case 3:
                 $live->where('l_channel',$channel)->setDec('l_click');
@@ -174,11 +178,13 @@ class Home
         return $msg;
     }
 
-    public function likeRoom($channel)
+    public function likeRoom($udId,$channel)
     {
         $live = Db::name('Live');
         $live->where('l_channel',$channel)->setInc('l_like');
         $list = $live->field('l_channel,l_like,l_click')->where('l_channel',$channel)->find();
+        $usersDetail = Db::name('UsersDetail');
+        $usersDetail->where('id',$udId)->setInc('u_score',3);
         return $list;
     }
 
@@ -281,6 +287,8 @@ class Home
                 $subscribe->insert($where);
                 $shoutList = Db::name('ShoutList');
                 $shoutList->where('id',$shout)->setInc('s_number');
+                $usersDetail = Db::name('UsersDetail');
+                $usersDetail->where('id',$udId)->setInc('u_score',8);
                 break;
         }
         $shoutListDb = $shoutList->where('id',$shout)->find();

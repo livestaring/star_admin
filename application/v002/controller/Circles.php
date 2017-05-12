@@ -24,7 +24,33 @@ class Circles extends Controller
                 $code = 200;
                 $circle = new Circle();
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $circle->circleList($page);
+                $suid = input('post.suid') ? input('post.suid') : 0;
+                $types = $circle->circleList($suid,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 我的圈子列表
+     */
+    public function myCircle()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $circle = new Circle();
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $circle->circleList($udId,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -150,6 +176,31 @@ class Circles extends Controller
     }
 
     /**
+     * 我的评论
+     */
+    public function myCom()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $circle = new Circle();
+                $cid = input('post.cid');
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $circle->myCom($cid,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+    /**
      * 分享圈子
      */
     public function shareCircle()
@@ -161,7 +212,7 @@ class Circles extends Controller
                 $code = 200;
                 $circle = new Circle();
                 $cid = input('post.cid');
-                $types = $circle->shareCircle($cid);
+                $types = $circle->shareCircle($udId,$cid);
                 $content = input('post.');
             }else{
                 return false;

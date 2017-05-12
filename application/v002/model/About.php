@@ -90,10 +90,4 @@ class About
         $data['num'] = count($data['list']);
         return $data;
     }
-
-    public function grade($udid,$exp)
-    {
-        $usersDetail = Db::name('UsersDetail');
-        $usersDetail->where('id',$udid)->setInc('u_score',$exp);
-    }
 }

@@ -37,7 +37,7 @@ class Star
     public function  advanceEnter($udId)
     {
         $starList = Db::name('StarList');
-        $date = $starList->field('s_udid,s_name,s_price/100,s_image,s_lasttime')->where('s_udid',$udId)->find();
+        $date = $starList->field('s_udid,s_name,s_price /100 as s_price,s_image,s_lasttime')->where('s_udid',$udId)->find();
         if(date('Y-m-d H:i:s',strtotime('-1 month')) > $date['s_lasttime']){
             $date['edit'] = 1;
         }else{
@@ -48,7 +48,6 @@ class Star
 
     public function  advance($udId,$date,$star,$end,$price,$package,$gift,$path,$file)
     {
-        $liveList = Db::name('LiveList');
         $where['l_udid'] = $udId;
         $where['l_date'] = $date;
         $where['l_package'] = $package;
@@ -57,9 +56,11 @@ class Star
         $where['l_top'] = 10;
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
+        $starList = Db::name('StarList');
+        $data['s_price'] = $price * 100;
         if($path && $file){
             $model = new Model();
-            $image = $liveList->field('s_image')->where('s_udid',$udId)->find();
+            $image = $starList->field('s_image')->where('s_udid',$udId)->find();
             $imgUrl = parse_url($image['s_image']);
             $hostUrl = parse_url(HTTP_WEB);
             if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
@@ -68,9 +69,8 @@ class Star
             $filePath = $model->moveImg($path,$file,2);
             $data['s_image'] = $filePath;
         }
-        $data['s_price'] = $price*100;
-        $starList = Db::name('StarList');
         $starList->where('s_udid',$udId)->update($data);
+        $liveList = Db::name('LiveList');
         if($liveList->insert($where)){
             $msg['message'] = '预播信息已创建';
         }else{
@@ -127,11 +127,11 @@ class Star
 
     public function guard($udId,$page){
         $starPrizes = Db::name('StarPrizes');
-        $data['list'] = $starPrizes->field('count(sp.o_udid) as num,sp.o_udid,ud.u_nickname,ud.u_avatar')->alias('sp')
+        $data['list'] = $starPrizes->field('sum(sp.o_money) as money,sp.o_udid,ud.u_nickname,ud.u_score,ud.u_avatar')->alias('sp')
             ->join('UsersDetail ud','sp.o_udid = ud.id')
             ->where('sp.o_receive',$udId)
             ->group('sp.o_udid')
-            ->order('num desc')
+            ->order('money desc')
             ->page($page,20)
             ->select();
         $num = $starPrizes->where('o_receive',$udId)->group('o_udid')->count();
@@ -163,7 +163,7 @@ class Star
 
     public function resume($udId){
         $starList = Db::name('StarList');
-        $data = $starList->field('sl.s_name,ud.u_nickname,ud.u_province,ud.u_city,ud.u_region,sl.s_language,sl.s_agency,sl.s_musictype,sl.s_debut,sl.s_works,sl.s_record')
+        $data = $starList->field('sl.s_name,ud.u_nickname,ud.u_province,ud.u_city,ud.u_region,sl.s_language,sl.s_astro,sl.s_born,sl.s_agency,sl.s_musictype,sl.s_debut,sl.s_works,sl.s_record')
             ->alias('sl')
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('s_udid',$udId)
@@ -216,7 +216,7 @@ class Star
     public function  business()
     {
         $giftList = Db::name('GiftList');
-        $data = $giftList->where('g_deltime IS NULL')->select();
+        $data = $giftList->field('g_name,g_sponsor,g_description,g_addtime,g_edittime')->where('g_deltime IS NULL')->select();
         return $data;
     }
 

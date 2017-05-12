@@ -35,7 +35,8 @@ class Login extends Controller
             $ip = request()->ip(1,true);
             if($accountDb){
                 $users = $usersDetail->where('id',$accountDb['u_udid'])->find();
-                $usersDetail->where('id',$accountDb['u_udid'])->update(array('u_lastip'=>$ip));
+                $usersDetail->where('id',$users['id'])->update(array('u_lastip'=>$ip));
+                $usersDetail->where('id',$users['id'])->setInc('u_score');
                 $detail_id = $users['id'];
                 $user['udid'] = $detail_id;
                 $user['u_nickname'] = $users['u_nickname'];
@@ -166,6 +167,7 @@ class Login extends Controller
                 $ip = request()->ip(1,true);
                 $token = $detailDb['id'];
                 $usersDetail->where('id',$detailDb['id'])->update(array('u_lastip'=>$ip));
+                $usersDetail->where('id',$detailDb['id'])->setInc('u_score');
                 $user['udid'] = $detailDb['id'];
                 $user['u_nickname'] = $detailDb['u_nickname'];
                 $user['u_avatar'] = $detailDb['u_avatar'];

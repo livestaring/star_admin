@@ -208,5 +208,4 @@ class Message
         }
         $message->insertAll($where);
     }
-
 }
