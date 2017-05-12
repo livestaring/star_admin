@@ -61,6 +61,8 @@ class Circle
                 $subscribe->insert($where);
                 $circle = Db::name('Circle');
                 $circle->where('id',$cid)->setInc('c_like');
+                $usersDetail = Db::name('UsersDetail');
+                $usersDetail->where('id',$udId)->setInc('u_score');
                 break;
         }
         $circleDb = $circle->where('id',$cid)->find();
@@ -119,6 +121,8 @@ class Circle
                 $message = new Message();
                 $receives[]['udid'] =$circleDb['c_udid'];
                 $message->msgSends($udId,$receives,80);
+            $usersDetail = Db::name('UsersDetail');
+            $usersDetail->where('id',$udId)->setInc('u_score',6);
         }else{
             $msg['message'] = '请勿重复发送消息。';
             $msg['code'] = 400;
@@ -136,14 +140,12 @@ class Circle
         $num = $comment->alias('c')->where($where)->count();
         $comment1=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->page($page,20)->select();
-        /*
+        $parent = null;
         foreach ($comment1 as $k => $v){
             $parent[$k] = $v['cid'];
         }
         $where['c.c_parent'] = ['in',$parent];
-        */
-        $where['c.c_parent'] = ['neq',0];
-        $comment2=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud.u_nickname,ud.u_avatar')->alias('c')
+        $comment2=$comment->field('c.id as cid,c.c_udid,ud.u_nickname as cnickname,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud.u_nickname as pnickname')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->select();
         if(!empty($comment1)){
             foreach ($comment1 as $k1=>$v1){
@@ -154,6 +156,8 @@ class Circle
                             $data['list'][$k1]['children'][] = $v2;
                         }
                     }
+                }else{
+                    $data['list'][$k1]['children'] = 0;
                 }
             }
         }
@@ -168,7 +172,7 @@ class Circle
         $where['c.c_cid'] = $cid;
         $where['c.c_status'] = 10;
         $where['c.c_type'] = 20;
-        $data['list'] = $comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+        $data['list'] = $comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_score,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')
             ->where($where)->page($page,20)->select();
         $num = $comment->alias('c')->where($where)->count();
@@ -177,10 +181,12 @@ class Circle
         return $data;
     }
 
-    public function shareCircle($cid)
+    public function shareCircle($udId,$cid)
     {
         $circle = Db::name('Circle');
         $circle->where('id',$cid)->setInc('c_share');
+        $usersDetail = Db::name('UsersDetail');
+        $usersDetail->where('id',$udId)->setInc('u_score',10);
         return $msg['msg'] = '分享成功';
 
     }

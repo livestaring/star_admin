@@ -212,7 +212,7 @@ class Circles extends Controller
                 $code = 200;
                 $circle = new Circle();
                 $cid = input('post.cid');
-                $types = $circle->shareCircle($cid);
+                $types = $circle->shareCircle($udId,$cid);
                 $content = input('post.');
             }else{
                 return false;
