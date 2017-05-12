@@ -134,7 +134,7 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $channel = input('post.channel');
-                $types = $home->likeRoom($channel);
+                $types = $home->likeRoom($udId,$channel);
                 $content = input('post.');
             }else{
                 return false;
@@ -214,7 +214,7 @@ class Homes extends Controller
                 $home = new Home();
                 $channel = input('post.channel');
                 $status = input('post.status');
-                $types = $home->editRoom($channel,$status);
+                $types = $home->editRoom($udId,$channel,$status);
                 $content = input('post.');
             }else{
                 return false;

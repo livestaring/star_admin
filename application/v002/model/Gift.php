@@ -108,7 +108,7 @@ class Gift
         $configDb = Db::name('Config')->where('id',$cid)->find();
         $users = Db::name('usersDetail');
         $usersDb = $users->where('id',$udId)->find();
-        if($usersDb['u_balance'] - $configDb['c_value']*100 < 0){
+        if($usersDb['u_balance'] - $configDb['c_value'] < 0){
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
@@ -121,9 +121,11 @@ class Gift
             $list['o_receive'] = $receive;
             $list['o_channel'] = $channel;
             $list['o_cid'] = $configDb['id'];
+            $list['o_money'] = $configDb['c_value'];
             $list['o_type'] = 10;
             Db::name('StarPrizes')->insert($list);
-
+            $usersDetail = Db::name('UsersDetail');
+            $usersDetail->where('id',$udId)->setInc('u_score',$configDb['c_value']/100*30);
             $msg['message'] = '已向明星送出 '.$configDb['c_name'];
         }
         return $msg;
