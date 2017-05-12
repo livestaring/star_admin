@@ -117,10 +117,12 @@ class Circle
             $comment->insert($where);
             $msg['message'] = '评论已发送。';
             $circle = Db::name('Circle');
-            $circleDb = $circle->where('id',$cid)->setInc('c_comment');
+            $circle->where('id',$cid)->setInc('c_comment');
+            /*
                 $message = new Message();
                 $receives[]['udid'] =$circleDb['c_udid'];
                 $message->msgSends($udId,$receives,80);
+            */
             $usersDetail = Db::name('UsersDetail');
             $usersDetail->where('id',$udId)->setInc('u_score',6);
         }else{
@@ -161,21 +163,6 @@ class Circle
                 }
             }
         }
-        $data['num'] = $num;
-        $data['page'] = $page;
-        return $data;
-    }
-
-    public function myCom($cid,$page)
-    {
-        $comment = Db::name('Comment');
-        $where['c.c_cid'] = $cid;
-        $where['c.c_status'] = 10;
-        $where['c.c_type'] = 20;
-        $data['list'] = $comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_score,ud.u_avatar')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')
-            ->where($where)->page($page,20)->select();
-        $num = $comment->alias('c')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;

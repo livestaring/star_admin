@@ -56,6 +56,30 @@ class Message
         return $data;
     }
 
+    public function myCom($udId,$page)
+    {
+        $comment = Db::name('Comment');
+        $where['c.c_parudid'] = $udId;
+        $where['c.c_status'] = 10;
+        $where['c.c_type'] = 20;
+        $data['list'] = $comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_score,ud.u_avatar')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')
+            ->where($where)->page($page,20)->select();
+        $num = $comment->alias('c')->where($where)->count();
+        if($num){
+            $com = null;
+            foreach ($data['list'] as$k=>$v ){
+                $com[$k] = $v['cid'];
+            }
+            if($com){
+                $comment->where('id','in',$com)->update(array('c_status'=>20));
+            }
+        }
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
     public function msgInfo($udId,$mid)
     {
         $message = Db::name('Message');
@@ -192,6 +216,9 @@ class Message
                 $title = '回复通知';
                 $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚回复了您发布的动态信息!';
                 break;
+            /**
+             * 其他
+             */
             default:
                 $title = '未知标题';
                 $description = '未知内容';
