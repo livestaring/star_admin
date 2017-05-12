@@ -127,11 +127,11 @@ class Star
 
     public function guard($udId,$page){
         $starPrizes = Db::name('StarPrizes');
-        $data['list'] = $starPrizes->field('count(sp.o_udid) as num,sp.o_udid,ud.u_nickname,ud.u_avatar')->alias('sp')
+        $data['list'] = $starPrizes->field('sum(sp.o_money) as money,sp.o_udid,ud.u_nickname,ud.u_score,ud.u_avatar')->alias('sp')
             ->join('UsersDetail ud','sp.o_udid = ud.id')
             ->where('sp.o_receive',$udId)
             ->group('sp.o_udid')
-            ->order('num desc')
+            ->order('money desc')
             ->page($page,20)
             ->select();
         $num = $starPrizes->where('o_receive',$udId)->group('o_udid')->count();
@@ -163,7 +163,7 @@ class Star
 
     public function resume($udId){
         $starList = Db::name('StarList');
-        $data = $starList->field('sl.s_name,ud.u_nickname,ud.u_province,ud.u_city,ud.u_region,sl.s_language,sl.s_agency,sl.s_musictype,sl.s_debut,sl.s_works,sl.s_record')
+        $data = $starList->field('sl.s_name,ud.u_nickname,ud.u_province,ud.u_city,ud.u_region,sl.s_language,sl.s_astro,sl.s_born,sl.s_agency,sl.s_musictype,sl.s_debut,sl.s_works,sl.s_record')
             ->alias('sl')
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('s_udid',$udId)
