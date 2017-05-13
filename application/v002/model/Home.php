@@ -352,7 +352,7 @@ class Home
     public function star($udId,$sid)
     {
         $starList = Db::name('StarList');
-        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked,sl.s_musictype,ifnull(s.s_status, 20) as s_status')->alias('sl')
+        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_backdrop,sl.s_booked,sl.s_musictype,ifnull(s.s_status, 20) as booked')->alias('sl')
             ->join('Subscribe s','sl.s_udid = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 10','LEFT')
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('sl.s_udid',$sid)->find();
