@@ -275,4 +275,13 @@ class Gift
         }
         return $msg;
     }
+
+    /**
+     * 背包
+     */
+    public function depot()
+    {
+        $depot = Db::name('Depot');
+    }
+
 }
