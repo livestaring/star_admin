@@ -79,6 +79,23 @@ class Star
         return $msg;
     }
 
+    public function  backdrop($udId,$path,$file)
+    {
+        $starList = Db::name('StarList');
+        $model = new Model();
+        $image = $starList->field('s_backdrop')->where('s_udid',$udId)->find();
+        $imgUrl = parse_url($image['s_backdrop']);
+        $hostUrl = parse_url(HTTP_WEB);
+        if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
+            $model->deleteImg($imgUrl['path']);
+        }
+        $filePath = $model->moveImg($path,$file,2);
+        $data['s_backdrop'] = $filePath;
+        $starList->where('s_udid',$udId)->update($data);
+        $msg['message'] = '背景已修改';
+        return $msg;
+    }
+
     public function openPlay($udId)
     {
         $channel = microtime(true)*10000;
@@ -145,7 +162,7 @@ class Star
     public function star($udId)
     {
         $starList = Db::name('StarList');
-        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked,sl.s_musictype')->alias('sl')
+        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_backdrop,sl.s_booked,sl.s_musictype')->alias('sl')
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('sl.s_udid',$udId)->find();
         $live = Db::name("Live");
