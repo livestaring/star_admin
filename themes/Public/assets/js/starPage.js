@@ -4,18 +4,6 @@
 
 //明星主页
 $(function(){
-
-    layui.use('element', function(){
-        var element = layui.element();
-        //一些事件监听
-        element.on('tab(tab_star)', function(data){
-            //console.log(data);
-        });
-        element.on('tab(tab_gift)', function(data){
-            //console.log(data);
-        });
-    });
-
     function getQueryString(name) {
         var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
         var r = window.location.search.substr(1).match(reg);
@@ -25,35 +13,479 @@ $(function(){
         return null;
     }
     var u_sid = getQueryString("u_sid");
+
+
+    //明星主页预告列表
+    function get_guard(){
+        var guard_param = {
+            url:'Homes/advance',
+            data:{
+                suid:u_sid
+            }
+        };
+        $.JsonRpc(guard_param,function(data){
+            var guard_list = data.data.list;
+            var tpl = "";
+            $.each(guard_list,function(i){
+                var guard_date = guard_list[i].l_date.split("-");
+                var guard_time = guard_list[i].l_endtime.slice(0,5);
+                var gift_txt;
+                if(guard_list[i].l_gift==10&&guard_list[i].l_package==10){
+                    gift_txt = "将有红包和礼品发放";
+                } else if(guard_list[i].l_gift==10){
+                    gift_txt = "将有礼品发放";
+                }else if(guard_list[i].l_package==10){
+                    gift_txt = "将有礼品发放";
+                }else if(guard_list[i].l_gift==0&&guard_list[i].l_package==0){
+                    gift_txt = "暂无礼品发放";
+                }
+                tpl +=
+                    '<li class="clearfix">'+
+                    '<img class="fl sp_star_pic" src="'+guard_list[i].s_image+'" alt="">'+
+                    '<div class="fl sp_info">'+
+                    '<h4 class="sp_star_name">'+guard_list[i].s_name+'</h4>'+
+                    '<p class="sp_gift_info">'+gift_txt+'</p>'+
+                    '<p class="sp_booked_num">'+guard_list[i].l_booked+'人已订阅</p>'+
+                    '<div class="sp_start_time">'+
+                    '<span class="sp_date">'+guard_date[1]+'月'+guard_date[2]+'日</span>'+
+                    '<span class="sp_hour">'+guard_time+'开始</span>'+
+                    '</div>'+
+                    '</div>';
+
+                if(guard_list[i].booked==20){
+                    tpl +=
+                        '<a href="javascript:void(0)" data-l_id="'+guard_list[i].l_id+'" class="fr viewPlace">订阅</a>';
+                }else if(guard_list[i].booked==10){
+                    tpl +=
+                        '<a href="javascript:void(0)" data-l_id="'+guard_list[i].l_id+'" class="fr viewPlace viewPlace_add">已订阅</a>';
+                }
+                tpl +=
+                    '</li>';
+            });
+            $(".sp_advance_wra").html(tpl);
+
+            $(".viewPlace").on("click",function(){
+                iService.book_Fun(this);
+            });
+            $(".viewPlace_add").hover(function(){
+                $(this).html("取消订阅");
+            },function(){
+                $(this).html("已订阅");
+            });
+            //book_Fun
+        });
+    }
+    //回放列表
+    function get_playBack(){
+
+    /*layui.use('flow', function(){
+        var flow = layui.flow;
+        //当你执行这样一个方法时，即对页面中的全部带有lay-src的img元素开启了懒加载（当然你也可以指定相关img）
+        flow.lazyimg();
+    });*/
+
+    layui.use('flow', function(){
+        var $ = layui.jquery; //不用额外加载jQuery，flow模块本身是有依赖jQuery的，直接用即可。
+        var flow = layui.flow;
+        flow.load({
+        elem: '#spBackWra' //指定列表容器
+        ,isAuto:false
+        ,done: function(page, next){ //到达临界点（默认滚动触发），触发下一页
+        var lis = [];
+        //以jQuery的Ajax请求为例，请求下一页数据（注意：page是从2开始返回）
+        var playback_param = {
+            url:'Homes/playBack',
+            data:{
+                suid:u_sid,
+                page:page,
+                amount:20
+            }
+        };
+        $.JsonRpc(playback_param,function(data){
+            console.log(data);
+            var playback_data = data.data.list;
+            /*resdata=[];
+            for(i=0;i<10;i++){
+            resdata[i] = {money:i}
+            }*/
+            layui.each(playback_data, function(index, item){
+                var listBoxClass = "";
+                if((index+1)%2==0){
+                    listBoxClass = "tripleBox"
+                }
+
+                var tpl =
+                    '<div class="listBox '+listBoxClass+'">'+
+                    '<div class="listPic">'+
+                    '<a href="#">'+
+                    '<img src="'+playback_data[index].s_image+'" alt="">'+
+                    '<p class="time">回放</p>'+
+                    '<span class="play_layer"><i></i></span>'+
+                    '</a>'+
+                    '</div>'+
+                    '<div class="list_user_info clearfix">'+
+                    '<span class="fl list_user_name">'+playback_data[index].s_name+'</span>'+
+                    '<p class="fr num">'+
+                    '<span>'+playback_data[index].l_viewing+'</span>'+
+                    '<i></i>'+
+                    '</p>'+
+                    '</div>'+
+                    '</div>';
+                lis.push(tpl);
+                });
+
+                next(lis.join(''), page < Math.ceil(data.data.num/20));
+
+
+            var listPic = $("#spBackWra .listPic");
+            listPic.hover(function(){
+                $(this).find(".play_layer").stop().show();
+                //$(this).find("img").animate({width:"340px"});
+                $(this).find("img").addClass("big")
+            },function(){
+                $(this).find(".play_layer").stop().hide();
+                //$(this).find("img").animate({width:"340px"});
+                $(this).find("img").removeClass("big")
+
+            });
+
+
+        });
+        }
+        });
+    });
+
+
+       /* var playback_param = {
+            url:'Homes/resume',
+            data:{
+                suid:u_sid,
+                page:page,
+                amount:10
+
+            }
+        };
+        $.JsonRpc(playback_param,function(data){
+            var data_playback = data.data.list;
+            var tpl="";
+            tpl +=
+                '<div class="listBox">'+
+                '<div class="listPic">'+
+                '<a href="#">'+
+                '<img src="/themes//Public/assets/img/star.jpg" alt="">'+
+                '<p class="time">回放</p>'+
+                '<span class="play_layer"><i></i></span>'+
+                '</a>'+
+                '</div>'+
+                '<div class="list_user_info clearfix">'+
+                '<span class="fl list_user_name">刘诗诗</span>'+
+                '<p class="fr num">'+
+                '<span>26657</span>'+
+                '<i></i>'+
+                '</p>'+
+                '</div>'+
+                '</div>';
+
+
+
+
+        });*/
+    }
+
+    //红包
+    function get_package(){
+        var send_param = {
+            url:'Records/sendList',
+            data:{
+                suid:u_sid,
+                type:10
+            }
+        };
+        $.JsonRpc(send_param,function(data){
+            var send_data = data.data.list;
+            var tpl="";
+            $.each(send_data,function(k){
+                var send_date = send_data[k].i_createtime.split("-");
+                tpl +=
+                    '<li class="clearfix">'+
+                    '<div class="sp_money_info fl">'+
+                    '<p class="sp_money_date">'+send_date[1]+"."+send_date[2]+'&nbsp;&nbsp;'+ send_data[k].i_createtime.slice(11,16)+'</p>'+
+                    '<div class="sp_money_amount">'+
+                    '<img src="/themes//Public/assets/img/icon_redPack.png" alt="">'+
+                    '<span>'+send_data[k].i_amount+'元</span>'+
+                    '</div>'+
+                    '</div>'+
+                    '<a class="sp_star_play fr" href="##">'+
+                    '<img src="'+send_data[k].l_image+'" alt="">'+
+                    '<i></i>'+
+                    '</a>'+
+                    '</li>';
+            });
+            $(".sp_money_list").html(tpl);
+        });
+    }
+
+    //礼品
+    function get_gift(){
+        var send_param = {
+            url:'Records/sendList',
+            data:{
+                suid:u_sid,
+                type:20
+            }
+        };
+        $.JsonRpc(send_param,function(data){
+            var send_data = data.data.list;
+            var tpl="";
+            $.each(send_data,function(k){
+                var send_date = send_data[k].i_createtime.split("-");
+                tpl +=
+                    '<li class="clearfix">'+
+                    '<div class="sp_actual_info fl">'+
+                    '<p class="sp_actual_date">'+send_date[1]+"."+send_date[2]+'&nbsp;&nbsp;'+ send_data[k].i_createtime.slice(11,16)+'</p>'+
+                    '<div class="sp_actual_amount">'+
+                    '<span class="sp_actual">'+send_data[k].g_name+'</span>'+
+                    '<span>'+send_data[k].i_number+'</span>'+
+                    '</div>'+
+                    '</div>'+
+                    '<a class="sp_star_play fr" href="##">'+
+                    '<img src="'+send_data[k].l_image+'" alt="">'+
+                    '<i></i>'+
+                    '</a>'+
+                    '</li>';
+            });
+            $(".sp_actual_list").html(tpl);
+        });
+    }
+
+    //明星送礼列表
+    function get_send(){
+        //Records/sendList
+        //type为10代表红包，20代表礼品
+        get_package();
+        layui.use('element', function() {
+            var element = layui.element();
+            element.on('tab(tab_gift)', function(data){
+                console.log(data);
+                switch(data.index)
+                {
+                    case 0:
+                        get_package();
+                        break;
+                    case 1:
+                        get_gift();
+                        break;
+                    default:
+                        console.log("Error");
+                }
+            });
+        });
+
+    }
+    //明星圈列表
+    function get_circles(){
+
+    }
+    //明星档案
+    function get_resume(){
+        var resume_param = {
+            url:'Homes/resume',
+            data:{
+                suid:u_sid
+            }
+        };
+        $.JsonRpc(resume_param,function(data){
+            var data_resume = data.data;
+            var tpl = "";
+            tpl +=
+                '<li class="clearfix">'+
+                '<span class="fl">中文名</span>'+
+                '<p class="fl">'+data_resume.s_name+'</p>'+
+                '</li>'+
+                '<li class="clearfix">'+
+                '<span class="fl">粉丝名</span>'+
+                '<p class="fl">'+data_resume.u_nickname+'</p>'+
+                '</li>'+
+                '<li class="clearfix">'+
+                '<span class="fl">星座</span>'+
+                '<p class="fl">'+data_resume.s_astro+'</p>'+
+                '</li>'+
+                '<li class="clearfix">'+
+                '<span class="fl">出生地</span>'+
+                '<p class="fl">'+data_resume.s_born+'</p>'+
+                '</li>'+
+                '<li class="clearfix">'+
+                '<span class="fl">代表作品</span>'+
+                '<p class="fl">'+data_resume.s_works+'</p>'+
+                '</li>'+
+                '<li class="clearfix">'+
+                '<span class="fl">主要成就</span>'+
+                '<p class="fl">'+
+                data_resume.s_record+
+                '</p>'+
+                '</li>';
+
+            $(".sp_profile_wra").html(tpl);
+
+        });
+    }
+
+    layui.use('element', function(){
+        var element = layui.element();
+        //一些事件监听
+        element.on('tab(tab_star)', function(data){
+            //console.log(this);
+            //console.log(data);
+            //Tab切换请求数据
+            switch(data.index)
+            {
+                case 0:
+                    get_guard();
+                    break;
+                case 1:
+                    get_playBack();
+                    break;
+                case 2:
+                    get_circles();
+                    break;
+                case 3:
+                    get_send();
+                    break;
+                case 4:
+                    get_resume();
+                    break;
+                default:
+                    console.log("Error");
+            }
+
+        });
+        element.on('tab(tab_gift)', function(data){
+            console.log(data);
+        });
+    });
+
+
+
+    //流加载html
+    /*<ul id="demo">
+    <li>1</li>
+    </ul>*/
+    //流加载js
+    /*layui.use('flow', function(){
+        var $ = layui.jquery; //不用额外加载jQuery，flow模块本身是有依赖jQuery的，直接用即可。
+        var flow = layui.flow;
+        flow.load({
+            elem: '#demo' //指定列表容器
+            ,isAuto:false
+            ,done: function(page, next){ //到达临界点（默认滚动触发），触发下一页
+                var lis = [];
+                //以jQuery的Ajax请求为例，请求下一页数据（注意：page是从2开始返回）
+                var guard_param = {
+                    url:'Homes/guard',
+                    data:{
+                        suid:u_sid,
+                        page:page
+                    }
+                };
+                $.JsonRpc(guard_param,function(data){
+                    console.log(data);
+                    var resdata = data.data.list;
+                    /!*resdata=[];
+                    for(i=0;i<10;i++){
+                        resdata[i] = {money:i}
+                    }*!/
+
+                    layui.each(resdata, function(index, item){
+                        lis.push('<li>'+ item.money +'</li>');
+                    });
+
+                    next(lis.join(''), page < Math.ceil(data.num/data.page));
+                });
+            }
+        });
+    });*/
+
     var starPage_param = {
         url:'Homes/star',
         data:{
             suid:u_sid
         }
     };
-
     $.JsonRpc(starPage_param,function(data){
-        console.log(data);
         var star_info = data.data.star;
         var tpl =
-            '<img class="sp_back_pic" src="'+star_info.s_image+'" alt="背景图片">'+
+            '<img class="sp_back_pic" src="'+star_info.s_backdrop+'" alt="背景图片">'+
             '<span class="sp_shade"></span>'+
             '<span id="sp_lsid">LSID：'+data.content.suid+'</span>'+
             '<div id="sp_info_base">'+
             '<div id="sp_head_wra" class="fl">'+
-            '<img class="sp_head" src="'+star_info.u_avatar+'" alt="">'+
-            '<a class="focus_btn fr" href="javascript:void(0)"><i class="ic_follow"></i>关注</a>'+
+            '<img class="sp_head" src="'+star_info.u_avatar+'" alt="">';
+
+        if(star_info.booked==10){
+            tpl+=
+                '<a data-s_status="'+star_info.booked+'" data-sid = "'+star_info.s_udid+'" class="focus_btn btn_cancel fr" style="border:none;" href="javascript:void(0)">'+
+                '已关注'+
+                '</a>';
+        }else if(star_info.booked==20){
+            tpl+=
+                '<a data-s_status="'+star_info.booked+'" data-sid = "'+star_info.s_udid+'" class="focus_btn btn_confirm fr" href="javascript:void(0)">'+
+                '关注'+
+                '</a>';
+        }
+        tpl+=
+            //'<a class="focus_btn fr" href="javascript:void(0)"><i class="ic_follow"></i>关注</a>'+
             '</div>'+
             '<div class="sp_text_wra fl">'+
             '<h4 class="sp_name">'+star_info.s_name+'</h4>'+
             '<div class="sp_label">'+
-            '<span>'+star_info.s_musictype+'</span><span>演员</span>'+
+            '<span>'+star_info.s_musictype +'</span>' +
+            //'<span>演员</span>'+
             '</div>'+
             '<div class="sp_popular">'+
+            //'<a data-s_status="20" data-sid="19" class="focus_btn btn_confirm fr" href="javascript:void(0)">关注</a>'+
             '<span>被关注：<i>'+star_info.s_booked+'</i></span><span>人气：<i>'+star_info.u_obtain+'</i></span>'+
             '</div>'+
             '</div>'+
             '</div>';
+        $("#sp_info_wra").html(tpl);
+        $("#sp_info_wra").on("mouseover mouseout",".btn_cancel",function(event){
+            if(event.type == "mouseover"){
+                $(this).html("取消关注");
+            }else if(event.type == "mouseout"){
+                $(this).html("已关注");
+            }
+        });
+        $(".focus_btn").on("click",function(){
+            iService.focus_Fun(this);
+        });
+
+        //守护列表
+        var guard_param = {
+            url:'Homes/guard',
+            data:{
+                suid:u_sid,
+                page:1
+            }
+        };
+        $.JsonRpc(guard_param,function(data){
+            console.log(data);
+            data = data.data.list;
+            var tpl = "";
+            for(var i=0;i<data.length;i++){
+                tpl +=
+                    '<li>'+
+                    '<span class="fl fans_rank fans_top_three">'+i+'</span>'+
+                    '<img class="fl fans_head" src="'+data[i].u_avatar+'" alt=""/>'+
+                    '<h4 class="fans_name fl">'+data[i].u_nickname+'</h4><span class="user_leval_mark fans_leval user_leval_'+iService.get_user_leval(data[i].u_score)+'"></span>'+
+                    '<span class="fr fans_lb_num">'+data[i].money+'L币</span>'+
+                    '</li>';
+            }
+            $(".guardWrapper").html(tpl);
+
+            //预告默认
+            get_guard();
+        });
+
 
     });
 

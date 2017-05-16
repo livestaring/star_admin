@@ -3,6 +3,9 @@
 body{
     padding-bottom: 80px;
 }
+.layui-flow-more{
+    clear: both;
+}
 .navWrapper{
     width: 100%;
     min-width: 990px;
@@ -103,6 +106,7 @@ body{
     color: #ccc;
 
 }
+
 
 /*搜索弹框*/
 #search_list_wra{
@@ -409,6 +413,75 @@ p.balance_acc,p.balance_acc_no{
     color: #3f3f3f;
 }
 
+/*呼唤列表*/
+.callBox .call_item{
+    width: 960px;
+    height: 120px;
+    box-sizing: border-box;
+    border: 1px solid #ebebeb;
+    padding: 28px;
+}
+.callBox .call_item .info h3{
+    font-size: 16px;
+    color: #333;
+    line-height: 16px;
+    margin: 0 0 26px 12px;
+}
+
+.callBox .call_item .info p{
+    font-size: 14px;
+    color: #666;
+    margin-left: 14px;
+}
+.rank_num{
+    margin: 20px 28px 0 0;
+}
+.callBox .call_item img{
+    width: 60px;
+    height: 60px;
+}
+
+.callBox .call_item .info p .num{
+    margin-left: 36px;
+    color: #04dd98;
+}
+.add_star_wrap .add_star_btn{
+    display: inline-block;
+    width: 106px;
+    height: 40px;
+    background: #04dd98;
+    border-radius: 6px;
+    line-height: 40px;
+    text-align: center;
+    cursor: pointer;
+    color: #fff;
+}
+.add_star_wrap .add_star_btn:hover{
+    background:#14ce93;
+
+}
+.add_star_wrap p{
+    color: #ccc;
+    text-align: center;
+    line-height: 28px;
+}
+.add_star_wrap p .add_num{
+    margin: 0 10px;
+    color: #ff9900;
+}
+.ic_l_star{
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: url("../img/icon_l_star.png") no-repeat;
+    margin-right: 6px;
+}
+.ic_g_star{
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background: url("../img/icon_g_star.png") no-repeat;
+}
 /*直播列表*/
 .Live_Wrapper{
     width: 960px;
@@ -456,7 +529,7 @@ p.balance_acc,p.balance_acc_no{
     overflow: hidden;
 }
 
-p.time{
+.listPic p.time{
     position: absolute;
     top: 8px;
     left: 6px;
@@ -686,7 +759,10 @@ a.live_more, a.back_more,a.star_group_more{
     font-size: 14px;
 
 }
+.livingWrapper{
+    margin-bottom: 26px;
 
+}
 .livingWrapper img{
     width: 34px;
     height: 34px;
@@ -728,13 +804,12 @@ a.live_more, a.back_more,a.star_group_more{
     background-position: -4px -0px; width: 24px; height: 19px;
     margin-top: 10px;
 }
-
 .page_next,.page_next{
     background-position: -29px -0px; width: 25px; height: 19px;
     margin-top: 10px;
 }
-
- .live_all_but, .play_all_but{
+.live_all_but, .play_all_but{
+    display: block;
     height: 28px;
     line-height: 28px;
     border: 1px solid #ccc;
@@ -742,15 +817,18 @@ a.live_more, a.back_more,a.star_group_more{
     margin: 26px 0;
     color: #3f3f3f;
     cursor: pointer;
-
+    /*box-sizing: border-box;*/
 }
-
- .live_all_but span, .play_all_but span{
+.live_all_but:hover, .play_all_but:hover{
+    border: 1px solid #fff;
+    background: #0dde9c;
+    color: #3f3f3f;
+}
+.live_all_but span, .play_all_but span{
     display: inline-block;
     background-position: -43px -81px; width: 7px; height: 10px;
     margin-left: 8px;
 }
-
 .down_load_code{
     height: 150px;
     border: 1px solid #ccc;
@@ -768,11 +846,9 @@ a.live_more, a.back_more,a.star_group_more{
     color: #fff;
     text-align: center;
 }
-
 .playWrapper img{
     width:84px;
     height: 64px;
-
 }
 .playWrapper li{
     float: left;
@@ -842,6 +918,7 @@ a.live_more, a.back_more,a.star_group_more{
 }
 .sc_list_box{
     border-bottom: 1px solid #ebebeb;
+    padding-top: 10px;
 }
 .sc_list_box .star_publish_txt{
     line-height: 22px;
@@ -849,37 +926,29 @@ a.live_more, a.back_more,a.star_group_more{
     font-size: 14px;
     color: #666;
     text-align: justify;
-    text-indent: 2em;
+    /*text-indent: 2em;*/
 }
-
 .sc_list_box .sc_row_line li{
     height: 44px;
     line-height: 44px;
     margin-right: 46px;
 
 }
-
 .sc_row_line i{
     margin-left: 6px;
     vertical-align: middle;
 }
-
 .sc_row_line span{
     vertical-align: middle;
-
 }
-
-
 .imgWra img{
     float: left;
     width: 158px;
     height: 120px;
     margin: 0 6px 6px 0;
 }
-
 .sc_row_line li{
     float: left;
-
 
 }
 .publish_wrap{
@@ -899,7 +968,6 @@ a.live_more, a.back_more,a.star_group_more{
     height: 34px;
     border-radius: 17px;
 }
-
 .publish_wrap .user_input{
     outline: none;
     resize:none;
@@ -949,16 +1017,13 @@ a.live_more, a.back_more,a.star_group_more{
     margin: 6px 6px 0 520px;
     color: #fff;
     text-align: center;
-
 }
-
 .comments_view_wra .view_more_btn{
     display: inline-block;
     color: #666;
     font-size: 12px;
     margin-left: 40px;
 }
-
 .comments_view_wra .view_more_btn .ic_more_bg{
     display: inline-block;
     background: url(../img/sprite.png) no-repeat;
@@ -968,17 +1033,14 @@ a.live_more, a.back_more,a.star_group_more{
     height: 10px;
     margin: 10px 0 0 10px;
 }
-
 ul.comments_wra{
-    margin: 20px 0 26px 0;
+    /*margin: 20px 0 26px 0;*/
 }
 ul.comments_wra p.user_comments {
     width: 506px;
     margin-left: 18px;
     line-height: 22px;
-
 }
-
 .comments_wra .lv_user_mark{
     display: inline-block;
     width: 25px;
@@ -986,8 +1048,6 @@ ul.comments_wra p.user_comments {
     background: url("../img/leval1.png") no-repeat;
     background-size: cover;
     margin: 0 6px;
-
-
 }
 .comments_wra li{
     margin-bottom: 16px;
@@ -1001,6 +1061,14 @@ ul.comments_wra p.user_comments {
     font-size: 12px;
 
 }
+/*星友圈详情*/
+.sc_detail_wra{
+    width: 638px;
+    margin: 0 auto;
+}
+
+
+
 /*------endendendendendendendendendendend-----*/
 /*星部落*/
 .sg_Wrapper .sg_list_wra{
@@ -1011,7 +1079,7 @@ ul.comments_wra p.user_comments {
     float: left;
     text-align: center;
     /*position: relative;*/
-    margin-right: 8px;
+    margin: 0 8px 46px 0;
 
 }
 .sg_list_wra .star_img{
@@ -1033,7 +1101,11 @@ ul.comments_wra p.user_comments {
 .sg_list_wra p.follow_num{
     font-size: 12px;
     color: #9f9f9f;
-
+}
+.sg_list_wra .focus_btn{
+    float: none;
+    display: inline-block;
+    margin-top: 36px;
 }
 .follow_btn{
     display: inline-block;
@@ -1069,7 +1141,9 @@ ul.comments_wra p.user_comments {
     display: block;
     height: 100%;
 }
-
+#follow_wra li a:hover{
+    background: #f5f5f5;
+}
 /*明星主页*/
 #sp_info_wra{
     width: 376px;
@@ -1119,6 +1193,9 @@ ul.comments_wra p.user_comments {
 #sp_head_wra{
     position: relative;
 }
+#sp_head_wra .btn_cancel{
+    border: none;
+}
 #sp_head_wra .sp_head{
     width: 94px;
     height: 94px;
@@ -1130,8 +1207,9 @@ ul.comments_wra p.user_comments {
 }
 #sp_head_wra .focus_btn{
     position: absolute;
-    left: 0;
+    left: 50%;
     bottom: -10px;
+    margin-left: -41px;
 }
 
 .sp_text_wra{
@@ -1438,8 +1516,12 @@ ul.sp_list_btn li a:hover{
     background: url(../img/leval1.png) no-repeat;
     background-size: cover;
 }
-.fans_info .fans_leval{
+/*.fans_info .fans_leval{
     line-height: 20px;
+}*/
+.guardWrapper .fans_leval{
+    vertical-align: middle;
+    margin-left: 4px;
 }
 .fans_info .user_leval_mark{
     width: 18px;
@@ -2497,14 +2579,18 @@ ul.pk_list li span,ul.gift_list li span{
     border: 1px solid #8c8c8c;
     background: none;
     color: #8c8c8c;
+    background: #fff;
 }
 .btn_cancel:hover{
-    background: none;
+    background: #fff;
     color: #8c8c8c;
 }
-
-
-
+.viewPlace:hover{
+    background: #14ce93;
+}
+.viewPlace_add:hover{
+    background: #fff;
+}
 
 
 

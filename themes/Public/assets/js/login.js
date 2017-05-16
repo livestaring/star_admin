@@ -166,6 +166,7 @@ $(function(){
                         value: result_txt
                     });
                     //经验值和余额
+                    localStorage.u_nickname = result.data.u_nickname;
                     localStorage.u_score = result.data.u_score;
                     localStorage.u_balance = result.data.u_balance;
                     window.location.href = "home/index";

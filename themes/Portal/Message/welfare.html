@@ -48,6 +48,86 @@
 <script type="text/javascript" src="__TMPL__Public/assets/js/message.js"></script>
 <script>
     headerMove(6);
+
+    $(function(){
+        var obtain_param = {
+            url:'Records/obtain',
+            data:{
+            }
+        };
+        $.JsonRpc(obtain_param,function(data){
+            console.log(data);
+            data = data.data.list;
+            var tpl = "";
+            $.each(data,function(i){
+                (data[i].o_type == 10)? (liClassName="gm_wra",pClassName=""):(liClassName="gm_wra",pClassName="");
+
+                var gift_creat_time = String(data[i].o_createtime).slice(0,9).split("-");
+                if(data[i].o_type == 10){
+                    tpl +=
+                        '<li class="gm_wra">'+
+                        '<div>'+
+                        '<h4 class="gm_amount active">'+data[i].o_money+'元红包</h4>'+
+                        '<p>已折换为'+data[i].o_money+'L币，并存入你的账户</p>'+
+                        '</div>'+
+                        '<div class="last_item">'+
+                        '<h4 class="gm_amount">'+data[i].u_nickname+'</h4>'+
+                        '<p>'+gift_creat_time[0]+"."+gift_creat_time[1]+"."+gift_creat_time[2]+'</p>'+
+                        '</div>'+
+                        '</li>';
+                }else if(data[i].o_type == 20){
+                    tpl +=
+                        '<li class="gp_wra">'+
+                            '<div>'+
+                                '<h4 class="gm_amount active">'+data[i].g_name+'</h4>'+
+                                '<p class="p_lasttime">有效期：2017.2.23-2017.3.23</p>'+
+                            '</div>'+
+                            '<div>'+
+                                '<h4 class="gm_amount">'+data[i].u_nickname+'</h4>'+
+                                '<p>'+gift_creat_time[0]+"."+gift_creat_time[1]+"."+gift_creat_time[2]+'</p>'+
+                            '</div>'+
+                            '<div class="last_item">'+
+                                '<h5 class="info_receive">关于领取</h5>'+
+                            '</div>'+
+                        '</li>';
+                }
+
+
+
+            });
+            $(".wf_list").html(tpl);
+
+        });
+    });
+
+
+
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

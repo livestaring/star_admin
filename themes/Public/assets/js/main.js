@@ -46,32 +46,30 @@ $(function(){
         //<!--<p class="balance_acc_no">余额不足</p>-->
         //<!--<a class="view_btn" href="##">L币充值</a>-->
         //layer.ready(function(){
-        layer_pay_index = layer.open({
-            type: 1,
-            title: false,
-            closeBtn: 0,
-            shadeClose: false, //开启遮罩关闭
-            area: ['434px', '324px'],
-            skin: 'layui-layer-molv',
-            content: pay_info_html,
-            resize:true,
-            //fixed:true,
-            //scrollbar:false,
-            offset:'150px',
-            id:"212"
-        });
-        //console.log(layer_pay_index);
 
-        $(".close_btn").on("click",function(){
-            layer.close(layer_pay_index);
-            //index = null;
+        layui.use('layer', function(){
+            var layer = layui.layer;
+            layer_pay_index = layer.open({
+                type: 1,
+                title: false,
+                closeBtn: 0,
+                shadeClose: false, //开启遮罩关闭
+                area: ['434px', '324px'],
+                skin: 'layui-layer-molv',
+                content: pay_info_html,
+                resize: true,
+                //fixed:true,
+                //scrollbar:false,
+                offset: '150px',
+                id: "212"
+            });
+            //console.log(layer_pay_index);
+            $(".close_btn").on("click",function(){
+                layer.close(layer_pay_index);
+                //index = null;
+            });
         });
     });
-
-
-
-
-
 
     var getLiveData = function(pageNum,ListNum,navIndex){
         //var url = 'http://192.168.1.111:8080/v002/Homes/homeList';
@@ -168,6 +166,89 @@ $(function(){
         });
     };
 
+    var getCallData = function(pageNum,ListNum,navIndex){
+
+        var page_t = function(){
+            var page_total;
+            var param = {
+                url:'Homes/shoutList',
+                data:{
+                    page:1
+                }
+            };
+            $.JsonRpc(param,function(data){
+                data = data.data;
+                page_total = Math.ceil(data.num/20);
+                return page_total;
+
+            },false);
+            return page_total;
+        };
+        var page_total = page_t();
+
+
+        var callList = function(callDataArray){
+            console.log(callDataArray);
+            //呼唤列表数据
+            var pushEveryCall = function(le){
+                var tpl="";
+                for(var i=le;i<le+6;i++){
+                    tpl +=
+                        '<div class="call_item clearfix">'+
+                        '<i class="rank_num fl">1</i>'+
+                        '<img class="fl" src="/themes//Public/assets/img/star.jpg" alt="">'+
+                        '<div class="info fl">'+
+                        '<h3>杨幂</h3>'+
+                        '<p>'+
+                        '<span><i class="ic_l_star"></i>132123</span>'+
+                        '<span><span class="num">5557</span>留言</span>'+
+                        '</p>'+
+                        '</div>'+
+                        '<div class="fr add_star_wrap">'+
+                        '<span class="add_star_btn">加星</span>'+
+                        '<p>已为Ta<span class="add_num">+&nbsp;1</span><i class="ic_g_star"></i></p>'+
+                        '</div>'+
+                        '</div>';
+                }
+                $(tpl).appendTo(".callBox");
+            };
+            $(".call_more").on("click",function(){
+                var clickTime = Math.ceil(callDataArray.length/6);
+                var k = 0;
+                if (k<clickTime){
+                    pushEveryCall(k++);
+                }
+            });
+        };
+
+        var callData = [];
+        for(var i = 1;i<=page_total;i++){
+            var param = {
+                url: 'Homes/shoutList',
+                data: {
+                    page: i
+                }
+            };
+            $.JsonRpc(param,function(data){
+                for(var j=0;j<data.data.list.length;j++){
+                    callData.push(data.data.list[j]);
+                }
+
+            },false);
+            if(i==page_total){
+                //将数据放到页面
+                callList(callData);
+            }
+        }
+
+
+
+
+    };
+
+    setTimeout(getCallData,3000);
+
+    //getCallData();
     var getPlayData = function(pageNum,ListNum,navIndex){
         var param = {
             url:'Homes/homeList',
@@ -391,7 +472,6 @@ $(function(){
 
 
     };
-
 
     var init = function(){
         var live_more = $(".live_more"),

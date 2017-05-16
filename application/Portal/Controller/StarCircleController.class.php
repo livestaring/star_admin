@@ -26,4 +26,9 @@ class StarCircleController extends HomebaseController
             echo json_encode($postData);
         }
     }
+
+    public function detail()
+    {
+        $this->display("detail");
+    }
 }

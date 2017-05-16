@@ -147,7 +147,6 @@
 
     $(".ic_user_info_wra").html(user_info_html);
 
-
     //修改信息
 
     $("#user_card_save").on("click",function(){
@@ -163,6 +162,10 @@
         var sex_val = $("input[name=sex]:checked").val();
         if(sex_val&&sex_val!="undefined"){
             focus_param.data.sex = sex_val;
+        }
+        var age_val = $("input[name=user_age]").val();
+        if(age_val!=""){
+            focus_param.data.age = age_val;
         }
         var user_province_val = $("#user_province :selected").val();
         var user_city_val = $("#user_city :selected").val();

@@ -34,6 +34,40 @@
 <script type="text/javascript" src="__TMPL__Public/assets/js/message.js"></script>
 <script>
     headerMove(3);
+
+    $(function(){
+//        Abouts/bulletin
+
+        var obtain_param = {
+            url:'Abouts/bulletin',
+            data:{
+            }
+        };
+        $.JsonRpc(obtain_param,function(data){
+            data = data.data.list;
+            var tpl = "";
+            $.each(data,function(i){
+                var time = data[i].b_lasttime.slice(0,9);
+                tpl +=
+                    '<li>'+
+                    '<p>'+data[i].b_description+'</p>'+
+                    '<span>'+time+'</span>'+
+                    '</li>';
+            });
+
+            $(".an_list").html(tpl);
+
+        })
+
+
+
+
+
+    })
+
+
+
+
 </script>
 </body>
 </html>

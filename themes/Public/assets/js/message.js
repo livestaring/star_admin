@@ -39,12 +39,14 @@
 
         //评论列表
         var req = {
-            url:'Circles/comList'
+            url:'Circles/comList',
+            data:{}
         };
 
         $.JsonRpc(req,function(obj){
             var data = obj.data;
-            if(data.list.length>0){
+            console.log(data);
+            if(data.num>0){
                 ms_content.eq(1).html(data.list[0].u_nickname+"回复了你");
             }
         });

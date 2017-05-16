@@ -86,8 +86,101 @@ var headerMove = function(index){
     });
 };
 
+var iService = function(){
+    //粉丝等级
+    var get_user_leval = function(u_score){
+        var u_score_all = [0,3000,18000,40000,100000];
+        for(var i=0;i<u_score_all.length-1;i++){
+            if(u_score>=u_score_all[i]&&u_score<u_score_all[i+1]){
+                u_score_next = u_score_all[i+1] - u_score;
+                return i+1;
+            }
+        }
+    };
+
+    //订阅取消
+    var book_Fun = function(that){
+        var thisView = $(that);
+        var l_id = thisView.data("l_id");
+        console.log(l_id);
+        var req = {
+            url:'Homes/booked',
+            data:{
+                follow:l_id
+            }
+        };
+        $.JsonRpc(req,function(data){
+            var status = data.data.status;
+            console.log(data);
+            thisView.unbind('mouseenter').unbind('mouseleave');
+            if(status==10){
+                //订阅成功
+                thisView.html("已订阅");
+                thisView.addClass("viewPlace_add");
+                thisView.hover(function(){
+                    thisView.html("取消订阅");
+                },function(){
+                    thisView.html("已订阅");
+                });
+            }else if(status==20){
+                thisView.removeClass("viewPlace_add");
+                thisView.html("订阅");
+            }
+
+        })
+    };
+
+    //关注取消的状态
+    var focus_status_btn = function(status,sid){
+        var tpl = "";
+        if(status==10){
+            tpl+=
+                '<a data-s_status="'+status+'" data-sid = "'+sid+'" class="focus_btn btn_cancel fr" href="javascript:void(0)">'+
+                '已关注'+
+                '</a>';
+        }else if(status==20){
+            tpl+=
+                '<a data-s_status="'+status+'" data-sid = "'+sid+'" class="focus_btn btn_confirm fr" href="javascript:void(0)">'+
+                '关注'+
+                '</a>';
+        }
+        return tpl;
+    };
+
+    //关注取消
+    var focus_Fun = function(that){
+        var that = $(that);
+        var sid = that.data("sid");
+        //s_status = that.data("s_status");
+        var search_param = {
+            url:'Users/subscribe',
+            data:{
+                follow:sid
+            }
+        };
+        $.JsonRpc(search_param,function(data){
+            if(data.data.status==10){
+                that.html("已关注")
+                    .addClass("btn_cancel")
+                    .removeClass("btn_confirm");
+            }else if(data.data.status==20){
+                that.html("关注")
+                    .addClass("btn_confirm")
+                    .removeClass("btn_cancel");
+            }
+        });
+    };
+    return{
+        focus_Fun:focus_Fun,
+        focus_status_btn:focus_status_btn,
+        get_user_leval:get_user_leval,
+        book_Fun:book_Fun
+    }
+}();
+
 //取出用户信息
 $(function(){
+
     var login_cookie = $.cookie("get", {
         name: 'login'
     });
@@ -130,7 +223,7 @@ $(function(){
         }
     };*/
 
-    //关注
+   /* //关注
     var focus_Fun = function(that){
         //Users/subscribe
         var that = $(that);
@@ -154,15 +247,15 @@ $(function(){
                     .removeClass("btn_cancel");
             }
 
-          /*  $(".focus_btn.btn_cancel").hover(function(){
+          /!*  $(".focus_btn.btn_cancel").hover(function(){
                 $(this).html("取消关注");
             },function(){
                 $(this).html("已关注");
-            });*/
+            });*!/
 
         });
 
-    };
+    };*/
 
 
 
@@ -194,24 +287,30 @@ $(function(){
                 '</li>'+
                 '</ul>'+
                 '</div>';
-            layer.ready(function(){
-                var index = layer.open({
-                    type: 1,
-                    title: false,
-                    closeBtn: 0,
-                    shadeClose: false, //开启遮罩关闭
-                    area: ['560px', ''],
-                    skin: 'layui-layer-molv',
-                    content: searchHtml,
-                    resize:true,
-                    offset:'150px'
-                });
-                //  layer.close(index);
-                //  console.log(index);
-                $(".cancel_btn").on("click",function(){
-                    layer.close(index);
+
+            layui.use('layer', function(){
+                var layer = layui.layer;
+                layer.ready(function(){
+                    var index = layer.open({
+                        type: 1,
+                        title: false,
+                        closeBtn: 0,
+                        shadeClose: false, //开启遮罩关闭
+                        area: ['560px', ''],
+                        skin: 'layui-layer-molv',
+                        content: searchHtml,
+                        resize:true,
+                        offset:'150px'
+                    });
+                    //  layer.close(index);
+                    //  console.log(index);
+                    $(".cancel_btn").on("click",function(){
+                        layer.close(index);
+                    });
                 });
             });
+
+
 
             function get_searchs(content){
                 var search_param = {
@@ -235,8 +334,10 @@ $(function(){
                             '<a href="##" class="info fl">'+
                             '<h5>'+data[k].s_name+'</h5>'+
                             '<p>'+data[k].s_booked+'人关注</p>'+
-                            '</a>';
-                        if(data[k].s_status==10){
+                            '</a>'+iService.focus_status_btn(data[k].booked,data[k].suid)+
+                            '</li>'
+                        ;
+                        /*if(data[k].s_status==10){
                             tpl+=
                                 '<a data-s_status="'+data[k].s_status+'" data-sid = "'+data[k].sid+'" class="focus_btn btn_cancel fr" href="javascript:void(0)">'+
                                 '已关注'+
@@ -247,19 +348,17 @@ $(function(){
                                 '关注'+
                                 '</a>';
                         }
-                        tpl+='</li>';
+                        tpl+='</li>';*/
                     });
 
                     $(".search_list").html(tpl);
-                    $(".focus_btn").on("click",function(){
-                        focus_Fun(this);
+                    $(".search_list").on("click",".focus_btn",function(){
+                        iService.focus_Fun(this);
                     });
                     $(".search_list").on("mouseover mouseout",".btn_cancel",function(event){
                         if(event.type == "mouseover"){
-                            //鼠标悬浮
                             $(this).html("取消关注");
                         }else if(event.type == "mouseout"){
-                            //鼠标离开
                             $(this).html("已关注");
                         }
                     });

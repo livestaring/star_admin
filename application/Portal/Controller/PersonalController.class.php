@@ -22,6 +22,9 @@ class PersonalController extends HomebaseController
         if(I("post.url") && I("post.data")){
             $url = I("post.url");
             $data = I("post.data");
+            if($_FILES["file"]){
+                $data['img'] = $_FILES["file"];
+            }
             $postData = $this->httpPost(HTTP_WEB.$url,$data);
             echo json_encode($postData);
         }
