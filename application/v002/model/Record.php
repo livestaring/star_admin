@@ -43,12 +43,12 @@ class Record
         $where['i.i_type'] = $type;
         switch ($type){
             case 10:
-                $data['list'] = $issue->field('i.i_number,i.i_amount,i.i_channel,i.i_createtime,l.l_image')->alias('i')
+                $data['list'] = $issue->field('sum(i.i_number * i.i_amount)/100 as int money ,i.i_channel,i.i_createtime,l.l_image')->alias('i')
                     ->join('Live l','i.i_channel = l.l_channel')
-                    ->where($where)->page($page,20)->order('i.id desc')->select();
+                    ->where($where)->page($page,20)->group('i_channel')->order('i.id desc')->select();
                 break;
             case 20:
-                $data['list'] = $issue->field('i.i_number,i.i_amount,gl.g_name,i.i_channel,i.i_createtime,l.l_image')->alias('i')
+                $data['list'] = $issue->field('gl.g_name,i.i_amount,i.i_channel,i.i_createtime,l.l_image')->alias('i')
                     ->join('GiftList gl','i.i_amount = gl.id')
                     ->join('Live l','i.i_channel = l.l_channel')
                     ->where($where)->page($page,20)->order('i.id desc')->select();
