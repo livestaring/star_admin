@@ -23,15 +23,12 @@ class Message
         return $data;
     }
 
-    public function msgList($udId,$type,$page,$status,$follow=0)
+    public function msgList($udId,$type,$page,$status)
     {
         $where['m.m_receive'] = $udId;
         $where['m.m_type'] = $type;
         if($status){
             $where['m.m_status'] = $status;
-        }
-        if($follow){
-            $where['m.m_udid'] = $follow;
         }
         $message = Db::name('Message');
         $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_title,m.m_status,m.m_type')->alias('m')
@@ -43,14 +40,83 @@ class Message
     }
 
 
-    public function leaveList($receive,$page)
+    public function leaveComment($udId,$type,$page,$star)
     {
-        $where['m.m_receive'] = $receive;
-        $where['m.m_type'] = 60;
-        $message = Db::name('Message');
-        $data['list'] = $message->field('m.id as m_id,ud.u_nickname,ud.u_avatar,m.m_createtime,m.m_description')->alias('m')
-            ->join('UsersDetail ud','m.m_udid = ud.id')->where($where)->order('m.id desc')->page($page,20)->select();
-        $num = $message->alias('m')->where($where)->count();
+        $comment = Db::name('Comment');
+        if($star){
+            $where['c.c_cid'] = $udId;
+            $where['c.c_parent'] = 0;
+            $where['c.c_parudid'] = 0;
+        }else{
+            $where['c.c_parudid'] = $udId;
+        }
+        $where['c.c_status'] = 10;
+        $where['c.c_type'] = $type;
+        $data['list']=$comment->field('c.c_cid,c.c_parent,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)
+            ->order('c.id desc')->page($page,20)->select();
+        $num = $comment->alias('c')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function leaveContent($cid,$page)
+    {
+        $comment = Db::name('Comment');
+        $where['c.c_cid'] = $cid;
+        $where['c.c_type'] = 30;
+        $comment->alias('c')->where($where)->update(array('c_status'=>20));
+        $data=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->find();
+        $where['c.c_parent'] = $data['cid'];
+        $data['list']=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
+            ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')
+            ->where($where)->page($page,20)->select();
+        $num = $comment->alias('c')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function privateContent($cid,$page)
+    {
+        $comment = Db::name('Comment');
+        $where['c.c_cid'] = $cid;
+        $where['c.c_type'] = 40;
+        $where['c.c_parent'] = 0;
+        $where['c.c_parudid'] = 0;
+        $comment->alias('c')->where($where)->update(array('c_status'=>20));
+        $data=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->find();
+        unset($where['c.c_cid']);
+        unset($where['c.c_parent']);
+        unset($where['c.c_parudid']);
+        $where['c.c_parent'] = $data['cid'];
+        $data['list']=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
+            ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')
+            ->where($where)->page($page,20)->select();
+        $num = $comment->alias('c')->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
+        return $data;
+    }
+
+    public function commentContent($udId,$cid,$page)
+    {
+        $comment = Db::name('Comment');
+        $where['c.c_parent'] = $cid;
+        $where['c.c_type'] = 20;
+        $data['list'] = $comment->field('ci.id as cid,ci.c_content,ci.c_images,sl.s_name AS sname,co.c_content AS mycontent,c_createtime')->alias('c')
+            ->join('Circle ci','ci.id = c.c_cid')
+            ->join('Comment co','co.c_cid = ci.id AND co.c_udid = '.$udId)
+            ->join('StarList sl','sl.s_udid = ci.c_udid')
+            ->where($where)->find();
+        $data['list']['children']=$comment->field('c.c_parent,c.c_content,c.c_createtime,c.c_udid,ud1.u_nickname AS cnickname,c.c_parudid,ud2.u_nickname AS pnickname')->alias('c')
+            ->join('UsersDetail ud1','c.c_udid = ud1.id')
+            ->join('UsersDetail ud2','c.c_parudid = ud2.id')
+            ->where($where)->select();
+        $num = $comment->alias('c')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
@@ -80,46 +146,6 @@ class Message
         return $data;
     }
 
-    public function msgInfo($udId,$mid)
-    {
-        $message = Db::name('Message');
-        $where['id'] = $mid;
-        $where['m_receive'] = $udId;
-        $message->where($where)->update(array('m_status'=>20));
-        $messageDb = $message->field('m_title,m_description,m_createtime,m_type')->where($where)->find();
-        return $messageDb;
-    }
-
-    public function msgSend($udId,$receive,$description,$type)
-    {
-        $message = Db::name('Message');
-        switch($type){
-            case 20:
-                $title = '用户私信';
-                break;
-            case 60:
-                $title = '粉丝留言';
-                break;
-            default:
-                $msg['message'] = '消息类型不正确。';
-                return $msg;
-        }
-        $where['m_udid'] = $udId;
-        $where['m_receive'] = $receive;
-        $where['m_title'] = $title;
-        $where['m_description'] = $description;
-        $where['m_type'] = $type;
-        $where['m_status'] = 10;
-        if(!$message->where($where)->find()){
-            $message->insert($where);
-            $msg['message'] = '消息已送达。';
-        }else{
-            $msg['message'] = '请勿重复发送消息。';
-            $msg['code'] = 400;
-        }
-        return $msg;
-    }
-
     public function haveRead($udId,$type)
     {
         $message = Db::name('Message');
@@ -131,24 +157,19 @@ class Message
         return $msg;
     }
 
+
     public function msgSends($udId,$receives = [],$type)
     {
         switch ($type) {
             /**
-             * 关注消息
+             * 预播消息
              */
             case 10:
-                $usersDetail = Db::name('UsersDetail');
-                $usersDetailDb = $usersDetail->where('id',$udId)->find();
-                $title = '关注通知';
-                $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚关注了您!';
-                break;
-            /**
-             * 用户私信（预留）
-             */
-            case 20:
-                $title = '用户私信';
-                $description = '外部完成';
+                $liveList = Db::name('LiveList');
+                $llid = $receives[0]['llid'];
+                $liveListDb = $liveList->where('id',$llid)->find();
+                $title = '预播通知';
+                $description = $liveListDb['l_date'].' '.$liveListDb['l_startime'].'有直播，记得开播哦';
                 break;
             /**
              * 实物中奖消息
@@ -162,7 +183,7 @@ class Message
             /**
              * 红包中奖消息
              */
-            case 40:
+            case 20:
                 $starList = Db::name('StarList');
                 $starDb = $starList->where('s_udid',$udId)->find();
                 $title = '获奖通知';
@@ -181,40 +202,6 @@ class Message
 				$sql3 = "END WHERE id IN ($ids)";
 				$sql = $sql1.$sql2.$sql3;
                 Db::execute($sql);
-                break;
-            /**
-             * 预播消息
-             */
-            case 50:
-                $usersDetail = Db::name('UsersDetail');
-                $usersDetailDb = $usersDetail->where('id',$udId)->find();
-                $title = '订阅通知';
-                $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚订阅了您发布的预播!';
-                break;
-            /**
-             * 用户留言
-             */
-            case 60:
-                $title = '用户留言';
-                $description = '外部完成';
-                break;
-            /**
-             * 动态点赞
-             */
-            case 70:
-                $usersDetail = Db::name('UsersDetail');
-                $usersDetailDb = $usersDetail->where('id',$udId)->find();
-                $title = '回复通知';
-                $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚攒了您发布的动态信息!';
-                break;
-            /**
-             * 动态回复
-             */
-            case 80:
-                $usersDetail = Db::name('UsersDetail');
-                $usersDetailDb = $usersDetail->where('id',$udId)->find();
-                $title = '回复通知';
-                $description = '用户 '.$usersDetailDb['u_nickname'].' 刚刚回复了您发布的动态信息!';
                 break;
             /**
              * 其他
