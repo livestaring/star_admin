@@ -71,7 +71,13 @@ class Star
         }
         $starList->where('s_udid',$udId)->update($data);
         $liveList = Db::name('LiveList');
-        if($liveList->insert($where)){
+        $llid = $liveList->insertGetId($where);
+        if($llid){
+            /**发送关注通知  有问题 */
+            $message = new Message();
+            $receives[]['udid'] =$udId;
+            $receives[]['llid'] =$llid;
+            $message->msgSends(0,$receives,10);
             $msg['message'] = '预播信息已创建';
         }else{
             $msg['message'] = '预播信息创建失败';
@@ -233,7 +239,7 @@ class Star
     public function  business()
     {
         $giftList = Db::name('GiftList');
-        $data = $giftList->field('g_name,g_sponsor,g_description,g_addtime,g_edittime')->where('g_deltime IS NULL')->select();
+        $data = $giftList->field('g_name,g_sponsor,g_phone,g_description,g_addtime,g_edittime')->where('g_deltime IS NULL')->select();
         return $data;
     }
 
