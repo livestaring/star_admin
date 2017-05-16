@@ -244,11 +244,6 @@ class Home
                 break;
         }
         $liveListDb = $liveList->where('id',$follow)->find();
-        if($status != 10){
-            $message = new Message();
-            $receives[]['udid'] =$liveListDb['l_udid'];
-            $message->msgSends($udId,$receives,50);
-        }
         $msg['lid'] = $liveListDb['id'];
         $msg['number'] = $liveListDb['l_booked'];
         return $msg;
@@ -312,42 +307,6 @@ class Home
         return $data;
     }
 
-    public function shoutCom($shout,$page)
-    {
-        $shoutList = Db::name('Comment');
-        $where['c.c_cid'] = $shout;
-        $where['c.c_status'] = 10;
-        $where['c.c_type'] = 10;
-        $data['list'] = $shoutList->field('c.c_comment,c.c_createrime,ud.u_nickname,ud.u_avatar')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')
-            ->where($where)
-            ->order('c.id desc')
-            ->page($page,20)->select();
-        $num = $shoutList->alias('c')->where($where)->count();
-        $data['num'] = $num;
-        $data['page'] = $page;
-        return $data;
-    }
-    public function shoutSend($udId,$shout,$description)
-    {
-        $comment = Db::name('Comment');
-        $where['c_cid'] = $shout;
-        $where['c_udid'] = $udId;
-        $where['c_content'] = $description;
-        $where['c_status'] = 10;
-        $where['c_type'] = 10;
-
-        if(!$comment->where($where)->find()){
-            $comment->insert($where);
-            $shoutList = Db::name('ShoutList');
-            $shoutList->where('id',$shout)->setInc('s_comment');
-            $msg['message'] = '评论已发送。';
-        }else{
-            $msg['message'] = '请勿重复发送消息。';
-            $msg['code'] = 400;
-        }
-        return $msg;
-    }
 
     public function star($udId,$sid)
     {
