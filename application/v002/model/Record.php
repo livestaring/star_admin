@@ -68,7 +68,7 @@ class Record
         $where['o_receive'] = $udId;
         $where['o_type'] = 20;
         $obtain = Db::name('Obtain');
-        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_type,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
+        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_type,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->join('GiftList gl','o.o_money = gl.id')
             ->where($where)->page($page,20)
@@ -84,7 +84,7 @@ class Record
         $where['o_receive'] = $udId;
         $where['o_type'] = 10;
         $obtain = Db::name('Obtain');
-        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_type,o.o_createtime')->alias('o')
+        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_type,o.o_createtime,o.o_createtime as g_name,o.o_createtime as g_sponsor')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->where($where)->page($page,20)
             ->order('o.o_createtime desc')->select();
