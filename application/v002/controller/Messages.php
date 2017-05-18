@@ -67,6 +67,31 @@ class Messages extends Controller
     }
 
     /**
+     * 消息内容
+     */
+    public function msgInfo()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $message = new Message();
+                $mid = input('post.mid');
+                $types = $message->msgInfo($udId,$mid);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
      * 设置已读
      */
     public function haveRead()
@@ -94,7 +119,7 @@ class Messages extends Controller
     /**
      * 留言列表
      */
-    public function leaveComment()
+    public function infoContent()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -103,9 +128,10 @@ class Messages extends Controller
                 $code = 200;
                 $message = new Message();
                 $type = input('post.type');
+                $status = input('post.status') ? input('post.status') : 0;
                 $page = input('post.page') ? input('post.page') : 1;
                 $star = input('post.star') ? input('post.star') : 0;
-                $types = $message->leaveComment($udId,$type,$page,$star);
+                $types = $message->infoContent($udId,$type,$status,$page,$star);
                 $content = input('post.');
             }else{
                 return false;
@@ -129,9 +155,9 @@ class Messages extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $message = new Message();
-                $cid = input('post.cid');
+                $parent = input('post.parent');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->leaveContent($cid,$page);
+                $types = $message->leaveContent($parent,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -155,9 +181,36 @@ class Messages extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $message = new Message();
-                $cid = input('post.cid');
+                $parent = input('post.parent');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->commentContent($udId,$cid,$page);
+                $types = $message->commentContent($udId,$parent,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 私信列表
+     */
+    public function privateList()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $message = new Message();
+                $status = input('post.status') ? input('post.status') : 0;
+                $page = input('post.page') ? input('post.page') : 1;
+                $star = input('post.star') ? input('post.star') : 0;
+                $types = $message->privateList($udId,$status,$page,$star);
                 $content = input('post.');
             }else{
                 return false;
@@ -181,9 +234,10 @@ class Messages extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $message = new Message();
-                $cid = input('post.cid');
+                $suid = input('post.suid') ? input('post.suid') : 0;
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->privateContent($cid,$page);
+                $star = input('post.star') ? input('post.star') : 0;
+                $types = $message->privateContent($suid,$udId,$page,$star);
                 $content = input('post.');
             }else{
                 return false;
@@ -209,13 +263,16 @@ class Messages extends Controller
                 $star = input('post.star')? input('post.star') : 0;
                 $about = new About();
                 $types['bulletin'] = $about->bulletin(1);//公告
-                $record = new Record();
-                $types['obtain'] = $record->obtain($udId,1);//中奖
                 $message = new Message();
-                $types['advance'] = $message->msgList($udId,10,1,10);//私信
-                $types['private'] = $message->leaveComment($udId,40,1,$star);//私信
-                $types['leave'] = $message->leaveComment($udId,30,1,$star); //留言
-                $types['comment'] = $message->leaveComment($udId,20,1,$star);//评论
+                if($star){
+                    $types['advance'] = $message->msgList($udId,10,1,10);//预播
+                }else{
+                    $record = new Record();
+                    $types['obtain'] = $record->obtain($udId,1);//中奖
+                }
+                $types['private'] = $message->privateList($udId,10,1,$star);//私信
+                $types['leave'] = $message->infoContent($udId,30,10,1,$star); //留言
+                $types['comment'] = $message->infoContent($udId,20,10,1,$star);//评论
                 $content = input('post.');
             }else{
                 return false;
@@ -228,28 +285,4 @@ class Messages extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
-    /**
-     * 我的评论
-     */
-    public function myCom()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $message = new Message();
-                $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->myCom($udId,$page);
-                $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
 }
