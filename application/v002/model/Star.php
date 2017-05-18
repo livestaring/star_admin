@@ -75,8 +75,8 @@ class Star
         if($llid){
             /**发送关注通知  有问题 */
             $message = new Message();
-            $receives[]['udid'] =$udId;
-            $receives[]['llid'] =$llid;
+            $receives[0]['udid'] =$udId;
+            $receives[0]['llid'] =$llid;
             $message->msgSends(0,$receives,10);
             $msg['message'] = '预播信息已创建';
         }else{
