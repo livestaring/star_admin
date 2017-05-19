@@ -100,12 +100,12 @@ class Message
         }
         if($star){
             $where['c.c_cid'] = $udId;
-            $data['list']=$comment->field('c.c_udid,c.c_status,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,ud1.u_type as ctype,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar,ud2.u_type as ptype')->alias('c')
+            $data['list']=$comment->field('c.c_cid,c.c_udid,c.c_status,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,ud1.u_type as ctype,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar,ud2.u_type as ptype')->alias('c')
                 ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')
                 ->where($where)->group('c.c_parent')->page($page,20)->order('c.id desc')->select();
         }else{
             $where['c.c_parent'] = $udId;
-            $data['list']=$comment->field('c.c_udid,c.c_status,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,ud1.u_type as ctype,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar,ud2.u_type as ptype')->alias('c')
+            $data['list']=$comment->field('c.c_cid,c.c_udid,c.c_status,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,ud1.u_type as ctype,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar,ud2.u_type as ptype')->alias('c')
                 ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')
                 ->where($where)->group('c.c_cid')->page($page,20)->order('c.id desc')->select();
         }
@@ -129,7 +129,7 @@ class Message
         $comment->alias('c')->where($where)->update(array('c_status'=>20));
         $data['list']=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,ud1.u_type as ctype,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar,ud2.u_type as ctype')->alias('c')
             ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')
-            ->where($where)->page($page,20)->order('c.id desc')->select();
+            ->where($where)->page($page,20)->select();
         $num = $comment->alias('c')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
