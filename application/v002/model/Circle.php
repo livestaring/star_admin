@@ -109,7 +109,8 @@ class Circle
         $where['c_type'] = $type;
 
         if(!$comment->where($where)->find()){
-            $comment->insert($where);
+            $id = $comment->insertGetId($where);
+            $msg['comment'] = $comment->where('id',$id)->find();
             $msg['message'] = '留言已发送。';
             $circle = Db::name('Circle');
             $circle->where('id',$cid)->setInc('c_comment');
