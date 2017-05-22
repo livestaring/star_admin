@@ -183,7 +183,7 @@ class Messages extends Controller
                 $message = new Message();
                 $parent = input('post.parent');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->commentContent($udId,$parent,$page);
+                $types = $message->commentContent($parent,$page);
                 $content = input('post.');
             }else{
                 return false;

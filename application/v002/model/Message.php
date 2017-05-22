@@ -62,7 +62,7 @@ class Message
         if($status){
             $where['c.c_status'] = $status;
         }
-        //$where['c.c_udid'] = ['neq',$udId];
+//        $where['c.c_udid'] = ['neq',$udId];
         $where['c.c_type'] = $type;
         $data['list']=$comment->field('c.id as cid,c.c_cid,c.c_parent,c.c_udid,c.c_content,c.c_status,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)
@@ -78,12 +78,12 @@ class Message
         $comment = Db::name('Comment');
         $where['c.id'] = $cid;
         $comment->alias('c')->where($where)->update(array('c_status'=>20));
-        $data=$comment->field('c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+        $data=$comment->field('c.id as cid,c.c_cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->find();
         unset($where['c.id']);
         $where['c.c_parent'] = $cid;
         $where['c.c_type'] = 30;
-        $data['list']=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
+        $data['list']=$comment->field('c.c_cid,c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
             ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')
             ->where($where)->page($page,20)->order('c.id desc')->select();
         $comment->alias('c')->where($where)->update(array('c_status'=>20));
@@ -138,27 +138,26 @@ class Message
         return $data;
     }
 
-    public function commentContent($udId,$parent,$page)
+    public function commentContent($parent,$page)
     {
         $comment = Db::name('Comment');
         $where['c.c_parent'] = $parent;
-        $where['c.c_udid'] = $udId;
         $where['c.c_type'] = 20;
         $comment->alias('c')->where($where)->update(array('c_status'=>20));
-        $data = $comment->field('c.id as cid,c.c_cid,c.c_udid,ci.c_content,ci.c_images,sl.s_udid,sl.s_name AS sname,ud.u_nickname,ud.u_avatar,c.c_createtime')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')
+        $data = $comment->field('c.c_cid,ci.c_content,ci.c_images,sl.s_udid,sl.s_name')->alias('c')
             ->join('Circle ci','ci.id = c.c_cid')
             ->join('StarList sl','sl.s_udid = ci.c_udid')
             ->where($where)->find();
-        unset($where['c.c_udid']);
-        if(!$parent){
-            $mycontent = $comment->field('c_content')->where('id',$data['cid'])->find();
-            $where['c.c_parent'] = $data['cid'];
-        }else{
-            $mycontent = $comment->field('c_content')->where('id',$parent)->find();
-        }
-        $data['mycontent'] = $mycontent['c_content'];
-        $data['list']=$comment->field('c.c_content,c.c_createtime,c.c_udid,ud1.u_nickname AS cnickname,c.c_parudid,ud2.u_nickname AS pnickname')->alias('c')
+        $main = $comment->field('c.id as cid,c.c_udid,ud.u_nickname,ud.u_avatar,c.c_content,c.c_createtime')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')
+            ->where('c.id',$parent)->find();
+        $data['cid'] = $main['cid'];
+        $data['u_udid'] = $main['c_udid'];
+        $data['u_nickname'] = $main['u_nickname'];
+        $data['u_avatar'] = $main['u_avatar'];
+        $data['comment'] = $main['c_content'];
+        $data['createtime'] = $main['c_createtime'];
+        $data['list']=$comment->field('c.c_parent,c.c_content,c.c_createtime,c.c_udid,ud1.u_nickname AS cnickname,c.c_parudid,ud2.u_nickname AS pnickname')->alias('c')
             ->join('UsersDetail ud1','c.c_udid = ud1.id')
             ->join('UsersDetail ud2','c.c_parudid = ud2.id')
             ->where($where)->page($page,20)->order('c.id desc')->select();
