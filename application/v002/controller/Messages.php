@@ -155,9 +155,9 @@ class Messages extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $message = new Message();
-                $parent = input('post.parent');
+                $cid = input('post.cid');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->leaveContent($parent,$page);
+                $types = $message->leaveContent($cid,$page);
                 $content = input('post.');
             }else{
                 return false;

@@ -62,8 +62,9 @@ class Message
         if($status){
             $where['c.c_status'] = $status;
         }
+        //$where['c.c_udid'] = ['neq',$udId];
         $where['c.c_type'] = $type;
-        $data['list']=$comment->field('c.c_cid,c.c_parent,c.c_udid,c.c_content,c.c_status,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+        $data['list']=$comment->field('c.id as cid,c.c_cid,c.c_parent,c.c_udid,c.c_content,c.c_status,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)
             ->order('c.id desc')->page($page,20)->order('c.id desc')->select();
         $num = $comment->alias('c')->where($where)->count();
@@ -72,15 +73,16 @@ class Message
         return $data;
     }
 
-    public function leaveContent($parent,$page)
+    public function leaveContent($cid,$page)
     {
         $comment = Db::name('Comment');
-        $where['c.c_cid'] = $parent;
-        $where['c.c_type'] = 30;
+        $where['c.id'] = $cid;
         $comment->alias('c')->where($where)->update(array('c_status'=>20));
-        $data=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+        $data=$comment->field('c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->find();
-        $where['c.c_parent'] = $data['cid'];
+        unset($where['c.id']);
+        $where['c.c_parent'] = $cid;
+        $where['c.c_type'] = 30;
         $data['list']=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
             ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')
             ->where($where)->page($page,20)->order('c.id desc')->select();
@@ -193,15 +195,6 @@ class Message
                 $description = $liveListDb['l_date'].' '.$liveListDb['l_startime'].'有直播，记得开播哦';
                 break;
             /**
-             * 实物中奖消息
-             */
-            case 30:
-                $starList = Db::name('StarList');
-                $starDb = $starList->where('s_udid',$udId)->find();
-                $title = '获奖通知';
-                $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的奖品一份。';
-                break;
-            /**
              * 红包中奖消息
              */
             case 20:
@@ -210,19 +203,28 @@ class Message
                 $title = '获奖通知';
                 $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的红包一个。';
                 $data = null;
-				foreach($receives as $k=>$user){
-					$money = $user['money'];
-					$data[$user['udid']] =$money*100;
-				}
-				$ids = implode(',', array_keys($data));
-				$sql1 = 'UPDATE ls_users_detail SET u_balance = CASE id ';
-				$sql2 = '';
-				foreach ($data as $id => $ordinal) {
-					$sql2 =$sql2. sprintf("WHEN %d THEN u_balance+%d ",$id,$ordinal);
-				}
-				$sql3 = "END WHERE id IN ($ids)";
-				$sql = $sql1.$sql2.$sql3;
+                foreach($receives as $k=>$user){
+                    $money = $user['money'];
+                    $data[$user['udid']] =$money*100;
+                }
+                $ids = implode(',', array_keys($data));
+                $sql1 = 'UPDATE ls_users_detail SET u_balance = CASE id ';
+                $sql2 = '';
+                foreach ($data as $id => $ordinal) {
+                    $sql2 =$sql2. sprintf("WHEN %d THEN u_balance+%d ",$id,$ordinal);
+                }
+                $sql3 = "END WHERE id IN ($ids)";
+                $sql = $sql1.$sql2.$sql3;
                 Db::execute($sql);
+                break;
+            /**
+             * 实物中奖消息
+             */
+            case 30:
+                $starList = Db::name('StarList');
+                $starDb = $starList->where('s_udid',$udId)->find();
+                $title = '获奖通知';
+                $description = '恭喜您观看直播时候获得由 '.$starDb['s_name'].' 送出的奖品一份。';
                 break;
             /**
              * 其他
