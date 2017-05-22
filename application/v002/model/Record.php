@@ -65,16 +65,18 @@ class Record
 
     public function prizes($udId,$page)
     {
-        $where['o_receive'] = $udId;
-        $where['o_type'] = 20;
+        $where['o.o_receive'] = $udId;
+        $where['o.o_type'] = 20;
+        $where['gc.g_status'] = ['egt',30];
         $obtain = Db::name('Obtain');
-        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_type,o.o_createtime,gl.g_name,gl.g_sponsor')->alias('o')
-            ->join('UsersDetail ud','o.o_udid = ud.id')
+        $data['list'] = $obtain->field('sl.s_name,o.o_type,o.o_createtime,gl.g_name,gl.g_sponsor,gl.g_password,gl.g_phone,gl.g_url,gl.g_description,gl.g_validtime,gc.g_number,gc.g_status,gc.g_status,gc.g_edittime')->alias('o')
+            ->join('StarList sl','sl.s_udid = o.o_udid')
             ->join('GiftList gl','o.o_money = gl.id')
+            ->join('GiftCard gc','gc.g_glid = o.o_money AND gc.g_receive = o.o_receive')
             ->where($where)->page($page,20)
             ->order('o.o_createtime desc')->select();
-
-        $data['num'] = $obtain->where($where)->count();
+        unset($where['gc.g_status']);
+        $data['num'] = $obtain->alias('o')->where($where)->count();
         $data['page'] = $page;
         return $data;
     }
@@ -84,7 +86,7 @@ class Record
         $where['o_receive'] = $udId;
         $where['o_type'] = 10;
         $obtain = Db::name('Obtain');
-        $data['list'] = $obtain->field('ud.u_nickname,ud.u_avatar,o.o_money,o.o_type,o.o_createtime,o.o_createtime as g_name,o.o_createtime as g_sponsor')->alias('o')
+        $data['list'] = $obtain->field('ud.u_nickname as s_name,ud.u_avatar as g_name,o.o_money as g_sponsor,o.o_type,o.o_createtime,o.id as g_password,o.id as g_phone,o.id as g_url,o.id as g_description,o.id as g_validtime,o.id as g_number,o.id as g_status,o.id as g_edittime')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->where($where)->page($page,20)
             ->order('o.o_createtime desc')->select();
