@@ -30,6 +30,7 @@ class Homes extends Controller
                 $page = input('post.page') ? input('post.page') : 1;
                 $types['live'] = $home->liveList($page,$live);
                 $types['advance'] = $home->advanceList($udId,$page,$advance);
+                $types['shout']  = $home->shoutList($udId,$page);
                 $types['play'] = $home->playBackList($page,$play);
                 $content = input('post.');
             }else{
