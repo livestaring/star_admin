@@ -73,7 +73,6 @@ class Star
         $liveList = Db::name('LiveList');
         $llid = $liveList->insertGetId($where);
         if($llid){
-            /**发送关注通知  有问题 */
             $message = new Message();
             $receives[0]['udid'] =$udId;
             $receives[0]['llid'] =$llid;
