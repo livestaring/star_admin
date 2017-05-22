@@ -32,7 +32,7 @@ class Gift
                 $msg['list'] = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
                 break;
             case 100:
-                $gift = db('Gift');
+                $gift = db('GiftStar');
                 $msg = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount,g.g_use')->alias('g')
                     ->join('GiftList gl','g.g_glid = gl.id')
                     ->where("g_udid = $udId AND g.g_amount > g.g_use")
@@ -50,7 +50,7 @@ class Gift
 
     public function starSend($channel,$gid,$amount,$udId)
     {
-        $gift = db('Gift');
+        $gift = db('GiftStar');
         $where['id'] = $gid;
         $where['g_udid'] = $udId;
         $giftDb = $gift->where($where)->find();
