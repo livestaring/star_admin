@@ -66,7 +66,7 @@ class Message
         $where['c.c_type'] = $type;
         $data['list']=$comment->field('c.id as cid,c.c_cid,c.c_parent,c.c_udid,c.c_content,c.c_status,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)
-            ->order('c.id desc')->page($page,20)->order('c.id desc')->select();
+            ->order('c.id desc')->page($page,20)->select();
         $num = $comment->alias('c')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -76,11 +76,9 @@ class Message
     public function leaveContent($cid,$page)
     {
         $comment = Db::name('Comment');
-        $where['c.id'] = $cid;
-        $comment->alias('c')->where($where)->update(array('c_status'=>20));
+        $comment->where('id',$cid)->update(array('c_status'=>20));
         $data=$comment->field('c.id as cid,c.c_cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->find();
-        unset($where['c.id']);
+            ->join('UsersDetail ud','c.c_udid = ud.id')->where('c.id',$cid)->find();
         $where['c.c_parent'] = $cid;
         $where['c.c_type'] = 30;
         $data['list']=$comment->field('c.c_cid,c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')

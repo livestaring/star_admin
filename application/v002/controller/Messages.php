@@ -171,7 +171,7 @@ class Messages extends Controller
     }
 
     /**
-     * 动态详情
+     * 评论详情
      */
     public function commentContent()
     {
