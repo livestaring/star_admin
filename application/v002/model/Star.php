@@ -106,7 +106,6 @@ class Star
         $channel = microtime(true)*10000;
         $list = $this->livePushUrl($channel);
         $where['l_channel'] = $channel;
-        $where['l_group'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
         $where['l_top'] = 10;
