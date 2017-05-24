@@ -43,7 +43,7 @@ class Record
         $where['i.i_type'] = $type;
         switch ($type){
             case 10:
-                $data['list'] = $issue->field('sum(i.i_number * i.i_amount)/100 as int money ,i.i_channel,i.i_createtime,l.l_image')->alias('i')
+                $data['list'] = $issue->field('sum(i.i_number * i.i_amount)/100 as money ,i.i_channel,i.i_createtime,l.l_image')->alias('i')
                     ->join('Live l','i.i_channel = l.l_channel')
                     ->where($where)->page($page,20)->group('i_channel')->order('i.id desc')->select();
                 break;
@@ -86,7 +86,7 @@ class Record
         $where['o_receive'] = $udId;
         $where['o_type'] = 10;
         $obtain = Db::name('Obtain');
-        $data['list'] = $obtain->field('ud.u_nickname as s_name,ud.u_avatar as g_name,o.o_money as g_sponsor,o.o_type,o.o_createtime,o.id as g_password,o.id as g_phone,o.id as g_url,o.id as g_description,o.id as g_validtime,o.id as g_number,o.id as g_status,o.id as g_edittime')->alias('o')
+        $data['list'] = $obtain->field('ud.u_nickname as s_name,ud.u_avatar as g_name,o.o_money /100 as g_sponsor,o.o_type,o.o_createtime,o.id as g_password,o.id as g_phone,o.id as g_url,o.id as g_description,o.id as g_validtime,o.id as g_number,o.id as g_status,o.id as g_edittime')->alias('o')
             ->join('UsersDetail ud','o.o_udid = ud.id')
             ->where($where)->page($page,20)
             ->order('o.o_createtime desc')->select();
