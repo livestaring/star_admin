@@ -63,6 +63,7 @@ class User
     {
         $usersDetail = Db::name('UsersDetail');
         $usersDetailDb = $usersDetail->field('u_score')->where('id',$udId)->find();
+        $usersDetailDb['level'] = ceil($usersDetailDb['u_score'] / LEVEL);
         return $usersDetailDb;
     }
 
