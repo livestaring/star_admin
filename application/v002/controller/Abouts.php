@@ -152,4 +152,8 @@ class Abouts extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+    public function search2()
+    {
+        
+    }
 }
