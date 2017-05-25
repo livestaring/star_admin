@@ -63,6 +63,7 @@ class User
     {
         $usersDetail = Db::name('UsersDetail');
         $usersDetailDb = $usersDetail->field('u_score')->where('id',$udId)->find();
+        $usersDetailDb['level'] = ceil($usersDetailDb['u_score'] / LEVEL);
         return $usersDetailDb;
     }
 
@@ -102,12 +103,7 @@ class User
                 break;
         }
         $starListDb = $starList->where('s_udid',$follow)->find();
-        if($status != 10){
-            $message = new Message();
-            $receives[]['udid'] =$follow;
-            $message->msgSends($udId,$receives,10);
-        }
-        $msg['sid'] = $starListDb['s_udid'];
+        $msg['suid'] = $starListDb['s_udid'];
         $msg['number'] = $starListDb['s_booked'];
         $mySubscribe = $this->mySubscribe($udId,1);
         $msg['num'] = $mySubscribe['num'];
@@ -142,7 +138,7 @@ class User
             }
             $filePath = $model->moveImg($path,$file,1);
             $data['u_avatar'] = $filePath;
-            $msg['u_avatar'] = $data['u_avatar'];
+            $msg['u_avatar'] = $filePath;
         }
         if($usersDetail->where('id',$udId)->update($data)){
             $msg['message'] = '用户资料更新成功';

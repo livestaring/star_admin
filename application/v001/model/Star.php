@@ -74,7 +74,6 @@ class Star
         $message = new Messages();
         $list['tim'] = $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
         $where['l_channel'] = $channel;
-        $where['l_group'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
         $where['l_top'] = 10;

@@ -27,9 +27,11 @@ class Homes extends Controller
                 $live = input('post.live') ? input('post.live') : 10;
                 $advance = input('post.advance') ? input('post.advance') : 10;
                 $play = input('post.play') ? input('post.play') : 10;
+                $shout = input('post.shout') ? input('post.shout') : 10;
                 $page = input('post.page') ? input('post.page') : 1;
                 $types['live'] = $home->liveList($page,$live);
                 $types['advance'] = $home->advanceList($udId,$page,$advance);
+                $types['shout']  = $home->shoutList($udId,$page,$shout);
                 $types['play'] = $home->playBackList($page,$play);
                 $content = input('post.');
             }else{
@@ -228,6 +230,32 @@ class Homes extends Controller
     }
 
     /**
+     * 进入房间获取数据
+     */
+    public function liveInfo()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $home = new Home();
+                $suid = input('post.suid');
+                $channel = input('post.channel');
+                $types = $home->liveInfo($udId,$suid,$channel);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
      * 明星列表
      */
     public function starList()
@@ -314,63 +342,9 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $home->shoutList($udId,$page);
+                $shout = input('post.shout') ? input('post.shout') : 20;
+                $types = $home->shoutList($udId,$page,$shout);
                 $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    /**
-     * 已发布的呼唤列表
-     */
-    public function shoutCom()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $shout = input('post.shout');
-                $page = input('post.page') ? input('post.page') : 1;
-                $types = $home->shoutCom($shout,$page);
-                $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    /**
-     * 发布呼唤
-     */
-    public function shoutSend()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $shout = input('post.shout');
-                $description = input('post.description');
-                $types = $home->shoutSend($udId,$shout,$description);
-                $content = input('post.');
-                if(!empty($types['code'])){
-                    $code = $types['code'];
-                }
             }else{
                 return false;
             }

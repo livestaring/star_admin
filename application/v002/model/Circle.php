@@ -19,9 +19,9 @@ class Circle
             $where['c_udid'] = $suid;
         }
         $where['c_status'] = 10;
-        $data['list'] = $circle->field('c.id as cid,c_udid,c_content,c_images,c_like,c_share,c_comment,c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+        $data['list'] = $circle->field('c.id as cid,c.c_udid,c.c_content,c.c_images,c.c_like,c.c_share,c.c_comment,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')
-            ->where($where)->page($page,20)->select();
+            ->where($where)->page($page,20)->order('c.c_createtime desc')->select();
         $num = $circle->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -34,10 +34,10 @@ class Circle
         $where['s_udid'] = $udId;
         $where['s_follow'] = $cid;
         $where['s_type'] = 40;
-        $Subscribe = $subscribe->where($where)->find();
+        $subscribeDb = $subscribe->where($where)->find();
         $status = 0;
-        if($Subscribe){
-            $status = $Subscribe['s_status'];
+        if($subscribeDb){
+            $status = $subscribeDb['s_status'];
         }
         switch ($status){
             case 10:
@@ -57,20 +57,15 @@ class Circle
             default:
                 $msg['message'] = '点赞成功';
                 $msg['status'] = '10';
-                $where['s_status'] = 40;
+                $where['s_status'] = 10;
                 $subscribe->insert($where);
-                $circle = Db::name('Circle');
-                $circle->where('id',$cid)->setInc('c_like');
                 $usersDetail = Db::name('UsersDetail');
                 $usersDetail->where('id',$udId)->setInc('u_score');
+                $circle = Db::name('Circle');
+                $circle->where('id',$cid)->setInc('c_like');
                 break;
         }
         $circleDb = $circle->where('id',$cid)->find();
-        if($status != 10){
-            $message = new Message();
-            $receives[]['udid'] =$circleDb['c_udid'];
-            $message->msgSends($udId,$receives,70);
-        }
         $msg['cid'] = $circleDb['id'];
         $msg['number'] = $circleDb['c_like'];
         return $msg;
@@ -101,7 +96,7 @@ class Circle
         return $msg;
     }
 
-    public function comSend($udId,$description,$cid,$parent,$pudid)
+    public function comSend($udId,$description,$cid,$parent,$pudid,$type)
     {
         $comment = Db::name('Comment');
 
@@ -111,42 +106,36 @@ class Circle
         $where['c_parudid'] = $pudid;
         $where['c_content'] = $description;
         $where['c_status'] = 10;
-        $where['c_type'] = 20;
-
-        if(!$comment->where($where)->find()){
-            $comment->insert($where);
-            $msg['message'] = '评论已发送。';
-            $circle = Db::name('Circle');
-            $circleDb = $circle->where('id',$cid)->setInc('c_comment');
-                $message = new Message();
-                $receives[]['udid'] =$circleDb['c_udid'];
-                $message->msgSends($udId,$receives,80);
-            $usersDetail = Db::name('UsersDetail');
-            $usersDetail->where('id',$udId)->setInc('u_score',6);
-        }else{
-            $msg['message'] = '请勿重复发送消息。';
-            $msg['code'] = 400;
-        }
+        $where['c_type'] = $type;
+        $id = $comment->insertGetId($where);
+        $msg['comment'] = $comment->field('c.c_cid,c.c_udid,ud.u_nickname,ud.u_avatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid')->alias('c')
+            ->join('UsersDetail ud','c.c_udid = ud.id')
+            ->where('c.id',$id)
+            ->find();
+        $msg['message'] = '发送成功';
+        $circle = Db::name('Circle');
+        $circle->where('id',$cid)->setInc('c_comment');
+        $usersDetail = Db::name('UsersDetail');
+        $usersDetail->where('id',$udId)->setInc('u_score',6);
         return $msg;
     }
 
-    public function comList($cid,$page)
+    public function comList($cid,$type,$page)
     {
         $comment = Db::name('Comment');
         $where['c.c_cid'] = $cid;
-        $where['c.c_status'] = 10;
         $where['c.c_parent'] = 0;
-        $where['c.c_type'] = 20;
+        $where['c.c_type'] = $type;
         $num = $comment->alias('c')->where($where)->count();
         $comment1=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->page($page,20)->select();
+            ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->order('c.id desc')->page($page,20)->select();
         $parent = null;
         foreach ($comment1 as $k => $v){
             $parent[$k] = $v['cid'];
         }
         $where['c.c_parent'] = ['in',$parent];
-        $comment2=$comment->field('c.id as cid,c.c_udid,ud.u_nickname as cnickname,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud.u_nickname as pnickname')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->select();
+        $comment2=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
+            ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')->order('c.id asc')->where($where)->select();
         if(!empty($comment1)){
             foreach ($comment1 as $k1=>$v1){
                 $data['list'][$k1] = $v1;
@@ -157,7 +146,7 @@ class Circle
                         }
                     }
                 }else{
-                    $data['list'][$k1]['children'] = 0;
+                    $data['list'][$k1]['children'] = [];
                 }
             }
         }
@@ -166,16 +155,23 @@ class Circle
         return $data;
     }
 
-    public function myCom($cid,$page)
+    public function myCom($udId,$page)
     {
         $comment = Db::name('Comment');
-        $where['c.c_cid'] = $cid;
-        $where['c.c_status'] = 10;
-        $where['c.c_type'] = 20;
+        $where['c.c_parudid'] = $udId;
         $data['list'] = $comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_score,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')
             ->where($where)->page($page,20)->select();
         $num = $comment->alias('c')->where($where)->count();
+        if($num){
+            $com = null;
+            foreach ($data['list'] as$k=>$v ){
+                $com[$k] = $v['cid'];
+            }
+            if($com){
+                $comment->where('id','in',$com)->update(array('c_status'=>20));
+            }
+        }
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;

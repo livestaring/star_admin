@@ -119,7 +119,7 @@ class Circles extends Controller
     }
 
     /**
-     * 圈子评论
+     * 评论
      */
     public function comSend()
     {
@@ -131,9 +131,10 @@ class Circles extends Controller
                 $circle = new Circle();
                 $cid = input('post.cid');
                 $description = input('post.description');
+                $type = input('post.type');
                 $parent = input('post.parent') ? input('post.parent') : 0;
                 $pudid = input('post.pudid') ? input('post.pudid') : 0;
-                $types = $circle->comSend($udId,$description,$cid,$parent,$pudid);
+                $types = $circle->comSend($udId,$description,$cid,$parent,$pudid,$type);
                 $content = input('post.');
                 if(!empty($types['code'])){
                     $code = $types['code'];
@@ -161,8 +162,9 @@ class Circles extends Controller
                 $code = 200;
                 $circle = new Circle();
                 $cid = input('post.cid');
+                $type = input('post.type');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $circle->comList($cid,$page);
+                $types = $circle->comList($cid,$type,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -186,9 +188,8 @@ class Circles extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $circle = new Circle();
-                $cid = input('post.cid');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $circle->myCom($cid,$page);
+                $types = $circle->myCom($udId,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -200,6 +201,7 @@ class Circles extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+
     /**
      * 分享圈子
      */

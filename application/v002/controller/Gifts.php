@@ -155,4 +155,5 @@ class Gifts extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+
 }

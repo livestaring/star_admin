@@ -36,7 +36,7 @@ class WxPayConfig
     public static $MCHID = '123123';
     public static $KEY = '123123';
     public static $APPSECRET = 'd8745ba9b90b6255c330025baf28fe45';
-    public static $NOTIFY_URL = HTTP_LIVESTAR.'/'.VERSION_LIVESTAR.'/Callbacks/wxPay';
+    public static $NOTIFY_URL = HTTP_LIVESTAR.VERSION_LIVESTAR.'/Callbacks/wxPay';
 
     //=======【证书路径设置】=====================================
     /**

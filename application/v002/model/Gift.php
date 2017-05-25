@@ -34,10 +34,10 @@ class Gift
                 $msg['list'] = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
                 break;
             case 100:
-                $gift = Db::name('Gift');
-                $msg['list'] = $gift->field('g.id as g_id,gl.g_name,gl.g_sponsor,g.g_amount,g.g_use')->alias('g')
-                    ->join('GiftList gl','g.g_glid = gl.id')
-                    ->where("g_udid = $udId AND g.g_amount > g.g_use")
+                $giftStar = Db::name('GiftStar');
+                $msg['list'] = $giftStar->field('gs.id as g_id,gl.g_name,gl.g_sponsor,gs.g_amount,gs.g_use')->alias('gs')
+                    ->join('GiftList gl','gs.g_glid = gl.id')
+                    ->where("g_udid = $udId AND gs.g_amount > gs.g_use")
                     ->limit('0,4')->select();
                 break;
             default:
@@ -53,11 +53,11 @@ class Gift
 
     public function starSend($channel,$gid,$amount,$udId)
     {
-        $gift = Db::name('Gift');
+        $giftStar = Db::name('GiftStar');
         $where['id'] = $gid;
         $where['g_udid'] = $udId;
-        $giftDb = $gift->where($where)->find();
-        if($giftDb['g_amount'] - $giftDb['g_use'] - $amount <0){
+        $giftStarDb = $giftStar->where($where)->find();
+        if($giftStarDb['g_amount'] - $giftStarDb['g_use'] - $amount <= 0){
             $msg['message'] = '您所剩的礼品数量不足';
             $msg['code'] = 400;
         }else{
@@ -71,14 +71,14 @@ class Gift
                 $data['i_type'] = 20;
                 $issue = Db::name('Issue')->insertGetId($data);
 
-
-                $uID = $list = null;
+                $list = null;
+                $uID['gid'] = $gid;
                 foreach ($users['user'] as $k=>$user){
                     $list[$k]['o_iid'] = $issue;
                     $list[$k]['o_udid'] = $udId;
                     $list[$k]['o_receive'] = $user['p_udid'];
                     $list[$k]['o_channel'] = $channel;
-                    $list[$k]['o_money'] = $giftDb['g_glid'];
+                    $list[$k]['o_money'] = $giftStarDb['g_glid'];
                     $list[$k]['o_type'] = 20;
                     $uID[$k]['udid'] = $user['p_udid'];
                 }
@@ -86,14 +86,15 @@ class Gift
                 $message = new Message();
                 $message->msgSends($udId,$uID,30);
                 $giftList = Db::name('GiftList');
-                $giftListDb = $giftList->where('id',$giftDb['g_glid'])->find();
+                $giftListDb = $giftList->where('id',$giftStarDb['g_glid'])->find();
                 if($users['num'] < $amount){
                     $amount = $users['num'];
                     $msg['message'] = '房间内共'.$amount.'个用户，已全部获得礼物';
                 }else{
                     $msg['message'] = '已送出'.$amount.'个'.$giftListDb['g_name'];
                 }
-                $gift->where('id',$gid)->setInc('g_use',$amount);
+                $giftStar->where('id',$gid)->setInc('g_use',$amount);
+                $this->giftPut($udId,$gid,$channel,$users['user'],$amount);
             }else{
                 $msg['message'] = '当前房间内没有用户';
             }
@@ -103,20 +104,40 @@ class Gift
         return $msg;
     }
 
+    public function giftPut($udId,$gid,$channel,$users,$amount){
+        $where['g_udid'] = $udId;
+        $where['g_glid'] = $gid;
+        $where['g_status'] = 20;
+        $giftCard = Db::name('GiftCard');
+        $giftCardDb = $giftCard->where($where)->limit($amount)->select();
+        $data = null;
+        foreach ($giftCardDb as $k =>$v){
+            $data['id'][$k] = $giftCardDb['id'];
+            $data['g_receive'][$k] = $users[$k]['p_udid'];
+            $data['g_channel'][$k] = $channel;
+            $data['g_status'][$k] = 30;
+        }
+        $giftCard->update($data);
+    }
+
     public function userSend($channel,$cid,$udId,$receive)
     {
+        $live = Db::name('Live')->where('l_channel',$channel)->find();
         $configDb = Db::name('Config')->where('id',$cid)->find();
+        $starList = Db::name('StarList')->where('s_udid',$receive)->find();
         $users = Db::name('usersDetail');
         $usersDb = $users->where('id',$udId)->find();
-        if($usersDb['u_balance'] - $configDb['c_value'] < 0){
+        if($live['l_status'] != 1){
+            $msg['message'] = '直播已结束';
+            $msg['code'] = 400;
+        }elseif($usersDb['u_balance'] - $configDb['c_value'] < 0){
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
-            $star = $users->where('id',$receive)->find();
             $users->where('id',$udId)->setDec('u_balance',$configDb['c_value']*100);
             $users->where('id',$udId)->setInc('u_use',$configDb['c_value']*100);
-            $users->where('id',$receive)->setInc('u_balance',($configDb['c_value']*100) * ($star['u_ratio']/100));
             $users->where('id',$receive)->setInc('u_obtain',$configDb['c_value']*100);
+            $users->where('id',$receive)->setInc('u_balance',($configDb['c_value']*100) * ($starList['s_ratio']/100));
             $list['o_udid'] = $udId;
             $list['o_receive'] = $receive;
             $list['o_channel'] = $channel;
@@ -166,7 +187,7 @@ class Gift
 
                 Db::name('Obtain')->insertAll($list);
                 $message = new Message();
-                $message->msgSends($udId,$users['user'],40);
+                $message->msgSends($udId,$users['user'],20);
                 if($users['num'] < $amount){
                     $amount = $users['num'];
                     $msg['message'] = '房间内共'.$amount.'个用户，已全部获得随机金额的红包';
@@ -216,7 +237,7 @@ class Gift
                 }
                 Db::name('Obtain')->insertAll($obtain);
                 $message = new Message();
-                $message->msgSends($udId,$users['user'],40);
+                $message->msgSends($udId,$users['user'],20);
                 if($users['num'] < $amount){
                     $amount = $users['num'];
                     $msg['message'] = '房间内共'.$amount.'个用户，已全部获得红包，每个红包为'. $money .'元';
@@ -275,4 +296,13 @@ class Gift
         }
         return $msg;
     }
+
+    /**
+     * 背包
+     */
+    public function depot()
+    {
+        $depot = Db::name('Depot');
+    }
+
 }

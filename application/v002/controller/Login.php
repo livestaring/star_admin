@@ -49,7 +49,7 @@ class Login extends Controller
                 $user['u_balance'] = $users['u_balance']/100;
                 $user['u_type'] = $users['u_type'];
                 $user['u_score'] = $users['u_score'];
-
+                $user['level'] = ceil($users['u_score'] / LEVEL);
                 if($users['u_type'] == 100){
                     $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detail_id)->find();
                     $user['s_name'] = $starList['s_name'];
@@ -75,6 +75,7 @@ class Login extends Controller
                 $user['u_balance'] = '0';
                 $user['u_type'] = '0';
                 $user['u_score'] = '0';
+                $user['level'] = '1';
             }
             $message = new Messages();
             $message->account_import(array((string)$detail_id,input('post.name'),input('post.icon')));
@@ -179,6 +180,7 @@ class Login extends Controller
                 $user['u_balance'] = $detailDb['u_balance']/100;
                 $user['u_type'] = $detailDb['u_type'];
                 $user['u_score'] = $detailDb['u_score'];
+                $user['level'] = ceil($detailDb['u_score'] / LEVEL);
 
                 if($detailDb['u_type'] == 100){
                     $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detailDb['id'])->find();

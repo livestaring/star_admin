@@ -53,8 +53,7 @@ class Messages extends Controller
                 $type = input('post.type');
                 $page = input('post.page') ? input('post.page') : 1;
                 $status = input('post.status') ? input('post.status') : 0;
-                $follow = input('post.follow') ? input('post.follow') : 0;
-                $types = $message->msgList($udId,$type,$page,$status,$follow);
+                $types = $message->msgList($udId,$type,$page,$status);
                 $content = input('post.');
             }else{
                 return false;
@@ -93,36 +92,6 @@ class Messages extends Controller
     }
 
     /**
-     * 消息发送
-     */
-    public function msgSend()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $message = new Message();
-                $receive = input('post.receive');
-                $description = input('post.description');
-                $type = input('post.type');
-                $types = $message->msgSend($udId,$receive,$description,$type);
-                $content = input('post.');
-                if(!empty($types['code'])){
-                    $code = $types['code'];
-                }
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    /**
      * 设置已读
      */
     public function haveRead()
@@ -148,26 +117,21 @@ class Messages extends Controller
     }
 
     /**
-     * 消息中心
+     * 留言列表
      */
-    public function center()
+    public function infoContent()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $about = new About();
-                $types['bulletin'] = $about->bulletin(1);
-                $record = new Record();
-                $types['obtain'] = $record->obtain($udId,1);
                 $message = new Message();
-                $types['subscribe'] = $message->msgList($udId,10,1,10);
-                $types['private'] = $message->msgList($udId,20,1,10);
-                $types['prizes'] = $message->msgList($udId,30,1,10);
-                $types['packs'] = $message->msgList($udId,40,1,10);
-                $types['booked'] = $message->msgList($udId,50,1,10);
-                $types['stay'] = $message->msgList($udId,60,1,10);
+                $type = input('post.type');
+                $status = input('post.status') ? input('post.status') : 0;
+                $page = input('post.page') ? input('post.page') : 1;
+                $star = input('post.star') ? input('post.star') : 0;
+                $types = $message->infoContent($udId,$type,$status,$page,$star);
                 $content = input('post.');
             }else{
                 return false;
@@ -181,9 +145,9 @@ class Messages extends Controller
     }
 
     /**
-     * 留言列表
+     * 留言详情
      */
-    public function leaveList()
+    public function leaveContent()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
@@ -191,9 +155,9 @@ class Messages extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $message = new Message();
-                $receive = input('post.receive');
+                $cid = input('post.cid');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->leaveList($receive,$page);
+                $types = $message->leaveContent($udId,$cid,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -205,4 +169,120 @@ class Messages extends Controller
         }
         $this->returnApi($types,$code,false,$content);
     }
+
+    /**
+     * 评论详情
+     */
+    public function commentContent()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $message = new Message();
+                $parent = input('post.parent');
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $message->commentContent($udId,$parent,$page);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 私信列表
+     */
+    public function privateList()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $message = new Message();
+                $status = input('post.status') ? input('post.status') : 0;
+                $page = input('post.page') ? input('post.page') : 1;
+                $star = input('post.star') ? input('post.star') : 0;
+                $types = $message->privateList($udId,$status,$page,$star);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 私信详情
+     */
+    public function privateContent()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $message = new Message();
+                $suid = input('post.suid') ? input('post.suid') : 0;
+                $page = input('post.page') ? input('post.page') : 1;
+                $star = input('post.star') ? input('post.star') : 0;
+                $types = $message->privateContent($suid,$udId,$page,$star);
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
+    /**
+     * 消息中心
+     */
+    public function center()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $star = input('post.star')? input('post.star') : 0;
+                $about = new About();
+                $types['bulletin'] = $about->bulletin(1);//公告
+                $message = new Message();
+                if($star){
+                    $types['advance'] = $message->msgList($udId,10,1,10);//预播
+                }else{
+                    $record = new Record();
+                    $types['obtain'] = $record->obtain($udId,1);//中奖
+                }
+                $types['private'] = $message->privateList($udId,10,1,$star);//私信
+                $types['leave'] = $message->infoContent($udId,30,10,1,$star); //留言
+                $types['comment'] = $message->infoContent($udId,20,10,1,0);//评论
+                $content = input('post.');
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
+
 }

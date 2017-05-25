@@ -99,7 +99,7 @@ class Controller
      */
     public function postData($data,$url)
     {
-        $url=HTTP_LIVESTAR.'/'.VERSION_LIVESTAR.$url;
+        $url=HTTP_LIVESTAR.VERSION_LIVESTAR.$url;
         $this->httpPost($url,$data);
     }
 

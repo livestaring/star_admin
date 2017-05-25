@@ -17,12 +17,10 @@ use think\Db;
 class Callbak
 {
     /**
-     * @param array $array 创建直播室群组
+     * @param array $array 创建视频文件架
      */
     public function createRoom($array)
     {
-        $message = new Messages();
-        $message->create_group(array('AVChatRoom',(string)$array['channel'],(string)$array['udId']));
         $starList = Db::name('StarList');
         $class = $starList->where('s_udid',$array['udId'])->find();
         $video = new Videos();
@@ -140,7 +138,6 @@ class Callbak
             }
         }
     }
-
 
     public function aliPay($content)
     {

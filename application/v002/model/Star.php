@@ -10,6 +10,7 @@
 namespace app\v002\model;
 
 use qlive\Lives;
+use qmessage\Messages;
 use think\Db;
 
 class Star
@@ -71,7 +72,12 @@ class Star
         }
         $starList->where('s_udid',$udId)->update($data);
         $liveList = Db::name('LiveList');
-        if($liveList->insert($where)){
+        $llid = $liveList->insertGetId($where);
+        if($llid){
+            $message = new Message();
+            $receives[0]['udid'] =$udId;
+            $receives[0]['llid'] =$llid;
+            $message->msgSends(0,$receives,10);
             $msg['message'] = '预播信息已创建';
         }else{
             $msg['message'] = '预播信息创建失败';
@@ -79,12 +85,31 @@ class Star
         return $msg;
     }
 
+    public function  backdrop($udId,$path,$file)
+    {
+        $starList = Db::name('StarList');
+        $model = new Model();
+        $image = $starList->field('s_backdrop')->where('s_udid',$udId)->find();
+        $imgUrl = parse_url($image['s_backdrop']);
+        $hostUrl = parse_url(HTTP_WEB);
+        if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
+            $model->deleteImg($imgUrl['path']);
+        }
+        $filePath = $model->moveImg($path,$file,2);
+        $data['s_backdrop'] = $filePath;
+        $starList->where('s_udid',$udId)->update($data);
+        $msg['message'] = '背景已修改';
+        return $msg;
+    }
+
     public function openPlay($udId)
     {
         $channel = microtime(true)*10000;
         $list = $this->livePushUrl($channel);
+        $list['msg'] = '温馨提示：倡导绿色文明直播，积极建立向上向善的网络生态环境，平台严禁摄政、涉枪、涉毒、涉保、涉黄、及谩骂等铭感词汇，网警24小时巡查，违规者将终身封号移交公安机关处理';
+        $message = new Messages();
+        $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
         $where['l_channel'] = $channel;
-        $where['l_group'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
         $where['l_top'] = 10;
@@ -145,7 +170,7 @@ class Star
     public function star($udId)
     {
         $starList = Db::name('StarList');
-        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked,sl.s_musictype')->alias('sl')
+        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_backdrop,sl.s_booked,sl.s_musictype')->alias('sl')
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('sl.s_udid',$udId)->find();
         $live = Db::name("Live");
@@ -216,7 +241,7 @@ class Star
     public function  business()
     {
         $giftList = Db::name('GiftList');
-        $data = $giftList->field('g_name,g_sponsor,g_description,g_addtime,g_edittime')->where('g_deltime IS NULL')->select();
+        $data = $giftList->field('g_name,g_sponsor,g_phone,g_description,g_addtime,g_edittime')->where('g_deltime IS NULL')->select();
         return $data;
     }
 

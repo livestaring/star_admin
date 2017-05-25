@@ -27,7 +27,7 @@ class Home
     public function liveList($page,$amount= 20)
     {
         $live = Db::name("Live");
-        $data['list'] = $live->field("l.l_channel,l.l_udid,l.l_group,l.l_like,l.l_viewing,l.l_click,SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price")->alias('l')
+        $data['list'] = $live->field("l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price")->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
                         ->join('StarList sl','l.l_udid = sl.s_udid')
                         ->where('l_status',1)
@@ -119,14 +119,19 @@ class Home
     {
         $live = Db::name('Live');
         $liveDb = $live->where('l_channel',$channel)->find();
-        $starList = Db::name('StarList');
-        $where['s_udid'] = $liveDb['l_udid'];
-        $where['s_price'] = $price;
-        if($starList->where($where)->find()){
-            $msg = $this->payment($udId,$channel,$price,$liveDb['l_udid']);
-        }else{
-            $msg['message'] = '支付金额与房间价格不匹配';
+        if($liveDb['l_status'] != 1){
+            $msg['message'] = '直播已结束';
             $msg['code'] = 400;
+        }else{
+            $starList = Db::name('StarList');
+            $where['s_udid'] = $liveDb['l_udid'];
+            $where['s_price'] = $price;
+            if($starList->where($where)->find()){
+                $msg = $this->payment($udId,$channel,$price,$liveDb['l_udid']);
+            }else{
+                $msg['message'] = '支付金额与房间价格不匹配';
+                $msg['code'] = 400;
+            }
         }
         return $msg;
     }
@@ -165,6 +170,7 @@ class Home
                 $live->where('l_channel',$channel)->setInc('l_viewing');
                 $msg['url'] = $this->livePlayUrl($channel);
                 $msg['message'] = '成功进入房间';
+                $msg['msg'] = '温馨提示：倡导绿色文明直播，积极建立向上向善的网络生态环境，平台严禁摄政、涉枪、涉毒、涉保、涉黄、及谩骂等铭感词汇，网警24小时巡查，违规者将终身封号移交公安机关处理';
                 $usersDetail = Db::name('UsersDetail');
                 $usersDetail->where('id',$udId)->setInc('u_score',20);
                 break;
@@ -176,6 +182,26 @@ class Home
                 $msg['message'] = '当前房间暂无直播';
         }
         return $msg;
+    }
+
+    public function liveInfo($udId,$sid,$channel)
+    {
+        $starList = Db::name('StarList');
+        $data = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_booked,ifnull(s.s_status, 20) as booked')->alias('sl')
+            ->join('Subscribe s','sl.s_udid = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 10','LEFT')
+            ->join('UsersDetail ud','sl.s_udid = ud.id')
+            ->where('sl.s_udid',$sid)->find();
+
+        $live = Db::name('Live');
+        $l_click = $live->field('l_click,l_viewing')->where('l_channel',$channel)->find();
+        $data['l_click'] = $l_click['l_click'];
+        $data['l_viewing'] = $l_click['l_viewing'];
+        $payment = Db::name('Payment');
+        $data['list'] = $payment->field('ud.u_avatar,ud.u_score')->alias('p')
+            ->join('UsersDetail ud','p.p_udid = ud.id')
+            ->where('p.p_channel',$channel)->limit(5)->order('p.id desc')->select();
+
+        return $data;
     }
 
     public function likeRoom($udId,$channel)
@@ -244,11 +270,6 @@ class Home
                 break;
         }
         $liveListDb = $liveList->where('id',$follow)->find();
-        if($status != 10){
-            $message = new Message();
-            $receives[]['udid'] =$liveListDb['l_udid'];
-            $message->msgSends($udId,$receives,50);
-        }
         $msg['lid'] = $liveListDb['id'];
         $msg['number'] = $liveListDb['l_booked'];
         return $msg;
@@ -297,14 +318,14 @@ class Home
         return $msg;
     }
 
-    public function shoutList($udId,$page)
+    public function shoutList($udId,$page,$shout=20)
     {
         $shoutList = Db::name('ShoutList');
         $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,s_image,s_comment,ifnull(s.s_status, 20) as booked,sl.s_number + sl.s_virtual as s_number')->alias('sl')
             ->join('Subscribe s','sl.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 30','LEFT')
             ->where('sl.s_status','eq',10)
             ->order('sl.s_number desc')
-            ->page($page,20)->select();
+            ->page($page,$shout)->select();
         $num = $shoutList->count();
         $data['number'] = 100;
         $data['num'] = $num;
@@ -312,47 +333,11 @@ class Home
         return $data;
     }
 
-    public function shoutCom($shout,$page)
-    {
-        $shoutList = Db::name('Comment');
-        $where['c.c_cid'] = $shout;
-        $where['c.c_status'] = 10;
-        $where['c.c_type'] = 10;
-        $data['list'] = $shoutList->field('c.c_comment,c.c_createrime,ud.u_nickname,ud.u_avatar')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')
-            ->where($where)
-            ->order('c.id desc')
-            ->page($page,20)->select();
-        $num = $shoutList->alias('c')->where($where)->count();
-        $data['num'] = $num;
-        $data['page'] = $page;
-        return $data;
-    }
-    public function shoutSend($udId,$shout,$description)
-    {
-        $comment = Db::name('Comment');
-        $where['c_cid'] = $shout;
-        $where['c_udid'] = $udId;
-        $where['c_content'] = $description;
-        $where['c_status'] = 10;
-        $where['c_type'] = 10;
-
-        if(!$comment->where($where)->find()){
-            $comment->insert($where);
-            $shoutList = Db::name('ShoutList');
-            $shoutList->where('id',$shout)->setInc('s_comment');
-            $msg['message'] = '评论已发送。';
-        }else{
-            $msg['message'] = '请勿重复发送消息。';
-            $msg['code'] = 400;
-        }
-        return $msg;
-    }
 
     public function star($udId,$sid)
     {
         $starList = Db::name('StarList');
-        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked,sl.s_musictype,ifnull(s.s_status, 20) as s_status')->alias('sl')
+        $data['star'] = $starList->field('ud.u_avatar,ud.u_obtain,sl.s_udid,sl.s_name,sl.s_backdrop,sl.s_booked,sl.s_musictype,ifnull(s.s_status, 20) as booked')->alias('sl')
             ->join('Subscribe s','sl.s_udid = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 10','LEFT')
             ->join('UsersDetail ud','sl.s_udid = ud.id')
             ->where('sl.s_udid',$sid)->find();
