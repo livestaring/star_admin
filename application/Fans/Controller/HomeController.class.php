@@ -2,16 +2,16 @@
 /**
  * Created by PhpStorm.
  * User: Powerless
- * Date: 2017-4-21
- * Time: 14:15
+ * Date: 2017-5-02
+ * Time: 09:45
  */
 
-namespace Portal\Controller;
+namespace Fans\Controller;
+use Common\Controller\HomebaseController; 
 
-use Common\Controller\HomebaseController;
-
-class StarCircleController extends HomebaseController
+class HomeController extends HomebaseController
 {
+
     public function index()
     {
         $this->display("index");
@@ -26,9 +26,6 @@ class StarCircleController extends HomebaseController
             echo json_encode($postData);
         }
     }
-
-    public function detail()
-    {
-        $this->display("detail");
-    }
 }
+
+

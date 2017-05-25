@@ -6,15 +6,15 @@
  * Time: 14:15
  */
 
-namespace Portal\Controller;
+namespace Fans\Controller;
 
 use Common\Controller\HomebaseController;
 
-class LiveController extends HomebaseController
+class StarGroupController extends HomebaseController
 {
-    public function living()
+    public function index()
     {
-        $this->display("living");
+        $this->display("index");
     }
 
     public function postData()

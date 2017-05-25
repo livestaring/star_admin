@@ -6,11 +6,11 @@
  * Time: 14:15
  */
 
-namespace Portal\Controller;
+namespace Fans\Controller;
 
 use Common\Controller\HomebaseController;
 
-class starPageController extends HomebaseController
+class AdvanceController extends HomebaseController
 {
     public function index()
     {

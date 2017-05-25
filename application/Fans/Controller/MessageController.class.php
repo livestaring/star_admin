@@ -6,7 +6,7 @@
  * Time: 14:15
  */
 
-namespace Portal\Controller;
+namespace Fans\Controller;
 
 use Common\Controller\HomebaseController;
 

@@ -2,16 +2,16 @@
 /**
  * Created by PhpStorm.
  * User: Powerless
- * Date: 2017-5-02
- * Time: 09:45
+ * Date: 2017-4-21
+ * Time: 14:15
  */
 
-namespace Portal\Controller;
-use Common\Controller\HomebaseController; 
+namespace Fans\Controller;
 
-class HomeController extends HomebaseController
+use Common\Controller\HomebaseController;
+
+class RechargeController extends HomebaseController
 {
-
     public function index()
     {
         $this->display("index");
@@ -27,5 +27,3 @@ class HomeController extends HomebaseController
         }
     }
 }
-
-

@@ -6,11 +6,11 @@
  * Time: 14:15
  */
 
-namespace Portal\Controller;
+namespace Fans\Controller;
 
 use Common\Controller\HomebaseController;
 
-class DownloadController extends HomebaseController
+class StarCircleController extends HomebaseController
 {
     public function index()
     {
@@ -25,5 +25,10 @@ class DownloadController extends HomebaseController
             $postData = $this->httpPost(HTTP_WEB.$url,$data);
             echo json_encode($postData);
         }
+    }
+
+    public function detail()
+    {
+        $this->display("detail");
     }
 }
