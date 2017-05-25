@@ -119,14 +119,19 @@ class Home
     {
         $live = Db::name('Live');
         $liveDb = $live->where('l_channel',$channel)->find();
-        $starList = Db::name('StarList');
-        $where['s_udid'] = $liveDb['l_udid'];
-        $where['s_price'] = $price;
-        if($starList->where($where)->find()){
-            $msg = $this->payment($udId,$channel,$price,$liveDb['l_udid']);
-        }else{
-            $msg['message'] = '支付金额与房间价格不匹配';
+        if($liveDb['l_status'] != 1){
+            $msg['message'] = '直播已结束';
             $msg['code'] = 400;
+        }else{
+            $starList = Db::name('StarList');
+            $where['s_udid'] = $liveDb['l_udid'];
+            $where['s_price'] = $price;
+            if($starList->where($where)->find()){
+                $msg = $this->payment($udId,$channel,$price,$liveDb['l_udid']);
+            }else{
+                $msg['message'] = '支付金额与房间价格不匹配';
+                $msg['code'] = 400;
+            }
         }
         return $msg;
     }
@@ -165,6 +170,7 @@ class Home
                 $live->where('l_channel',$channel)->setInc('l_viewing');
                 $msg['url'] = $this->livePlayUrl($channel);
                 $msg['message'] = '成功进入房间';
+                $msg['msg'] = '温馨提示：倡导绿色文明直播，积极建立向上向善的网络生态环境，平台严禁摄政、涉枪、涉毒、涉保、涉黄、及谩骂等铭感词汇，网警24小时巡查，违规者将终身封号移交公安机关处理';
                 $usersDetail = Db::name('UsersDetail');
                 $usersDetail->where('id',$udId)->setInc('u_score',20);
                 break;
