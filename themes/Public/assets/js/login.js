@@ -167,8 +167,11 @@ $(function(){
                     });
                     //经验值和余额
                     localStorage.u_nickname = result.data.u_nickname;
+                    localStorage.u_avatar = result.data.u_avatar;
                     localStorage.u_score = result.data.u_score;
                     localStorage.u_balance = result.data.u_balance;
+                    localStorage.udid = result.data.udid;
+                    localStorage.tim = result.data.tim;
                     window.location.href = "home/index";
                 }else {
                     //设置是否需要登录时有图片验证码

@@ -170,11 +170,22 @@ var iService = function(){
             }
         });
     };
+
+    //获取链接参数
+    function getQueryString(name) {
+        var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
+        var r = window.location.search.substr(1).match(reg);
+        if (r != null) {
+            return unescape(r[2]);
+        }
+        return null;
+    }
     return{
         focus_Fun:focus_Fun,
         focus_status_btn:focus_status_btn,
         get_user_leval:get_user_leval,
-        book_Fun:book_Fun
+        book_Fun:book_Fun,
+        getQueryString:getQueryString
     }
 }();
 
@@ -256,8 +267,6 @@ $(function(){
         });
 
     };*/
-
-
 
     //搜索
     var search_fun = function(){

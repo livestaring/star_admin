@@ -1,3 +1,18 @@
+
+var selSessHeadUrl = "../img/logo.png"; //默认群组头像
+
+/*
+if (webim.Tool.getQueryString("roomid")) {
+    avChatRoomId = webim.Tool.getQueryString("roomid");//用户自定义房间群id
+}
+var selType = webim.SESSION_TYPE.GROUP;
+var selToID = avChatRoomId;//当前选中聊天id（当聊天类型为私聊时，该值为好友帐号，否则为群号）
+var selSess = null;//当前聊天会话
+*/
+
+
+
+
 //IE9(含)以下浏览器用到的jsonp回调函数
 function jsonpCallback(rspData) {
     //设置接口返回的数据
@@ -11,6 +26,7 @@ function onBigGroupMsgNotify(msgList) {
         //console.warn(msg);
         webim.Log.warn('receive a new avchatroom group msg: ' + msg.getFromAccountNick());
         //显示收到的消息
+        console.log(msg.elems[0].content.text);
         showMsg(msg);
     }
 }
@@ -79,7 +95,7 @@ function sdkLogin() {
             //identifierNick为登录用户昵称(没有设置时，为帐号)，无登录态时为空
             webim.Log.info('webim登录成功');
             applyJoinBigGroup(avChatRoomId);//加入大群
-            hideDiscussForm();//隐藏评论表单
+            //hideDiscussForm();//隐藏评论表单
             initEmotionUL();//初始化表情
         },
         function (err) {
@@ -162,10 +178,17 @@ function showMsg(msg) {
 
     isSelfSend = msg.getIsSend();//消息是否为自己发的
 
+    //接受app发送的消息—————————————————————————————————————————————————————————
     switch (subType) {
 
         case webim.GROUP_MSG_SUB_TYPE.COMMON://群普通消息
-            contentSpan.innerHTML = convertMsgtoHtml(msg);
+            var message = $.parseJSON(String(convertMsgtoHtml(msg)));
+            var nickName = message.nickName,
+            msg = message.msg,
+            userId = message.userId,
+            headPic= message.headPic,
+            userAction =  message.userAction;
+            contentSpan.innerHTML = nickName+": "+msg;
             break;
         case webim.GROUP_MSG_SUB_TYPE.REDPACKET://群红包消息
             contentSpan.innerHTML = "[群红包消息]" + convertMsgtoHtml(msg);
@@ -226,7 +249,7 @@ function convertMsgtoHtml(msg) {
                 break;
         }
     }
-    return webim.Tool.formatHtml2Text(html);
+    return webim.Tool.formatHtml2Text(html).replace(new RegExp(/&quot;/g),'"');
 }
 
 //解析文本消息元素
@@ -495,8 +518,8 @@ function smsPicClick() {
         }
         return;
     } else {
-        hideDiscussTool();//隐藏评论工具栏
-        showDiscussForm();//显示评论表单
+        //hideDiscussTool();//隐藏评论工具栏
+        //showDiscussForm();//显示评论表单
     }
 }
 
@@ -520,8 +543,25 @@ function onSendMsg() {
         $("#send_msg_text").val('');
         return;
     }
+
+    //app需要的json格式
+    var get_msg_json = function(msg_send){
+        var msg_json = {
+            headPic:localStorage.u_avatar,
+            msg:msg_send,
+            nickName:localStorage.u_nickname,
+            userAction:1
+        };
+        msg_json = JSON.stringify(msg_json);
+        //return msg_json.replace(new RegExp(/"/g),'&quot;');
+        return msg_json;
+    };
+
+
     //获取消息内容
     var msgtosend = $("#send_msg_text").val();
+
+
     var msgLen = webim.Tool.getStrBytes(msgtosend);
 
     if (msgtosend.length < 1) {
@@ -569,10 +609,10 @@ function onSendMsg() {
     var emotions = msgtosend.match(expr);
     var text_obj, face_obj, tmsg, emotionIndex, emotion, restMsgIndex;
     if (!emotions || emotions.length < 1) {
-        text_obj = new webim.Msg.Elem.Text(msgtosend);
+        text_obj = new webim.Msg.Elem.Text(get_msg_json(msgtosend));
+        //text_obj = get_msg_json(msgtosend);
         msg.addText(text_obj);
     } else {//有表情
-
         for (var i = 0; i < emotions.length; i++) {
             tmsg = msgtosend.substring(0, msgtosend.indexOf(emotions[i]));
             if (tmsg) {
@@ -596,15 +636,15 @@ function onSendMsg() {
             msg.addText(text_obj);
         }
     }
+    //msg.elems[0].content.text = get_msg_json(msg.elems[0].content);
     webim.sendMsg(msg, function (resp) {
         if (selType == webim.SESSION_TYPE.C2C) {//私聊时，在聊天窗口手动添加一条发的消息，群聊时，长轮询接口会返回自己发的消息
             showMsg(msg);
         }
         webim.Log.info("发消息成功");
         $("#send_msg_text").val('');
-
-        hideDiscussForm();//隐藏评论表单
-        showDiscussTool();//显示评论工具栏
+        //hideDiscussForm();//隐藏评论表单
+        //showDiscussTool();//显示评论工具栏
         hideDiscussEmotion();//隐藏表情
     }, function (err) {
         webim.Log.error("发消息失败:" + err.ErrorInfo);

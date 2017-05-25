@@ -1,0 +1,406 @@
+
+html,body{
+    width: 100%;
+    height: 100%;
+    color: #fff;
+    padding-bottom: 0;
+
+}
+body{
+
+}
+.center{
+    width: 1200px;
+    height: 606px;
+    margin: 0 auto;
+    background: url("../img/room_bg.png") no-repeat;
+    background-size: cover;
+}
+#live-wrap{
+    width: 960px;
+    height: 546px;
+    margin: 0 auto;
+    background: url("../img/living_bg.png") no-repeat;
+    background-size: cover;
+}
+.live-left-wrap{
+    width: 286px;
+
+}
+.live-middle-wrap{
+    width: 310px;
+    background: #fff;
+    position: relative;
+    height: 100%;
+
+}
+.live-right-wrap{
+    width: 364px;
+    height: 100%;
+    position: relative;
+}
+.live-star-info{
+    padding: 26px 22px;
+}
+
+.live-star-info .host-avatar{
+    width: 50px;
+    height: 50px;
+    border-radius: 25px;
+    margin-right: 10px;
+}
+.live-star-info .host-name{
+    font-size: 18px;
+}
+.live-star-info .host-popular{
+    font-size: 12px;
+}
+ul.live-gift-wrap{
+    height: 202px;
+    padding: 10px 16px;
+    border-bottom: 1px solid #706a70;
+    border-top: 1px solid #706a70;
+}
+ul.live-gift-wrap li{
+    height: 24px;
+}
+ul.live-gift-wrap li span{
+    display: inline-block;
+    vertical-align: middle;
+}
+ul.live-gift-wrap li span.user_leval_mark{
+    width: 16px;
+    height: 16px;
+}
+.fans-name{
+    margin-left: 10px;
+    color: #ffbd34;
+}
+ul.live-gift-wrap li span.gift-content{
+    margin: 0 14px 0 34px;
+}
+.icon_mul{
+    width: 8px;
+    height: 9px;
+    background: url("../img/icon_mul.png") no-repeat;
+    margin-right: 6px;
+}
+
+.gift-flower{
+    display: inline-block;
+    width: 37px;
+    height: 16px;
+    background: url('../img/flower_sprites.png') no-repeat;
+}
+
+.gift-flower1{
+    width: 6px;
+    background-position: -12px -12px;
+}
+.gift-flower2{
+    width: 12px;
+    background-position: -42px -12px;
+}
+.gift-flower3{
+    width: 13px;
+    background-position: -78px -12px;
+}
+.gift-flower4{
+    width: 25px;
+    background-position: -115px -12px;
+
+}
+.gift-flower5{
+    width: 36px;
+    background-position: -164px -12px;
+
+}
+.gift-flower6{
+    width: 37px;
+    background-position: -224px -12px;
+
+}
+
+.rewarded-list-wrap{
+    padding: 0 10px;
+
+}
+.live-prize-wrap p.tips{
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+
+}
+.live-prize-wrap h3.title{
+    height: 24px;
+    line-height: 24px;
+    font-size: 14px;
+    text-align: center;
+    background: url("../img/prize_title_bg.png") no-repeat center center;
+    margin: 14px auto;
+
+}
+.rewarded-list-wrap span{
+    display: inline-block;
+    line-height: 24px;
+    margin: 0 6px;
+}
+
+.fans-num{
+    display: inline-block;
+    width: 78px;
+    height: 24px;
+    line-height: 24px;
+    padding: 0 18px 0 10px;
+    border-top-right-radius: 12px;
+    border-bottom-right-radius: 12px;
+    background: rgba(0,0,0,0.6);
+    position: absolute;
+    top: 18px;
+    left: 0;
+    z-index: 1;
+}
+.host-sid{
+    display: inline-block;
+    position: absolute;
+    top: 16px;
+    right: 10px;
+    z-index: 1;
+
+}
+.live-mark{
+    display: inline-block;
+    width: 60px;
+    height: 20px;
+    line-height: 20px;
+    border-radius: 4px;
+    text-align: center;
+    border: 1px solid #fff;
+    position: absolute;
+    top: 44px;
+    right: 8px;
+    font-size: 12px;
+    z-index: 1;
+
+}
+.comments-list-wrap{
+    padding: 16px;
+    height: 230px;
+
+}
+.comments-list-wrap li{
+    margin-bottom: 4px;
+}
+.comments-list-wrap li span{
+    vertical-align: middle;
+    line-height: 24px;
+}
+
+.comments-list-wrap li .user_leval_mark{
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+
+}
+
+.comments-list-wrap li .inline-bg{
+    display: inline-block;
+    background: rgba(255,255,255,0.5);
+    border-radius: 5px;
+}
+.inline-bg,.inline-bg-no{
+    padding: 6px;
+}
+.fans-name{
+    margin-right: 14px;
+}
+.comments-box{
+    border: 2px solid #514f5d;
+}
+.comments-box input{
+    width: 302px;
+    height: 30px;
+    line-height: 30px;
+    border: none;
+    text-indent: 8px;
+    font-size: 12px;
+}
+.comments-box span{
+    width: 56px;
+    height: 30px;
+    line-height: 30px;
+    background: #f20092;
+    text-align: center;
+    font-size: 14px;
+    border-left: 2px solid #514f5d;
+}
+.gift-wrap .gift-title span.line-left,.gift-wrap .gift-title span.line-right{
+    width: 140px;
+    height: 1px;
+    background: #6b6974;
+    margin-top: 12px;
+
+
+}
+.gift-wrap .gift-title span.line-left:after,.gift-wrap .gift-title span.line-right:before{
+    display: inline-block;
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: #6b6974;
+}
+.gift-wrap .gift-title span.line-left:after{
+    float: right;
+    margin: -2px -6px 0 0;
+
+}
+.gift-wrap .gift-title span.line-right:before{
+    float: left;
+    margin: -2px 0 0 -6px;
+
+}
+
+.gift-wrap .gift-title{
+    height: 32px;
+    margin: 28px 0 4px 0;
+    background: url("../img/flower_mark.png") no-repeat center center;
+}
+.gift-wrap .tips-unit{
+    text-align: center;
+    font-size: 12px;
+    color: #ffe6cd;
+    line-height: 18px;
+
+}
+.gift-content .gift-tips{
+    display: inline-block;
+    margin: 0 0 8px 14px;
+    color: #999;
+    font-size: 12px;
+}
+.gift-list{
+    margin-left: 8px;
+}
+.gift-list li{
+    width: 48px;
+    height: 48px;
+    line-height: 50px;
+    margin: 0 4px;
+    border: 1px solid #6b6974;
+    border-radius: 4px;
+    background-color: rgba(0,0,0,0.3);
+    text-align: center;
+    cursor: pointer;
+}
+.gift-list li.active{
+    border: 1px solid #fff;
+    background-color: #000;
+}
+.gift-list li:hover{
+    border: 1px solid #fff;
+    background-color: #000;
+}
+
+.gift-list li span{
+
+}
+
+.gift-content .free-time i{
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    background: #ff7533;
+    color: #fff;
+    text-align: center;
+    margin-left: 4px;
+
+}
+.gift-content .free-time{
+    display: inline-block;
+    font-size: 12px;
+    color: #ff7533;
+    margin: 4px 0 0 16px;
+
+}
+
+.charge-wrap{
+    width: 100%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 44px;
+    line-height: 44px;
+    background: #000;
+}
+.charge-wrap .charge-add-bg{
+    display: inline-block;
+    width: 18px;
+    height: 18px;
+    background: url("../img/icon-add.png") no-repeat;
+    vertical-align: middle;
+
+}
+.charge-wrap .balance{
+    padding: 0 34px 0 16px;
+    font-size: 12px;
+    color: #b8b8b8;
+}
+.charge-wrap .gift-send-btn{
+    width: 100px;
+    text-align: center;
+    background: #f20092;
+    font-size: 20px;
+    cursor: pointer;
+
+}
+
+#live-wrap .live-footer{
+    clear: both;
+    height: 60px;
+    line-height: 60px;
+    background: url("../img/live-bot-bg.png");
+
+
+
+}
+.live-footer{
+    color: #999;
+}
+.live-footer .app-code{
+    margin: 0 24px;
+    position: relative;
+    cursor: pointer;
+}
+
+.live-footer .app-code .code{
+    width: 70px;
+    height: 70px;
+    position: absolute;
+    top: -80px;
+    left: 50%;
+    margin-left: -35px;
+
+}
+
+
+
+/*
+.gift-title span.line-right:before{
+
+}
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+

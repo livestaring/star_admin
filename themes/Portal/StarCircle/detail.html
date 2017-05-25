@@ -134,7 +134,6 @@
     <div class="sc_detail_wra">
         <!--明星发表的动态-->
         <div class="sc_list_box">
-            <a href="detail.html"></a>
             <div class="sc_title clearfix">
                 <a href="javascript:void(0)"><img class="star_img fl" src="__TMPL__Public/assets/img/user_img.png" alt=""></a>
                 <div class="fl">
@@ -275,57 +274,184 @@
 <script>
     headerMove(2);
     $(function(){
-        var user_name = localStorage.u_nickname;
-        var comment_input = $(".user_input");
-        comment_input.on("focus",function(){
-            $(this).stop().animate({"height":"90px"}, "fast");
-        });
-        comment_input.on("blur",function(){
-            if($(this).val()==""){
-                $(this).stop().animate({"height":"28px"}, "fast");
+//        sc_list_box
+        var cid = iService.getQueryString("cid");
+
+        var reply_fun = function(){
+            var user_name = localStorage.u_nickname;
+            var comment_input = $(".user_input");
+            comment_input.on("focus",function(){
+                $(this).stop().animate({"height":"90px"}, "fast");
+            });
+            comment_input.on("blur",function(){
+                if($(this).val()==""){
+                    $(this).stop().animate({"height":"28px"}, "fast");
+                }
+            });
+//            var reply_btn = $(".sub_comment_list .reply_btn");
+            $(".comment_list").on("click",".reply_btn",function(){
+                var reply_name = $(this).data("name");
+                var c_udid = $(this).data("c_udid");
+                var parentid = $(this).data("c_parudid");
+                var input_wrap =  $(this).parents(".comment_list").children(".new_comment");
+                input_wrap.slideDown();
+                input_wrap.find(".user_input").attr("placeholder",user_name+"回复"+reply_name);
+                input_wrap.find(".user_input").attr({"data-c_udid":c_udid,"data-user_name":user_name,"data-reply_name":reply_name,"data-parentid":parentid});
+            });
+            $(".new_comment .send_btn").on("click",function(){
+                var send_this = $(this);
+                var description = $(this).parents(".new_comment").find(".user_input").val();
+//              Circles/comSend
+                var pudid = $(this).parents(".new_comment").find(".user_input").data("c_udid");
+                var user_name = $(this).parents(".new_comment").find(".user_input").data("user_name");
+                var reply_name = $(this).parents(".new_comment").find(".user_input").data("reply_name");
+                var parentid = $(this).parents(".new_comment").find(".user_input").data("parentid");
+                var comList_param = {
+                    url:'Circles/comSend',
+                    data:{
+                        cid: cid,
+                        description: description,
+                        parent: parentid,
+                        pudid: pudid,
+                        type: 20
+                    }
+                };
+                $.JsonRpc(comList_param,function(data){
+                    var sub_comment_list = send_this.parents(".comment_list").find(".sub_comment_list");
+                    var tpl =
+                            '<div class="sub_comment">'+
+                                '<div class="info">'+
+                                '<span class="name">'+user_name+"：回复"+reply_name+'</span><span class="time">'+new Date(parseInt(data.time) * 1000).toLocaleString().replace(/:\d{1,2}$/,'')+'</span>'+
+                                '</div>'+
+                                '<p class="comment">'+data.content.description+'</p>'+
+                                '<div class="sub_tool_group clearfix">'+
+                            '<span data-name="'+user_name+'" data-c_udid="'+pudid+'" class="reply_btn fl">回复</span>'+
+                            '<span class="detel_btn fr">删除</span>'+
+                                '</div>'+
+                            '</div>';
+                    $(tpl).prependTo(sub_comment_list);
+//                    .find(".comment_list")
+//                    .sub_comment_list
+                });
+            });
+            $(".new_comment .cancel_btn").on("click",function(){
+                $(this).parents(".new_comment").slideUp();
+                $(this).parents(".new_comment").find(".user_input").val("").trigger("blur");
+            });
+
+            $(".main_comment .cancel_btn").on("click",function(){
+                $(this).parents(".main_comment").find(".user_input").val("").trigger("blur");
+            });
+        };
+
+        //    $('.sc_list_box').load('index.html #testleft #cid16');
+        //    Circles/circleList
+
+       /* var circleList_param = {
+            url:'Circles/circleList',
+            data:{
+                suid: cid,
+                page: 1
             }
-        });
-        var reply_btn = $(".reply_btn");
-        reply_btn.on("click",function(){
-            var reply_name = $(this).data("name");
-            var input_wrap =  $(this).parents(".comment_list").children(".new_comment");
-            input_wrap.slideDown();
-            input_wrap.find(".user_input").attr("placeholder",user_name+"回复"+reply_name)
+        };
+        $.JsonRpc(circleList_param,function(data){
+            console.log(data);
+            var tpl = "";
+            tpl +=
+                '<div class="sc_title clearfix">'+
+                    '<a href="javascript:void(0)"><img class="star_img fl" src="__TMPL__Public/assets/img/user_img.png" alt=""></a>'+
+                    '<div class="fl">'+
+                        '<h4 class="star_name">韩雪</h4>'+
+                        '<p class="star_publish_time">2小时前</p>'+
+                    '</div>'+
+                '</div>'+
+                '<p class="star_publish_txt"><a href="##">新的一年～是不是该把头发留长了？ </a></p>'+
+                '<div class="imgWra clearfix">'+
+                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
+                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
+                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
+                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
+                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
+                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
+                '</div>'+
+                '<ul class="sc_row_line clearfix">'+
+                    '<li>'+
+                        '<span>2.3万</span>'+
+                        '<i class="ic_praise"></i>'+
+                    '</li>'+
+                    '<li>'+
+                        '<span>320</span>'+
+                        '<i class="ic_comment"></i>'+
+                    '</li>'+
+                    '<li>'+
+                        '<span>2.3万</span>'+
+                        '<i class="ic_share"></i>'+
+                    '</li>'+
+                '</ul>';
 
-        });
-
-        $(".new_comment .cancel_btn").on("click",function(){
-            $(this).parents(".new_comment").slideUp();
-        });
-
-        $(".main_comment .cancel_btn").on("click",function(){
-            $(this).parents(".main_comment").find(".user_input").val("").trigger("blur");
 
 
-//            $(this).
-        });
-
-
-//        Circles/comList
+            console.log(data);
+        });*/
         var comList_param = {
             url:'Circles/comList',
             data:{
-                cid:"11",
+                cid: cid,
                 type:"20"
             }
         };
         $.JsonRpc(comList_param,function(data){
-            console.log(data);
+            data = data.data.list;
+            var tpl = "";
+            $.each(data,function(i){
+                tpl +=
+                    '<li class="clearfix comment_list">'+
+                        '<div class="auth_comment">'+
+                            '<img class="fl auth_pic" src="'+data[i].u_avatar+'" alt="">'+
+                                '<div class="info fl">'+
+                                    '<p class="name">'+data[i].u_nickname+'</p>'+
+                                    '<p class="time">'+data[i].c_createtime.slice(0,16)+'</p>'+
+                                '</div>'+
+                                '<p class="comment" style="clear:both">'+data[i].c_content+
+                                '</p>'+
+                                '<div class="sub_tool_group clearfix">'+
+                                    '<span data-name="'+data[i].u_nickname+'" data-cid="'+data[i].cid+'" data-c_udid="'+data[i].c_udid+'" data-c_parudid="'+data[i].cid+'" class="reply_btn fl">回复</span>'+
+                                    '<span class="detel_btn fr">删除</span>'+
+                                '</div>'+
+                        '</div>'+
+                    '<div class="sub_comment_list">';
+
+                if(data[i].children){
+                    for(var k=0;k<data[i].children.length;k++){
+                        tpl +=
+                            '<div class="sub_comment">'+
+                            '<div class="info">'+
+                            '<span class="name">'+data[i].children[k].cnickname+"：回复"+data[i].children[k].pnickname+'</span><span class="time">'+data[i].children[k].c_createtime.slice(0,16)+'</span>'+
+                            '</div>'+
+                            '<p class="comment">'+data[i].children[k].c_content+'</p>'+
+                            '<div class="sub_tool_group clearfix">'+
+                            '<span data-name="'+data[i].children[k].cnickname+'"  data-cid="'+data[i].children[k].cid+'" data-c_udid="'+data[i].children[k].c_udid+'" data-c_parudid="'+data[i].children[k].c_parent+'" class="reply_btn fl">回复</span>'+
+                            '<span class="detel_btn fr">删除</span>'+
+                            '</div>'+
+                            '</div>';
+                    }
+                }
+
+                tpl +=
+                '</div>'+
+                '<!--评论input-->'+
+                '<div class="new_comment clearfix displayNone">'+
+                    '<div class="clearfix user_input_wrap">'+
+                        '<textarea placeholder="" name="" id="" class="user_input fr" cols="30" rows="10"></textarea>'+
+                    '</div>'+
+                    '<span class="fr send_btn">回复</span>'+
+                    '<span class="fr cancel_btn">取消</span>'+
+                    '</div>'+
+                    '</li>';
+            });
+            $(".comments_wra").html(tpl);
+            reply_fun();
         });
-
-
-
-
-
-
-
-
-
 
 
     });

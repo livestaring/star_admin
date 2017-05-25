@@ -21,7 +21,7 @@
                     <p class="star_publish_time">2小时前</p>
                 </div>
             </div>
-            <p class="star_publish_txt"><a href="##">新的一年～是不是该把头发留长了？ </a></p>
+            <p class="star_publish_txt circle_detail"><a href="##">新的一年～是不是该把头发留长了？ </a></p>
             <div class="imgWra clearfix">
                 <img src="__TMPL__Public/assets/img/user_img.png" alt="">
                 <img src="__TMPL__Public/assets/img/user_img.png" alt="">
@@ -182,7 +182,7 @@
                             img_all += '<img src="'+img_arr[i]+'" alt="">';
                         }
                         var tpl =
-                                '<div class="sc_list_box">'+
+                                '<div class="sc_list_box" id="cid'+star_list_data[index].cid+'">'+
                                     '<div class="sc_title clearfix">'+
                                         '<a href="../StarPage/index.html?u_sid='+star_list_data[index].cid+'"><img class="star_img fl" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
                                         '<div class="fl">'+
@@ -225,7 +225,6 @@
                         }
                     });
                     get_mySubscribe();
-
                 });
             }
         });

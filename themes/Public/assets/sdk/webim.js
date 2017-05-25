@@ -3057,7 +3057,9 @@ var webim = { // namespace object webim
 
     // class Msg.Elem.Text
     Msg.Elem.Text = function (text) {
-        this.text = tool.xssFilter(text);
+        this.text = text;
+        //去掉quot字符
+        //this.text = tool.xssFilter(text);
     };
     Msg.Elem.Text.prototype.getText = function () {
         return this.text;

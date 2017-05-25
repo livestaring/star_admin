@@ -71,7 +71,7 @@ $(function(){
         });
     });
 
-    var getLiveData = function(pageNum,ListNum,navIndex){
+    var getLiveData = function(pageNum,ListNum,navIndex,callback){
         //var url = 'http://192.168.1.111:8080/v002/Homes/homeList';
         var param = {
             url:'Homes/homeList',
@@ -105,19 +105,22 @@ $(function(){
                     var l_createtime = String(liveData[i].l_createtime).split(":");
                     liveHtml +=
                         '<li>'+
+                        '<a href="../Live/living?roomid='+liveData[i].l_channel+'&suid='+liveData[i].l_udid+'">'+
                         '<img class="fl" src="'+liveData[i].u_avatar+'" alt="">'+
                         '<div class="fl">'+
                         '<h4 class="star_name">'+liveData[i].s_name+'</h4>'+
                         '<p class="live_time">已开播'+l_createtime[0]+'小时'+l_createtime[1]+'分</p>'+
                         '</div>'+
                         '<span class="fr live_but">直播中</span>'+
+                        '</a>'+
                         '</li>';
                     $(liveHtml).prependTo(".livingWrapper");
                 }else {
+
                     liveHtml +=
                         '<div class="listBox">'+
                         '<div class="listPic">'+
-                        '<a href="#">'+
+                        '<a href="../Live/living?roomid='+liveData[i].l_channel+'&suid='+liveData[i].l_udid+'">'+
                         '<img src="'+liveData[i].s_image+'" alt="">'+
                         '<p class="time">已开播'+liveTime[0]+'小时'+liveTime[1]+'分</p>'+
                         '<span class="play_layer"><i></i></span>'+
@@ -163,24 +166,35 @@ $(function(){
 
             $(liveHtml).appendTo(".livingBox");
             listMove();
+            if(callback){
+                var playPageNum,playListNum;
+                if(navIndex==0){
+                    playPageNum = 1;
+                    playListNum = 9;
+                }else  if(navIndex==1){
+                    playPageNum = 1;
+                    playListNum = 6;
+                }
+                callback(playPageNum,playListNum,navIndex,getCallData);
+            }
         });
     };
 
     var getCallData = function(pageNum,ListNum,navIndex){
 
         var page_t = function(){
-            var page_total;
+            var page_total,time_rest;
             var param = {
                 url:'Homes/shoutList',
                 data:{
-                    page:1
+                    page:pageNum
                 }
             };
             $.JsonRpc(param,function(data){
                 data = data.data;
                 page_total = Math.ceil(data.num/20);
+                time_rest = data.number;//剩余次数
                 return page_total;
-
             },false);
             return page_total;
         };
@@ -192,33 +206,50 @@ $(function(){
             //呼唤列表数据
             var pushEveryCall = function(le){
                 var tpl="";
-                for(var i=le;i<le+6;i++){
+                for(var i=le*6;i<le*6+ListNum;i++){
                     tpl +=
                         '<div class="call_item clearfix">'+
-                        '<i class="rank_num fl">1</i>'+
-                        '<img class="fl" src="/themes//Public/assets/img/star.jpg" alt="">'+
+                        '<i class="rank_num fl">'+(i+1)+'</i>'+
+                        '<img class="fl" src="'+callDataArray[i].s_image+'" alt="">'+
                         '<div class="info fl">'+
-                        '<h3>杨幂</h3>'+
+                        '<h3>'+callDataArray[i].s_name+'</h3>'+
                         '<p>'+
-                        '<span><i class="ic_l_star"></i>132123</span>'+
-                        '<span><span class="num">5557</span>留言</span>'+
+                        '<span><i class="ic_l_star"></i>'+callDataArray[i].s_number+'</span>'+
+                        '<span><span class="num">'+callDataArray[i].s_comment+'</span>留言</span>'+
                         '</p>'+
                         '</div>'+
                         '<div class="fr add_star_wrap">'+
-                        '<span class="add_star_btn">加星</span>'+
+                        '<span data-s_id = "'+callDataArray[i].s_id+'" class="add_star_btn">加星</span>'+
                         '<p>已为Ta<span class="add_num">+&nbsp;1</span><i class="ic_g_star"></i></p>'+
                         '</div>'+
                         '</div>';
                 }
                 $(tpl).appendTo(".callBox");
+                $(".add_star_btn").off("click").on("click",function(){
+                    var shout_param = {
+                        url:'Homes/shout',
+                        data:{
+                            shout:$(this).data("s_id")
+                        }
+                    };
+                    $.JsonRpc(shout_param,function(data){
+                        data = data.data;
+                        if(data.status ==10){
+                            var time_rest = data.number; //剩余次数
+                            alert(data.message+"剩余次数："+time_rest);
+                        }
+                    })
+                });
+
             };
+            var k = 0;
             $(".call_more").on("click",function(){
                 var clickTime = Math.ceil(callDataArray.length/6);
-                var k = 0;
                 if (k<clickTime){
                     pushEveryCall(k++);
                 }
             });
+            $(".call_more").trigger("click");
         };
 
         var callData = [];
@@ -241,15 +272,12 @@ $(function(){
             }
         }
 
-
-
-
     };
 
-    setTimeout(getCallData,3000);
+    //setTimeout(getCallData,3000);
 
     //getCallData();
-    var getPlayData = function(pageNum,ListNum,navIndex){
+    var getPlayData = function(pageNum,ListNum,navIndex,callback){
         var param = {
             url:'Homes/homeList',
             data:{
@@ -282,7 +310,7 @@ $(function(){
                     //var l_createtime = String(playData[i].l_createtime).split(":");
                     playHtml +=
                         '<li class="'+tripleBox+'">'+
-                        '<a href="#">'+
+                        '<a href="../Live/living?roomid='+playData[i].l_channel+'">'+
                         '<img src="'+playData[i].s_image+'" alt="">'+
                         '<i></i>'+
                         '</a>'+
@@ -292,7 +320,7 @@ $(function(){
                     playHtml +=
                         '<div class="listBox">'+
                         '<div class="listPic">'+
-                        '<a href="#">'+
+                        '<a href="../Live/living?roomid='+playData[i].l_channel+'">'+
                         '<img src="'+playData[i].s_image+'" alt="">'+
                         '<p class="time">回放</p>'+
                         '<span class="play_layer"><i></i></span>'+
@@ -335,9 +363,12 @@ $(function(){
                 });
             };
             getPlayPage();
-
             $(playHtml).appendTo(".backBox ");
             listMove();
+            if(callback&&navIndex==0){
+                var pageNum=1,ListNum=6;
+                callback(pageNum,ListNum,navIndex);
+            }
         });
     };
 
@@ -501,10 +532,10 @@ $(function(){
             getAdvanceData(advancePageNum,advanceListNum);
         }
 
-        getLiveData(livePageNum,liveListNum,navIndex);
-        getPlayData(playPageNum,playListNum,navIndex);
-        listMove();
+        getLiveData(livePageNum,liveListNum,navIndex,getPlayData);
 
+        //getPlayData(playPageNum,playListNum,navIndex);
+        listMove();
         advance_more.on("click",function(){
             advancePageNum += 1;
             getAdvanceData(advancePageNum,advanceListNum);

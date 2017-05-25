@@ -1877,9 +1877,11 @@ ul.sp_list_btn li a:hover{
 }
 /*私信详情*/
 .sc_chat_wra{
-    padding: 10px 30px;
-    height: 400px;
-    overflow: auto;
+    /*padding: 10px 30px;*/
+    min-height: 400px;
+    width: 638px;
+    margin: 10px auto;
+    /*overflow: auto;*/
 }
 .sc_chat_wra .sc_chat_star{
 
@@ -1888,13 +1890,13 @@ ul.sp_list_btn li a:hover{
     margin-bottom: 26px;
 }
 .sc_chat_star img,.sc_chat_user img{
-    width: 50px;
-    height: 50px;
+    width: 40px;
+    height: 40px;
     border-radius: 25px;
 }
 .sc_bubble_wra .sc_bubble_txt{
     padding: 12px;
-    line-height: 26px;
+    line-height: 16px;
     border-radius: 6px;
     color: #333;
     font-size: 12px;
@@ -1917,11 +1919,14 @@ ul.sp_list_btn li a:hover{
     font-size: 10px;
     margin: 10px 20px;
 }
-
 .sc_chat_user .sc_bubble_wra .sc_bubble_txt{
     background: #04dd98;
     margin-right: 18px;
-
+    line-height: 16px;
+    float: right;
+}
+.sc_chat_star .sc_bubble_wra .sc_bubble_txt{
+    float: left;
 }
 
 .sc_chat_user .sc_bubble_wra .sc_bubble_icon{
@@ -1999,11 +2004,12 @@ ul.sp_list_btn li a:hover{
 .ml_user_info .ml_icon,.cm_user_info .cm_icon{
     width: 50px;
     height: 22px;
-    line-height: 22px;
+    /*line-height: 22px;*/
     border-radius: 6px;
     text-align: center;
-    color: #ff9a9a;
-    border: 1px solid #ff9a9a;
+    color: #ccc;
+    /*color: #ff9a9a;*/
+    /*border: 1px solid #ff9a9a;*/
 }
 .ml_user_info .user_name,.cm_user_info .user_name{
     font-size: 14px;
