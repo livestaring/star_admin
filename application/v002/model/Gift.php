@@ -122,18 +122,22 @@ class Gift
 
     public function userSend($channel,$cid,$udId,$receive)
     {
+        $live = Db::name('Live')->where('l_channel',$channel)->find();
         $configDb = Db::name('Config')->where('id',$cid)->find();
+        $starList = Db::name('StarList')->where('s_udid',$receive)->find();
         $users = Db::name('usersDetail');
         $usersDb = $users->where('id',$udId)->find();
-        if($usersDb['u_balance'] - $configDb['c_value'] < 0){
+        if($live['l_status'] != 1){
+            $msg['message'] = '直播已结束';
+            $msg['code'] = 400;
+        }elseif($usersDb['u_balance'] - $configDb['c_value'] < 0){
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
-            $star = $users->where('id',$receive)->find();
             $users->where('id',$udId)->setDec('u_balance',$configDb['c_value']*100);
             $users->where('id',$udId)->setInc('u_use',$configDb['c_value']*100);
-            $users->where('id',$receive)->setInc('u_balance',($configDb['c_value']*100) * ($star['u_ratio']/100));
             $users->where('id',$receive)->setInc('u_obtain',$configDb['c_value']*100);
+            $users->where('id',$receive)->setInc('u_balance',($configDb['c_value']*100) * ($starList['s_ratio']/100));
             $list['o_udid'] = $udId;
             $list['o_receive'] = $receive;
             $list['o_channel'] = $channel;
