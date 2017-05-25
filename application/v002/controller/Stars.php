@@ -127,15 +127,13 @@ class Stars extends Controller
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
+                $data['udId'] = $udId;
+                $url = '/Callbacks/createRoom';
+                $this->postData($data,$url);
+
                 $code = 200;
                 $star = new Star();
                 $types = $star->openPlay($udId);
-                if($types['channel']){
-                    $data['udId'] = $udId;
-                    $data['channel'] = $types['channel'];
-                    $url = '/Callbacks/createRoom';
-                    $this->postData($data,$url);
-                }
                 $content = input('post.');
             }else{
                 return false;
