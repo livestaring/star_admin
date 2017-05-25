@@ -157,7 +157,7 @@ class Messages extends Controller
                 $message = new Message();
                 $cid = input('post.cid');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->leaveContent($cid,$page);
+                $types = $message->leaveContent($udId,$cid,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -183,7 +183,7 @@ class Messages extends Controller
                 $message = new Message();
                 $parent = input('post.parent');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $message->commentContent($parent,$page);
+                $types = $message->commentContent($udId,$parent,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -272,7 +272,7 @@ class Messages extends Controller
                 }
                 $types['private'] = $message->privateList($udId,10,1,$star);//私信
                 $types['leave'] = $message->infoContent($udId,30,10,1,$star); //留言
-                $types['comment'] = $message->infoContent($udId,20,10,1,$star);//评论
+                $types['comment'] = $message->infoContent($udId,20,10,1,0);//评论
                 $content = input('post.');
             }else{
                 return false;
