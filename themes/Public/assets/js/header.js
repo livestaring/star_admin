@@ -284,16 +284,16 @@ $(function(){
                 '</div>'+
                 '<div class="search_title">搜索：'+input_val+'</div>'+
                 '<ul class="search_list">'+
-                '<li class="clearfix">'+
-                '<a href="##"><img class="star_img fl" src="" alt=""></a>'+
-                '<a href="##" class="info fl">'+
-                '<h5>刘涛</h5>'+
-                '<p>10000人关注</p>'+
-                '</a>'+
-                '<a class="focus_btn fr" href="javascript:void(0)">'+
-                '<i class="ic_follow"></i>关注'+
-                '</a>'+
-                '</li>'+
+                    /*'<li class="clearfix">'+
+                    '<a href="##"><img class="star_img fl" src="" alt=""></a>'+
+                    '<a href="##" class="info fl">'+
+                    '<h5>刘涛</h5>'+
+                    '<p>10000人关注</p>'+
+                    '</a>'+
+                    '<a class="focus_btn fr" href="javascript:void(0)">'+
+                    '<i class="ic_follow"></i>关注'+
+                    '</a>'+
+                    '</li>'+*/
                 '</ul>'+
                 '</div>';
 

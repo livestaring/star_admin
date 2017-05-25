@@ -214,8 +214,8 @@ $(function(){
                         '<div class="info fl">'+
                         '<h3>'+callDataArray[i].s_name+'</h3>'+
                         '<p>'+
-                        '<span><i class="ic_l_star"></i>'+callDataArray[i].s_number+'</span>'+
-                        '<span><span class="num">'+callDataArray[i].s_comment+'</span>留言</span>'+
+                        '<i class="ic_l_star"></i><span class="s_number">'+callDataArray[i].s_number+'</span>'+
+                        '<span><span class="num s_comment">'+callDataArray[i].s_comment+'</span>留言</span>'+
                         '</p>'+
                         '</div>'+
                         '<div class="fr add_star_wrap">'+
@@ -226,6 +226,7 @@ $(function(){
                 }
                 $(tpl).appendTo(".callBox");
                 $(".add_star_btn").off("click").on("click",function(){
+                    var btn_now = $(this);
                     var shout_param = {
                         url:'Homes/shout',
                         data:{
@@ -233,10 +234,17 @@ $(function(){
                         }
                     };
                     $.JsonRpc(shout_param,function(data){
+                        var s_number_wrap = btn_now.parents(".call_item").find(".s_number");
                         data = data.data;
-                        if(data.status ==10){
-                            var time_rest = data.number; //剩余次数
+                        var time_rest;
+                        if(data.status == 10){
+                            time_rest = data.number; //剩余次数
                             alert(data.message+"剩余次数："+time_rest);
+                            s_number_wrap.html(parseInt(s_number_wrap.html())+1);
+                        }else if(data.status == 20){
+                            time_rest = data.number; //剩余次数
+                            alert(data.message+"剩余次数："+time_rest);
+                            s_number_wrap.html(parseInt(s_number_wrap.html())-1);
                         }
                     })
                 });
@@ -247,6 +255,8 @@ $(function(){
                 var clickTime = Math.ceil(callDataArray.length/6);
                 if (k<clickTime){
                     pushEveryCall(k++);
+                }else {
+                    $(this).html("已经加载全部");
                 }
             });
             $(".call_more").trigger("click");
