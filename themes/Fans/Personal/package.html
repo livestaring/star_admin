@@ -17,18 +17,13 @@
         <h3>
             收到的红包
         </h3>
-        <h1 class="pg_total_wra">L币总额：<span class="pg_total">156个</span></h1>
+        <h1 class="pg_total_wra">L币总额：<span class="pg_total"></span></h1>
 
         <ul class="pk_list">
             <li class="title">
                 <span>姓名</span>
                 <span>L币（个）</span>
                 <span>时间</span>
-            </li>
-            <li>
-                <span>高圆圆</span>
-                <span>88元</span>
-                <span>5.15</span>
             </li>
         </ul>
 
@@ -98,13 +93,12 @@
         data =  data.data.list;
         var tpl="";
         $.each(data,function(i){
-            var o_createtime = data[i].o_createtime.substr(0,10).split("-");
-            var time = o_createtime[1]+"."+o_createtime[2];
+            var o_createtime = data[i].o_createtime.substr(0,16).replace(/-/g,".").replace(/ /g,"-");
             tpl+=
                 '<li>'+
-                '<span>'+data[i].u_nickname+'</span>'+
-                '<span class="user_package" data-user_package = "'+data[i].o_money+'">'+data[i].o_money+'</span>'+
-                '<span>'+time+'</span>'+
+                '<span>'+data[i].s_name+'</span>'+
+                '<span class="user_package" data-user_package = "'+data[i].g_sponsor+'">'+data[i].g_sponsor+'</span>'+
+                '<span>'+o_createtime+'</span>'+
                 '</li>';
         });
         $(tpl).appendTo(".pk_list");

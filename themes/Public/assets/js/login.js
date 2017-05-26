@@ -173,11 +173,15 @@ $(function(){
                     localStorage.udid = result.data.udid;
                     localStorage.u_type = result.data.u_type;
                     localStorage.tim = result.data.tim;
-                    if(result.data.u_type == 100){
-                        window.location.href = "Star/home/index";
-                    }else{
-                        window.location.href = "Fans/home/index";
-                    }
+                    localStorage.level = result.data.level;
+
+                    window.location.href = "Fans/home/index";
+
+                    /* if(result.data.u_type == 100){
+                         window.location.href = "Star/home/index";
+                     }else{
+                         window.location.href = "Fans/home/index";
+                     }*/
                 }else {
                     //设置是否需要登录时有图片验证码
                     console.log(img_code_verify_flag);

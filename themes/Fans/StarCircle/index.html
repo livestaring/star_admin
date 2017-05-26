@@ -79,7 +79,7 @@
     <div class="fr rightBox">
         <div class="liveTitle clearfix">
             <h4 class="fl">我关注的</h4>
-            <span class="follow_num fr">(30人)</span>
+            <span class="follow_num fr"></span>
             <!--  <b class="page_len">1/6</b>
             <b class="page_next fr"></b>
             <b class="page_prev fr"></b>-->
@@ -92,7 +92,7 @@
                     <span  class="fr live_but">直播中</span>
                 </a>
             </li>-->
-            <div class="live_all_but">全部直播<span></span></div>
+            <a href="{:U('Personal/focus')}" class="live_all_but">查看全部<span></span></a>
         </ul>
         <div class="down_load_code">
             <p>下载livestar手机app</p>
@@ -126,7 +126,7 @@
             var le = mySubscribe_data.length;
 
             if(le<8){
-                $(".follow_num").html(le+"人");
+                $(".follow_num").html('('+le+"人"+')');
             }else {
                 $(".follow_num").html("8人");
             }

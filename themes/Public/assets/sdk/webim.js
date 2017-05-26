@@ -726,10 +726,21 @@ var webim = { // namespace object webim
 
     //群消息子类型
     var GROUP_MSG_SUB_TYPE = {
+        "MSG_NONE":0,   //无事件
+        "MSG_Text":1,   //文本消息
+        "MSG_FANS_ENTERLIVE":2, //粉丝进入直播间
+        "MSG_FANS_EXITLIVE":3, //粉丝退出直播间
+        "MSG_Like":4,           //点赞消息
+        "MSG_BARRAGE":5,        //弹幕消息
+        "MSG_STAR_GIFT":6,      //明星发送礼物消息
+        "MSG_STAR_RED_PACKAGE":7, //红包消息
+        "MSG_FANS_GIFT":8,          //粉丝发送礼物消息
+        "MSG_STAR_EXITLIVE":9     //明星退出直播间
+/*
         "COMMON": 0,//普通消息
         "LOVEMSG": 1,//点赞消息
         "TIP": 2,//提示消息
-        "REDPACKET": 3//红包消息
+        "REDPACKET": 3//红包消息*/
     };
 
     //群消息优先级类型
@@ -1879,7 +1890,7 @@ var webim = { // namespace object webim
                     'MsgBody': []
                 };
                 switch (subType) {
-                    case GROUP_MSG_SUB_TYPE.COMMON:
+                   /* case GROUP_MSG_SUB_TYPE.COMMON:
                         msgInfo.MsgPriority = "COMMON";
                         break;
                     case GROUP_MSG_SUB_TYPE.REDPACKET:
@@ -1887,6 +1898,36 @@ var webim = { // namespace object webim
                         break;
                     case GROUP_MSG_SUB_TYPE.LOVEMSG:
                         msgInfo.MsgPriority = "LOVEMSG";
+                        break;*/
+                    case GROUP_MSG_SUB_TYPE.MSG_NONE:
+                        msgInfo.MsgPriority = "MSG_NONE";
+                        break;
+                    case GROUP_MSG_SUB_TYPE.MSG_Text:
+                        msgInfo.MsgPriority = "MSG_Text";
+                        break;
+                    case GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE:
+                        msgInfo.MsgPriority = "MSG_FANS_ENTERLIVE";
+                        break;
+                    case GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:
+                        msgInfo.MsgPriority = "MSG_FANS_EXITLIVE";
+                        break;
+                    case GROUP_MSG_SUB_TYPE.MSG_Like:
+                        msgInfo.MsgPriority = "MSG_Like";
+                        break;
+                    case GROUP_MSG_SUB_TYPE.MSG_BARRAGE:
+                        msgInfo.MsgPriority = "MSG_BARRAGE";
+                        break;
+                    case GROUP_MSG_SUB_TYPE.MSG_STAR_GIFT:
+                        msgInfo.MsgPriority = "MSG_STAR_GIFT";
+                        break;
+                    case GROUP_MSG_SUB_TYPE.MSG_STAR_RED_PACKAGE:
+                        msgInfo.MsgPriority = "MSG_STAR_RED_PACKAGE";
+                        break;
+                    case GROUP_MSG_SUB_TYPE.MSG_FANS_GIFT:
+                        msgInfo.MsgPriority = "MSG_FANS_GIFT";
+                        break;
+                    case GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:
+                        msgInfo.MsgPriority = "MSG_STAR_EXITLIVE";
                         break;
                     case GROUP_MSG_SUB_TYPE.TIP:
                         log.error("不能主动发送群提示消息,subType=" + subType);

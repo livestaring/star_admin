@@ -1798,6 +1798,19 @@ ul.sp_list_btn li a:hover{
     /*width: 636px;*/
     border: 1px solid #d7d7d7;
     margin-top: 20px;
+    position: relative;
+}
+
+.wf_list li .receive-status{
+    position: absolute;
+    width: 50px;
+    height: 36px;
+    line-height: 36px;
+    border-top-left-radius: 18px;
+    border-bottom-left-radius: 18px;
+    background: #04dd98;
+    top: 0;
+    right: 0;
 }
 
 .wf_list li div{
@@ -1820,19 +1833,19 @@ ul.sp_list_btn li a:hover{
     padding-left: 22px;
     margin-bottom: 14px;
 }
-
+.wf_list p.font-red{
+    color: #ff9999;
+}
 .gp_wra .p_lasttime{
     color: #ff9e86;
 }
-
 .wf_list h5.info_receive{
-    color: #03b47a;
-    padding: 24px 0;
+    color: #333;
+    padding: 14px 0;
     padding-left: 22px;
-    cursor: pointer;
-    background: url("../img/ic_down.png") no-repeat 90px center;
+    /*cursor: pointer;*/
+    /*background: url("../img/ic_down.png") no-repeat 90px center;*/
 }
-
 /*私信*/
 .sc_list_wra li.sc_list a{
     display: block;
@@ -1843,7 +1856,6 @@ ul.sp_list_btn li a:hover{
 .sc_list_wra li.sc_list a:hover{
     background: #f4faf7;
 }
-
 .sc_list .item_left{
 
 }
@@ -1898,6 +1910,8 @@ ul.sp_list_btn li a:hover{
 }
 .sc_bubble_wra .sc_bubble_txt{
     padding: 12px;
+    min-height: 16px;
+    min-width: 20px;
     line-height: 16px;
     border-radius: 6px;
     color: #333;

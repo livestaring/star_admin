@@ -87,6 +87,12 @@ i{
     font-style: normal;
 }
 
+.font-blue{
+    color: #04dd98;
+}
+.font-red{
+    color: #ff9999;
+}
 /*.btn_confirm{
     box-sizing: border-box;
     width: 82px;

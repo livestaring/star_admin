@@ -17,9 +17,9 @@
             }
             if(data.obtain.list.length>0){
                 if(data.obtain.list[0].o_type==10){
-                    ms_content.eq(1).html(data.obtain.list[0].u_nickname+"送了你一个"+data.obtain.list[0].o_money+"元的红包");
+                    ms_content.eq(1).html(data.obtain.list[0].s_name+"送了你一个"+data.obtain.list[0].g_sponsor+"L币的红包");
                 }else if(data.obtain.list[0].o_type==20){
-                    ms_content.eq(1).html(data.obtain.list[0].u_nickname+"送了你一个"+data.obtain.list[0].g_name);
+                    ms_content.eq(1).html(data.obtain.list[0].s_name+"送了你一个"+data.obtain.list[0].g_name);
                 }
                 unread_icon.eq(1).addClass("ic_cir");
             }

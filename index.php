@@ -71,6 +71,7 @@ define("HTML_PATH", SITE_PATH . "data/runtime/Html/");
 //版本号
 define("THINKCMF_VERSION", 'W2.0.0');
 define("HTTP_WEB", 'http://192.168.1.111:8080/v002/');
+//define("HTTP_WEB", 'http://test.api.livestaring.com/v002/');
 define("PLAY_UEL", 'http://5853.liveplay.myqcloud.com/live/5853_');
 
 define("THINKCMF_CORE_TAGLIBS", 'cx,Common\Lib\Taglib\TagLibSpadmin,Common\Lib\Taglib\TagLibHome');

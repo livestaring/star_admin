@@ -35,8 +35,8 @@
             </div>
             <ul class="sp_list_btn fl">
                 <li><a href="##">正在直播<span class="arrow_r fr"></span></a></li>
-                <li><a href="##">发私信<span class="arrow_r fr"></span></a></li>
-                <li><a href="##">我要留言<span class="arrow_r fr"></span></a></li>
+                <li class="secret_btn"><a href="javascript:void(0)">发私信<span class="arrow_r fr"></span></a></li>
+                <li class="leave_btn"><a href="javascript:void(0)">我要留言<span class="arrow_r fr"></span></a></li>
             </ul>
         </div>
         <div class="layui-tab layui-tab-brief" lay-filter="tab_star">
@@ -50,7 +50,7 @@
             <div class="layui-tab-content">
                 <div class="layui-tab-item layui-show">
                     <ul class="sp_advance_wra">
-                        <li class="clearfix">
+                       <!-- <li class="clearfix">
                             <img class="fl sp_star_pic" src="__TMPL__Public/assets/img/star.jpg" alt="">
                             <div class="fl sp_info">
                                 <h4 class="sp_star_name">王凯</h4>
@@ -62,43 +62,12 @@
                                 </div>
                             </div>
                             <a href="javascript:void(0)" class="fr viewPlace viewPlace_add">订阅</a>
-                        </li>
+                        </li>-->
                     </ul>
                 </div>
                 <div class="layui-tab-item">
                     <div id="spBackWra" class="sp_back_wra clearfix">
-                        <!--<div class="listBox">
-                            <div class="listPic">
-                                <a href="#">
-                                    <img src="__TMPL__Public/assets/img/star.jpg" alt="">
-                                    <p class="time">回放</p>
-                                    <span class="play_layer"><i></i></span>
-                                </a>
-                            </div>
-                            <div class="list_user_info clearfix">
-                                <span class="fl list_user_name">刘诗诗</span>
-                                <p class="fr num">
-                                    <span>26657</span>
-                                    <i></i>
-                                </p>
-                            </div>
-                        </div>
-                        <div class="listBox tripleBox">
-                            <div class="listPic">
-                                <a href="#">
-                                    <img src="__TMPL__Public/assets/img/star.jpg" alt="">
-                                    <p class="time">回放</p>
-                                    <span class="play_layer"><i></i></span>
-                                </a>
-                            </div>
-                            <div class="list_user_info clearfix">
-                                <span class="fl list_user_name">刘诗诗</span>
-                                <p class="fr num">
-                                    <span>26657</span>
-                                    <i></i>
-                                </p>
-                            </div>
-                        </div>-->
+
                     </div>
                 </div>
                 <div class="layui-tab-item">
@@ -166,62 +135,12 @@
                         <div class="layui-tab-content">
                             <div class="layui-tab-item layui-show">
                                 <ul class="sp_money_list">
-                                    <li class="clearfix">
-                                        <div class="sp_money_info fl">
-                                            <p class="sp_money_date">5.15&nbsp;&nbsp;13:00-15:00</p>
-                                            <div class="sp_money_amount">
-                                                <img src="__TMPL__Public/assets/img/icon_redPack.png" alt="">
-                                                <span>5000元</span>
-                                            </div>
-                                        </div>
-                                        <a class="sp_star_play fr" href="##">
-                                            <img src="__TMPL__Public/assets/img/star.jpg" alt="">
-                                            <i></i>
-                                        </a>
-                                    </li>
-                                    <li class="clearfix">
-                                        <div class="sp_money_info fl">
-                                            <p class="sp_money_date">5.15&nbsp;&nbsp;13:00-15:00</p>
-                                            <div class="sp_money_amount">
-                                                <img src="__TMPL__Public/assets/img/icon_redPack.png" alt="">
-                                                <span>5000元</span>
-                                            </div>
-                                        </div>
-                                        <a class="sp_star_play fr" href="##">
-                                            <img src="__TMPL__Public/assets/img/star.jpg" alt="">
-                                            <i></i>
-                                        </a>
-                                    </li>
+
                                 </ul>
                             </div>
                             <div class="layui-tab-item">
                                 <ul class="sp_actual_list">
-                                    <li class="clearfix">
-                                        <div class="sp_actual_info fl">
-                                            <p class="sp_actual_date">5.15&nbsp;&nbsp;13:00-15:00</p>
-                                            <div class="sp_actual_amount">
-                                                <img src="__TMPL__Public/assets/img/movie.png" alt="">
-                                                <span>5000</span>
-                                            </div>
-                                        </div>
-                                        <a class="sp_star_play fr" href="##">
-                                            <img src="__TMPL__Public/assets/img/star.jpg" alt="">
-                                            <i></i>
-                                        </a>
-                                    </li>
-                                    <li class="clearfix">
-                                        <div class="sp_actual_info fl">
-                                            <p class="sp_actual_date">5.15&nbsp;&nbsp;13:00-15:00</p>
-                                            <div class="sp_actual_amount">
-                                                <span class="sp_actual">iPhone 7 plus</span>
-                                                <span>2000</span>
-                                            </div>
-                                        </div>
-                                        <a class="sp_star_play fr" href="##">
-                                            <img src="__TMPL__Public/assets/img/star.jpg" alt="">
-                                            <i></i>
-                                        </a>
-                                    </li>
+
                                 </ul>
                             </div>
                         </div>
@@ -229,48 +148,6 @@
                 </div>
                 <div class="layui-tab-item">
                     <ul class="sp_profile_wra">
-                        <li class="clearfix">
-                            <span class="fl">中文名</span>
-                            <p class="fl">
-                                刘诗诗
-                            </p>
-                        </li>
-                        <li class="clearfix">
-                            <span class="fl">粉丝名</span>
-                            <p class="fl">
-                                小狮子
-                            </p>
-                        </li>
-                        <li class="clearfix">
-                            <span class="fl">星座</span>
-                            <p class="fl">
-                                白羊座
-                            </p>
-                        </li>
-                        <li class="clearfix">
-                            <span class="fl">出生地</span>
-                            <p class="fl">
-                                北京市
-                            </p>
-                        </li>
-                        <li class="clearfix">
-                            <span class="fl">代表作品</span>
-                            <p class="fl">
-                                步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心，步步惊心
-                            </p>
-                        </li>
-                        <li class="clearfix">
-                            <span class="fl">主要成就</span>
-                            <p class="fl">
-                                年度最佳演员<br />
-                                年度最佳演员<br />
-                                年度最佳演员<br />
-                                年度最佳演员<br />
-                                年度最佳演员<br />
-                                年度最佳演员<br />
-                                年度最佳演员<br />
-                            </p>
-                        </li>
 
                     </ul>
                 </div>
@@ -286,51 +163,6 @@
         </div>
         <ul class="guardWrapper" style="">
 
-            <li>
-                <span class="fl fans_rank fans_top_three">1</span>
-                <img class="fl fans_head" src="../__TMPL__Public/assets/img/user_img.png" alt=""/>
-                <h4 class="fans_name fl">自由</h4><span class="user_leval_mark fans_leval user_leval_1"></span>
-                <span class="fr fans_lb_num">5654654L币</span>
-            </li>
-            <li>
-                <span class="fl fans_rank fans_top_three">1</span>
-                <img class="fl fans_head" src="../__TMPL__Public/assets/img/user_img.png" alt=""/>
-                <h4 class="fans_name fl">自由</h4><span class="user_leval_mark fans_leval"></span>
-                <span class="fr fans_lb_num">5654654L币</span>
-            </li>
-            <li>
-                <span class="fl fans_rank fans_top_three">1</span>
-                <img class="fl fans_head" src="../__TMPL__Public/assets/img/user_img.png" alt=""/>
-                <h4 class="fans_name fl">自由</h4><span class="user_leval_mark fans_leval"></span>
-                <span class="fr fans_lb_num">5654654L币</span>
-            </li>
-            <li>
-                <span class="fl fans_rank fans_top_three">1</span>
-                <img class="fl fans_head" src="../__TMPL__Public/assets/img/user_img.png" alt=""/>
-                <div class="fl fans_info">
-                    <h4 class="fans_name">自由</h4>
-                    <span class="user_leval_mark fans_leval"></span>
-                </div>
-                <span class="fr fans_lb_num">5654654L币</span>
-            </li>
-            <li>
-                <span class="fl fans_rank fans_top_three">2</span>
-                <img class="fl fans_head" src="../__TMPL__Public/assets/img/user_img.png" alt=""/>
-                <div class="fl fans_info">
-                    <h4 class="fans_name">自由</h4>
-                    <span class="user_leval_mark fans_leval"></span>
-                </div>
-                <span class="fr fans_lb_num">5654654L币</span>
-            </li>
-            <li>
-                <span class="fl fans_rank fans_top_three">3</span>
-                <img class="fl fans_head" src="../__TMPL__Public/assets/img/user_img.png" alt=""/>
-                <div class="fl fans_info">
-                    <h4 class="fans_name">自由</h4>
-                    <span class="user_leval_mark fans_leval"></span>
-                </div>
-                <span class="fr fans_lb_num">5654654L币</span>
-            </li>
         </ul>
     </div>
 </div>

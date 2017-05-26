@@ -23,11 +23,6 @@
                 <span>礼品</span>
                 <span>时间</span>
             </li>
-            <li>
-                <span>京东商城</span>
-                <span>iphonePlus</span>
-                <span>5.15</span>
-            </li>
         </ul>
 
     </div>
@@ -50,14 +45,13 @@
         data =  data.data.list;
         var tpl="";
         $.each(data,function(i){
-            var o_createtime = data[i].o_createtime.substr(0,10).split("-");
-            var time = o_createtime[1]+"."+o_createtime[2];
+            var o_createtime = data[i].o_createtime.substr(0,16).replace(/-/g,".").replace(/ /g,"-");
             tpl+=
-                    '<li>'+
-                    '<span>'+data[i].u_nickname+'</span>'+
-                    '<span>'+data[i].g_name+'</span>'+
-                    '<span>'+time+'</span>'+
-                    '</li>';
+                '<li>'+
+                '<span>'+data[i].g_sponsor+'</span>'+
+                '<span>'+data[i].g_name+'</span>'+
+                '<span>'+o_createtime+'</span>'+
+                '</li>';
         });
         $(tpl).appendTo(".gift_list");
     });

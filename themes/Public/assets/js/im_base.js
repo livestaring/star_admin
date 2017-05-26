@@ -10,6 +10,27 @@ var selToID = avChatRoomId;//当前选中聊天id（当聊天类型为私聊时�
 var selSess = null;//当前聊天会话
 */
 
+//发送消息的时候转成json字符串
+var get_msg_string = function(msg){
+    var msg_json = {
+        level: localStorage.level,
+        userId:localStorage.udid,
+        headPic:localStorage.u_avatar,
+        msg:msg,
+        nickName:localStorage.u_nickname,
+        userAction:2
+    };
+    msg_json = JSON.stringify(msg_json);
+    //return msg_json.replace(new RegExp(/"/g),'&quot;');
+    return msg_json;
+};
+
+//接收消息的时候转成json对象
+var get_msg_json = function(msg){
+    msg = msg.getElems()[0].getContent().getText();
+    msg = $.parseJSON(msg);
+    return msg;
+};
 
 
 
@@ -26,7 +47,7 @@ function onBigGroupMsgNotify(msgList) {
         //console.warn(msg);
         webim.Log.warn('receive a new avchatroom group msg: ' + msg.getFromAccountNick());
         //显示收到的消息
-        console.log(msg.elems[0].content.text);
+        console.log(msg);
         showMsg(msg);
     }
 }
@@ -116,6 +137,40 @@ function applyJoinBigGroup(groupId) {
             if (resp.JoinedStatus && resp.JoinedStatus == 'JoinedSuccess') {
                 webim.Log.info('进群成功');
                 selToID = groupId;
+                //    进入直播间=========STARTSTARTSTARTSTARTSTARTSTARTSTARTSTARTSTART
+
+                if (!selSess) {
+                    selSess = new webim.Session(selType, selToID, selToID, selSessHeadUrl, Math.round(new Date().getTime() / 1000));
+                }
+                var isSend = true;//是否为自己发送
+                var seq = -1;//消息序列，-1表示sdk自动生成，用于去重
+                var random = Math.round(Math.random() * 4294967296);//消息随机数，用于去重
+                var msgTime = Math.round(new Date().getTime() / 1000);//消息时间戳
+                var subType;//消息子类型
+                subType = webim.GROUP_MSG_SUB_TYPE.MSG_NONE;
+                var msg = new webim.Msg(selSess, isSend, seq, random, msgTime, loginInfo.identifier, subType, loginInfo.identifierNick);
+                var msgtosend = "进入了直播间";
+                //解析文本和表情
+                var expr = /\[[^[\]]{1,3}\]/mg;
+                var emotions = msgtosend.match(expr);
+                var text_obj, face_obj, tmsg, emotionIndex, emotion, restMsgIndex;
+                if (!emotions || emotions.length < 1) {
+                    text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend));
+                    msg.addText(text_obj);
+                }
+                webim.sendMsg(msg, function (resp) {
+                    showMsg(msg);
+                    webim.Log.info("发消息成功");
+                    //hideDiscussForm();//隐藏评论表单
+                    //showDiscussTool();//显示评论工具栏
+                    hideDiscussEmotion();//隐藏表情
+                }, function (err) {
+                    webim.Log.error("发消息失败:" + err.ErrorInfo);
+                    alert("发消息失败:" + err.ErrorInfo);
+                });
+
+            //    进入直播间=========ENDENDENDENDENDENDENDENDENDEND
+
             } else {
                 alert('进群失败');
             }
@@ -177,11 +232,62 @@ function showMsg(msg) {
     subType = msg.getSubType();
 
     isSelfSend = msg.getIsSend();//消息是否为自己发的
+    var msg_test;
+    if(msg.getElems()[0].getContent().text){
+        msg_test = get_msg_json(msg);
+        subType = msg_test.userAction;
+    }
 
-    //接受app发送的消息—————————————————————————————————————————————————————————
     switch (subType) {
+        case webim.GROUP_MSG_SUB_TYPE.MSG_NONE:     //0
 
-        case webim.GROUP_MSG_SUB_TYPE.COMMON://群普通消息
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_Text:    //1 文本消息
+            var tpl1 =
+                '<li>'+
+                '<div class="inline-bg">'+
+                '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
+                '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                '<span class="comments_text">'+msg_test.msg+'</span>'+
+                '</div>'+
+                '</li>';
+            $(tpl1).appendTo(ul);
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE:   //2
+            var tpl2=
+                '<li>'+
+                '<div class="inline-bg-no">'+
+                '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
+                '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                '<span class="comments_text">'+msg_test.msg+'</span>'+
+                '</div>'+
+                '</li>';
+            $(tpl2).appendTo(ul);
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:    //3
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_Like: //4
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_BARRAGE:  //5
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_GIFT:   //6
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_RED_PACKAGE:   //7
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_GIFT:  //8
+
+            break;
+        case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
+
+            break;
+
+        /*case webim.GROUP_MSG_SUB_TYPE.COMMON://群普通消息
             var message = $.parseJSON(String(convertMsgtoHtml(msg)));
             var nickName = message.nickName,
             msg = message.msg,
@@ -198,17 +304,17 @@ function showMsg(msg) {
             contentSpan.innerHTML = "[群点赞消息]" + convertMsgtoHtml(msg);
             //展示点赞动画
             showLoveMsgAnimation();
-            break;
+            break;*/
         case webim.GROUP_MSG_SUB_TYPE.TIP://群提示消息
             contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
             break;
     }
-    textDiv.appendChild(nickNameSpan);
+/*    textDiv.appendChild(nickNameSpan);
     textDiv.appendChild(contentSpan);
 
     paneDiv.appendChild(textDiv);
     li.appendChild(paneDiv);
-    ul.appendChild(li);
+    ul.appendChild(li);*/
 }
 
 //把消息转换成Html
@@ -525,7 +631,6 @@ function smsPicClick() {
 
 //发送消息(普通消息)
 function onSendMsg() {
-
     if (!loginInfo.identifier) {//未登录
         if (accountMode == 1) {//托管模式
             //将account_type保存到cookie中,有效期是1天
@@ -543,20 +648,6 @@ function onSendMsg() {
         $("#send_msg_text").val('');
         return;
     }
-
-    //app需要的json格式
-    var get_msg_json = function(msg_send){
-        var msg_json = {
-            headPic:localStorage.u_avatar,
-            msg:msg_send,
-            nickName:localStorage.u_nickname,
-            userAction:1
-        };
-        msg_json = JSON.stringify(msg_json);
-        //return msg_json.replace(new RegExp(/"/g),'&quot;');
-        return msg_json;
-    };
-
 
     //获取消息内容
     var msgtosend = $("#send_msg_text").val();
@@ -590,14 +681,15 @@ function onSendMsg() {
     var random = Math.round(Math.random() * 4294967296);//消息随机数，用于去重
     var msgTime = Math.round(new Date().getTime() / 1000);//消息时间戳
     var subType;//消息子类型
+
     if (selType == webim.SESSION_TYPE.GROUP) {
         //群消息子类型如下：
         //webim.GROUP_MSG_SUB_TYPE.COMMON-普通消息,
         //webim.GROUP_MSG_SUB_TYPE.LOVEMSG-点赞消息，优先级最低
         //webim.GROUP_MSG_SUB_TYPE.TIP-提示消息(不支持发送，用于区分群消息子类型)，
         //webim.GROUP_MSG_SUB_TYPE.REDPACKET-红包消息，优先级最高
-        subType = webim.GROUP_MSG_SUB_TYPE.COMMON;
-
+        //subType = webim.GROUP_MSG_SUB_TYPE.COMMON;
+        subType = webim.GROUP_MSG_SUB_TYPE.MSG_NONE;
     } else {
         //C2C消息子类型如下：
         //webim.C2C_MSG_SUB_TYPE.COMMON-普通消息,
@@ -609,8 +701,8 @@ function onSendMsg() {
     var emotions = msgtosend.match(expr);
     var text_obj, face_obj, tmsg, emotionIndex, emotion, restMsgIndex;
     if (!emotions || emotions.length < 1) {
-        text_obj = new webim.Msg.Elem.Text(get_msg_json(msgtosend));
-        //text_obj = get_msg_json(msgtosend);
+        text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend));
+        //text_obj = get_msg_string(msgtosend);
         msg.addText(text_obj);
     } else {//有表情
         for (var i = 0; i < emotions.length; i++) {
@@ -636,7 +728,7 @@ function onSendMsg() {
             msg.addText(text_obj);
         }
     }
-    //msg.elems[0].content.text = get_msg_json(msg.elems[0].content);
+    //msg.elems[0].content.text = get_msg_string(msg.elems[0].content);
     webim.sendMsg(msg, function (resp) {
         if (selType == webim.SESSION_TYPE.C2C) {//私聊时，在聊天窗口手动添加一条发的消息，群聊时，长轮询接口会返回自己发的消息
             showMsg(msg);

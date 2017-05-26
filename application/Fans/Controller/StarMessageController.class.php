@@ -12,7 +12,7 @@ use Common\Controller\HomebaseController;
 
 class StarMessageController extends HomebaseController
 {
-    public function index()
+    public function starSecret()
     {
         $this->display("starSecret");
     }

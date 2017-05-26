@@ -26,7 +26,7 @@
     <div class="fr rightBox">
         <div class="liveTitle clearfix">
             <h4 class="fl">我关注的</h4>
-            <span class="follow_num fr">(30人)</span>
+            <span class="follow_num fr"></span>
             <!--  <b class="page_len">1/6</b>
             <b class="page_next fr"></b>
             <b class="page_prev fr"></b>-->
@@ -73,7 +73,7 @@
             var le = mySubscribe_data.length;
 
             if(le<8){
-                $(".follow_num").html(le+"人");
+                $(".follow_num").html('('+le+"人"+')');
             }else {
                 $(".follow_num").html("8人");
             }
@@ -84,13 +84,13 @@
                 var live_class,live_txt;
                 (mySubscribe_data[i].live==1)?(live_class="",live_txt="直播中"):(live_class="star_page",live_txt="");
                 tpl +=
-                        '<li>'+
-                        '<a href="../StarPage/index.html?u_sid='+mySubscribe_data[i].s_udid+'">'+
-                        '<img class="fl" src="'+mySubscribe_data[i].u_avatar+'" alt="">'+
-                        '<h4 class="star_name fl">'+mySubscribe_data[i].s_name+'</h4>'+
-                        '<span class="fr live_but '+live_class+'">'+live_txt+'</span>'+
-                        '</a>'+
-                        '</li>';
+                    '<li>'+
+                    '<a href="../StarPage/index.html?u_sid='+mySubscribe_data[i].s_udid+'">'+
+                    '<img class="fl" src="'+mySubscribe_data[i].u_avatar+'" alt="">'+
+                    '<h4 class="star_name fl">'+mySubscribe_data[i].s_name+'</h4>'+
+                    '<span class="fr live_but '+live_class+'">'+live_txt+'</span>'+
+                    '</a>'+
+                    '</li>';
             });
             $(tpl).prependTo("#follow_wra");
         })
@@ -123,7 +123,7 @@
 
                         var tpl =
                                 '<div class="sg_list_wra '+listBoxClass+'">'+
-                                    '<a href="../StarPage/index.html?u_sid='+star_list_data[index].s_udid+'"><img class="star_img" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
+                                    '<a href="../StarPage/index.html?u_sid='+star_list_data[index].s_udid+'&u_name='+star_list_data[index].s_name+'"><img class="star_img" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
                                         '<h4 class="star_name">'+star_list_data[index].s_name+'</h4>'+
                                         '<p class="follow_num">'+star_list_data[index].s_booked+'人关注</p>'+
                                 iService.focus_status_btn(star_list_data[index].booked,star_list_data[index].s_udid)+

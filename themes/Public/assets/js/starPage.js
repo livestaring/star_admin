@@ -8,11 +8,20 @@ $(function(){
         var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
         var r = window.location.search.substr(1).match(reg);
         if (r != null) {
-            return unescape(r[2]);
+            return decodeURI(unescape(r[2]));
         }
         return null;
     }
     var u_sid = getQueryString("u_sid");
+    var u_name = getQueryString("u_name");
+
+    $(".secret_btn").on("click",function(){
+        window.location.href = "../StarMessage/starSecret.html?u_sid="+u_sid+"&u_name="+u_name;
+    });
+
+    $(".leave_btn").on("click",function(){
+        window.location.href = "../StarMessage/starLeaveMess.html?u_sid="+u_sid+"&u_name="+u_name;
+    });
 
 
     //明星主页预告列表
@@ -205,14 +214,13 @@ $(function(){
             var send_data = data.data.list;
             var tpl="";
             $.each(send_data,function(k){
-                var send_date = send_data[k].i_createtime.split("-");
                 tpl +=
                     '<li class="clearfix">'+
                     '<div class="sp_money_info fl">'+
-                    '<p class="sp_money_date">'+send_date[1]+"."+send_date[2]+'&nbsp;&nbsp;'+ send_data[k].i_createtime.slice(11,16)+'</p>'+
+                    '<p class="sp_money_date">'+send_data[k].i_createtime.slice(0,16).replace(/-/g,".").replace(/ /,"-")+'</p>'+
                     '<div class="sp_money_amount">'+
                     '<img src="/themes//Public/assets/img/icon_redPack.png" alt="">'+
-                    '<span>'+send_data[k].i_amount+'元</span>'+
+                    '<span>'+Math.floor(send_data[k].money*100)/100+'L币</span>'+
                     '</div>'+
                     '</div>'+
                     '<a class="sp_star_play fr" href="##">'+
@@ -242,10 +250,10 @@ $(function(){
                 tpl +=
                     '<li class="clearfix">'+
                     '<div class="sp_actual_info fl">'+
-                    '<p class="sp_actual_date">'+send_date[1]+"."+send_date[2]+'&nbsp;&nbsp;'+ send_data[k].i_createtime.slice(11,16)+'</p>'+
+                    '<p class="sp_actual_date">'+send_data[k].i_createtime.slice(0,16).replace(/-/,".").replace(/ /g,"-")+'</p>'+
                     '<div class="sp_actual_amount">'+
                     '<span class="sp_actual">'+send_data[k].g_name+'</span>'+
-                    '<span>'+send_data[k].i_number+'</span>'+
+                    '<span>'+send_data[k].i_amount+'</span>'+
                     '</div>'+
                     '</div>'+
                     '<a class="sp_star_play fr" href="##">'+
@@ -320,8 +328,7 @@ $(function(){
                 '</li>'+
                 '<li class="clearfix">'+
                 '<span class="fl">主要成就</span>'+
-                '<p class="fl">'+
-                data_resume.s_record+
+                '<p class="fl">'+data_resume.s_record+
                 '</p>'+
                 '</li>';
 
@@ -432,7 +439,7 @@ $(function(){
                 '关注'+
                 '</a>';
         }
-        tpl+=
+        tpl +=
             //'<a class="focus_btn fr" href="javascript:void(0)"><i class="ic_follow"></i>关注</a>'+
             '</div>'+
             '<div class="sp_text_wra fl">'+
@@ -458,34 +465,79 @@ $(function(){
         $(".focus_btn").on("click",function(){
             iService.focus_Fun(this);
         });
-
         //守护列表
-        var guard_param = {
-            url:'Homes/guard',
-            data:{
-                suid:u_sid,
-                page:1
-            }
+        var getGuardData = function(){
+            var guard_param = {
+                url:'Homes/guard',
+                data:{
+                    suid:u_sid,
+                    page:1
+                }
+            };
+            $.JsonRpc(guard_param,function(data){
+                console.log(data);
+                data = data.data.list;
+                var le = data.length;
+                var tpl1 = "";
+                var tpl2 = "";
+                var top_class_name;
+                $(".guardTitle  .tips ").html('(前'+le+'名)');
+                if(le<=10){
+                    $(".guardTitle .page_len ").html('1/1');
+                    for(var i= 0;i<le;i++){
+                        (i<3)?top_class_name = "fans_top_three":top_class_name = "";
+                        tpl1 +=
+                            '<li>'+
+                            '<span class="fl fans_rank '+top_class_name+'">'+i+'</span>'+
+                            '<img class="fl fans_head" src="'+data[i].u_avatar+'" alt=""/>'+
+                            '<h4 class="fl fans_name">'+data[i].u_nickname+'</h4><span class="user_leval_mark fans_leval user_leval_'+iService.get_user_leval(data[i].u_score)+'"></span>'+
+                            '<span class="fr fans_lb_num">'+data[i].money+'L币</span>'+
+                            '</li>';
+                    }
+                    $(".guardWrapper").html(tpl1);
+                }else if(le>10){
+                    $(".guardTitle .page_len ").html('1/2');
+                    for(var k=0;k<le;k++){
+                        (k<3)?top_class_name = "fans_top_three":top_class_name = "";
+                        if(k<10){
+                            tpl1 +=
+                                '<li>'+
+                                '<span class="fl fans_rank '+top_class_name+'">'+k+'</span>'+
+                                '<img class="fl fans_head" src="'+data[k].u_avatar+'" alt=""/>'+
+                                '<h4 class="fl fans_name">'+data[k].u_nickname+'</h4><span class="user_leval_mark fans_leval user_leval_'+iService.get_user_leval(data[k].u_score)+'"></span>'+
+                                '<span class="fr fans_lb_num">'+data[k].money+'L币</span>'+
+                                '</li>';
+                        }else {
+                            tpl2 +=
+                                '<li>'+
+                                '<span class="fl fans_rank">'+k+'</span>'+
+                                '<img class="fl fans_head" src="'+data[k].u_avatar+'" alt=""/>'+
+                                '<h4 class="fl fans_name">'+data[k].u_nickname+'</h4><span class="user_leval_mark fans_leval user_leval_'+iService.get_user_leval(data[k].u_score)+'"></span>'+
+                                '<span class="fr fans_lb_num">'+data[k].money+'L币</span>'+
+                                '</li>';
+                        }
+                    }
+                    $(".guardWrapper").html(tpl1);
+                    $(".page_next").on("click",function(){
+                        $(".guardTitle .page_len ").html('2/2');
+                        $(".guardWrapper").html(tpl2);
+                    });
+                    $(".page_prev").on("click",function(){
+                        $(".guardTitle .page_len").html('1/2');
+                        $(".guardWrapper").html(tpl1);
+                    });
+                }
+                //预告默认
+                get_guard();
+            });
+
+
+
+
+
+
         };
-        $.JsonRpc(guard_param,function(data){
-            console.log(data);
-            data = data.data.list;
-            var tpl = "";
-            for(var i=0;i<data.length;i++){
-                tpl +=
-                    '<li>'+
-                    '<span class="fl fans_rank fans_top_three">'+i+'</span>'+
-                    '<img class="fl fans_head" src="'+data[i].u_avatar+'" alt=""/>'+
-                    '<h4 class="fans_name fl">'+data[i].u_nickname+'</h4><span class="user_leval_mark fans_leval user_leval_'+iService.get_user_leval(data[i].u_score)+'"></span>'+
-                    '<span class="fr fans_lb_num">'+data[i].money+'L币</span>'+
-                    '</li>';
-            }
-            $(".guardWrapper").html(tpl);
-
-            //预告默认
-            get_guard();
-        });
-
+        getGuardData();
 
     });
 

@@ -171,11 +171,12 @@ $(function(){
                 if(navIndex==0){
                     playPageNum = 1;
                     playListNum = 9;
+                    callback(playPageNum,playListNum,navIndex,getCallData);
                 }else  if(navIndex==1){
                     playPageNum = 1;
                     playListNum = 6;
+                    callback(playPageNum,playListNum,navIndex);
                 }
-                callback(playPageNum,playListNum,navIndex,getCallData);
             }
         });
     };
@@ -206,7 +207,7 @@ $(function(){
             //呼唤列表数据
             var pushEveryCall = function(le){
                 var tpl="";
-                for(var i=le*6;i<le*6+ListNum;i++){
+                for(var i=le*6;i<le*6+ListNum&&i<callDataArray.length;i++){
                     tpl +=
                         '<div class="call_item clearfix">'+
                         '<i class="rank_num fl">'+(i+1)+'</i>'+
@@ -287,12 +288,12 @@ $(function(){
     //setTimeout(getCallData,3000);
 
     //getCallData();
-    var getPlayData = function(pageNum,ListNum,navIndex,callback){
+    var getPlayData = function(pageNumPlay,ListNumPlay,navIndex,callback){
         var param = {
             url:'Homes/homeList',
             data:{
-                page:pageNum,
-                play:ListNum
+                page:pageNumPlay,
+                play:ListNumPlay
             }
         };
         $.JsonRpc(param,function(data){
@@ -316,11 +317,11 @@ $(function(){
                     var tripleBox ="";
                     ((i+1)%3 == 0)?tripleBox="tripleBox":tripleBox="";
                     var page_len = $(".playTitle .page_len");
-                    page_len.html(pageNum+'/'+Math.ceil(playNum/ListNum));
+                    page_len.html(pageNumPlay+'/'+Math.ceil(playNum/ListNumPlay));
                     //var l_createtime = String(playData[i].l_createtime).split(":");
                     playHtml +=
                         '<li class="'+tripleBox+'">'+
-                        '<a href="../Live/living?roomid='+playData[i].l_channel+'">'+
+                        '<a href="javascript:void(0)">'+
                         '<img src="'+playData[i].s_image+'" alt="">'+
                         '<i></i>'+
                         '</a>'+
@@ -330,7 +331,7 @@ $(function(){
                     playHtml +=
                         '<div class="listBox">'+
                         '<div class="listPic">'+
-                        '<a href="../Live/living?roomid='+playData[i].l_channel+'">'+
+                        '<a href="javascript:void(0)">'+
                         '<img src="'+playData[i].s_image+'" alt="">'+
                         '<p class="time">回放</p>'+
                         '<span class="play_layer"><i></i></span>'+
@@ -350,15 +351,15 @@ $(function(){
 
             //    分页
             var getPlayPage = function(){
-                var nowPage = pageNum;
+                var nowPage = pageNumPlay;
                 $(".playTitle .page_next,.playTitle .page_prev").off("click");
                 $(".playTitle .page_next").on("click",function(){
-                    if(nowPage >= Math.ceil(playNum/ListNum)){
+                    if(nowPage >= Math.ceil(playNum/ListNumPlay)){
                         return false;
                     }else {
                         $(".playWrapper li").remove();
                         nowPage += 1;
-                        getPlayData(nowPage,ListNum,navIndex);
+                        getPlayData(nowPage,ListNumPlay,navIndex);
                     }
                 });
                 $(".playTitle .page_prev").on("click",function(){
@@ -368,7 +369,7 @@ $(function(){
                         $(".playWrapper li").remove();
                         console.log(1);
                         nowPage -= 1;
-                        getPlayData(nowPage,ListNum,navIndex);
+                        getPlayData(nowPage,ListNumPlay,navIndex);
                     }
                 });
             };
@@ -564,7 +565,6 @@ $(function(){
     init();
 });
 
-//直播预告
 
 
 
