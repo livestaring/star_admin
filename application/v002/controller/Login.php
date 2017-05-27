@@ -76,6 +76,13 @@ class Login extends Controller
                 $user['u_type'] = '0';
                 $user['u_score'] = '0';
                 $user['level'] = '1';
+                //此处后期需要封装
+                $data['b_udid'] = $detail_id;
+                $data['b_cid'] = 251;
+                $data['b_type'] = 10;
+                $data['b_number'] = 50;
+                $depot = Db::name('Depot');
+                $depot->insert($data);
             }
             $message = new Messages();
             $message->account_import(array((string)$detail_id,input('post.name'),input('post.icon')));
@@ -126,6 +133,13 @@ class Login extends Controller
                         $message = new Messages();
                         $message->account_import(array((string)$detail_id,$detail['u_nickname'],''));
                         $user['tim'] = $message->usrsig($detail_id);
+                        //此处后期需要封装
+                        $data['b_udid'] = $detail_id;
+                        $data['b_cid'] = 251;
+                        $data['b_type'] = 10;
+                        $data['b_number'] = 50;
+                        $depot = Db::name('Depot');
+                        $depot->insert($data);
                     }else{
                         $code = 400;
                         $token = NULL;
