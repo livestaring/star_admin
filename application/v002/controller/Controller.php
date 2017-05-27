@@ -32,7 +32,6 @@ class Controller
             $content = input('post.');
         }
         $this->returnApi($types,$code,false,$content);
-        exit();
     }
 
     /**
@@ -47,7 +46,7 @@ class Controller
             'time' => $_SERVER['REQUEST_TIME'],
             'content'  => $content,
         ];
-        echo json_encode($result);
+        exit(json_encode($result));
     }
 
     /**
@@ -136,7 +135,7 @@ class Controller
         if(intval($aStatus["http_code"])==200){
             return $sContent;
         }else{
-            return false;
+            return $sContent;
         }
     }
 }
