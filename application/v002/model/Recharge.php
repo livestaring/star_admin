@@ -79,6 +79,18 @@ class Recharge
                 $msg = $this->apple($user,$commodity);
                 $order->where('id',$oid)->update(array('o_status',20));
                 break;
+            case 40:
+                $data['b_udid'] = $udId;
+                $data['b_type'] = 10;
+                $data['b_number'] = $commodity['c_value'];
+                Db::name('Depot')->insert($where);
+
+                Db::name('Order')->where('id',$oid)->update(array('o_status',50));
+                $users = Db::name('UsersDetail');
+                $users->where('id',$udId)->setDec('u_balance',$commodity['c_sort']);
+                $users->where('id',$udId)->setInc('u_use',$commodity['c_sort']);
+                $users->where('id',$udId)->setInc('u_score',$commodity['c_sort']*30);
+                break;
             default:
                 $msg =  '请选择支付类型';
 
@@ -96,11 +108,10 @@ class Recharge
     {
         $config = Db::name('Config');
         $where['id'] = $cid;
-        $where['c_parent'] = 200;
+        $where['c_enabled'] = 1;
         $where['c_value'] = $amount;
         $data = $config->where($where)->find();
         return $data;
-
     }
 
     public function user($udId)
@@ -109,4 +120,5 @@ class Recharge
         $data = $usersDetail->where('id',$udId)->find();
         return $data;
     }
+
 }
