@@ -106,9 +106,9 @@ class Star
     {
         $channel = microtime(true)*10000;
         $list = $this->livePushUrl($channel);
-        $list['msg'] = '温馨提示：倡导绿色文明直播，积极建立向上向善的网络生态环境，平台严禁摄政、涉枪、涉毒、涉保、涉黄、及谩骂等铭感词汇，网警24小时巡查，违规者将终身封号移交公安机关处理';
         $message = new Messages();
         $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
+        $list['msg'] = WARNING_LIVE;
         $where['l_channel'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
