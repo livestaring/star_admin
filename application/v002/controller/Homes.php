@@ -306,31 +306,6 @@ class Homes extends Controller
     }
 
     /**
-     * 呼唤明星
-     */
-    public function shout()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $shout = input('post.shout');
-                $types = $home->shout($udId,$shout);
-                $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    /**
      * 呼唤列表
      */
     public function shoutList()

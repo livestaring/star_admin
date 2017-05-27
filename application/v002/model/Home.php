@@ -157,6 +157,14 @@ class Home
             $usersDetail = Db::name('UsersDetail');
             $usersDetail->where('id',$udId)->setInc('u_score',$price/100*30);
             $msg['message'] = '支付成功';
+
+            $data['b_udid'] = $udId;
+            $data['b_cid'] = 101;
+            $data['b_channel'] = $channel;
+            $data['b_type'] = 20;
+            $data['b_number'] = 10;
+            $depot = Db::name('Depot');
+            $depot->insert($data);
         }
         return $msg;
     }
@@ -170,9 +178,15 @@ class Home
                 $live->where('l_channel',$channel)->setInc('l_viewing');
                 $msg['url'] = $this->livePlayUrl($channel);
                 $msg['message'] = '成功进入房间';
-                $msg['msg'] = '温馨提示：倡导绿色文明直播，积极建立向上向善的网络生态环境，平台严禁摄政、涉枪、涉毒、涉保、涉黄、及谩骂等铭感词汇，网警24小时巡查，违规者将终身封号移交公安机关处理';
+                $msg['msg'] = WARNING_LIVE;
                 $usersDetail = Db::name('UsersDetail');
                 $usersDetail->where('id',$udId)->setInc('u_score',20);
+
+                $depot = Db::name('Depot');
+                $where['b_udid'] = $udId;
+                $where['b_type'] = 20;
+                $where['b_channel'] = $channel;
+                $msg['free'] = $depot->where($where)->sum('b_number');
                 break;
             case 3:
                 $live->where('l_channel',$channel)->setDec('l_click');
@@ -322,7 +336,7 @@ class Home
     {
         $shoutList = Db::name('ShoutList');
         $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,s_image,s_comment,ifnull(s.s_status, 20) as booked,sl.s_number + sl.s_virtual as s_number')->alias('sl')
-            ->join('Subscribe s','sl.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 30','LEFT')
+            ->join('Subscribe s','sl.id = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 30','LEFT')
             ->where('sl.s_status','eq',10)
             ->order('sl.s_number desc')
             ->page($page,$shout)->select();
