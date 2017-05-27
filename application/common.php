@@ -10,24 +10,17 @@
 // +----------------------------------------------------------------------
 
 // 应用公共文件
-//$debug = \think\Env::get('app_debug');
 
-define('VERSION_LIVESTAR', 'v002');
-define('IMG_LIVESTAR', '..\testimg_livestar'.DS);
-define('LEVEL', '10000');
-
-if(getenv('RUNTIME_ENVIROMENT')){
-    define("APP_ENV", getenv('RUNTIME_ENVIROMENT'));
-}else {
-    define("APP_ENV", "LOCAL");
-}
-
-if (APP_ENV == 'ONLINE') {
+if (PATH_SEPARATOR==':') {
     define('HTTP_LIVESTAR', 'http://test.api.livestaring.com/');
     define('HTTP_WEB', 'http://test.img.livestaring.com/');
 } else {
-    define('HTTP_LIVESTAR', 'http://'.$_SERVER['HTTP_HOST'].'/');
+    define('HTTP_LIVESTAR', 'http://192.168.1.111:8080/');
     define('HTTP_WEB', 'http://192.168.1.111:8083/');
 }
 
+define('VERSION_LIVESTAR', 'v002');
+define('IMG_LIVESTAR', '..'.DS.'testimg_livestar'.DS);
+define('LEVEL', '10000');
+define('WARNING_LIVE', '温馨提示：倡导绿色文明直播，积极建立向上向善的网络生态环境，平台严禁摄政、涉枪、涉毒、涉保、涉黄、及谩骂等铭感词汇，网警24小时巡查，违规者将终身封号移交公安机关处理');
 
