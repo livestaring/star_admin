@@ -23,6 +23,7 @@ class Callbacks extends Controller
     public function closeRoom()
     {
         $call = new Callbak();
+        sleep(10);
         $call->closeRoom(input('post.'));
     }
 
