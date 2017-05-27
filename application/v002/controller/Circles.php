@@ -25,7 +25,7 @@ class Circles extends Controller
                 $circle = new Circle();
                 $page = input('post.page') ? input('post.page') : 1;
                 $suid = input('post.suid') ? input('post.suid') : 0;
-                $types = $circle->circleList($suid,$page);
+                $types = $circle->circleList($udId,$suid,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -50,7 +50,7 @@ class Circles extends Controller
                 $code = 200;
                 $circle = new Circle();
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $circle->circleList($udId,$page);
+                $types = $circle->circleList($udId,$udId,$page);
                 $content = input('post.');
             }else{
                 return false;

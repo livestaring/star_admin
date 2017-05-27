@@ -12,14 +12,15 @@ use think\Db;
 
 class Circle
 {
-    public function circleList($suid,$page)
+    public function circleList($udId,$suid,$page)
     {
         $circle = Db::name('Circle');
         if($suid){
             $where['c_udid'] = $suid;
         }
         $where['c_status'] = 10;
-        $data['list'] = $circle->field('c.id as cid,c.c_udid,c.c_content,c.c_images,c.c_like,c.c_share,c.c_comment,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
+        $data['list'] = $circle->field('c.id as cid,c.c_udid,c.c_content,c.c_images,c.c_like,c.c_share,c.c_comment,c.c_createtime,ifnull(s.s_status, 20) as booked,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('Subscribe s','c.id = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 40','LEFT')
             ->join('UsersDetail ud','c.c_udid = ud.id')
             ->where($where)->page($page,20)->order('c.c_createtime desc')->select();
         $num = $circle->where($where)->count();
@@ -108,7 +109,7 @@ class Circle
         $where['c_status'] = 10;
         $where['c_type'] = $type;
         $id = $comment->insertGetId($where);
-        $msg['comment'] = $comment->field('c.c_cid,c.c_udid,ud.u_nickname,ud.u_avatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid')->alias('c')
+        $msg['comment'] = $comment->field('c.id as cid,c.c_cid,c.c_udid,ud.u_nickname,ud.u_avatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')
             ->where('c.id',$id)
             ->find();
