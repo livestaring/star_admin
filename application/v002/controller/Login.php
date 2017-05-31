@@ -77,10 +77,10 @@ class Login extends Controller
                 $user['u_score'] = '0';
                 $user['level'] = '1';
                 //此处后期需要封装
-                $data['b_udid'] = $detail_id;
-                $data['b_cid'] = 251;
-                $data['b_type'] = 10;
-                $data['b_number'] = 50;
+                $data['d_udid'] = $detail_id;
+                $data['d_cid'] = 251;
+                $data['d_type'] = 10;
+                $data['d_number'] = 50;
                 $depot = Db::name('Depot');
                 $depot->insert($data);
             }
@@ -134,10 +134,10 @@ class Login extends Controller
                         $message->account_import(array((string)$detail_id,$detail['u_nickname'],''));
                         $user['tim'] = $message->usrsig($detail_id);
                         //此处后期需要封装
-                        $data['b_udid'] = $detail_id;
-                        $data['b_cid'] = 251;
-                        $data['b_type'] = 10;
-                        $data['b_number'] = 50;
+                        $data['d_udid'] = $detail_id;
+                        $data['d_cid'] = 251;
+                        $data['d_type'] = 10;
+                        $data['d_number'] = 50;
                         $depot = Db::name('Depot');
                         $depot->insert($data);
                     }else{

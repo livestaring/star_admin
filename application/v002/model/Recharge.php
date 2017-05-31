@@ -80,9 +80,9 @@ class Recharge
                 $order->where('id',$oid)->update(array('o_status',20));
                 break;
             case 40:
-                $data['b_udid'] = $udId;
-                $data['b_type'] = 10;
-                $data['b_number'] = $commodity['c_value'];
+                $data['d_udid'] = $udId;
+                $data['d_type'] = 10;
+                $data['d_number'] = $commodity['c_value'];
                 Db::name('Depot')->insert($where);
 
                 Db::name('Order')->where('id',$oid)->update(array('o_status',50));

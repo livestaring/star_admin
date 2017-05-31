@@ -129,11 +129,11 @@ class Gift
 
     public function userSend($channel,$cid,$udId,$receive)
     {
-        $where['b_udid'] = $udId;
-        $where['b_type'] = 20;
-        $where['b_channel'] = $channel;
-        $where['b_number'] = ['gt',0];
-        $depotDb =  Db::name('Depot')->where($where)->sum('b_number');
+        $where['d_udid'] = $udId;
+        $where['d_type'] = 20;
+        $where['d_channel'] = $channel;
+        $where['d_number'] = ['gt',0];
+        $depotDb =  Db::name('Depot')->where($where)->sum('d_number');
 
         $live = Db::name('Live')->where('l_channel',$channel)->find();
         $configDb = Db::name('Config')->where('id',$cid)->find();
@@ -144,7 +144,7 @@ class Gift
             $msg['message'] = '直播已结束';
             $msg['code'] = 400;
         }elseif ($depotDb){
-            Db::name('Depot')->where($where)->setInc('b_number');
+            Db::name('Depot')->where($where)->setInc('d_number');
             $msg['message'] = '已向明星送出 1朵 免费鲜花';
         }elseif($usersDb['u_balance'] - $configDb['c_value'] < 0){
             $msg['message'] = '您的账户余额不足';
@@ -319,12 +319,12 @@ class Gift
     public function bright($udid,$shout)
     {
         $depot = Db::name('Depot');
-        $where['b_udid'] = $udid;
-        $where['b_type'] = 10;
-        $where['b_number'] = ['gt',0];
-        $depotDb =  $depot->where($where)->sum('b_number');
+        $where['d_udid'] = $udid;
+        $where['d_type'] = 10;
+        $where['d_number'] = ['gt',0];
+        $depotDb =  $depot->where($where)->sum('d_number');
         if($depotDb){
-            $depot->where($where)->setInc('b_number');
+            $depot->where($where)->setInc('d_number');
             $msg = $this->shout($udid,$shout);
         }else{
             $msg['message'] = '没有次数了';

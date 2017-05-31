@@ -158,11 +158,11 @@ class Home
             $usersDetail->where('id',$udId)->setInc('u_score',$price/100*30);
             $msg['message'] = '支付成功';
 
-            $data['b_udid'] = $udId;
-            $data['b_cid'] = 101;
-            $data['b_channel'] = $channel;
-            $data['b_type'] = 20;
-            $data['b_number'] = 10;
+            $data['d_udid'] = $udId;
+            $data['d_cid'] = 101;
+            $data['d_channel'] = $channel;
+            $data['d_type'] = 20;
+            $data['d_number'] = 10;
             $depot = Db::name('Depot');
             $depot->insert($data);
         }
@@ -183,10 +183,14 @@ class Home
                 $usersDetail->where('id',$udId)->setInc('u_score',20);
 
                 $depot = Db::name('Depot');
-                $where['b_udid'] = $udId;
-                $where['b_type'] = 20;
-                $where['b_channel'] = $channel;
-                $msg['free'] = $depot->where($where)->sum('b_number');
+                $where['d_udid'] = $udId;
+                $where['d_type'] = 20;
+                $where['d_channel'] = $channel;
+                $free = $depot->where($where)->sum('d_number');
+                if(!$free){
+                    $free = 0;
+                }
+                $msg['free'] = $free;
                 break;
             case 3:
                 $live->where('l_channel',$channel)->setDec('l_click');
