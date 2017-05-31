@@ -33,6 +33,20 @@ class Gift
                 $where['c_enabled'] = array('gt',0);
                 $msg['list'] = $config->field('id as cid,c_name,c_value')->where($where)->order('c_sort asc')->select();
                 break;
+            case 30:
+                $config = Db::name('Config');
+                $where['c_parent'] = 100;
+                $where['c_type'] = 12;
+                $where['c_enabled'] = array('gt',0);
+                $msg['list'] = $config->field('id as cid,c_name,c_value')->where($where)->order('c_sort asc')->select();
+                break;
+            case 40:
+                $config = Db::name('Config');
+                $where['c_parent'] = 100;
+                $where['c_type'] = 13;
+                $where['c_enabled'] = array('gt',0);
+                $msg['list'] = $config->field('id as cid,c_name,c_value')->where($where)->order('c_sort asc')->select();
+                break;
             case 100:
                 $giftStar = Db::name('GiftStar');
                 $msg['list'] = $giftStar->field('gs.id as gid,gl.g_name,gl.g_sponsor,gs.g_amount,gs.g_use')->alias('gs')
@@ -43,7 +57,7 @@ class Gift
             case 250:
                 $config = Db::name('Config');
                 $where['c_parent'] = 250;
-                $where['c_enabled'] = array('gt',0);
+                $where['c_enabled'] = 1;
                 $msg['list'] = $config->field('id as cid,c_name,c_value')->where($where)->order('c_sort asc')->select();
                 break;
             default:
