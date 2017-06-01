@@ -9,6 +9,7 @@
 namespace app\v002\controller;
 
 use app\v002\model\Model;
+use think\Log;
 
 class Controller
 {
@@ -32,6 +33,7 @@ class Controller
             $content = input('post.');
         }
         $this->returnApi($types,$code,false,$content);
+        exit();
     }
 
     /**
@@ -46,7 +48,7 @@ class Controller
             'time' => $_SERVER['REQUEST_TIME'],
             'content'  => $content,
         ];
-        exit(json_encode($result));
+        echo json_encode($result);
     }
 
     /**
