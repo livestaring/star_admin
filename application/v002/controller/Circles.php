@@ -164,7 +164,7 @@ class Circles extends Controller
                 $cid = input('post.cid');
                 $type = input('post.type');
                 $page = input('post.page') ? input('post.page') : 1;
-                $types = $circle->comList($cid,$type,$page);
+                $types = $circle->comList($cid,$type,$udId,$page);
                 $content = input('post.');
             }else{
                 return false;

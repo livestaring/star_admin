@@ -100,7 +100,6 @@ class Circle
     public function comSend($udId,$description,$cid,$parent,$pudid,$type)
     {
         $comment = Db::name('Comment');
-
         $where['c_cid'] = $cid;
         $where['c_udid'] = $udId;
         $where['c_parent'] = $parent;
@@ -118,11 +117,22 @@ class Circle
         $circle->where('id',$cid)->setInc('c_comment');
         $usersDetail = Db::name('UsersDetail');
         $usersDetail->where('id',$udId)->setInc('u_score',6);
+        if($type == 10){
+            $shoutList = Db::name('ShoutList');
+            $shoutList->where('id',$cid)->setInc('s_comment');
+        }
         return $msg;
     }
 
-    public function comList($cid,$type,$page)
+    public function comList($cid,$type,$udId,$page)
     {
+        if($type == 20){
+            $circle = Db::name('Circle');
+            $data = $circle->field('c.id as cid,c.c_udid,c.c_content,c.c_images,c.c_like,c.c_share,c.c_comment,c.c_createtime,ifnull(s.s_status, 20) as booked,ud.u_nickname,ud.u_avatar')->alias('c')
+                ->join('Subscribe s','c.id = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 40','LEFT')
+                ->join('UsersDetail ud','c.c_udid = ud.id')
+                ->where('c.id',$cid)->find();
+        }
         $comment = Db::name('Comment');
         $where['c.c_cid'] = $cid;
         $where['c.c_parent'] = 0;
@@ -130,14 +140,14 @@ class Circle
         $num = $comment->alias('c')->where($where)->count();
         $comment1=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')->where($where)->order('c.id desc')->page($page,20)->select();
-        $parent = null;
-        foreach ($comment1 as $k => $v){
-            $parent[$k] = $v['cid'];
-        }
-        $where['c.c_parent'] = ['in',$parent];
-        $comment2=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
-            ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')->order('c.id asc')->where($where)->select();
         if(!empty($comment1)){
+            $parent = null;
+            foreach ($comment1 as $k => $v){
+                $parent[$k] = $v['cid'];
+            }
+            $where['c.c_parent'] = ['in',$parent];
+            $comment2=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
+                ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')->order('c.id asc')->where($where)->select();
             foreach ($comment1 as $k1=>$v1){
                 $data['list'][$k1] = $v1;
                 if(!empty($comment2)) {
@@ -150,6 +160,8 @@ class Circle
                     $data['list'][$k1]['children'] = [];
                 }
             }
+        }else{
+            $data['list'] = [];
         }
         $data['num'] = $num;
         $data['page'] = $page;
