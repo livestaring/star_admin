@@ -58,12 +58,12 @@ class Gift
                 $config = Db::name('Config');
                 $where['c_parent'] = 250;
                 $where['c_enabled'] = 1;
-                $msg['list'] = $config->field('id as cid,c_name,c_value')->where($where)->order('c_sort asc')->select();
+                $msg['list'] = $config->field('id as cid,c_name,c_value,c_sort')->where($where)->order('c_sort asc')->select();
                 break;
             default:
                 $msg['message'] = '没有符合的礼品类型';
         }
-        if($type <= 100){
+        if($type != 100){
             $user = new User();
             $balance = $user->balance($udId);
             $msg['u_balance'] = $balance['u_balance'];
@@ -338,7 +338,7 @@ class Gift
         $where['d_number'] = ['gt',0];
         $depotDb =  $depot->where($where)->sum('d_number');
         if($depotDb){
-            $depot->where($where)->setInc('d_number');
+            $depot->where($where)->setDec('d_number');
             $msg = $this->shout($udid,$shout);
         }else{
             $msg['message'] = '没有次数了';

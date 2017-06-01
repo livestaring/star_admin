@@ -170,6 +170,9 @@ class Gifts extends Controller
                 $shout = input('post.shout');
                 $types = $gift->bright($udId,$shout);
                 $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
             }else{
                 return false;
             }
