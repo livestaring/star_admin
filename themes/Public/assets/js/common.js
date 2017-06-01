@@ -1,0 +1,166 @@
+/**
+ * Created by asus on 2017/6/1.
+ */
+
+var iService = function(){
+    //粉丝等级
+    var get_user_leval = function(u_score){
+        var u_score_all = [0,3000,18000,40000,100000];
+        for(var i=0;i<u_score_all.length-1;i++){
+            if(u_score>=u_score_all[i]&&u_score<u_score_all[i+1]){
+                u_score_next = u_score_all[i+1] - u_score;
+                return i+1;
+            }
+        }
+    };
+
+    //订阅取消
+    var book_Fun = function(that){
+        var thisView = $(that);
+        var l_id = thisView.data("l_id");
+        console.log(l_id);
+        var req = {
+            url:'Homes/booked',
+            data:{
+                follow:l_id
+            }
+        };
+        $.JsonRpc(req,function(data){
+            var status = data.data.status;
+            console.log(data);
+            thisView.unbind('mouseenter').unbind('mouseleave');
+            if(status==10){
+                //订阅成功
+                thisView.html("已订阅");
+                thisView.addClass("viewPlace_add");
+                thisView.hover(function(){
+                    thisView.html("取消订阅");
+                },function(){
+                    thisView.html("已订阅");
+                });
+            }else if(status==20){
+                thisView.removeClass("viewPlace_add");
+                thisView.html("订阅");
+            }
+
+        })
+    };
+
+    //关注取消的状态
+    var focus_status_btn = function(status,sid){
+        var tpl = "";
+        if(status==10){
+            tpl+=
+                '<a data-s_status="'+status+'" data-sid = "'+sid+'" class="focus_btn btn_cancel fr" href="javascript:void(0)">'+
+                '已关注'+
+                '</a>';
+        }else if(status==20){
+            tpl+=
+                '<a data-s_status="'+status+'" data-sid = "'+sid+'" class="focus_btn btn_confirm fr" href="javascript:void(0)">'+
+                '关注'+
+                '</a>';
+        }
+        return tpl;
+    };
+
+    //关注取消
+    var focus_Fun = function(that){
+        var that = $(that);
+        var sid = that.data("sid");
+        //s_status = that.data("s_status");
+        var search_param = {
+            url:'Users/subscribe',
+            data:{
+                follow:sid
+            }
+        };
+        $.JsonRpc(search_param,function(data){
+            if(data.data.status==10){
+                that.html("已关注")
+                    .addClass("btn_cancel")
+                    .removeClass("btn_confirm");
+            }else if(data.data.status==20){
+                that.html("关注")
+                    .addClass("btn_confirm")
+                    .removeClass("btn_cancel");
+            }
+        });
+    };
+
+    //获取链接参数
+    function getQueryString(name) {
+        var reg = new RegExp('(^|&)' + name + '=([^&]*)(&|$)', 'i');
+        var r = decodeURI(window.location.search.substr(1)).match(reg);
+        if (r != null) {
+            return unescape(r[2]);
+        }
+        return null;
+    }
+    //转化时间
+    function timeFormat(time){
+        return String(time).slice(0,16).replace(/-/g,".").replace(/ /,"-");
+    }
+
+    //加法
+    function accAdd(arg1, arg2) {
+        var r1, r2, m, c;
+        try {
+            r1 = arg1.toString().split(".")[1].length;
+        }
+        catch (e) {
+            r1 = 0;
+        }
+        try {
+            r2 = arg2.toString().split(".")[1].length;
+        }
+        catch (e) {
+            r2 = 0;
+        }
+        c = Math.abs(r1 - r2);
+        m = Math.pow(10, Math.max(r1, r2));
+        if (c > 0) {
+            var cm = Math.pow(10, c);
+            if (r1 > r2) {
+                arg1 = Number(arg1.toString().replace(".", ""));
+                arg2 = Number(arg2.toString().replace(".", "")) * cm;
+            } else {
+                arg1 = Number(arg1.toString().replace(".", "")) * cm;
+                arg2 = Number(arg2.toString().replace(".", ""));
+            }
+        } else {
+            arg1 = Number(arg1.toString().replace(".", ""));
+            arg2 = Number(arg2.toString().replace(".", ""));
+        }
+        return (arg1 + arg2) / m;
+    }
+
+    //减法
+    function accSub(arg1, arg2) {
+        var r1, r2, m, n;
+        try {
+            r1 = arg1.toString().split(".")[1].length;
+        }
+        catch (e) {
+            r1 = 0;
+        }
+        try {
+            r2 = arg2.toString().split(".")[1].length;
+        }
+        catch (e) {
+            r2 = 0;
+        }
+        m = Math.pow(10, Math.max(r1, r2)); //last modify by deeka //动态控制精度长度
+        n = (r1 >= r2) ? r1 : r2;
+        return ((arg1 * m - arg2 * m) / m).toFixed(n);
+    }
+    return{
+        focus_Fun:focus_Fun,
+        focus_status_btn:focus_status_btn,
+        get_user_leval:get_user_leval,
+        book_Fun:book_Fun,
+        getQueryString:getQueryString,
+        timeFormat:timeFormat,
+        accAdd:accAdd,
+        accSub:accSub
+    }
+}();
