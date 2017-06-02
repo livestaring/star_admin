@@ -91,7 +91,7 @@ class Gift
                 $data['i_type'] = 20;
                 $issue = Db::name('Issue')->insertGetId($data);
 
-                $list = null;
+                $list = $detail = null;
                 foreach ($users['user'] as $k=>$user){
                     $list[$k]['o_iid'] = $issue;
                     $list[$k]['o_udid'] = $udId;
@@ -100,6 +100,7 @@ class Gift
                     $list[$k]['o_money'] = $giftStarDb['g_glid'];
                     $list[$k]['o_type'] = 20;
                     $uID[$k]['udid'] = $user['p_udid'];
+                    $detail[$k] = $user['p_udid'];
                 }
                 Db::name('Obtain')->insertAll($list);
                 $message = new Message();
@@ -115,6 +116,8 @@ class Gift
                 $giftStar = Db::name('GiftStar');
                 $giftStar->where('id',$gid)->setInc('g_use',$amount);
                 $this->giftPut($udId,$giftStarDb['g_glid'],$issue,$channel,$users['user'],$amount);
+                $usersDetail = Db::name('UsersDetail');
+                $msg['list'] = $usersDetail->field('u_nickname')->where('id','in',$detail)->select();
             }else{
                 $msg['message'] = '当前房间内没有用户';
             }
@@ -157,10 +160,10 @@ class Gift
         if($live['l_status'] != 1){
             $msg['message'] = '直播已结束';
             $msg['code'] = 400;
-        }elseif ($depotDb){
-            Db::name('Depot')->where($where)->setInc('d_number');
+        }elseif (!empty($depotDb) && $cid == 101){
+            Db::name('Depot')->where($where)->setDec('d_number');
             $msg['message'] = '已向明星送出 1朵 免费鲜花';
-        }elseif($usersDb['u_balance'] - $configDb['c_value'] < 0){
+        }elseif($usersDb['u_balance'] - $configDb['c_value']*100 < 0){
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
@@ -199,34 +202,34 @@ class Gift
                 $data['i_type'] = 10;
                 $issue = Db::name('Issue')->insertGetId($data);
 				$umoneys = $this->redPacks($money, $users['num']);
-                $list = null;
+                $list = $detail = null;
                 $moneys = 0;
                 foreach ($users['user'] as $k=>$user){
                     $users['user'][$k]['money'] = $umoneys[$k];
                     $users['user'][$k]['udid'] = $user['p_udid'];
                     $moneys = $moneys + $money;
-
                     $list[$k]['o_iid'] = $issue;
                     $list[$k]['o_udid'] = $udId;
                     $list[$k]['o_receive'] = $user['p_udid'];
                     $list[$k]['o_channel'] = $channel;
                     $list[$k]['o_money'] = $umoneys[$k];
                     $list[$k]['o_type'] = 10;
-                    $list[$k]['o_description'] = '随机红包'.$money;
+                    $list[$k]['o_description'] = '随机红包:'.$money;
+                    $detail[$k] = $user['p_udid'];
                 }
-
                 Db::name('Obtain')->insertAll($list);
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],20);
+                $usersDetail = Db::name('UsersDetail');
+                $msg['list'] = $usersDetail->field('u_nickname')->where('id','in',$detail)->select();
+                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys*100);
+                $usersDetail->where('id',$udId)->setInc('u_use',$moneys*100);
                 if($users['num'] < $amount){
                     $amount = $users['num'];
                     $msg['message'] = '房间内共'.$amount.'个用户，已全部获得随机金额的红包';
                 }else{
                     $msg['message'] = '主播已送出'.$amount.'个随机金额的红包';
                 }
-                $usersDetail = Db::name('UsersDetail');
-                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys*100);
-                $usersDetail->where('id',$udId)->setInc('u_use',$moneys*100);
             }else{
                 $msg['message'] = '当前房间内没有用户';
             }
@@ -252,32 +255,33 @@ class Gift
                 $data['i_channel'] = $channel;
                 $data['i_type'] = 10;
                 $issue = Db::name('Issue')->insertGetId($data);
-                $obtain = null;
+                $obtain = $detail =null;
                 foreach ($users['user'] as $k=>$user){
                     $users['user'][$k]['money'] = $money;
                     $users['user'][$k]['udid'] = $user['p_udid'];
                     $moneys = $moneys + $money;
-
                     $obtain[$k]['o_iid'] = $issue;
                     $obtain[$k]['o_udid'] = $udId;
                     $obtain[$k]['o_receive'] = $user['p_udid'];
                     $obtain[$k]['o_channel'] = $channel;
                     $obtain[$k]['o_money'] = $money;
                     $obtain[$k]['o_type'] = 10;
-                    $obtain[$k]['o_description'] = '固定红包'.$money;
+                    $obtain[$k]['o_description'] = '固定红包:'.$money;
+                    $detail[$k] = $user['p_udid'];
                 }
                 Db::name('Obtain')->insertAll($obtain);
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],20);
+                $usersDetail = Db::name('UsersDetail');
+                $msg['list'] = $usersDetail->field('u_nickname')->where('id','in',$detail)->select();
+                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys*100);
+                $usersDetail->where('id',$udId)->setInc('u_use',$moneys*100);
                 if($users['num'] < $amount){
                     $amount = $users['num'];
                     $msg['message'] = '房间内共'.$amount.'个用户，已全部获得红包，每个红包为'. $money .'元';
                 }else{
                     $msg['message'] = '主播已送出'.$amount.'个红包，每个红包为'. $money .'元';
                 }
-                $usersDetail = Db::name('UsersDetail');
-                $usersDetail->where('id',$udId)->setDec('u_balance',$moneys*100);
-                $usersDetail->where('id',$udId)->setInc('u_use',$moneys*100);
             }else{
                 $msg['message'] = '当前房间内没有用户';
                 $msg['code'] = 400;
@@ -367,7 +371,7 @@ class Gift
 
         $shoutListDb = $shoutList->where('id',$shout)->find();
         $msg['sid'] = $shout;
-        $msg['number'] = $shoutListDb['s_number'];
+        $msg['number'] = $shoutListDb['s_number'] + $shoutListDb['s_virtual'];
         $msg['message'] = '加星成功';
         $msg['status'] = '10';
         return $msg;
