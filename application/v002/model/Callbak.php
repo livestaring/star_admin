@@ -43,12 +43,11 @@ class Callbak
         $message = new Messages();
         $message->destroy_group(array($channel));//解散群组
         $video = new Videos();
-        $plays = $video->describeVodPlayInfo($channel);//依照视频名称前缀获取视频信息
-        if(is_array($plays)) {
-            $TaskId = $video->concatVideo($plays, $channel);//视频拼接
-        }else{
-            $TaskId = $plays;
-        }
+        do{
+            $plays = $video->describeVodPlayInfo($channel);//依照视频名称前缀获取视频信息
+            sleep(30);
+        }while(!is_array($plays));
+        $TaskId = $video->concatVideo($plays, $channel);//视频拼接
         if(!empty($TaskId)){
             $live = Db::name('Live');
             $where['l_udid'] = $udid;
