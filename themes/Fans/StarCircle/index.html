@@ -161,15 +161,14 @@
                 var lis = [];
                 //以jQuery的Ajax请求为例，请求下一页数据（注意：page是从2开始返回）
                 var myCircle_param = {
-                    url:'Circles/myCircle',
+                    url:'Circles/circleList',
                     data:{
-
+                        page:1
                     }
                 };
                 $.JsonRpc(myCircle_param,function(data){
                     console.log(data);
                     var star_list_data = data.data.list;
-
                     layui.each(star_list_data, function(index, item){
                         /*var listBoxClass = "";
                         if((index+1)%4==0){
@@ -179,7 +178,7 @@
                         var img_all = "";
                         var img_arr = String(star_list_data[index].c_images).split(",");
                         for(var i=0;i<img_arr.length;i++){
-                            img_all += '<img src="'+img_arr[i]+'" alt="">';
+                            img_all += '<a href="../starCircle/detail.html?cid='+star_list_data[index].cid+'"><img src="'+img_arr[i]+'" alt=""></a>';
                         }
                         var tpl =
                                 '<div class="sc_list_box" id="cid'+star_list_data[index].cid+'">'+
@@ -190,7 +189,7 @@
                                             '<p class="star_publish_time">'+creat_time+'</p>'+
                                         '</div>'+
                                     '</div>'+
-                                    '<p class="star_publish_txt"><a href="##">'+star_list_data[index].c_content+'</a></p>'+
+                                    '<p class="star_publish_txt"><a href="../starCircle/detail.html?cid='+star_list_data[index].cid+'">'+star_list_data[index].c_content+'</a></p>'+
                                     '<div class="imgWra clearfix">'+
                                         img_all+
                                     '</div>'+

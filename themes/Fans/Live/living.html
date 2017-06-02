@@ -29,25 +29,13 @@
                 <span class="fr">关注</span>
             </div>
             <ul class="live-gift-wrap">
-                <li>
-                    <span class="user_leval_mark user_leval_1"></span><span class="fans-name">贝贝猫</span><span class="gift-content">送了鲜花</span><span class="icon_mul"></span><span class="gift-flower gift-flower6"></span>
-                </li>
-                <li>
-                    <span class="user_leval_mark user_leval_1"></span><span class="fans-name">贝贝猫</span><span class="gift-content">送了鲜花</span><span class="icon_mul"></span><span class="gift-flower gift-flower6"></span>
-                </li>
-                <li>
-                    <span class="user_leval_mark user_leval_1"></span><span class="fans-name">贝贝猫</span><span class="gift-content">送了鲜花</span><span class="icon_mul"></span><span class="gift-flower gift-flower6"></span>
-                </li>
-                <li>
-                    <span class="user_leval_mark user_leval_1"></span><span class="fans-name">贝贝猫</span><span class="gift-content">送了鲜花</span><span class="icon_mul"></span><span class="gift-flower gift-flower6"></span>
-                </li>
-                <li>
+                <!--<li>
                     <span class="user_leval_mark user_leval_1"></span>
                     <span class="fans-name">贝贝猫</span>
                     <span class="gift-content">送了鲜花</span>
                     <span class="icon_mul"></span>
                     <span class="gift-flower gift-flower6"></span>
-                </li>
+                </li>-->
             </ul>
             <div class="live-prize-wrap">
                 <h3 class="title">礼品公示名单</h3>
@@ -86,7 +74,7 @@
                 </li>
             </ul>-->
             <div class="comments-box">
-                <input class="video-discuss-input" id="send_msg_text" placeholder="说点儿什么吧" type="text"><span class="fr video-discuss-button" onclick="onSendMsg()">发送</span>
+                <input class="video-discuss-input" id="send_msg_text" placeholder="说点儿什么吧" type="text"><span class="fr video-discuss-button" onclick="onSendMsg(1)">发送</span>
             </div>
 
             <div class="gift-wrap">
@@ -123,7 +111,7 @@
             </div>
             <div class="charge-wrap">
                 <span class="balance">账户余额：<i class="balance-num">200</i>L币</span>
-                <a class="charge-add-bg" href=""></a>
+                <a class="charge-add-bg" href="{:U('recharge/index')}"></a>
                 <span class="fr gift-send-btn">赠送</span>
             </div>
         </article>
@@ -212,7 +200,7 @@
                 var tpl = "";
                 $.each(data,function(k){
                     tpl+=
-                        '<li data-c_id="'+data[k].c_id+'" data-c_value="'+data[k].c_value+'" data-c_name="'+data[k].c_name+'" class="fl">'+
+                        '<li data-c_id="'+data[k].cid+'" data-c_value="'+data[k].c_value+'" data-c_name="'+data[k].c_name+'" class="fl">'+
                             '<span class="gift-flower gift-flower'+(k+1)+'"></span>'+
                         '</li>'
                 });
@@ -221,11 +209,38 @@
                     $(this).addClass("active").siblings("li").removeClass("active");
                 });
             });
-
-
-
         });
     },false);
+
+    /**
+    2  ** 减法函数，用来得到精确的减法结果
+    3  ** 说明：javascript的减法结果会有误差，在两个浮点数相减的时候会比较明显。这个函数返回较为精确的减法结果。
+    4  ** 调用：accSub(arg1,arg2)
+    5  ** 返回值：arg1加上arg2的精确结果
+    6  **/
+    function accSub(arg1, arg2) {
+        var r1, r2, m, n;
+        try {
+             r1 = arg1.toString().split(".")[1].length;
+         }
+        catch (e) {
+            r1 = 0;
+        }
+        try {
+             r2 = arg2.toString().split(".")[1].length;
+         }
+        catch (e) {
+            r2 = 0;
+        }
+        m = Math.pow(10, Math.max(r1, r2)); //last modify by deeka //动态控制精度长度
+        n = (r1 >= r2) ? r1 : r2;
+        return ((arg1 * m - arg2 * m) / m).toFixed(n);
+    }
+
+    // 给Number类型增加一个mul方法，调用起来更加方便。
+    Number.prototype.sub = function (arg) {
+    return accSub(arg, this);
+    };
 
     //用户发送礼物
     var send_gift_btn = $(".gift-send-btn");
@@ -247,17 +262,15 @@
             }
         };
         $.JsonRpc(gift_send_param,function(data){
-            console.log(gift_send_param);
-            console.log(data);
             if(data.code==200){
-
+                onSendMsg(8,data.data.message+","+$gift_active.index());
+                var balance_num = $(".balance-num");
+                balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
+                $gift_active.removeClass("active");
             }
-
-        })
-
-
-
         });
+
+    });
 
     var player =  new TcPlayer('play_video', {
         "m3u8": play_url[2],

@@ -7,6 +7,19 @@
     <meta name="description" content="{$site_seo_description}">
     <tc_include file="Public:head" />
 
+    <style>
+        #pay_list_wra i{
+            font-size: 26px;
+        }
+        #pay_list_wra span{
+            font-size: 20px;
+        }
+        #pay_list_wra .rc_agree i{
+            font-size: 12px;
+        }
+
+    </style>
+
 </head>
 <body>
 <tc_include file="Public:nav" />
@@ -48,19 +61,26 @@
             应付金额： <span class="rc_u_money"></span>
         </div>
         <h4>选择支付方式</h4>
-        <div class="rc_pay_way">
+        <!--<div class="rc_pay_way">
             <p></p>
             <input checked name="pay_list" class="pay_radio" id="pay_zfb" type="radio">
             <label for="pay_zfb">支付宝支付</label>
             <input name="pay_list" class="pay_radio" id="pay_wx" type="radio">
             <label for="pay_wx">微信支付</label>
-        </div>
+        </div>-->
+        <form action="#" id="pay_list_wra" class="layui-form">
+            <input type="radio" checked name="pay_list" value="20" title="支付宝支付"><div class="layui-unselect layui-form-radio"><i class="layui-anim layui-icon"></i><span>支付宝支付</span></div>
+            <input type="radio" name="pay_list" value="10" title="微信支付"><div class="layui-unselect layui-form-radio"><i class="layui-anim layui-icon"></i><span>微信支付</span></div>
 
-        <a href="javascript:void(0)" class="paySubmit">立即支付</a>
-        <div class="rc_agree">
-            <input class="agree_checkbox" type="checkbox" id="rc_agree">
-            <label for="">我已阅读并同意<a href="#">《livestar用户充值协议》</a></label>
-        </div>
+            <a href="javascript:void(0)" class="paySubmit">立即支付</a>
+            <div class="rc_agree">
+                <input type="checkbox" name="" title="" lay-skin="primary" checked>
+                <label>我已阅读并同意<a href="#">《livestar用户充值协议》</a></label>
+              <!--  <input class="agree_checkbox" type="checkbox" id="rc_agree">
+                <label for="">我已阅读并同意<a href="#">《livestar用户充值协议》</a></label>-->
+            </div>
+        </form>
+
 
     </div>
 
@@ -71,6 +91,57 @@
 <script type="text/javascript" src="__TMPL__Public/assets/js/recharge.js"></script>
 <script>
     headerMove(5);
+    layui.use('form', function(){
+        var form = layui.form(); //只有执行了这一步，部分表单元素才会修饰成功
+    });
+/*
+    $(".paySubmit").on("click",function(){
+        var pay_param = {
+            url:'Recharges/pay',
+            data:{
+                cid:$(".rc_pay_num ").children("li.active").data("c_id"),
+                amount:$(".rc_pay_num ").children("li.active").data("c_value"),
+                type: $("input[name=pay_list]:checked").val()
+            }
+        };
+        $.JsonRpc(pay_param,function(data){
+            console.log(data);
+            if(data.code==200){
+
+            }
+        });
+    });*/
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

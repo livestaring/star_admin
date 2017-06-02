@@ -60,6 +60,7 @@ ul.live-gift-wrap{
     padding: 10px 16px;
     border-bottom: 1px solid #706a70;
     border-top: 1px solid #706a70;
+    overflow: auto;
 }
 ul.live-gift-wrap li{
     height: 24px;
@@ -186,6 +187,7 @@ ul.live-gift-wrap li span.gift-content{
 .comments-list-wrap{
     padding: 16px;
     height: 230px;
+    overflow: auto;
 
 }
 .comments-list-wrap li{

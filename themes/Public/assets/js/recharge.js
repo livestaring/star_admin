@@ -67,7 +67,7 @@ var submitOk = function(){
     var param = {
         url:'Recharges/pay',
         data:{
-            type:"10",
+            type:$("input[name=pay_list]:checked").val(),
             cid:c_id,
             amount:c_name
         }

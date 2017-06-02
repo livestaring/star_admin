@@ -12,8 +12,8 @@ $(function(){
         }
         return null;
     }
-    var u_sid = getQueryString("u_sid");
-    var u_name = getQueryString("u_name");
+    var u_sid = iService.getQueryString("u_sid");
+    var u_name = iService.getQueryString("u_name");
 
     $(".secret_btn").on("click",function(){
         window.location.href = "../StarMessage/starSecret.html?u_sid="+u_sid+"&u_name="+u_name;
@@ -22,7 +22,6 @@ $(function(){
     $(".leave_btn").on("click",function(){
         window.location.href = "../StarMessage/starLeaveMess.html?u_sid="+u_sid+"&u_name="+u_name;
     });
-
 
     //明星主页预告列表
     function get_guard(){
@@ -43,9 +42,9 @@ $(function(){
                     gift_txt = "将有红包和礼品发放";
                 } else if(guard_list[i].l_gift==10){
                     gift_txt = "将有礼品发放";
-                }else if(guard_list[i].l_package==10){
+                } else if(guard_list[i].l_package==10){
                     gift_txt = "将有礼品发放";
-                }else if(guard_list[i].l_gift==0&&guard_list[i].l_package==0){
+                } else if(guard_list[i].l_gift==0&&guard_list[i].l_package==0){
                     gift_txt = "暂无礼品发放";
                 }
                 tpl +=

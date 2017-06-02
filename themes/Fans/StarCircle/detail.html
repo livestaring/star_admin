@@ -8,11 +8,14 @@
     <tc_include file="Public:head" />
 
     <style>
+        .user_input_wrap{
+            margin-top: 14px;
+        }
         .user_input_wrap img{
             width: 34px;
             height: 34px;
             border-radius: 17px;
-            margin-top: 5px;
+            margin-top: 2px;
 
         }
         .sc_list_box{
@@ -134,7 +137,7 @@
     <div class="sc_detail_wra">
         <!--明星发表的动态-->
         <div class="sc_list_box">
-            <div class="sc_title clearfix">
+            <!--<div class="sc_title clearfix">
                 <a href="javascript:void(0)"><img class="star_img fl" src="__TMPL__Public/assets/img/user_img.png" alt=""></a>
                 <div class="fl">
                     <h4 class="star_name">韩雪</h4>
@@ -163,7 +166,7 @@
                     <span>2.3万</span>
                     <i class="ic_share"></i>
                 </li>
-            </ul>
+            </ul>-->
             <!--
             <div class="publish_wrap publish_wrap_focus">
                 <img class="user_img" src="__TMPL__Public/assets/img/user_img.png" alt="">
@@ -176,7 +179,7 @@
                     <!--user_input_focus-->
                     <textarea placeholder="我也来说两句" name="" id="" class="user_input fr" cols="30" rows="10"></textarea>
                 </div>
-                <span class="fr send_btn">评论</span>
+                <span id="send_btn_main" class="fr send_btn">评论</span>
                 <span class="fr cancel_btn">取消</span>
             </div>
         </div>
@@ -301,7 +304,6 @@
             $(".new_comment .send_btn").on("click",function(){
                 var send_this = $(this);
                 var description = $(this).parents(".new_comment").find(".user_input").val();
-//              Circles/comSend
                 var pudid = $(this).parents(".new_comment").find(".user_input").data("c_udid");
                 var user_name = $(this).parents(".new_comment").find(".user_input").data("user_name");
                 var reply_name = $(this).parents(".new_comment").find(".user_input").data("reply_name");
@@ -401,7 +403,44 @@
             }
         };
         $.JsonRpc(comList_param,function(data){
-            data = data.data.list;
+            var result = data.data;
+            data = result.list;
+            var img_all = "";
+            var img_arr = String(result.c_images).split(",");
+            for(var i=0;i<img_arr.length;i++){
+                img_all += '<img src="'+img_arr[i]+'" alt="">';
+            }
+
+            var tpl_main =
+                '<div class="sc_list_box" id="cid'+result.cid+'">'+
+                '<div class="sc_title clearfix">'+
+                '<img class="star_img fl" src="'+result.u_avatar+'" alt="">'+
+                '<div class="fl">'+
+                '<h4 class="star_name">'+result.u_nickname+'</h4>'+
+                '<p class="star_publish_time">'+iService.timeFormat(result.c_createtime)+'</p>'+
+                '</div>'+
+                '</div>'+
+                '<p class="star_publish_txt">'+result.c_content+'</p>'+
+                '<div class="imgWra clearfix">'+
+                img_all+
+                '</div>'+
+                '<ul class="sc_row_line clearfix">'+
+                '<li>'+
+                '<span>'+result.c_like+'万</span>'+
+                '<i class="ic_praise"></i>'+
+                '</li>'+
+                '<li>'+
+                '<span>'+result.c_comment+'</span>'+
+                '<i class="ic_comment"></i>'+
+                '</li>'+
+                '<li>'+
+                '<span>'+result.c_share+'万</span>'+
+                '<i class="ic_share"></i>'+
+                '</li>'+
+                '</ul>'+
+                '</div>';
+            $(tpl_main).prependTo(".sc_list_box");
+
             var tpl = "";
             $.each(data,function(i){
                 tpl +=
@@ -453,10 +492,33 @@
             reply_fun();
         });
 
+        //主评论
+        var send_btn_main = $("#send_btn_main");
+        send_btn_main.on('click',function(){
+            var comList_param = {
+                url:'Circles/comSend',
+                data:{
+                    cid: cid,
+                    description: $(".main_comment .user_input").val(),
+                    parent: "",
+                    pudid: "",
+                    type: 20
+                }
+            };
+            $.JsonRpc(comList_param,function(data){
+                console.log(data);
+                if(data.code==200){
+
+                }
+
+            });
+        });
+
 
     });
-
     console.log(2);
+
+
    /* layui.use('flow', function(){
         var $ = layui.jquery; //不用额外加载jQuery，flow模块本身是有依赖jQuery的，直接用即可。
         var flow = layui.flow;
