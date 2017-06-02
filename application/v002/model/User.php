@@ -38,7 +38,7 @@ class User
         $where['s.s_udid'] = $udId;
         $where['s.s_status'] = 10;
         $where['s.s_type'] = 20;
-        $data['list'] = $subscribe->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('s')
+        $data['list'] = $subscribe->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price')->alias('s')
             ->join('LiveList ll','ll.id = s.s_follow')
             ->join('UsersDetail ud','ll.l_udid = ud.id')
             ->join('StarList sl','ll.l_udid = sl.s_udid')
@@ -54,8 +54,7 @@ class User
     public function balance($udId)
     {
         $usersDetail = Db::name('UsersDetail');
-        $usersDetailDb = $usersDetail->field('u_balance')->where('id',$udId)->find();
-        $usersDetailDb['u_balance'] =$usersDetailDb['u_balance']/100;
+        $usersDetailDb = $usersDetail->field('u_balance /100 as u_balance')->where('id',$udId)->find();
         return $usersDetailDb;
     }
 
