@@ -186,75 +186,6 @@
 
         <!--评论列表-->
         <ul class="comments_wra clearfix">
-            <li class="clearfix comment_list">
-                <div class="auth_comment">
-                    <img class="fl auth_pic" src="__TMPL__Public/assets/img/user_img.png" alt="">
-                    <div class="info fl">
-                        <p class="name">贝贝猫</p>
-                        <p class="time">2小时前</p>
-                    </div>
-                    <p class="comment" style="clear:both">
-                        测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论文字测试评论
-                    </p>
-                    <div class="sub_tool_group clearfix">
-                        <span class="reply_btn fl">回复</span>
-                        <span class="detel_btn fr">删除</span>
-                    </div>
-                </div>
-
-                <!--子评论列表-->
-                <div class="sub_comment_list">
-                    <div class="sub_comment">
-                        <div class="info">
-                            <span class="name">刘涛</span><span class="time">2小时前</span>
-                        </div>
-                        <p class="comment">子评论文字子评论文字子评论文字子评论文字子评论文字子评论文字子评论文字</p>
-                        <div class="sub_tool_group clearfix">
-                            <span data-name="刘涛" class="reply_btn fl">回复</span>
-                            <span class="detel_btn fr">删除</span>
-                        </div>
-                    </div>
-                    <div class="sub_comment">
-                        <div class="info">
-                            <span class="name">刘涛</span><span class="time">2小时前</span>
-                        </div>
-                        <p class="comment">子评论文字子评论文字子评论文字子评论文字子评论文字子评论文字子评论文字</p>
-                        <div class="sub_tool_group clearfix">
-                            <span class="reply_btn fl">回复</span>
-                            <span class="detel_btn fr">删除</span>
-                        </div>
-                    </div>
-                    <div class="sub_comment">
-                        <div class="info">
-                            <span class="name">刘涛</span><span class="time">2小时前</span>
-                        </div>
-                        <p class="comment">子评论文字子评论文字子评论文字子评论文字子评论文字子评论文字子评论文字</p>
-                        <div class="sub_tool_group clearfix">
-                            <span class="reply_btn fl">回复</span>
-                            <span class="detel_btn fr">删除</span>
-                        </div>
-                    </div>
-                    <div class="sub_comment">
-                        <div class="info">
-                            <span class="name">刘涛：回复贝贝猫</span><span class="time">2小时前</span>
-                        </div>
-                        <p class="comment">子评论文字子评论文字子评论文字子评论文字子评论文字子评论文字子评论文字</p>
-                        <div class="sub_tool_group clearfix">
-                            <span class="reply_btn fl">回复</span>
-                            <span class="detel_btn fr">删除</span>
-                        </div>
-                    </div>
-                </div>
-                <!--评论input-->
-                <div class="new_comment clearfix displayNone">
-                    <div class="clearfix user_input_wrap">
-                        <textarea placeholder="" name="" id="" class="user_input fr" cols="30" rows="10"></textarea>
-                    </div>
-                    <span class="fr send_btn">回复</span>
-                    <span class="fr cancel_btn">取消</span>
-                </div>
-            </li>
-
                <!-- <div class="user_info fl">
                     <img class="fl" src="__TMPL__Public/assets/img/user_img.png" alt="">
                     <div class="fl">
@@ -279,20 +210,23 @@
     $(function(){
 //        sc_list_box
         var cid = iService.getQueryString("cid");
-
-        var reply_fun = function(){
-            var user_name = localStorage.u_nickname;
+        var comments_wra = $(".comments_wra");
+        var comment_input_move = function(){
             var comment_input = $(".user_input");
-            comment_input.on("focus",function(){
+            comment_input.off("focus").on("focus",function(){
                 $(this).stop().animate({"height":"90px"}, "fast");
             });
-            comment_input.on("blur",function(){
+            comment_input.off("blur").on("blur",function(){
                 if($(this).val()==""){
                     $(this).stop().animate({"height":"28px"}, "fast");
                 }
             });
+        };
+        var reply_fun = function(){
+            var user_name = localStorage.u_nickname;
+            comment_input_move();
 //            var reply_btn = $(".sub_comment_list .reply_btn");
-            $(".comment_list").on("click",".reply_btn",function(){
+            comments_wra.on("click",".reply_btn",function(){
                 var reply_name = $(this).data("name");
                 var c_udid = $(this).data("c_udid");
                 var parentid = $(this).data("c_parudid");
@@ -301,7 +235,7 @@
                 input_wrap.find(".user_input").attr("placeholder",user_name+"回复"+reply_name);
                 input_wrap.find(".user_input").attr({"data-c_udid":c_udid,"data-user_name":user_name,"data-reply_name":reply_name,"data-parentid":parentid});
             });
-            $(".new_comment .send_btn").on("click",function(){
+            comments_wra.on("click",".new_comment .send_btn",function(){
                 var send_this = $(this);
                 var description = $(this).parents(".new_comment").find(".user_input").val();
                 var pudid = $(this).parents(".new_comment").find(".user_input").data("c_udid");
@@ -332,69 +266,23 @@
                                 '</div>'+
                             '</div>';
                     $(tpl).prependTo(sub_comment_list);
+                    send_this.parents(".new_comment").find(".user_input").val("");
+                    comment_input_move();
 //                    .find(".comment_list")
 //                    .sub_comment_list
                 });
             });
-            $(".new_comment .cancel_btn").on("click",function(){
+            comments_wra.on("click",".new_comment .cancel_btn",function(){
                 $(this).parents(".new_comment").slideUp();
                 $(this).parents(".new_comment").find(".user_input").val("").trigger("blur");
             });
 
-            $(".main_comment .cancel_btn").on("click",function(){
+            comments_wra.on("click",".main_comment .cancel_btn",function(){
                 $(this).parents(".main_comment").find(".user_input").val("").trigger("blur");
             });
         };
 
-        //    $('.sc_list_box').load('index.html #testleft #cid16');
-        //    Circles/circleList
-
-       /* var circleList_param = {
-            url:'Circles/circleList',
-            data:{
-                suid: cid,
-                page: 1
-            }
-        };
-        $.JsonRpc(circleList_param,function(data){
-            console.log(data);
-            var tpl = "";
-            tpl +=
-                '<div class="sc_title clearfix">'+
-                    '<a href="javascript:void(0)"><img class="star_img fl" src="__TMPL__Public/assets/img/user_img.png" alt=""></a>'+
-                    '<div class="fl">'+
-                        '<h4 class="star_name">韩雪</h4>'+
-                        '<p class="star_publish_time">2小时前</p>'+
-                    '</div>'+
-                '</div>'+
-                '<p class="star_publish_txt"><a href="##">新的一年～是不是该把头发留长了？ </a></p>'+
-                '<div class="imgWra clearfix">'+
-                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
-                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
-                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
-                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
-                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
-                    '<img src="__TMPL__Public/assets/img/user_img.png" alt="">'+
-                '</div>'+
-                '<ul class="sc_row_line clearfix">'+
-                    '<li>'+
-                        '<span>2.3万</span>'+
-                        '<i class="ic_praise"></i>'+
-                    '</li>'+
-                    '<li>'+
-                        '<span>320</span>'+
-                        '<i class="ic_comment"></i>'+
-                    '</li>'+
-                    '<li>'+
-                        '<span>2.3万</span>'+
-                        '<i class="ic_share"></i>'+
-                    '</li>'+
-                '</ul>';
-
-
-
-            console.log(data);
-        });*/
+        //主帖
         var comList_param = {
             url:'Circles/comList',
             data:{
@@ -410,7 +298,8 @@
             for(var i=0;i<img_arr.length;i++){
                 img_all += '<img src="'+img_arr[i]+'" alt="">';
             }
-
+            var likeClassName = "";
+            (result.booked==10)?likeClassName = "active":likeClassName = "";
             var tpl_main =
                 '<div class="sc_list_box" id="cid'+result.cid+'">'+
                 '<div class="sc_title clearfix">'+
@@ -426,21 +315,42 @@
                 '</div>'+
                 '<ul class="sc_row_line clearfix">'+
                 '<li>'+
-                '<span>'+result.c_like+'万</span>'+
-                '<i class="ic_praise"></i>'+
+                '<span class="c_like">'+result.c_like+'</span>'+
+                '<i class="ic_praise '+likeClassName+'" data-cid="'+cid+'"></i>'+
                 '</li>'+
                 '<li>'+
                 '<span>'+result.c_comment+'</span>'+
                 '<i class="ic_comment"></i>'+
                 '</li>'+
                 '<li>'+
-                '<span>'+result.c_share+'万</span>'+
+                '<span>'+result.c_share+'</span>'+
                 '<i class="ic_share"></i>'+
                 '</li>'+
                 '</ul>'+
                 '</div>';
             $(tpl_main).prependTo(".sc_list_box");
-
+            //点赞帖子
+            $(".ic_praise").on("click",function(){
+                var ic_prize_now = $(this);
+                var cid = $(this).data("cid");
+                var praise_param = {
+                    url:'Circles/likeCircle',
+                    data:{
+                        cid: cid
+                    }
+                };
+                $.JsonRpc(praise_param,function(data){
+                    if(data.code==200){
+                        if(data.data.status==10){
+                            ic_prize_now.addClass('layui-anim layui-anim-scaleSpring active');
+                            ic_prize_now.siblings(".c_like").html(data.data.number);
+                        }else if(data.data.status==20){
+                            ic_prize_now.removeClass('layui-anim layui-anim-scaleSpring active');
+                            ic_prize_now.siblings(".c_like").html(data.data.number);
+                        }
+                    }
+                })
+            });
             var tpl = "";
             $.each(data,function(i){
                 tpl +=
@@ -455,7 +365,7 @@
                                 '</p>'+
                                 '<div class="sub_tool_group clearfix">'+
                                     '<span data-name="'+data[i].u_nickname+'" data-cid="'+data[i].cid+'" data-c_udid="'+data[i].c_udid+'" data-c_parudid="'+data[i].cid+'" class="reply_btn fl">回复</span>'+
-                                    '<span class="detel_btn fr">删除</span>'+
+//                                    '<span class="detel_btn fr">删除</span>'+
                                 '</div>'+
                         '</div>'+
                     '<div class="sub_comment_list">';
@@ -470,12 +380,11 @@
                             '<p class="comment">'+data[i].children[k].c_content+'</p>'+
                             '<div class="sub_tool_group clearfix">'+
                             '<span data-name="'+data[i].children[k].cnickname+'"  data-cid="'+data[i].children[k].cid+'" data-c_udid="'+data[i].children[k].c_udid+'" data-c_parudid="'+data[i].children[k].c_parent+'" class="reply_btn fl">回复</span>'+
-                            '<span class="detel_btn fr">删除</span>'+
+//                            '<span class="detel_btn fr">删除</span>'+
                             '</div>'+
                             '</div>';
                     }
                 }
-
                 tpl +=
                 '</div>'+
                 '<!--评论input-->'+
@@ -491,7 +400,6 @@
             $(".comments_wra").html(tpl);
             reply_fun();
         });
-
         //主评论
         var send_btn_main = $("#send_btn_main");
         send_btn_main.on('click',function(){
@@ -506,105 +414,42 @@
                 }
             };
             $.JsonRpc(comList_param,function(data){
-                console.log(data);
                 if(data.code==200){
+                    data = data.data;
 
+                    var tpl =
+                            '<li class="clearfix comment_list">'+
+                            '<div class="auth_comment">'+
+                            '<img class="fl auth_pic" src="'+data.comment.u_avatar+'" alt="">'+
+                            '<div class="info fl">'+
+                            '<p class="name">'+data.comment.u_nickname+'</p>'+
+                            '<p class="time">'+data.comment.c_createtime.slice(0,16)+'</p>'+
+                            '</div>'+
+                            '<p class="comment" style="clear:both">'+data.comment.c_content+
+                            '</p>'+
+                            '<div class="sub_tool_group clearfix">'+
+                            '<span data-name="'+data.comment.u_nickname+'" data-cid="'+data.comment.cid+'" data-c_udid="'+data.comment.c_udid+'" data-c_parudid="'+data.comment.cid+'" class="reply_btn fl">回复</span>'+
+    //                        '<span class="detel_btn fr">删除</span>'+
+                            '</div>'+
+                            '</div>'+
+                            '<div class="sub_comment_list">'+
+                            '</div>'+
+                            '<!--评论input-->'+
+                            '<div class="new_comment clearfix displayNone">'+
+                            '<div class="clearfix user_input_wrap">'+
+                            '<textarea placeholder="" name="" id="" class="user_input fr" cols="30" rows="10"></textarea>'+
+                            '</div>'+
+                            '<span class="fr send_btn">回复</span>'+
+                            '<span class="fr cancel_btn">取消</span>'+
+                            '</div>'+
+                            '</li>';
+                    $(tpl).prependTo(".comments_wra");
+                    $(".main_comment .user_input").val("");
+                    comment_input_move();
                 }
-
             });
         });
-
-
     });
-    console.log(2);
-
-
-   /* layui.use('flow', function(){
-        var $ = layui.jquery; //不用额外加载jQuery，flow模块本身是有依赖jQuery的，直接用即可。
-        var flow = layui.flow;
-        flow.load({
-            elem: '.leftBox' //指定列表容器
-            ,isAuto:false
-            ,done: function(page, next){ //到达临界点（默认滚动触发），触发下一页
-                var lis = [];
-                //以jQuery的Ajax请求为例，请求下一页数据（注意：page是从2开始返回）
-                var myCircle_param = {
-                    url:'Circles/myCircle',
-                    data:{
-
-                    }
-                };
-                $.JsonRpc(myCircle_param,function(data){
-                    console.log(data);
-                    var star_list_data = data.data.list;
-
-                    layui.each(star_list_data, function(index, item){
-                        /!*var listBoxClass = "";
-                        if((index+1)%4==0){
-                            listBoxClass = "tripleBox"
-                        }*!/
-                        var creat_time = star_list_data[index].c_createtime.slice(0,15);
-                        var img_all = "";
-                        var img_arr = String(star_list_data[index].c_images).split(",");
-                        for(var i=0;i<img_arr.length;i++){
-                            img_all += '<img src="'+img_arr[i]+'" alt="">';
-                        }
-                        var tpl =
-                                '<div class="sc_list_box">'+
-                                    '<div class="sc_title clearfix">'+
-                                        '<a href="../StarPage/index.html?u_sid='+star_list_data[index].cid+'"><img class="star_img fl" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
-                                        '<div class="fl">'+
-                                            '<h4 class="star_name">'+star_list_data[index].u_nickname+'</h4>'+
-                                            '<p class="star_publish_time">'+creat_time+'</p>'+
-                                        '</div>'+
-                                    '</div>'+
-                                    '<p class="star_publish_txt"><a href="##">'+star_list_data[index].c_content+'</a></p>'+
-                                    '<div class="imgWra clearfix">'+
-                                        img_all+
-                                    '</div>'+
-                                    '<ul class="sc_row_line clearfix">'+
-                                        '<li>'+
-                                            '<span>'+star_list_data[index].c_like+'万</span>'+
-                                            '<i class="ic_praise"></i>'+
-                                        '</li>'+
-                                        '<li>'+
-                                            '<span>'+star_list_data[index].c_comment+'</span>'+
-                                            '<i class="ic_comment"></i>'+
-                                        '</li>'+
-                                        '<li>'+
-                                            '<span>'+star_list_data[index].c_share+'万</span>'+
-                                            '<i class="ic_share"></i>'+
-                                        '</li>'+
-                                    '</ul>'+
-                                '</div>';
-                        lis.push(tpl);
-                    });
-                    next(lis.join(''), page < Math.ceil(data.data.num/20));
-                    $(".sg_list_wra").on("click",".focus_btn",function(){
-                        iService.focus_Fun(this);
-
-                    });
-
-                    $(".sg_list_wra").on("mouseover mouseout",".btn_cancel",function(event){
-                        if(event.type == "mouseover"){
-                            $(this).html("取消关注");
-                        }else if(event.type == "mouseout"){
-                            $(this).html("已关注");
-                        }
-                    });
-
-                });
-            }
-        });
-    });*/
-
-
-
-
-
-
-
-
 
 </script>
 </body>

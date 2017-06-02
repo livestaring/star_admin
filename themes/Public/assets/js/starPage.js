@@ -291,7 +291,101 @@ $(function(){
     }
     //明星圈列表
     function get_circles(){
-
+        layui.use('flow', function(){
+            var $ = layui.jquery; //不用额外加载jQuery，flow模块本身是有依赖jQuery的，直接用即可。
+            var flow = layui.flow;
+            flow.load({
+                elem: '.sp_dynamic_wra' //指定列表容器
+                ,isAuto:false
+                ,done: function(page, next){ //到达临界点（默认滚动触发），触发下一页
+                    var lis = [];
+                    //以jQuery的Ajax请求为例，请求下一页数据（注意：page是从2开始返回）
+                    var myCircle_param = {
+                        url:'Circles/circleList',
+                        data:{
+                            page:page
+                        }
+                    };
+                    $.JsonRpc(myCircle_param,function(data){
+                        console.log(data);
+                        var star_list_data = data.data.list;
+                        layui.each(star_list_data, function(index, item){
+                            /*var listBoxClass = "";
+                             if((index+1)%4==0){
+                             listBoxClass = "tripleBox"
+                             }*/
+                            var likeClassName = "";
+                            (star_list_data[index].booked==10)?likeClassName = "active":likeClassName = "";
+                            var creat_time = star_list_data[index].c_createtime.slice(0,15);
+                            var img_all = "";
+                            var img_arr = String(star_list_data[index].c_images).split(",");
+                            for(var i=0;i<img_arr.length;i++){
+                                img_all += '<a href="../starCircle/detail.html?cid='+star_list_data[index].cid+'"><img src="'+img_arr[i]+'" alt=""></a>';
+                            }
+                            var tpl =
+                                '<div class="sc_list_box" id="cid'+star_list_data[index].cid+'">'+
+                                '<div class="sc_title clearfix">'+
+                                '<a href="../StarPage/index.html?u_sid='+star_list_data[index].cid+'"><img class="star_img fl" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
+                                '<div class="fl">'+
+                                '<h4 class="star_name">'+star_list_data[index].u_nickname+'</h4>'+
+                                '<p class="star_publish_time">'+creat_time+'</p>'+
+                                '</div>'+
+                                '</div>'+
+                                '<p class="star_publish_txt"><a href="../starCircle/detail.html?cid='+star_list_data[index].cid+'">'+star_list_data[index].c_content+'</a></p>'+
+                                '<div class="imgWra clearfix">'+
+                                img_all+
+                                '</div>'+
+                                '<ul class="sc_row_line clearfix">'+
+                                '<li>'+
+                                '<span class="c_like">'+star_list_data[index].c_like+'</span>'+
+                                '<i class="ic_praise '+likeClassName+'" data-cid="'+star_list_data[index].cid+'"></i>'+
+                                '</li>'+
+                                '<li>'+
+                                '<span>'+star_list_data[index].c_comment+'</span>'+
+                                '<i class="ic_comment"></i>'+
+                                '</li>'+
+                                '<li>'+
+                                '<span>'+star_list_data[index].c_share+'</span>'+
+                                '<i class="ic_share"></i>'+
+                                '</li>'+
+                                '</ul>'+
+                                '</div>';
+                            lis.push(tpl);
+                        });
+                        next(lis.join(''), page < Math.ceil(data.data.num/20));
+                        //点赞帖子
+                        $(".ic_praise").on("click",function(){
+                            var ic_prize_now = $(this);
+                            var cid = $(this).data("cid");
+                            var praise_param = {
+                                url:'Circles/likeCircle',
+                                data:{
+                                    cid: cid
+                                }
+                            };
+                            $.JsonRpc(praise_param,function(data){
+                                if(data.code==200){
+                                    if(data.data.status==10){
+                                        ic_prize_now.addClass('layui-anim layui-anim-scaleSpring active');
+                                        ic_prize_now.siblings(".c_like").html(data.data.number);
+                                    }else if(data.data.status==20){
+                                        ic_prize_now.removeClass('layui-anim layui-anim-scaleSpring active');
+                                        ic_prize_now.siblings(".c_like").html(data.data.number);
+                                    }
+                                }
+                            })
+                        });
+                        $(".sg_list_wra").on("mouseover mouseout",".btn_cancel",function(event){
+                            if(event.type == "mouseover"){
+                                $(this).html("取消关注");
+                            }else if(event.type == "mouseout"){
+                                $(this).html("已关注");
+                            }
+                        });
+                    });
+                }
+            });
+        });
     }
     //明星档案
     function get_resume(){
@@ -369,7 +463,6 @@ $(function(){
             console.log(data);
         });
     });
-
 
 
     //流加载html
@@ -487,7 +580,7 @@ $(function(){
                         (i<3)?top_class_name = "fans_top_three":top_class_name = "";
                         tpl1 +=
                             '<li>'+
-                            '<span class="fl fans_rank '+top_class_name+'">'+i+'</span>'+
+                            '<span class="fl fans_rank '+top_class_name+'">'+(parseInt(i)+1)+'</span>'+
                             '<img class="fl fans_head" src="'+data[i].u_avatar+'" alt=""/>'+
                             '<h4 class="fl fans_name">'+data[i].u_nickname+'</h4><span class="user_leval_mark fans_leval user_leval_'+iService.get_user_leval(data[i].u_score)+'"></span>'+
                             '<span class="fr fans_lb_num">'+data[i].money+'L币</span>'+
@@ -529,23 +622,7 @@ $(function(){
                 //预告默认
                 get_guard();
             });
-
-
-
-
-
-
         };
         getGuardData();
-
     });
-
-
-
-
-
-
-
-
-
 });

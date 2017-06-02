@@ -978,7 +978,6 @@ a.live_more, a.back_more,a.star_group_more,a.call_more{
 }
 
 /*星友圈*/
-
 .livingWrapper li img.fl{
     margin-top:10px;
 }
@@ -1082,12 +1081,18 @@ a.live_more, a.back_more,a.star_group_more,a.call_more{
 .publish_wrap .user_input_focus{
     line-height: 28px;
 }
-.sc_row_line .ic_praise{
-    display: inline-block;
-    background: url("../img/sprite.png");
-    background-position: -29px -60px; width: 16px; height: 17px;
-}
 
+.sc_row_line .ic_praise{
+    width: 16px;
+    height: 17px;
+    display: inline-block;
+    background: url("../img/icon_praise_no.png") center center;
+    cursor: pointer;
+}
+.sc_row_line i.active{
+    background: url("../img/sprite.png");
+    background-position: -29px -60px;
+}
 .sc_row_line .ic_comment{
     display: inline-block;
     background: url("../img/sprite.png");

@@ -56,18 +56,30 @@ jQuery.extend({
             data: param,
             async: async != false,
             success: function (obj) {
-                /*console.log(obj);
-                console.log("type=======" + typeof obj);*/
-                if (obj.code == 300) {
-                    //清除浏览器缓存数据 跳转登录页面，
-                    alert(obj.data.message);
-                    return false;
-                }
                 if (typeof(obj) == "object") {
                     successFunc(obj);
                 } else {
                     try{
+                        //window.location.href = urll;
+
                         var response = $.parseJSON(obj);
+                        if (obj.code == 300) {
+                            //清除浏览器缓存数据 跳转登录页面，
+                            $.cookie("delete", {
+                                name: 'login'
+                            });
+                            var login_flag = $.cookie("exist", {
+                                name: 'login_flag'
+                            });
+                            if(login_flag){
+                                $.cookie("delete", {
+                                    name: 'login_flag'
+                                });
+                            }
+                            localStorage.clear();
+                            window.location.href = urll;
+                            return false;
+                        }
                         successFunc(response);
                     }catch (err){
                         //alert(err);

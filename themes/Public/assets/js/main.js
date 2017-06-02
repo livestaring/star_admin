@@ -33,20 +33,22 @@ $(function(){
     };
     var Live_Wrapper = $(".Live_Wrapper");
     var layer_pay_index;
-    Live_Wrapper.on("click",".listPic",function(){
+    Live_Wrapper.on("click",".livingBox .listPic",function(){
+        var live_url = $(this).data("live_url"),
+            l_channel = $(this).data("l_channel"),
+            s_price = $(this).data("s_price")*100/100;
 
         var pay_info_html =
             '<div class="pay_info_wra">'+
             '<span class="close_btn fr"></span>'+
-            '<h4 class="LB_num">5</h4>'+
-            '<p class="LB_tip">观看直播将消耗你5L币</p>'+
-            '<p class="balance_acc">账户余额：12L币</p>'+
-            '<a class="view_btn" href="##">确认观看</a>'+
+            '<h4 class="LB_num">'+s_price+'</h4>'+
+            '<p class="LB_tip">观看直播将消耗你'+s_price+'L币</p>'+
+            '<p class="balance_acc">账户余额：'+localStorage.u_balance+'L币</p>'+
+            '<a class="view_btn" href="javascript:void(0)">确认观看</a>'+
             '</div>';
         //<!--<p class="balance_acc_no">余额不足</p>-->
         //<!--<a class="view_btn" href="##">L币充值</a>-->
         //layer.ready(function(){
-
         layui.use('layer', function(){
             var layer = layui.layer;
             layer_pay_index = layer.open({
@@ -63,11 +65,32 @@ $(function(){
                 offset: '150px',
                 id: "212"
             });
+            $(".view_btn").on("click",function(){
+            //  支付观看直播
+                var live_param = {
+                    url:'Homes/payment',
+                    data:{
+                        channel: l_channel,
+                        price: s_price
+                    }
+                };
+
+                $.JsonRpc(live_param,function(data){
+                    if(data.code==200){
+                        localStorage.u_balance = iService.accSub(localStorage.u_balance,s_price);
+                        window.location.href = live_url;
+                    }
+                });
+
+            });
             //console.log(layer_pay_index);
             $(".close_btn").on("click",function(){
                 layer.close(layer_pay_index);
                 //index = null;
             });
+
+
+
         });
     });
 
@@ -104,8 +127,8 @@ $(function(){
                     page_len.html(pageNum+'/'+Math.ceil(liveNum/ListNum));
                     var l_createtime = String(liveData[i].l_createtime).split(":");
                     liveHtml +=
-                        '<li>'+
-                        '<a href="../Live/living?roomid='+liveData[i].l_channel+'&suid='+liveData[i].l_udid+'">'+
+                        '<li data-l_channel = "'+liveData[i].l_channel+'" data-s_price="'+liveData[i].s_price+'" data-live_url="../Live/living?roomid='+liveData[i].l_channel+'&suid='+liveData[i].l_udid+'">'+
+                        '<a href="javascript:void(0)">'+
                         '<img class="fl" src="'+liveData[i].u_avatar+'" alt="">'+
                         '<div class="fl">'+
                         '<h4 class="star_name">'+liveData[i].s_name+'</h4>'+
@@ -119,8 +142,8 @@ $(function(){
 
                     liveHtml +=
                         '<div class="listBox">'+
-                        '<div class="listPic">'+
-                        '<a href="../Live/living?roomid='+liveData[i].l_channel+'&suid='+liveData[i].l_udid+'">'+
+                        '<div class="listPic"  data-l_channel = "'+liveData[i].l_channel+'" data-s_price="'+liveData[i].s_price+'"  data-live_url="../Live/living?roomid='+liveData[i].l_channel+'&suid='+liveData[i].l_udid+'">'+
+                        '<a href="javascript:void(0)">'+
                         '<img src="'+liveData[i].s_image+'" alt="">'+
                         '<p class="time">已开播'+liveTime[0]+'小时'+liveTime[1]+'分</p>'+
                         '<span class="play_layer"><i></i></span>'+
