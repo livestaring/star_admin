@@ -58,7 +58,7 @@ class Star
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
         $starList = Db::name('StarList');
-        $data['s_price'] = $price * 100;
+        $data['s_price'] = $price;
         if($path && $file){
             $model = new Model();
             $image = $starList->field('s_image')->where('s_udid',$udId)->find();
@@ -129,6 +129,7 @@ class Star
                 $where['l_udid'] = $udId;
                 $where['l_channel'] = $channel;
                 $msg['message'] = '已经开始直播';
+                $msg['msg'] = WARNING_LIVE;
                 $live->where($where)->update(array('l_status'=>1));
                 break;
             case 3:

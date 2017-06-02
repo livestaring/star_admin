@@ -74,7 +74,7 @@ class Stars extends Controller
                 $date = input('post.date');
                 $stars = input('post.star');
                 $end = input('post.end');
-                $price = input('post.price');
+                $price = input('post.price') *100;
                 $package = input('post.package');
                 $gift = input('post.gift');
                 $path = input('post.path') ? input('post.path') : 0;
