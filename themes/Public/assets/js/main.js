@@ -201,7 +201,6 @@ $(function(){
         };
         var page_total = page_t();
 
-
         var callList = function(callDataArray){
             console.log(callDataArray);
             //呼唤列表数据
@@ -220,8 +219,8 @@ $(function(){
                         '</p>'+
                         '</div>'+
                         '<div class="fr add_star_wrap">'+
-                        '<span data-s_id = "'+callDataArray[i].s_id+'" class="add_star_btn">加星</span>'+
-                        '<p>已为Ta<span class="add_num">+&nbsp;1</span><i class="ic_g_star"></i></p>'+
+                        '<span data-s_id = "'+callDataArray[i].sid+'" class="add_star_btn">加星</span>'+
+                        '<p>已为Ta<span class="add_num">+&nbsp;<b>'+callDataArray[i].num+'</b></span><i class="ic_g_star"></i></p>'+
                         '</div>'+
                         '</div>';
                 }
@@ -229,25 +228,142 @@ $(function(){
                 $(".add_star_btn").off("click").on("click",function(){
                     var btn_now = $(this);
                     var shout_param = {
-                        url:'Homes/shout',
+                        url:'Gifts/bright',
                         data:{
                             shout:$(this).data("s_id")
                         }
                     };
+
+                    //=================================================================================================
+                    var exchange_content =
+                        '<div id="exchange_wrap">'+
+                        '<div class="title">亲，你的 <span class="tips">50次</span>免费加星机会已用光 <span class="close_btn fr"></span></div>'+
+                        '<p class="cite">L币兑换加星机会</p>'+
+                        '<ul class="call_gift_wrap clearfix">'+
+                        '<li class="call_gift_item fl">'+
+                        '<span class="call_time">10次</span>'+
+                        '<span class="exchange_money">1L币</span>'+
+                        '</li>'+
+                        '</ul>'+
+                        '<span class="exchange_btn">立即兑换</span>'+
+                        '<div class="bot">'+
+                            '<p class="balance_wrap">账户余额： <span>'+localStorage.u_balance+'</span>L币</p><a href="'+url_r+'" class="recharge_btn">充值</a>'+
+                        '</div>'+
+                        '</div>';
+
                     $.JsonRpc(shout_param,function(data){
-                        var s_number_wrap = btn_now.parents(".call_item").find(".s_number");
-                        data = data.data;
-                        var time_rest;
-                        if(data.status == 10){
-                            time_rest = data.number; //剩余次数
-                            alert(data.message+"剩余次数："+time_rest);
-                            s_number_wrap.html(parseInt(s_number_wrap.html())+1);
-                        }else if(data.status == 20){
-                            time_rest = data.number; //剩余次数
-                            alert(data.message+"剩余次数："+time_rest);
-                            s_number_wrap.html(parseInt(s_number_wrap.html())-1);
+                        if(data.code==400){
+                            //alert(data.data.message);
+                            //呼唤明星兑换礼物
+                            //Gifts/giftList
+                            layui.use('layer', function(){
+                                var layer = layui.layer;
+                                layer.ready(function(){
+                                    var index = layer.open({
+                                        type: 1,
+                                        title: false,
+                                        closeBtn: 0,
+                                        shadeClose: false, //开启遮罩关闭
+                                        area: ['560px', ''],
+                                        skin: 'layui-layer-molv',
+                                        content: exchange_content,
+                                        resize:false,
+                                        offset:'150px'
+                                    });
+                                    //  layer.close(index);
+                                    //  console.log(index);
+                                    $("#exchange_wrap .close_btn").on("click",function(){
+                                        layer.close(index);
+                                    });
+                                    var call_gift_wrap = $(".call_gift_wrap");
+                                    var gift_param = {
+                                        url:'Gifts/giftList',
+                                        data:{
+                                            type:250
+                                        }
+                                    };
+                                    $.JsonRpc(gift_param,function(result){
+                                        result = result.data.list;
+                                        var tpl="";
+                                        $.each(result,function(k){
+                                            var li_text = result[k].c_name.split("LB");
+                                            tpl +=
+                                                '<li data-cid="'+result[k].cid+'" data-value="'+result[k].c_value+'" class="call_gift_item fl">'+
+                                                '<span class="call_time">'+li_text[1]+'</span>'+
+                                                '<span class="exchange_money">'+li_text[0]+'L币</span>'+
+                                                '</li>';
+                                        });
+                                        call_gift_wrap.html(tpl);
+
+                                        $(".call_gift_item").on('click',function(){
+                                            $(this).addClass("active").siblings("li").removeClass("active");
+                                        });
+                                        /*  $(".call_gift_item").on('hover',function(){
+                                         $(this).addClass("active");
+                                         },function(){
+                                         $(this).removeClass("active");
+                                         });*/
+                                        $(".exchange_btn").on('click',function(){
+
+                                            if(!$(".call_gift_wrap").children(".active")[0]){
+                                                layer.alert('请先选择购买次数', {title:false,closeBtn:0,offset:'200px'}, function(index1){
+                                                    layer.close(index1);
+                                                    return false;
+                                                });
+                                            }
+
+                                            if(localStorage.u_balance<call_gift_wrap.children(".active").data("value")){
+                                                layer.alert('L币不足，请点击充值', {title:false,closeBtn:0,offset:'200px'}, function(index2){
+                                                    layer.close(index2);
+                                                    return false;
+                                                });
+                                            }
+                                            var exchange_param = {
+                                                url:'Recharges/pay',
+                                                data:{
+                                                    type:40,
+                                                    cid:call_gift_wrap.children(".active").data("cid"),
+                                                    amount:call_gift_wrap.children(".active").data("value")
+                                                }
+                                            };
+                                            $.JsonRpc(exchange_param,function(data){
+                                                console.log(data);
+                                                if(data.code==200){
+                                                    layer.close(index);
+                                                    layer.alert(data.data.message,{title:false,closeBtn:0,offset:'150px'}, function(index3){
+                                                        var u_balance_new = iService.accSub(localStorage.u_balance,call_gift_wrap.children(".active").data("value"));
+                                                        localStorage.u_balance = u_balance_new;
+                                                        $(".balance_wrap span").html(u_balance_new);
+                                                        layer.close(index3);
+                                                        return false;
+                                                    });
+                                                }
+                                            });
+                                        });
+                                    });
+                                });
+                            });
                         }
-                    })
+                        var s_number_wrap = btn_now.parents(".call_item").find(".s_number");
+                        var add_num = btn_now.parents(".call_item").find(".add_num");
+                        data = data.data;
+                        var time_total;
+                        if(data.status == 10){
+                            time_total = data.number;
+                            s_number_wrap.html(time_total);
+                            add_num.html("+&nbsp;"+data.num);
+                            layui.use('layer', function(){
+                                var layer = layui.layer;
+                                layer.ready(function(){
+                                    layer.msg('加星成功',{icon: 1,offset:'150px',time: 2*1000});
+                                })
+                            });
+                        }else if(data.status == 20){
+                            /* time_rest = data.number; //剩余次数
+                             alert(data.message+"剩余次数："+time_rest);
+                             s_number_wrap.html(parseInt(s_number_wrap.html())-1);*/
+                        }
+                    });
                 });
 
             };
@@ -374,7 +490,7 @@ $(function(){
                 });
             };
             getPlayPage();
-            $(playHtml).appendTo(".backBox ");
+            $(playHtml).appendTo(".backBox");
             listMove();
             if(callback&&navIndex==0){
                 var pageNum=1,ListNum=6;

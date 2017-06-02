@@ -11,14 +11,14 @@ var selSess = null;//当前聊天会话
 */
 
 //发送消息的时候转成json字符串
-var get_msg_string = function(msg){
+var get_msg_string = function(msg,msg_type){
     var msg_json = {
         level: localStorage.level,
         userId:localStorage.udid,
         headPic:localStorage.u_avatar,
         msg:msg,
         nickName:localStorage.u_nickname,
-        userAction:2
+        userAction:msg_type
     };
     msg_json = JSON.stringify(msg_json);
     //return msg_json.replace(new RegExp(/"/g),'&quot;');
@@ -31,7 +31,6 @@ var get_msg_json = function(msg){
     msg = $.parseJSON(msg);
     return msg;
 };
-
 
 
 //IE9(含)以下浏览器用到的jsonp回调函数
@@ -155,22 +154,20 @@ function applyJoinBigGroup(groupId) {
                 var emotions = msgtosend.match(expr);
                 var text_obj, face_obj, tmsg, emotionIndex, emotion, restMsgIndex;
                 if (!emotions || emotions.length < 1) {
-                    text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend));
+                    text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend,webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE));
                     msg.addText(text_obj);
                 }
                 webim.sendMsg(msg, function (resp) {
-                    showMsg(msg);
+                    //showMsg(msg);
                     webim.Log.info("发消息成功");
                     //hideDiscussForm();//隐藏评论表单
                     //showDiscussTool();//显示评论工具栏
-                    hideDiscussEmotion();//隐藏表情
+                    //hideDiscussEmotion();//隐藏表情
                 }, function (err) {
                     webim.Log.error("发消息失败:" + err.ErrorInfo);
                     alert("发消息失败:" + err.ErrorInfo);
                 });
-
             //    进入直播间=========ENDENDENDENDENDENDENDENDENDEND
-
             } else {
                 alert('进群失败');
             }
@@ -195,7 +192,7 @@ function showMsg(msg) {
         fromAccountNick = '未知用户';
     }
     ul = document.getElementById("video_sms_list");
-    var maxDisplayMsgCount = 4;
+    var maxDisplayMsgCount = 8;
     //var opacityStep=(1.0/4).toFixed(2);
     var opacityStep = 0.2;
     var opacity;
@@ -266,7 +263,15 @@ function showMsg(msg) {
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:    //3
-
+            var tpl3=
+                '<li>'+
+                '<div class="inline-bg-no">'+
+                '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
+                '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                '<span class="comments_text">'+msg_test.msg+'</span>'+
+                '</div>'+
+                '</li>';
+            $(tpl3).appendTo(ul);
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_Like: //4
 
@@ -274,19 +279,28 @@ function showMsg(msg) {
         case webim.GROUP_MSG_SUB_TYPE.MSG_BARRAGE:  //5
 
             break;
-        case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_GIFT:   //6
+        case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_GIFT:   //6明星送礼消息
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_RED_PACKAGE:   //7
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_GIFT:  //8
+            var gift_msg= msg_test.msg.split(",");
+            var tpl6 =
+                '<li>'+
+                '<span class="user_leval_mark user_leval_1"></span>'+
+                '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                '<span class="gift-content">送了鲜花</span>'+
+                '<span class="icon_mul"></span>'+
+                '<span class="gift-flower gift-flower'+(parseInt(gift_msg[1])+1)+'"></span>'+
+                '</li>';
+            $(tpl6).appendTo(".live-gift-wrap");
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
-
+            window.close();
             break;
-
         /*case webim.GROUP_MSG_SUB_TYPE.COMMON://群普通消息
             var message = $.parseJSON(String(convertMsgtoHtml(msg)));
             var nickName = message.nickName,
@@ -630,7 +644,7 @@ function smsPicClick() {
 }
 
 //发送消息(普通消息)
-function onSendMsg() {
+function onSendMsg(msgtype,gift_msg) {
     if (!loginInfo.identifier) {//未登录
         if (accountMode == 1) {//托管模式
             //将account_type保存到cookie中,有效期是1天
@@ -648,13 +662,16 @@ function onSendMsg() {
         $("#send_msg_text").val('');
         return;
     }
-
     //获取消息内容
-    var msgtosend = $("#send_msg_text").val();
-
-
+    var msgtosend;
+    if(msgtype==1){
+        msgtosend = $("#send_msg_text").val();
+    }else if(msgtype==8){
+        msgtosend = gift_msg;
+    }else if(msgtype==3){
+        msgtosend = "退出了直播间";
+    }
     var msgLen = webim.Tool.getStrBytes(msgtosend);
-
     if (msgtosend.length < 1) {
         alert("发送的消息不能为空!");
         return;
@@ -695,13 +712,14 @@ function onSendMsg() {
         //webim.C2C_MSG_SUB_TYPE.COMMON-普通消息,
         subType = webim.C2C_MSG_SUB_TYPE.COMMON;
     }
+    subType = msgtype;
     var msg = new webim.Msg(selSess, isSend, seq, random, msgTime, loginInfo.identifier, subType, loginInfo.identifierNick);
     //解析文本和表情
     var expr = /\[[^[\]]{1,3}\]/mg;
     var emotions = msgtosend.match(expr);
     var text_obj, face_obj, tmsg, emotionIndex, emotion, restMsgIndex;
     if (!emotions || emotions.length < 1) {
-        text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend));
+        text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend,msgtype));
         //text_obj = get_msg_string(msgtosend);
         msg.addText(text_obj);
     } else {//有表情
@@ -734,10 +752,12 @@ function onSendMsg() {
             showMsg(msg);
         }
         webim.Log.info("发消息成功");
-        $("#send_msg_text").val('');
+        if(msgtype==1){
+            $("#send_msg_text").val('');
+        }
         //hideDiscussForm();//隐藏评论表单
         //showDiscussTool();//显示评论工具栏
-        hideDiscussEmotion();//隐藏表情
+        //hideDiscussEmotion();//隐藏表情
     }, function (err) {
         webim.Log.error("发消息失败:" + err.ErrorInfo);
         alert("发消息失败:" + err.ErrorInfo);
@@ -873,9 +893,9 @@ function quitBigGroup() {
     webim.quitBigGroup(
         options,
         function (resp) {
-
             webim.Log.info('退群成功');
-            $("#video_sms_list").find("li").remove();
+            onSendMsg(3);
+            //$("#video_sms_list").find("li").remove();
             //webim.Log.error('进入另一个大群:'+avChatRoomId2);
             //applyJoinBigGroup(avChatRoomId2);//加入大群
         },
@@ -884,6 +904,10 @@ function quitBigGroup() {
         }
     );
 }
+
+window.onbeforeunload = function(event){
+    quitBigGroup();
+};
 
 //登出
 function logout() {

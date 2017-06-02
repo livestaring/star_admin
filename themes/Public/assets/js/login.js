@@ -174,13 +174,12 @@ $(function(){
                     localStorage.u_type = result.data.u_type;
                     localStorage.tim = result.data.tim;
                     localStorage.level = result.data.level;
+                    window.location.href = urlf;
 
-                    window.location.href = "Fans/home/index";
-
-                    /* if(result.data.u_type == 100){
-                         window.location.href = "Star/home/index";
+                     /*if(result.data.u_type == 100){
+                         window.location.href = urls;
                      }else{
-                         window.location.href = "Fans/home/index";
+                         window.location.href = urlf;
                      }*/
                 }else {
                     //设置是否需要登录时有图片验证码
