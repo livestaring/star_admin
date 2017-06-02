@@ -11,6 +11,7 @@ body{
     min-width: 990px;
     height: 90px;
     background: #021426;
+    margin-bottom: 40px;
 }
 #headerWrapper{
     height: 90px;
@@ -484,18 +485,108 @@ p.balance_acc,p.balance_acc_no{
     height: 10px;
     background: url("../img/icon_g_star.png") no-repeat;
 }
+
+/*兑换加星*/
+#exchange_wrap{
+    text-align: center;
+}
+#exchange_wrap .title{
+    font-size: 14px;
+    color: #666;
+    height: 68px;
+    line-height: 68px;
+    margin: 0 16px;
+    border-bottom: 1px solid #e8e8e8;
+}
+#exchange_wrap .title .tips{
+    color: #ff9900;
+}
+#exchange_wrap .title .close_btn{
+
+}
+#exchange_wrap .exchange_btn{
+    display: block;
+    margin: 4px auto;
+    width: 192px;
+    height: 42px;
+    line-height: 42px;
+    background: #fb453f;
+    border-radius: 5px;
+    color: #fff;
+    cursor: pointer;
+}
+#exchange_wrap .exchange_btn:hover{
+    background:#eb3c36;
+}
+#exchange_wrap .cite{
+    text-align: center;
+    height: 30px;
+    line-height: 30px;
+    color: #333;
+    background: url("../img/line_bg.png") no-repeat center center;
+    margin-top: 20px;
+}
+#exchange_wrap .call_gift_wrap{
+    margin: 30px auto;
+    display: inline-block;
+}
+#exchange_wrap .call_gift_wrap .call_gift_item{
+    width: 78px;
+    height: 52px;
+    background: url("../img/eight_side.png") no-repeat;
+    margin: 0 16px;
+    cursor: pointer;
+    color: #666;
+}
+#exchange_wrap .call_gift_wrap .call_gift_item:hover{
+    color: #ff9900;
+    background: url("../img/eight_side_active.png") no-repeat;
+}
+#exchange_wrap .call_gift_wrap li.active{
+    color: #ff9900;
+    background: url("../img/eight_side_active.png") no-repeat;
+}
+#exchange_wrap .call_gift_wrap .call_gift_item .call_time,#exchange_wrap .call_gift_wrap .call_gift_item .exchange_money{
+    display: block;
+    font-size: 12px;
+    height: 16px;
+}
+#exchange_wrap .call_gift_wrap .call_gift_item .call_time{
+    margin: 6px 0 8px 0;
+}
+#exchange_wrap .recharge_btn{
+    padding-right: 24px;
+    background: url("../img/arrow_right.png") no-repeat right center;
+    color: #666;
+    font-size: 14px;
+    margin: 0 0 24px 36px;
+
+}
+#exchange_wrap div.bot{
+    margin: 24px auto 22px;
+}
+#exchange_wrap .balance_wrap{
+    display: inline-block;
+    color: #999;
+}
+#exchange_wrap .close_btn{
+    width: 20px;
+    height: 20px;
+    margin: 24px 6px 0 0;
+    background: url("../img/icon_close.png") no-repeat;
+    cursor: pointer;
+}
 /*直播列表*/
 .Live_Wrapper{
     width: 960px;
     margin: 0 auto;
-    padding-top: 24px;
+    /*padding-top: 24px;*/
 }
 .center{
     width: 960px;
     margin: 0 auto;
     /*padding-top: 24px;*/
 }
-
 .Live_Wrapper h2{
     font-size: 16px;
     color: #333;
@@ -508,7 +599,6 @@ p.balance_acc,p.balance_acc_no{
 .Live_Wrapper .livingBox, .Live_Wrapper .backBox{
     /*margin-bottom: 34px;*/
 }
-
 
 .listBox{
     width: 314px;
@@ -1576,12 +1666,6 @@ ul.sp_list_btn li a:hover{
 .lastBox{
     border-bottom: none!important;
 }
-
-
-
-
-
-
 /*充值中心*/
 .pay_radio{
     -webkit-appearance: none;
@@ -1613,8 +1697,6 @@ ul.sp_list_btn li a:hover{
 .rc_top h2{
     color: #333;
 }
-
-
 .rc_top p{
     font-size: 12px;
     color: #999;
@@ -1623,8 +1705,6 @@ ul.sp_list_btn li a:hover{
     width: 790px;
     margin: 26px auto 0;
 }
-
-
 .rc_pay_num li{
     width: 238px;
     height: 48px;
@@ -1647,8 +1727,8 @@ ul.sp_list_btn li a:hover{
 
 }
 .rc_pay_num .active{
-    /*border: 1px solid #fff;*/
-    border: none;
+    border: 1px solid #fff;
+    /*border: none;*/
     background: #04dd98;
 
 }
@@ -1704,6 +1784,7 @@ ul.sp_list_btn li a:hover{
 }
 .rc_pay_wra a.paySubmit:hover{
     background: #04dd98;
+    color: #fff;
 }
 .rc_pay_wra a.active{
     background: #04dd98;
