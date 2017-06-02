@@ -27,7 +27,7 @@ class Home
     public function liveList($page,$amount= 20)
     {
         $live = Db::name("Live");
-        $data['list'] = $live->field("l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price")->alias('l')
+        $data['list'] = $live->field("l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price")->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
                         ->join('StarList sl','l.l_udid = sl.s_udid')
                         ->where('l_status',1)
@@ -74,7 +74,7 @@ class Home
     public function  advanceList($udId,$page,$amount= 20)
     {
         $liveList = Db::name('LiveList');
-        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('ll')
+        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price')->alias('ll')
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('StarList sl','ll.l_udid = sl.s_udid')
                                 ->join('Subscribe s','ll.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
@@ -92,7 +92,7 @@ class Home
         $where['ll.l_date'] = ['EGT','CURDATE()'];
         $where['ll.l_udid'] = $suid;
         $liveList = Db::name('LiveList');
-        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('ll')
+        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price')->alias('ll')
             ->join('UsersDetail ud','ll.l_udid = ud.id')
             ->join('StarList sl','ll.l_udid = sl.s_udid')
             ->join('Subscribe s','ll.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
@@ -155,7 +155,7 @@ class Home
             $usersDetail->where('id',$receive)->setInc('u_balance',$price * ($star['s_ratio']/100));
             $usersDetail->where('id',$receive)->setInc('u_obtain',$price);
             $usersDetail = Db::name('UsersDetail');
-            $usersDetail->where('id',$udId)->setInc('u_score',$price/100*30);
+            $usersDetail->where('id',$udId)->setInc('u_score',$price *30);
             $msg['message'] = '支付成功';
 
             $data['d_udid'] = $udId;
@@ -166,6 +166,9 @@ class Home
             $depot = Db::name('Depot');
             $depot->insert($data);
         }
+        $user = new User();
+        $balance = $user->balance($udId);
+        $msg['u_balance'] = $balance['u_balance'];
         return $msg;
     }
 
