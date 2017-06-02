@@ -48,6 +48,7 @@ class Controller
             'time' => $_SERVER['REQUEST_TIME'],
             'content'  => $content,
         ];
+        Log::write(json_encode($result),'info');
         echo json_encode($result);
     }
 
