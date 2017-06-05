@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title></title>
+    <include file="Public@head" />
+
+</head>
+<body>
+<include file="Public@nav" />
+
+<div class="center cirWrapper clearfix">
+    <include file="Public@persnav" />
+
+    <div class="pn_right_wra fr">
+        <h3>
+            我的关注
+        </h3>
+        <!--<div class="item_focus">
+            <img class="user_img fl" src="__TMPL__Public/assets/img/star.jpg" alt="明星头像">
+            <div class="item fl">
+                <h4 class="star_name">刘诗诗</h4>
+                <ul class="star_status">
+                    <li>
+                        <a class="living_btn" href="">正在直播</a>
+                        <span class="star_status_bg"></span>
+                    </li>
+                    <li>
+                        <i class="num">2</i>
+                        <a href="#">预告</a>
+                        <span class="star_status_bg"></span>
+                    </li>
+                    <li>
+                        <i class="num">3</i>
+                        <a href="#">回放</a>
+                        <span class="star_status_bg"></span>
+                    </li>
+                    <li>
+                        <i class="num">4</i>
+                        <a href="#">动态</a>
+                        <span class="star_status_bg"></span>
+                    </li>
+                </ul>
+            </div>
+        </div>-->
+    </div>
+
+
+
+
+</div>
+<include file="Public@footer" />
+<include file="Public@scripts" />
+<script type="text/javascript" src="__TMPL__Public/assets/js/personal.js"></script>
+
+<script>
+    headerMove(7);
+    //关注列表
+    $(function(){
+        var focus_param = {
+            url:'Users/mySubscribe',
+            data:{
+                page:1
+            }
+        };
+        $.JsonRpc(focus_param,function(data){
+            data =  data.data.list;
+            var tpl="";
+            $.each(data,function(i){
+                tpl+=
+                    '<div class="item_focus">'+
+                    '<img class="user_img fl" src="'+data[i].u_avatar+'" alt="明星头像">'+
+                    '<div class="item fl">'+
+                    '<h4 class="star_name">'+data[i].u_nickname+'</h4>'+
+                    '<ul class="star_status">';
+                if(data[i].live==1){
+                    tpl+=
+                        '<li>'+
+                        '<a class="living_btn" href="javascript:void(0)">正在直播</a>'+
+                        '<span class="star_status_bg"></span>'+
+                        '</li>';
+                }
+                tpl+=
+                    '<li>'+
+                    '<i class="num">2</i>'+
+                    '<a href="#">预告</a>'+
+                    '<span class="star_status_bg"></span>'+
+                    '</li>'+
+                    '<li>'+
+                    '<i class="num">3</i>'+
+                    '<a href="#">回放</a>'+
+                    '<span class="star_status_bg"></span>'+
+                    '</li>'+
+                    '<li>'+
+                    '<i class="num">4</i>'+
+                    '<a href="#">动态</a>'+
+                    '<span class="star_status_bg"></span>'+
+                    '</li>'+
+                    '</ul>'+
+                    '</div>'+
+                    '</div>';
+            });
+            $(tpl).appendTo(".pn_right_wra");
+        });
+    });
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

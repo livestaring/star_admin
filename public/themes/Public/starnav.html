@@ -1,0 +1,42 @@
+<div class="navWrapper">
+    <div id="headerWrapper" class="clearfix">
+        <img id="logo" class="fl" src="__TMPL__Public/assets/img/logo.png" alt="">
+        <ul class="fl">
+            <li class="nav_click"><a href="{:url('home/index')}">首页</a><i class="nav_trangle displayNone"></i></li>
+            <li class="nav_click"><a href="{:url('Comment/list')}">动态</a><i class="nav_trangle displayNone"></i></li>
+            <li class="nav_click"><a href="{:url('InfoBoard/infoLeaveList')}">留言板</a><i class="nav_trangle displayNone"></i></li>
+        </ul>
+        <ul class="fr">
+            <li  class="nav_click" id="down_load_btn">
+                <!--<a href="{:U('Download/index')}">app下载</a>-->
+                <a href="javascript:void(0)">app下载</a>
+                <div class="displayNone">
+                    <img class="user_mess" src="__TMPL__Public/assets/img/code.png" alt="" style="vertical-align: middle" />
+                    <a href="#">iOS</a>
+                    <a href="#">Android</a>
+                </div>
+            </li>
+            <!--<li class="nav_click"><a href="{:U('recharge/index')}">充值</a><i class="nav_trangle displayNone"></i></li>-->
+            <li class="nav_click" id="message_btn" style="vertical-align: middle">
+                <a id="icon_message" class="ic_no_message" href="{:url('Message/announce')}">
+                    <span class="ic_cir displayNone"></span>
+                    <!--<img class="user_mess" src="__TMPL__Public/assets/img/message.png" alt="" style="vertical-align: middle">-->
+                </a>
+                <div class="displayNone">
+                    <a href="{:url('Message/announce')}">公告<span class="ic_circle"></span></a>
+                    <a href="{:url('Message/host')}">主播消息<span class="ic_circle"></span></a>
+                    <a href="{:url('Message/secret')}">私信<span class="ic_circle"></span></a>
+                </div>
+            </li>
+            <li class="nav_click" id="personal">
+                <a href="{:url('PersonalCenter/hostPage')}">
+                    <img class="user_img" src="__TMPL__Public/assets/img/user_img.png" alt="" style="vertical-align: middle" />
+                </a>
+                <div class="displayNone">
+                    <a class="user_name" href="{:url('PersonalCenter/hostPage')}">贝贝猫</a>
+                    <a class="logout" href="javascript:void(0)">退出登录</a>
+                </div>
+            </li>
+        </ul>
+    </div>
+</div>

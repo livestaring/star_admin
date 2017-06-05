@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>修改资料</title>
+    <include file="public@head" />
+    <link rel="stylesheet" href="__TMPL__Public/assets/js/cropper/cropper.css">
+
+    <style>
+        .ic_edit_wra .user_img{
+            margin: 54px auto 8px;
+        }
+        #upTxt{
+            background: #fff;
+            width: 358px;
+            height: 32px;
+            border: 1px solid #ccc;
+            text-indent: 8px;
+        }
+        .uploadBtn {
+            height: 36px;
+            width: 80px;
+            position: relative;
+            display: inline-block;
+            text-align: center;
+            line-height: 32px;
+            /*border: 1px solid #c8c8c8;*/
+            color: #6a6a6a;
+            overflow: hidden;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .uploadBtn input {
+            position: absolute;
+            height: 40px;
+            z-index: 2;
+            right: 0;
+            top: 0;
+            filter: alpha(opacity=0);
+            -moz-opacity: 0;
+            opacity: 0;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        #hc_center_wra{
+            text-align: center;
+        }
+
+        form{
+            margin: 40px 0 0 156px;
+        }
+
+        form .submit{
+            display: block;
+            font-size: 14px;
+            color: #209958;
+            margin: 46px 80px 0 0;
+            cursor: pointer;
+        }
+
+        #hc_upload_confirm .avatar_new{
+            width: 242px;
+            height: 242px;
+            margin: 24px auto 30px;
+        }
+        #hc_upload_confirm span{
+            margin-right: 24px;
+            color: #209958;
+            cursor: pointer;
+        }
+    </style>
+
+</head>
+<body>
+<include file="public@nav" />
+
+<div class="center pnWrapper clearfix">
+    <include file="public@persnav" />
+
+    <div class="pn_right_wra fr">
+        <h3>
+            修改头像
+        </h3>
+        <div class="ic_edit_wra">
+            <p class="tips">Hi，<span class="user_name"></span></p>
+
+            <div id="hc_center_wra">
+                <img class="user_img" src="" alt=""><br />
+                <span>当前头像</span>
+
+                <!--<form  method="post" action="postData" class=" clearfix" name="test2"  enctype="multipart/form-data">
+                    <input name=data[img] type="file">
+                    <input name=url" type="hidden" value="Abouts/upload">
+                    <input name=data[udid] type="text" value="11">
+                    <input name=data[token] type="text" value="17576fcf719ccafffc535eeaa0327b058d655752">
+                    <input type="submit">
+                </form>-->
+                <form id="hc_upload_form" class=" clearfix"  enctype='multipart/form-data'>
+                    <input class="fl" id="upTxt" type="text" disabled>
+                    <span class="uploadBtn small fl"><input id="iuy" onchange="$('#upTxt').val($(this).val())" type="file" accept="image/jpg,image/jpeg,image/png" name="file"><span>浏览</span></span>
+                    <div style="clear: both;"></div>
+                    <span class="submit fr">上传</span>
+                    <!-- <input type="submit" class="submit fr">
+                     <input name="udid" id="user_id" type="hidden" value="">
+                     <input name="token" id="user_token" type="hidden" value="">-->
+                </form>
+                <div id="hc_upload_confirm" class="displayNone">
+                    <img class="avatar_new" src="" alt="">
+                    <div class="clearfix">
+                        <span class="hc_confirm_btn fr" style="margin-right: 84px;">完成</span>
+                        <span class="hc_back_btn fr">重新上传</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<include file="Public@footer" />
+<include file="Public@scripts" />
+<script type="text/javascript" src="__TMPL__Public/assets/js/personal.js"></script>
+<script type="text/javascript" src="__TMPL__Public/assets/js/cropper/cropper.js"></script>
+<script>
+    headerMove(7);
+
+    var login_cookie = $.cookie("get", {
+        name: 'login'
+    });
+
+    login_cookie = $.parseJSON(login_cookie);
+    console.log(login_cookie);
+    $("input[name=udid]").val(login_cookie.data.udid);
+    $("input[name=token]").val(login_cookie.token);
+
+    $(".submit").on("click",function(){
+
+        $("#hc_upload_confirm").show();
+        $("#hc_upload_form").hide();
+
+        var file_info = $("#upTxt").val();
+        var $image = $('.avatar_new');
+//        var $button = $('#button');
+//        var $result = $('#result');
+
+        /*
+         var croppable = false;
+         function getRoundedCanvas(sourceCanvas) {
+         var canvas = document.createElement('canvas');
+         var context = canvas.getContext('2d');
+         var width = sourceCanvas.width;
+         var height = sourceCanvas.height;
+         canvas.width = width;
+         canvas.height = height;
+         context.beginPath();
+         context.arc(width / 2, height / 2, Math.min(width, height) / 2, 0, 2 * Math.PI);
+         context.strokeStyle = 'rgba(0,0,0,0)';
+         context.stroke();
+         context.clip();
+         context.drawImage(sourceCanvas, 0, 0, width, height);
+         return canvas;
+         }
+
+         $image.cropper({
+         aspectRatio: 1,
+         viewMode: 1,
+         ready: function () {
+         croppable = true;
+         }
+         });
+
+         $button.on('click', function () {
+         var croppedCanvas;
+         var roundedCanvas;
+         if (!croppable) {
+         return;
+         }
+         // Crop
+         croppedCanvas = $image.cropper('getCroppedCanvas');
+
+         // Round
+         roundedCanvas = getRoundedCanvas(croppedCanvas);
+
+         // Show
+         $result.html('<img src="' + roundedCanvas.toDataURL() + '">');
+         });*/
+
+        if(file_info!=""){
+//            var file_form = new FormData(document.getElementById("iuy"));
+            var login_cookie = $.cookie("get", {
+                name: 'login'
+            });
+
+            login_cookie = $.parseJSON(login_cookie);
+            $("input[name=uid]").val(login_cookie.data.udid);
+            $("input[name=token]").val(login_cookie.data.token);
+
+            var file_form = new FormData();
+            file_form.append('img',$("#iuy")[0].files[0]);
+            /*  file_form.append('udid',login_cookie.data.udid);
+             file_form.append('token',login_cookie.token);*/
+
+            var upload_param = {
+                url:'Abouts/upload',
+                data:{
+                    udid:login_cookie.data.udid,
+                    token:login_cookie.token,
+                    img:file_form
+                }
+            };
+
+            $.ajax({
+                type: "post",
+                url: 'postData',
+                data: upload_param,
+                processData:false,
+                contentType:false,
+                async: true,
+                datatype: "JSON",
+                beforeSend: function(){
+                    var uploading = true;
+                    console.log(uploading);
+                },
+                success: function (obj) {
+                    /*console.log(obj);
+                     console.log("type=======" + typeof obj);*/
+                    if (obj.code == 300) {
+                        //清除浏览器缓存数据 跳转登录页面，
+                        alert(obj.data.message);
+                        return false;
+                    }
+                    /*var data = $.parseJSON(obj);
+                     if(data.code==200){
+                     data = data.data;
+                     var avatar_src = data.data.path+data.data.file;
+                     $("#hc_upload_confirm").show();
+                     $("#hc_upload_form").hide();
+                     }*/
+                },
+                error: function (XMLHttpRequest, textStatus, errorThrown) {
+                    console.log(XMLHttpRequest.readyState);
+                    console.log(textStatus);
+                    console.log(errorThrown);
+                }
+            });
+        }
+
+        $(".hc_back_btn").on("click",function(){
+            $("#hc_upload_confirm").hide();
+            $("#hc_upload_form").show();
+        });
+
+        $(".hc_confirm_btn ").on("click",function(){
+
+        });
+    })
+</script>
+</body>
+</html>

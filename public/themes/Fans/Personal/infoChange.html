@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>修改资料</title>
+    <include file="Public@head" />
+
+</head>
+<body>
+<include file="Public@nav" />
+
+<div class="center pnWrapper clearfix">
+    <include file="Public@persnav" />
+
+    <div class="pn_right_wra fr">
+        <h3>
+            修改资料
+        </h3>
+        <div class="ic_edit_wra">
+            <p class="tips">Hi， <span class="user_name"></span></p>
+            <ul class="ic_user_info_wra">
+                <!--<li>
+                    <span>昵称：</span>
+                    <span>贝贝猫</span>
+                </li>
+                <li>
+                    <span>性别：</span>
+                    <span>女</span>
+                </li>
+                <li>
+                    <span>年龄:</span>
+                    <span>32</span>
+                </li>
+                <li>
+                    <span>城市:</span>
+                    <span>北京市昌平区金台路</span>
+                </li>-->
+            </ul>
+            <div class="item">
+                <span>昵称:</span>
+                <input name="user_nickname" class="layui-input user_nickname" type="text" placeholder="请输入新昵称">
+            </div>
+            <div class="item">
+                <span>性别:</span>
+                <form action="#" id="sex_wra" class="layui-form">
+                    <input type="radio" name="sex" value="1" title="男"><div class="layui-unselect layui-form-radio"><i class="layui-anim layui-icon"></i><span>男</span></div>
+                    <input type="radio" name="sex" value="2" title="女"><div class="layui-unselect layui-form-radio layui-form-radioed"><i class="layui-anim layui-icon layui-anim-scaleSpring"></i><span>女</span></div>
+                </form>
+                <!--<input checked="" name="user_sex" class="sex_radio" id="man" type="radio">
+                <label for="man">男</label>
+                <input name="user_sex" class="sex_radio" id="woman" type="radio">
+                <label for="woman">女</label>-->
+            </div>
+
+            <div class="item">
+                <span>年龄:</span>
+               <!-- <div id="lay_birthday_wra" class="layui-input-inline">
+                    <input class="layui-input" placeholder="出生日期" id="lay_birthday">
+                </div>-->
+                <input name="user_age" class="layui-input user_age" type="number" placeholder="请输入年龄">
+            </div>
+            <div class="item">
+                <span>城市:</span>
+                <div id="distpicker" class="clearfix">
+                    <select id="user_province" class="layui-input" data-province="---- 选择省 ----"></select>
+                    <select id="user_city" class="layui-input" data-city="---- 选择市 ----"></select>
+                    <select id="user_area" class="layui-input" data-district="---- 选择区 ----"></select>
+                </div>
+                <!--<input name="user_addr" class="user_addr" type="text" placeholder="请输入城市">-->
+            </div>
+        </div>
+        <a id="user_card_save" href="javascript:void(0)">保存</a>
+    </div>
+</div>
+
+<include file="Public@footer" />
+<include file="Public@scripts" />
+<script type="text/javascript" src="__TMPL__Public/assets/js/personal.js"></script>
+<script type="text/javascript" src="__TMPL__Public/assets/js/libs/distpicker/distpicker.data.js"></script>
+<script type="text/javascript" src="__TMPL__Public/assets/js/libs/distpicker/distpicker.js"></script>
+<script>
+    headerMove(7);
+    $("#distpicker").distpicker({
+//        placeholder: false,
+        autoSelect: false
+    });
+    layui.use('laydate', function(){
+        var laydate = layui.laydate;
+        var start = {
+            min: '1800-01-01 23:59:59'
+            ,max: laydate.now()
+            ,istoday: false
+            ,choose: function(datas){
+                end.min = datas; //开始日选好后，重置结束日的最小日期
+                end.start = datas; //将结束日的初始值设定为开始日
+            }
+        };
+        var end = {
+            min: laydate.now()
+            ,max: '2099-06-16 23:59:59'
+            ,istoday: false
+            ,choose: function(datas){
+                start.max = datas; //结束日选好后，重置开始日的最大日期
+            }
+        };
+        $("#lay_birthday").on("click",function(){
+            start.elem = this;
+            laydate(start);
+        });
+    });
+    layui.use('form', function(){
+        var form = layui.form(); //只有执行了这一步，部分表单元素才会修饰成功
+    });
+
+    // 用户信息
+    var login_cookie = $.cookie("get", {
+        name: 'login'
+    });
+    login_cookie = $.parseJSON(login_cookie);
+    var u_nickname = login_cookie.data.u_nickname;
+    var u_sex = login_cookie.data.u_sex;
+    (u_sex==1)?u_sex="男":u_sex="女";
+    var u_age = login_cookie.data.u_age;
+    var u_province = login_cookie.data.u_province;
+    var u_city = login_cookie.data.u_city;
+    var u_region = login_cookie.data.u_region;
+
+    var user_info_html =
+            '<li>'+
+            '<span>昵称：</span>'+
+            '<span>'+u_nickname+'</span>'+
+            '</li>'+
+            '<li>'+
+            '<span>性别：</span>'+
+            '<span>'+u_sex+'</span>'+
+            '</li>'+
+            '<li>'+
+            '<span>年龄：</span>'+
+            '<span>'+u_age+'</span>'+
+            '</li>'+
+            '<li>'+
+            '<span>城市：</span>'+
+            '<span>'+u_province+u_city+u_region+'</span>'+
+            '</li>';
+
+    $(".ic_user_info_wra").html(user_info_html);
+
+    //修改信息
+
+    $("#user_card_save").on("click",function(){
+        var focus_param = {
+            url:'Users/edit',
+            data:{
+            }
+        };
+        var user_nickname_val = $(".user_nickname").val();
+        if(user_nickname_val&&user_nickname_val!=""){
+            focus_param.data.nickname = user_nickname_val;
+        }
+        var sex_val = $("input[name=sex]:checked").val();
+        if(sex_val&&sex_val!="undefined"){
+            focus_param.data.sex = sex_val;
+        }
+        var age_val = $("input[name=user_age]").val();
+        if(age_val!=""){
+            focus_param.data.age = age_val;
+        }
+        var user_province_val = $("#user_province :selected").val();
+        var user_city_val = $("#user_city :selected").val();
+        var user_area_val = $("#user_area :selected").val();
+
+        if(user_province_val&&user_city_val&&user_area_val){
+            focus_param.data.province = user_province_val;
+            focus_param.data.city = user_city_val;
+            focus_param.data.region = user_area_val;
+        }
+
+        $.JsonRpc(focus_param,function(data){
+            if(data.code==200){
+                var login_cookie = $.cookie("get", {
+                    name: 'login'
+                });
+                login_cookie = $.parseJSON(login_cookie);
+
+                if(focus_param.data.nickname){
+                    login_cookie.data.u_nickname = focus_param.data.nickname;
+                }
+                if(focus_param.data.sex){
+                    login_cookie.data.u_sex = focus_param.data.sex;
+                }
+                if(focus_param.data.age){
+                    login_cookie.data.u_age = focus_param.data.age;
+                }
+                if(focus_param.data.province&&focus_param.data.city&&focus_param.data.region){
+                    login_cookie.data.u_province = focus_param.data.province;
+                    login_cookie.data.u_city = focus_param.data.city;
+                    login_cookie.data.u_region = focus_param.data.region;
+                }
+                login_cookie = JSON.stringify(login_cookie);
+                $.cookie("set", {
+                    duration: 365,
+                    name: 'login',
+                    value: login_cookie
+                });
+                //login_cookie.data.u_nickname
+                location.reload();
+
+            }
+        });
+
+    });
+
+
+
+
+
+
+</script>
+</body>
+</html>
