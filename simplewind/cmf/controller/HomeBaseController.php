@@ -79,9 +79,9 @@ class HomeBaseController extends BaseController
     protected function fetch($template = '', $vars = [], $replace = [], $config = [])
     {
         $template = $this->parseTemplate($template);
-        $more     = $this->getThemeFileMore($template);
-        $this->assign('theme_vars', $more['vars']);
-        $this->assign('theme_widgets', $more['widgets']);
+//        $more     = $this->getThemeFileMore($template);
+//        $this->assign('theme_vars', $more['vars']);
+//        $this->assign('theme_widgets', $more['widgets']);
         return parent::fetch($template, $vars, $replace, $config);
     }
 
