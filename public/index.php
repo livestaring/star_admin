@@ -34,9 +34,14 @@ define('RUNTIME_PATH', CMF_ROOT . 'data/runtime/');
 // 定义CMF 版本号
 define('THINKCMF_VERSION', '5.0');
 
-define("HTTP_WEB", 'http://192.168.1.111:8080/v002/');
-define("HTTP_IMG", 'http://192.168.1.111:8083/v002/');
-//define("HTTP_WEB", 'http://test.api.livestaring.com/v002/');
+if (PATH_SEPARATOR==':') {
+    define("HTTP_WEB", 'http://test.api.livestaring.com/v002/');
+    define("HTTP_IMG", 'http://test.img.livestaring.com/v002/');
+} else {
+    define("HTTP_WEB", 'http://192.168.1.111:8080/v002/');
+    define("HTTP_IMG", 'http://192.168.1.111:8083/v002/');
+}
+
 define("PLAY_UEL", 'http://5853.liveplay.myqcloud.com/live/5853_');
 
 // 加载框架基础文件
