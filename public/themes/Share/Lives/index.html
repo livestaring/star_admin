@@ -5,13 +5,8 @@
     <title>首页</title>
     <include file="Public@head" />
     <link rel="stylesheet" href="__TMPL__Public/assets/css/live.css">
-    <script src="//imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>;
-    <cross-domain-policy>
-        <allow-access-from domain="*.qq.com" secure="false"/>
-    </cross-domain-policy>
-
+    <script src="//imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>
     <style>
-
         body{
             color: #00a2d4;
         }
@@ -20,6 +15,9 @@
             height: 100%;
         }
     </style>
+    <cross-domain-policy>
+        <allow-access-from domain="*.qq.com" secure="false"/>
+    </cross-domain-policy>
 </head>
 <body>
 <if condition="!empty($star['msg'])">
