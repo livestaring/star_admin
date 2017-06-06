@@ -41,10 +41,15 @@ class Controller
      */
     public function returnApi($data = [], $code = 100, $token = '',$content = [])
     {
+        if(empty($token) && $code == 200){
+            $token = sha1(json_encode($data));
+        }else{
+            $token = $this->tokenProduce($token);
+        }
         $result = [
             'data' => $data,
             'code' => $code,
-            'token' => $this->tokenProduce($token),
+            'token' => $token,
             'time' => $_SERVER['REQUEST_TIME'],
             'content'  => $content,
         ];
