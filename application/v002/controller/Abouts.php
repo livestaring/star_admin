@@ -61,9 +61,8 @@ class Abouts extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $about = new About();
-                $title = input('post.title');
                 $description = input('post.description');
-                $types = $about->feedback($udId,$title,$description,20);
+                $types = $about->feedback($udId,$description,20);
                 $content = input('post.');
                 if(!empty($types['code'])){
                     $code = $types['code'];
@@ -124,6 +123,12 @@ class Abouts extends Controller
             $types['message'] = '请求错误';
             $content = input('param.');
         }
+        /**
+         * web 端上传图片需要跨域支持。
+         */
+        header("Access-Control-Allow-Origin: *");
+        header('Access-Control-Allow-Methods: POST');
+        header('Access-Control-Max-Age: 3600');
         $this->returnApi($types,$code,false,$content);
 
     }

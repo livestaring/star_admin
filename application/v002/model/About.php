@@ -34,11 +34,11 @@ class About
         return $data;
     }
 
-    public function feedback($udId,$title,$description,$type)
+    public function feedback($udId,$description,$type)
     {
         $bulletin = Db::name('Bulletin');
         $where['b_udid'] = $udId;
-        $where['b_title'] = $title;
+        $where['b_title'] = '用户反馈';
         $where['b_description'] = $description;
         $where['b_type'] = $type;
         if(!$bulletin->where($where)->find()){
