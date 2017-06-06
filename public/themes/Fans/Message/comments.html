@@ -104,6 +104,49 @@
         .info .time{
             color: #ccc;
         }
+        #content_wrap{
+            margin: 20px 0 0 50px;
+            height: 84px;
+        }
+        #content_wrap .pic_wrap{
+            display: inline-block;
+            width: 150px;
+            height: 84px;
+            vertical-align: middle;
+            position: relative;
+        }
+        #content_wrap .pic_wrap img{
+            width: 100%;
+            height: 100%;
+        }
+        #content_wrap .pic_wrap .num{
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 150px;
+            height: 26px;
+            background: rgba(0,0,0,0.5);
+            color: #fff;
+            font-size: 12px;
+            text-align: center;
+            line-height: 26px;
+        }
+        #content_wrap .text_wrap{
+            width: 390px;
+            height: 82px;
+            display: inline-block;
+            border: 1px solid #ccc;
+            padding: 0 12px;
+            vertical-align: middle;
+        }
+
+        #content_wrap .text_wrap .title{
+            color: #ccc;
+            margin: 12px 0 22px 0;
+        }
+        #content_wrap .text_wrap .content{
+
+        }
     </style>
 
 </head>
@@ -144,6 +187,18 @@
                 </span>
             </div>
             <p class="ml_content_user">你还欠我们一个演唱会，要什么时候呢？</p>
+
+            <div id="content_wrap">
+                <div class="pic_wrap">
+                    <img src="" alt="">
+                    <span class="num">共1张</span>
+                </div><div class="text_wrap">
+                <p class="title">刘涛发布了图文动态</p>
+                <p class="content">苦上加苦积分卡上岛咖啡has空间的罚款</p>
+            </div>
+
+            </div>
+
         </div>
 
         <div class="sub_comment_list">
@@ -217,7 +272,6 @@
         $(".sc_list_wra").html(tpl);
     });
 
-
     $(".sc_list_wra").on("click",".sc_list",function(){
         $(".conmment_detail").show();
         $(".conmment_list").hide();
@@ -236,20 +290,38 @@
             }
         };
         $.JsonRpc(conmment_param,function(data){
+            console.log(data);
             data = data.data;
             var c_cid = data.c_cid;
             var cid = data.cid;
-
+            var pic_html="";
+            if(data.c_images!=""){
+                var c_images = data.c_images.split(",");
+                var le = c_images.length;
+                pic_html =
+                '<div class="pic_wrap">'+
+                '<img src="'+c_images[0]+'" alt="">'+
+                '<span class="num">共'+le+'张</span></div>';
+            }
             var tpl =
-                    /*'<div class="ml_user_info clearfix">'+
+                    '<div class="ml_user_info clearfix">'+
                         '<img class="fl user_img" src="'+data.u_avatar+'" alt="">'+
                             '<div class="fl">'+
                                 '<span class="user_name">'+data.u_nickname+'</span>'+
-                                '<p class="ml_u_time">'+data.c_createtime.slice(0,16)+'</p>'+
+                                '<p class="ml_u_time">'+ iService.timeFormat(data.createtime)+'</p>'+
                             '</div>'+
                             '<span class="fl ml_icon">留言</span>'+
                     '</div>'+
-                    '<p class="ml_content_user">'+data.mycontent+'</p>';*/
+                    '<p class="ml_content_user">'+data.comment+'</p>'+
+                    '<div id="content_wrap">'+
+                        '<a href="../Circle/detail.html?cid='+data.c_cid+'">'+
+                         pic_html+'<div class="text_wrap">'+
+                        '<p class="title">'+data.s_name+'发布了图文动态</p>'+
+                        '<p class="content">'+data.c_content+'</p>'+
+                        '</a>' +
+                        '</div>'+
+                    '</div>';
+
             $(".ml_content_wra").html(tpl);
             $(".user_input").attr({"data-c_udid":data.u_udid,"placeholder":"回复"+data.u_nickname});
             var tpl_sub = "";
@@ -257,7 +329,7 @@
                 tpl_sub +=
                     '<div class="sub_comment">'+
                     '<div class="info">'+
-                    '<span class="name">'+data.list[i].cnickname+'回复：'+data.list[i].pnickname+'</span><span class="time">'+data.list[i].c_createtime.slice(0,16)+'</span>'+
+                    '<span class="name">'+data.list[i].cnickname+'回复：'+data.list[i].pnickname+'</span><span class="time">'+ iService.timeFormat(data.list[i].c_createtime)+'</span>'+
                     '</div>'+
                     '<p class="comment">'+data.list[i].c_content+'</p>'+
                     '<div class="sub_tool_group clearfix">'+

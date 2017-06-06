@@ -71,9 +71,9 @@
             var le = mySubscribe_data.length;
 
             if(le<8){
-                $(".follow_num").html('('+le+"人"+')');
+                $(".liveTitle .follow_num").html('('+le+"人"+')');
             }else {
-                $(".follow_num").html("8人");
+                $(".liveTitle .follow_num").html("8人");
             }
             $.each(mySubscribe_data,function(i){
                 if(i>7){
@@ -121,7 +121,7 @@
 
                         var tpl =
                                 '<div class="sg_list_wra '+listBoxClass+'">'+
-                                    ''+star_list_data[index].s_udid+'<a href="../Page/index.html?u_sid=&u_name="><img class="star_img" src="'+star_list_data[index].s_name+''+star_list_data[index].u_avatar+'" alt=""></a>'+
+                                    '<a href="../Page/index.html?u_sid='+star_list_data[index].s_udid+'&u_name='+star_list_data[index].s_name+'"><img class="star_img" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
                                         '<h4 class="star_name">'+star_list_data[index].s_name+'</h4>'+
                                         '<p class="follow_num">'+star_list_data[index].s_booked+'人关注</p>'+
                                 iService.focus_status_btn(star_list_data[index].booked,star_list_data[index].s_udid)+

@@ -10,7 +10,7 @@
 // [ 入口文件 ]
 
 // 调试模式开关
-define("APP_DEBUG", true);
+define("APP_DEBUG", false);
 
 // 定义CMF根目录,可更改此目录
 define('CMF_ROOT', __DIR__ . '/../');
@@ -35,6 +35,7 @@ define('RUNTIME_PATH', CMF_ROOT . 'data/runtime/');
 define('THINKCMF_VERSION', '5.0');
 
 define("HTTP_WEB", 'http://192.168.1.111:8080/v002/');
+define("HTTP_IMG", 'http://192.168.1.111:8083/v002/');
 //define("HTTP_WEB", 'http://test.api.livestaring.com/v002/');
 define("PLAY_UEL", 'http://5853.liveplay.myqcloud.com/live/5853_');
 

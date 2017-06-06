@@ -9,6 +9,7 @@
     <style>
         .ic_edit_wra .user_img{
             margin: 54px auto 8px;
+            border: 1px solid #c7c7c7;
         }
         #upTxt{
             background: #fff;
@@ -61,9 +62,13 @@
         }
 
         #hc_upload_confirm .avatar_new{
-            width: 242px;
+          /*  width: 242px;
             height: 242px;
-            margin: 24px auto 30px;
+            margin: 24px auto 30px;*/
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 1px solid #c7c7c7;
         }
         #hc_upload_confirm span{
             margin-right: 24px;
@@ -89,25 +94,30 @@
             <div id="hc_center_wra">
                 <img class="user_img" src="" alt=""><br />
                 <span>当前头像</span>
-
-                <!--<form  method="post" action="postData" class=" clearfix" name="test2"  enctype="multipart/form-data">
-                    <input name=data[img] type="file">
-                    <input name=url" type="hidden" value="Abouts/upload">
-                    <input name=data[udid] type="text" value="11">
-                    <input name=data[token] type="text" value="17576fcf719ccafffc535eeaa0327b058d655752">
+               <!-- <form  method="post" action="postData" class=" clearfix" name="test2"  enctype="multipart/form-data">
+                    <input name=img type="file">
+                    <input name="url" type="text" value="Abouts/upload">
+                    <input name=data[udid] type="text" value="13">
+                    <input name=data[token] type="text" value="b8642715dff7ad19b76efb3d5f9e9b5e31dd7673">
                     <input type="submit">
                 </form>-->
                 <form id="hc_upload_form" class=" clearfix"  enctype='multipart/form-data'>
                     <input class="fl" id="upTxt" type="text" disabled>
-                    <span class="uploadBtn small fl"><input id="iuy" onchange="$('#upTxt').val($(this).val())" type="file" accept="image/jpg,image/jpeg,image/png" name="file"><span>浏览</span></span>
+                    <span class="uploadBtn small fl"><input id="iuy" onchange="$('#upTxt').val($(this).val())" type="file" accept="image/jpg,image/jpeg,image/png" name=img><span>浏览</span></span>
                     <div style="clear: both;"></div>
                     <span class="submit fr">上传</span>
+
+                    <input name=udid type="hidden" value="">
+                    <input name=token type="hidden" value="">
+
                     <!-- <input type="submit" class="submit fr">
                      <input name="udid" id="user_id" type="hidden" value="">
                      <input name="token" id="user_token" type="hidden" value="">-->
                 </form>
                 <div id="hc_upload_confirm" class="displayNone">
-                    <img class="avatar_new" src="" alt="">
+                    <div style="width: 242px;height: 242px; display: inline-block; margin: 24px auto 30px;">
+                        <img class="avatar_new" src="" alt="">
+                    </div>
                     <div class="clearfix">
                         <span class="hc_confirm_btn fr" style="margin-right: 84px;">完成</span>
                         <span class="hc_back_btn fr">重新上传</span>
@@ -117,7 +127,6 @@
         </div>
     </div>
 </div>
-
 <include file="Public@footer" />
 <include file="Public@scripts" />
 <script type="text/javascript" src="__TMPL__Public/assets/js/personal.js"></script>
@@ -125,6 +134,7 @@
 <script>
     headerMove(7);
 
+$(function(){
     var login_cookie = $.cookie("get", {
         name: 'login'
     });
@@ -134,58 +144,57 @@
     $("input[name=udid]").val(login_cookie.data.udid);
     $("input[name=token]").val(login_cookie.token);
 
+
+    var cutImg = function(){
+        var $image = $('.avatar_new');
+        var $button = $('.hc_confirm_btn');
+        var croppable = false;
+        function getRoundedCanvas(sourceCanvas) {
+            var canvas = document.createElement('canvas');
+            var context = canvas.getContext('2d');
+            var width = sourceCanvas.width;
+            var height = sourceCanvas.height;
+            canvas.width = width;
+            canvas.height = height;
+            context.beginPath();
+            context.arc(width / 2, height / 2, Math.min(width, height) / 2, 0, 2 * Math.PI);
+            context.strokeStyle = 'rgba(0,0,0,0)';
+            context.stroke();
+            context.clip();
+            context.drawImage(sourceCanvas, 0, 0, width, height);
+            return canvas;
+        }
+
+        $image.cropper({
+            aspectRatio: 1,
+            viewMode: 1,
+            ready: function () {
+                croppable = true;
+            }
+        });
+
+        $button.on('click', function () {
+            var croppedCanvas;
+            var roundedCanvas;
+            if (!croppable) {
+                return;
+            }
+            // Crop
+            croppedCanvas = $image.cropper('getCroppedCanvas');
+
+            // Round
+            roundedCanvas = getRoundedCanvas(croppedCanvas);
+
+            // Show
+
+            console.log(roundedCanvas.toDataURL());
+//            $result.html('<img src="' + roundedCanvas.toDataURL() + '">');
+        });
+    };
+
     $(".submit").on("click",function(){
 
-        $("#hc_upload_confirm").show();
-        $("#hc_upload_form").hide();
-
         var file_info = $("#upTxt").val();
-        var $image = $('.avatar_new');
-//        var $button = $('#button');
-//        var $result = $('#result');
-
-        /*
-         var croppable = false;
-         function getRoundedCanvas(sourceCanvas) {
-         var canvas = document.createElement('canvas');
-         var context = canvas.getContext('2d');
-         var width = sourceCanvas.width;
-         var height = sourceCanvas.height;
-         canvas.width = width;
-         canvas.height = height;
-         context.beginPath();
-         context.arc(width / 2, height / 2, Math.min(width, height) / 2, 0, 2 * Math.PI);
-         context.strokeStyle = 'rgba(0,0,0,0)';
-         context.stroke();
-         context.clip();
-         context.drawImage(sourceCanvas, 0, 0, width, height);
-         return canvas;
-         }
-
-         $image.cropper({
-         aspectRatio: 1,
-         viewMode: 1,
-         ready: function () {
-         croppable = true;
-         }
-         });
-
-         $button.on('click', function () {
-         var croppedCanvas;
-         var roundedCanvas;
-         if (!croppable) {
-         return;
-         }
-         // Crop
-         croppedCanvas = $image.cropper('getCroppedCanvas');
-
-         // Round
-         roundedCanvas = getRoundedCanvas(croppedCanvas);
-
-         // Show
-         $result.html('<img src="' + roundedCanvas.toDataURL() + '">');
-         });*/
-
         if(file_info!=""){
 //            var file_form = new FormData(document.getElementById("iuy"));
             var login_cookie = $.cookie("get", {
@@ -194,26 +203,22 @@
 
             login_cookie = $.parseJSON(login_cookie);
             $("input[name=uid]").val(login_cookie.data.udid);
-            $("input[name=token]").val(login_cookie.data.token);
+            $("input[name=token]").val(login_cookie.token);
 
-            var file_form = new FormData();
-            file_form.append('img',$("#iuy")[0].files[0]);
-            /*  file_form.append('udid',login_cookie.data.udid);
-             file_form.append('token',login_cookie.token);*/
-
-            var upload_param = {
-                url:'Abouts/upload',
-                data:{
-                    udid:login_cookie.data.udid,
-                    token:login_cookie.token,
-                    img:file_form
-                }
-            };
+            var file_form = new FormData($('#hc_upload_form')[0]);//提交表单所有数据
+            /*  var file_form = new FormData();
+             file_form.append('file',$("#iuy")[0].files[0]); //单独传一个图片
+             //读取input文件内容，放到fileReader的result字段里
+             var fr = new FileReader();
+             fr.readAsDataURL($("#iuy")[0].files[0]);
+             fr.onload = function(e){
+                console.log(this.result);
+             };*/
 
             $.ajax({
                 type: "post",
-                url: 'postData',
-                data: upload_param,
+                url: "{$spost}Abouts/upload",
+                data: file_form,
                 processData:false,
                 contentType:false,
                 async: true,
@@ -223,20 +228,22 @@
                     console.log(uploading);
                 },
                 success: function (obj) {
-                    /*console.log(obj);
-                     console.log("type=======" + typeof obj);*/
-                    if (obj.code == 300) {
+                    var data = $.parseJSON(obj);
+                    if (data.code == 200) {
+                        $("#hc_upload_confirm").show();
+                        $("#hc_upload_form").hide();
+                        var $image = $('.avatar_new');
+                        var img_url = "{$simgs}/"+data.data.path+data.data.file;
+                        $image.attr("src",img_url);
+                        $(".hc_confirm_btn").attr({"data-file":data.data.file,"data-path":data.data.path})
+                    }
+
+                    if (data.code == 300) {
                         //清除浏览器缓存数据 跳转登录页面，
-                        alert(obj.data.message);
+                        alert(data.data.message);
                         return false;
                     }
-                    /*var data = $.parseJSON(obj);
-                     if(data.code==200){
-                     data = data.data;
-                     var avatar_src = data.data.path+data.data.file;
-                     $("#hc_upload_confirm").show();
-                     $("#hc_upload_form").hide();
-                     }*/
+
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
                     console.log(XMLHttpRequest.readyState);
@@ -251,10 +258,24 @@
             $("#hc_upload_form").show();
         });
 
-        $(".hc_confirm_btn ").on("click",function(){
-
+        $(".hc_confirm_btn").on("click",function(){
+            var focus_param = {
+                url:'Users/edit',
+                data:{
+                    path:$(this).data("path"),
+                    file:$(this).data("file")
+                }
+            };
+            $.JsonRpc(focus_param,function(data){
+                if(data.code==200){
+                    localStorage.u_avatar = data.data.u_avatar;
+                    location.reload();
+                }
+            })
         });
-    })
+    });
+})
+
 </script>
 </body>
 </html>

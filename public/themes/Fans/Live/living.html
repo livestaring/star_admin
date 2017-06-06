@@ -5,6 +5,8 @@
     <meta http-equiv="Access-Control-Allow-Origin" content="*">
     <title>首页</title>
     <tc_include file="Public:head" />
+    <link rel="stylesheet" href="__TMPL__Public/assets/css/reset.css">
+    <link rel="stylesheet" href="__TMPL__Public/assets/css/main.css">
     <link rel="stylesheet" href="__TMPL__Public/assets/css/live.css">
 
     <script src="http://imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>
@@ -12,11 +14,11 @@
         <allow-access-from domain="*.qq.com" secure="false"/>
         <allow-access-from domain="qzonestyle.gtimg.cn" secure="false"/>
     </cross-domain-policy>
-
-
 </head>
 <body>
-
+<a data-s_status="20" data-sid="19" class="focus_btn btn_confirm fr" href="javascript:void(0)">关注</a>
+-----
+<a data-s_status="20" data-sid="30" class="focus_btn btn_confirm fr" href="javascript:void(0)">关注</a>
 <div class="center">
     <section id="live-wrap">
         <article class="fl live-left-wrap">
@@ -47,8 +49,8 @@
         </article>
         <article class="fl live-middle-wrap">
             <span class="fans-num">523452352</span>
-            <span class="host-sid">LSID：387439</span>
-            <span class="live-mark">LiveStar</span>
+            <span class="host-sid"></span>
+            <!--<span class="live-mark">LiveStar</span>-->
             <div id="play_video">
 
             </div>
@@ -74,7 +76,7 @@
                 </li>
             </ul>-->
             <div class="comments-box">
-                <input class="video-discuss-input" id="send_msg_text" placeholder="说点儿什么吧" type="text"><span class="fr video-discuss-button" onclick="onSendMsg(1)">发送</span>
+                <input class="video-discuss-input" maxlength="30" id="send_msg_text" placeholder="说点儿什么吧" type="text"><span class="fr video-discuss-button" onclick="onSendMsg(1)">发送</span>
             </div>
 
             <div class="gift-wrap">
@@ -110,7 +112,7 @@
                 </div>
             </div>
             <div class="charge-wrap">
-                <span class="balance">账户余额：<i class="balance-num">200</i>L币</span>
+                <span class="balance">账户余额：<i class="balance-num"></i>L币</span>
                 <a class="charge-add-bg" href="{:url('recharge/index')}"></a>
                 <span class="fr gift-send-btn">赠送</span>
             </div>
@@ -159,6 +161,7 @@
         }
     };
 
+    $(".balance-num").html(localStorage.u_balance);
     var play_url = [];
     $.JsonRpc(in_param,function(data){
         play_url = data.data.url;
@@ -178,6 +181,9 @@
                     '<p class="host-popular">人气值：'+data.u_obtain+'</p>'+
                 '</div>'+iService.focus_status_btn(data.booked,data.s_udid);
             $(".live-star-info").html(tpl);
+
+            $(".host-sid").html("LSID："+data.s_udid);
+
 
             $(".live-star-info").on("click",".focus_btn",function(){
                 iService.focus_Fun(this);
@@ -266,7 +272,10 @@
                 onSendMsg(8,data.data.message+","+$gift_active.index());
                 var balance_num = $(".balance-num");
                 balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
+                localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value"));
                 $gift_active.removeClass("active");
+            }else {
+                alert(data.data.message);
             }
         });
 

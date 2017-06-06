@@ -177,6 +177,7 @@ $(function(){
                     localStorage.u_score = result.data.u_score;
                     localStorage.u_balance = result.data.u_balance;
                     localStorage.udid = result.data.udid;
+                    localStorage.token = result.token;
                     localStorage.u_type = result.data.u_type;
                     localStorage.tim = result.data.tim;
                     localStorage.level = result.data.level;

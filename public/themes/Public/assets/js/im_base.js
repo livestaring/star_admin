@@ -192,7 +192,7 @@ function showMsg(msg) {
         fromAccountNick = '未知用户';
     }
     ul = document.getElementById("video_sms_list");
-    var maxDisplayMsgCount = 8;
+    var maxDisplayMsgCount = 6;
     //var opacityStep=(1.0/4).toFixed(2);
     var opacityStep = 0.2;
     var opacity;
@@ -204,6 +204,14 @@ function showMsg(msg) {
             $('#video_sms_list').children().eq(i).css("opacity", opacity);
         }
     }
+
+    //礼物列表减少
+    var giftListMaxCount = 8;
+    var giftChildrenLiList = $(".live-gift-wrap").children();
+    if(giftChildrenLiList.length==giftListMaxCount){
+        $(".live-gift-wrap").children(":first").remove();
+    }
+
     li = document.createElement("li");
     paneDiv = document.createElement("div");
     paneDiv.setAttribute('class', 'video-sms-pane');
@@ -249,6 +257,7 @@ function showMsg(msg) {
                 '</div>'+
                 '</li>';
             $(tpl1).appendTo(ul);
+            $(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE:   //2
             var tpl2=
@@ -260,7 +269,7 @@ function showMsg(msg) {
                 '</div>'+
                 '</li>';
             $(tpl2).appendTo(ul);
-
+            $(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:    //3
             var tpl3=
@@ -282,7 +291,7 @@ function showMsg(msg) {
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_GIFT:   //6明星送礼消息
 
             break;
-        case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_RED_PACKAGE:   //7
+        case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_RED_PACKAGE:   //7明星发红包消息
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_GIFT:  //8

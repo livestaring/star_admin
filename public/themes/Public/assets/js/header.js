@@ -96,7 +96,7 @@ $(function(){
     });
     login_cookie = $.parseJSON(login_cookie);
     $(".user_name").html(login_cookie.data.u_nickname);
-    $(".user_img").attr("src",login_cookie.data.u_avatar);
+    $(".user_img").attr("src",localStorage.u_avatar);
 
     //退出登录
     $(".logout").on("click",function(){

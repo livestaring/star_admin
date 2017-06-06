@@ -197,7 +197,13 @@ ul.live-gift-wrap li span.gift-content{
     vertical-align: middle;
     line-height: 24px;
 }
-
+.comments-list-wrap li span.comments_text{
+    word-wrap: break-word;
+    word-break: normal;
+}
+.comments-list-wrap li span.fans-name{
+    display: inline-block;
+}
 .comments-list-wrap li .user_leval_mark{
     display: inline-block;
     width: 18px;
@@ -209,6 +215,7 @@ ul.live-gift-wrap li span.gift-content{
     display: inline-block;
     background: rgba(255,255,255,0.5);
     border-radius: 5px;
+    max-width: 300px;
 }
 .inline-bg,.inline-bg-no{
     padding: 6px;
