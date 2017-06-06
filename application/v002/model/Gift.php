@@ -117,7 +117,7 @@ class Gift
                 $giftStar->where('id',$gid)->setInc('g_use',$amount);
                 $this->giftPut($udId,$giftStarDb['g_glid'],$issue,$channel,$users['user'],$amount);
                 $usersDetail = Db::name('UsersDetail');
-                $msg['list'] = $usersDetail->field('u_nickname')->where('id','in',$detail)->select();
+                $msg['list'] = $usersDetail->field('id as uid,u_nickname')->where('id','in',$detail)->select();
             }else{
                 $msg['message'] = '当前房间内没有用户';
             }
@@ -221,7 +221,7 @@ class Gift
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],20);
                 $usersDetail = Db::name('UsersDetail');
-                $msg['list'] = $usersDetail->field('u_nickname')->where('id','in',$detail)->select();
+                $msg['list'] = $usersDetail->field('id as uid,u_nickname')->where('id','in',$detail)->select();
                 $usersDetail->where('id',$udId)->setDec('u_balance',$moneys*100);
                 $usersDetail->where('id',$udId)->setInc('u_use',$moneys*100);
                 if($users['num'] < $amount){
@@ -273,7 +273,7 @@ class Gift
                 $message = new Message();
                 $message->msgSends($udId,$users['user'],20);
                 $usersDetail = Db::name('UsersDetail');
-                $msg['list'] = $usersDetail->field('u_nickname')->where('id','in',$detail)->select();
+                $msg['list'] = $usersDetail->field('id as uid,u_nickname')->where('id','in',$detail)->select();
                 $usersDetail->where('id',$udId)->setDec('u_balance',$moneys*100);
                 $usersDetail->where('id',$udId)->setInc('u_use',$moneys*100);
                 if($users['num'] < $amount){
