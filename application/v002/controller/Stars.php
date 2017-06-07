@@ -163,7 +163,6 @@ class Stars extends Controller
                 $content = input('post.');
                 if($status == 3){
                     $data['channel'] = $channel;
-                    $data['udid'] = $udId;
                     $url = '/Callbacks/closeRoom';
                     $this->postData($data,$url);
                 }
