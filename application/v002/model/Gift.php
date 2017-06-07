@@ -77,7 +77,7 @@ class Gift
         $where['id'] = $gid;
         $where['g_udid'] = $udId;
         $giftStarDb = $giftStar->where($where)->find();
-        if($giftStarDb['g_amount'] - $giftStarDb['g_use'] - $amount <= 0){
+        if($giftStarDb['g_amount'] - $giftStarDb['g_use'] - $amount < 0){
             $msg['message'] = '您所剩的礼品数量不足';
             $msg['code'] = 400;
         }else{
@@ -127,16 +127,16 @@ class Gift
         return $msg;
     }
 
-    public function giftPut($udId,$gid,$issue,$channel,$users,$amount){
+    public function giftPut($udId,$glid,$issue,$channel,$users,$amount){
         $where['g_udid'] = $udId;
-        $where['g_glid'] = $gid;
-        $where['g_iid'] = $issue;
+        $where['g_glid'] = $glid;
         $where['g_status'] = 20;
         $giftCard = Db::name('GiftCard');
         $giftCardDb = $giftCard->where($where)->limit($amount)->select();
         $data = null;
         foreach ($giftCardDb as $k =>$v){
             $data['id'] = $v['id'];
+            $data['g_iid'] = $issue;
             $data['g_receive'] = $users[$k]['p_udid'];
             $data['g_channel'] = $channel;
             $data['g_status'] = 30;
