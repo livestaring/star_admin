@@ -1,6 +1,11 @@
 
 var selSessHeadUrl = "../img/logo.png"; //默认群组头像
 
+
+
+
+
+
 /*
 if (webim.Tool.getQueryString("roomid")) {
     avChatRoomId = webim.Tool.getQueryString("roomid");//用户自定义房间群id
@@ -245,7 +250,7 @@ function showMsg(msg) {
 
 
     var showtGiftMessage = function(){
-        var ids = $.parseJson(msg_test.ids);
+        var ids = $.parseJSON(msg_test.ids);
         $.each(ids,function(k){
             var uid = ids[k].uid;//判断是否是当前用户，是当前用户弹出消息提示中奖
             var tpl = '<span>'+ids[k].u_nickname+'、</span>';
@@ -909,11 +914,11 @@ function quitBigGroup() {
     var options = {
         'GroupId': avChatRoomId//群id
     };
+    onSendMsg(3);
     webim.quitBigGroup(
         options,
         function (resp) {
             webim.Log.info('退群成功');
-            onSendMsg(3);
             //$("#video_sms_list").find("li").remove();
             //webim.Log.error('进入另一个大群:'+avChatRoomId2);
             //applyJoinBigGroup(avChatRoomId2);//加入大群

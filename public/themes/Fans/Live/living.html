@@ -27,11 +27,11 @@
                 <span class="fr">关注</span>
             </div>
             <ul class="live-gift-wrap">
-                <!--<li>
+               <!-- <li>
                     <span class="user_leval_mark user_leval_1"></span>
                     <span class="fans-name">贝贝猫</span>
                     <span class="gift-content">送了鲜花</span>
-                    <span class="icon_mul"></span>
+                    &lt;!&ndash;<span class="icon_mul"></span>&ndash;&gt;
                     <span class="gift-flower gift-flower6"></span>
                 </li>-->
             </ul>
@@ -44,7 +44,7 @@
             </div>
         </article>
         <article class="fl live-middle-wrap">
-            <span class="fans-num">523452352</span>
+            <span class="fans-num"></span>
             <span class="host-sid"></span>
             <!--<span class="live-mark">LiveStar</span>-->
             <div id="play_video">
@@ -53,7 +53,13 @@
         </article>
         <article class="fl live-right-wrap">
             <ul id="video_sms_list" class="comments-list-wrap">
-
+                <!--<li>
+                    <div class="inline-bg">
+                    <span class="user_leval_mark user_leval_'+msg_test.level+'"></span>
+                    <span class="fans-name">'+msg_test.nickName+'</span>
+                    <span class="comments_text">'+msg_test.msg+'</span>
+                    </div>
+                </li>-->
             </ul>
             <!--<ul class="comments-list-wrap">
                 <li>
@@ -118,6 +124,14 @@
                 手机看
                 <img class="code displayNone" src="__TMPL__Public/assets/img/app-code.png" alt="">
             </span>
+            <span class="share_font">分享：</span>
+            <span class="wx-share">
+                <img src="__TMPL__Public/assets/img/icon_wx.png" alt="">
+            </span>
+
+            <div id="qrcode" class="wx-code-pic displayNone">
+
+            </div>
             <!--<span>分享</span>-->
         </div>
 
@@ -138,153 +152,173 @@
 
 <include file="Public@footer" />
 <include file="Public@scripts" />
+<script type="text/javascript" src="__TMPL__Public/assets/js/libs/qrcode.min.js"></script>
 <script type="text/javascript" src="__TMPL__Public/assets/sdk/webim.js?v=1"></script>
 <script type="text/javascript" src="__TMPL__Public/assets/sdk/json2.js"></script>
 <!--webim demo js-->
 <script type="text/javascript" src="__TMPL__Public/assets/js/im_base.js"></script>
 <script type="text/javascript" src="__TMPL__Public/assets/js/im_group_notice.js"></script>
 <script>
-    var test_t = 0;
+    var roomid = String(iService.getQueryString("roomid"));
+    var suid = String(iService.getQueryString("suid"));
+    $(function(){
 
-    var  roomid = String(iService.getQueryString("roomid"));
-    var  suid = String(iService.getQueryString("suid"));
-
-    var in_param = {
-        url:'Homes/editRoom',
-        data:{
-            channel:roomid,
-            status:1
+        var qrcode = new QRCode(document.getElementById("qrcode"), {
+            width : 120,
+            height : 120
+        });
+        function makeCode () {
+            qrcode.makeCode("http://{$_SERVER['HTTP_HOST']}{$_SERVER['REQUEST_URI']}");
         }
-    };
+        makeCode();
 
-    $(".balance-num").html(localStorage.u_balance);
-    var play_url = [];
-    $.JsonRpc(in_param,function(data){
-        play_url = data.data.url;
-        var live_info_param = {
-            url:'Homes/liveInfo',
+        $(".wx-share").hover(function(){
+            $("#qrcode").removeClass("displayNone");
+        },function(){
+            $("#qrcode").addClass("displayNone");
+        });
+        var test_t = 0;
+
+        var in_param = {
+            url:'Homes/editRoom',
             data:{
                 channel:roomid,
-                suid:suid
+                status:1
             }
         };
-        $.JsonRpc(live_info_param,function(data){
-            data = data.data;
-            var tpl =
-                '<img class="fl host-avatar" src="'+data.u_avatar+'" alt="">'+
-                '<div class="fl">'+
-                    '<h4 class="host-name">'+data.s_name+'</h4>'+
-                    '<p class="host-popular">人气值：'+data.u_obtain+'</p>'+
-                '</div>'+iService.focus_status_btn(data.booked,data.s_udid);
-            $(".live-star-info").html(tpl);
-
-            $(".host-sid").html("LSID："+data.s_udid);
-
-
-            $(".live-star-info").on("click",".focus_btn",function(){
-                iService.focus_Fun(this);
-            });
-            $(".live-star-info").on("mouseover mouseout",".btn_cancel",function(event){
-                if(event.type == "mouseover"){
-                    $(this).html("取消关注");
-                }else if(event.type == "mouseout"){
-                    $(this).html("已关注");
-                }
-            });
-            var gift_list_param = {
-                url:'Gifts/giftList',
+        $(".balance-num").html(localStorage.u_balance);
+        var play_url = [];
+        $.JsonRpc(in_param,function(data){
+            play_url = data.data.url;
+            var live_info_param = {
+                url:'Homes/liveInfo',
                 data:{
-                   type:10
+                    channel:roomid,
+                    suid:suid
                 }
             };
-            $.JsonRpc(gift_list_param,function(data){
-                data = data.data.list;
-                var tpl = "";
-                $.each(data,function(k){
-                    tpl+=
-                        '<li data-c_id="'+data[k].cid+'" data-c_value="'+data[k].c_value+'" data-c_name="'+data[k].c_name+'" class="fl">'+
-                            '<span class="gift-flower gift-flower'+(k+1)+'"></span>'+
-                        '</li>'
+            $.JsonRpc(live_info_param,function(data){
+                data = data.data;
+                $(".fans-num").html(data.l_viewing);
+                var tpl =
+                        '<img class="fl host-avatar" src="'+data.u_avatar+'" alt="">'+
+                        '<div class="fl">'+
+                        '<h4 class="host-name">'+data.s_name+'</h4>'+
+                        '<p class="host-popular">人气值：'+data.u_obtain+'</p>'+
+                        '</div>'+iService.focus_status_btn(data.booked,data.s_udid);
+                $(".live-star-info").html(tpl);
+
+                $(".host-sid").html("LSID："+data.s_udid);
+
+
+                $(".live-star-info").on("click",".focus_btn",function(){
+                    iService.focus_Fun(this);
                 });
-                $(".gift-list").html(tpl);
-                $(".gift-list li").on("click",function(){
-                    $(this).addClass("active").siblings("li").removeClass("active");
+                $(".live-star-info").on("mouseover mouseout",".btn_cancel",function(event){
+                    if(event.type == "mouseover"){
+                        $(this).html("取消关注");
+                    }else if(event.type == "mouseout"){
+                        $(this).html("已关注");
+                    }
+                });
+                var gift_list_param = {
+                    url:'Gifts/giftList',
+                    data:{
+                        type:10
+                    }
+                };
+                $.JsonRpc(gift_list_param,function(data){
+                    data = data.data.list;
+                    var tpl = "";
+                    $.each(data,function(k){
+                        tpl+=
+                                '<li data-c_id="'+data[k].cid+'" data-c_value="'+data[k].c_value+'" data-c_name="'+data[k].c_name+'" class="fl">'+
+                                '<span class="gift-flower gift-flower'+(k+1)+'"></span>'+
+                                '</li>'
+                    });
+                    $(".gift-list").html(tpl);
+                    $(".gift-list li").on("click",function(){
+                        $(this).addClass("active").siblings("li").removeClass("active");
+                    });
                 });
             });
-        });
-    },false);
+        },false);
 
-    /**
-    2  ** 减法函数，用来得到精确的减法结果
-    3  ** 说明：javascript的减法结果会有误差，在两个浮点数相减的时候会比较明显。这个函数返回较为精确的减法结果。
-    4  ** 调用：accSub(arg1,arg2)
-    5  ** 返回值：arg1加上arg2的精确结果
-    6  **/
-    function accSub(arg1, arg2) {
-        var r1, r2, m, n;
-        try {
-             r1 = arg1.toString().split(".")[1].length;
-         }
-        catch (e) {
-            r1 = 0;
-        }
-        try {
-             r2 = arg2.toString().split(".")[1].length;
-         }
-        catch (e) {
-            r2 = 0;
-        }
-        m = Math.pow(10, Math.max(r1, r2)); //last modify by deeka //动态控制精度长度
-        n = (r1 >= r2) ? r1 : r2;
-        return ((arg1 * m - arg2 * m) / m).toFixed(n);
-    }
-
-    // 给Number类型增加一个mul方法，调用起来更加方便。
-    Number.prototype.sub = function (arg) {
-    return accSub(arg, this);
-    };
-
-    //用户发送礼物
-    var send_gift_btn = $(".gift-send-btn");
-    send_gift_btn.on("click",function(){
-        var $gift_active = $(".gift-list").find("li.active");
-        if($gift_active[0]){
-            var cid = $gift_active.data("c_id");
-        }else {
-            alert("请先选择礼物");
-            return false;
-        }
-
-        var gift_send_param = {
-            url:'Gifts/userSend',
-            data:{
-                channel:roomid,
-                suid:suid,
-                cid:cid
+        /**
+         2  ** 减法函数，用来得到精确的减法结果
+         3  ** 说明：javascript的减法结果会有误差，在两个浮点数相减的时候会比较明显。这个函数返回较为精确的减法结果。
+         4  ** 调用：accSub(arg1,arg2)
+         5  ** 返回值：arg1加上arg2的精确结果
+         6  **/
+        function accSub(arg1, arg2) {
+            var r1, r2, m, n;
+            try {
+                r1 = arg1.toString().split(".")[1].length;
             }
-        };
-        $.JsonRpc(gift_send_param,function(data){
-            if(data.code==200){
-                onSendMsg(8,data.data.message+","+$gift_active.index());
-                var balance_num = $(".balance-num");
-                balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
-                localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value"));
-                $gift_active.removeClass("active");
+            catch (e) {
+                r1 = 0;
+            }
+            try {
+                r2 = arg2.toString().split(".")[1].length;
+            }
+            catch (e) {
+                r2 = 0;
+            }
+            m = Math.pow(10, Math.max(r1, r2)); //last modify by deeka //动态控制精度长度
+            n = (r1 >= r2) ? r1 : r2;
+            return ((arg1 * m - arg2 * m) / m).toFixed(n);
+        }
+
+        // 给Number类型增加一个mul方法，调用起来更加方便。
+       /* Number.prototype.sub = function (arg) {
+            return accSub(arg, this);
+        };*/
+
+        //用户发送礼物
+        var send_gift_btn = $(".gift-send-btn");
+        send_gift_btn.on("click",function(){
+            var $gift_active = $(".gift-list").find("li.active");
+            if($gift_active[0]){
+                var cid = $gift_active.data("c_id");
             }else {
-                alert(data.data.message);
+                alert("请先选择礼物");
+                return false;
             }
+
+            var gift_send_param = {
+                url:'Gifts/userSend',
+                data:{
+                    channel:roomid,
+                    suid:suid,
+                    cid:cid
+                }
+            };
+            $.JsonRpc(gift_send_param,function(data){
+                if(data.code==200){
+                    onSendMsg(8,data.data.message+","+$gift_active.index());
+                    var balance_num = $(".balance-num");
+                    balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
+                    localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value"));
+                    $gift_active.removeClass("active");
+                }else {
+                    alert(data.data.message);
+                }
+            });
+
         });
 
+        var player =  new TcPlayer('play_video', {
+            "m3u8": play_url[2],
+            "flv":  play_url[1], //增加了一个flv的播放地址，用于PC平台的播放
+            "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
+            "coverpic" : "__TMPL__Public/assets/images/logo.png",
+            "width" :  '310',//视频的显示宽度，请尽量使用视频分辨率宽度
+            "height" : '546' //视频的显示高度，请尽量使用视频分辨率高度
+        });
+
+
     });
 
-    var player =  new TcPlayer('play_video', {
-        "m3u8": play_url[2],
-        "flv":  play_url[1], //增加了一个flv的播放地址，用于PC平台的播放
-        "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
-        "coverpic" : "__TMPL__Public/assets/images/logo.png",
-        "width" :  '310',//视频的显示宽度，请尽量使用视频分辨率宽度
-        "height" : '546' //视频的显示高度，请尽量使用视频分辨率高度
-    });
 
     //官方 demo appid,需要开发者自己修改（托管模式）
     var sdkAppID = 1400023198;
@@ -302,11 +336,11 @@
 
     //默认群组头像(选填)
 
-//    var headurl = "/themes//Public/assets/images/logo.png";
+    //    var headurl = "/themes//Public/assets/images/logo.png";
     var identifier = localStorage.udid,
-        headurl = localStorage.u_avatar,
-        identifierNick = localStorage.u_nickname,
-        userSig = localStorage.tim;
+            headurl = localStorage.u_avatar,
+            identifierNick = localStorage.u_nickname,
+            userSig = localStorage.tim;
 
     //当前用户身份
     var loginInfo = {
@@ -382,9 +416,6 @@
     if(/debug/gi.test(location.hash)){
         document.write('<script src="http://sdklog.isd.com/js/vconsole.min.js"></scr'+'ipt>');
     }
-
 </script>
 </body>
-
-
 </html>

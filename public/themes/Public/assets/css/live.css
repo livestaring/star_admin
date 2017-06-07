@@ -74,11 +74,20 @@ ul.live-gift-wrap li span.user_leval_mark{
     height: 16px;
 }
 .fans-name{
-    margin-left: 10px;
+    width: 70px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin: 0 8px 0 4px;
     color: #ffbd34;
 }
 ul.live-gift-wrap li span.gift-content{
-    margin: 0 14px 0 34px;
+    margin-right:10px;
+}
+
+
+ul.live-gift-wrap li span.fans-name{
+
 }
 .icon_mul{
     width: 8px;
@@ -205,6 +214,8 @@ ul.live-gift-wrap li span.gift-content{
 }
 .comments-list-wrap li span.fans-name{
     display: inline-block;
+    max-width: 70px;
+
 }
 .comments-list-wrap li .user_leval_mark{
     display: inline-block;
@@ -220,7 +231,7 @@ ul.live-gift-wrap li span.gift-content{
     max-width: 300px;
 }
 .inline-bg,.inline-bg-no{
-    padding: 6px;
+    padding: 2px 6px;
 }
 .fans-name{
     margin-right: 14px;
@@ -394,6 +405,30 @@ ul.live-gift-wrap li span.gift-content{
 
 }
 
+.wx-share{
+    cursor: pointer;
+}
+.wx-share img{
+    vertical-align: middle;
+}
+
+
+/**/
+.live-footer{
+    position: relative;
+}
+.wx-code-pic{
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    top: -140px;
+    left: 80px;
+    border: 1px solid #444;
+    background: #fff;
+}
+.wx-code-pic img{
+    margin: 10px auto;
+}
 
 
 /*

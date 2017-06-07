@@ -292,10 +292,13 @@
             var result = data.data;
             data = result.list;
             var img_all = "";
-            var img_arr = String(result.c_images).split(",");
-            for(var i=0;i<img_arr.length;i++){
-                img_all += '<img src="'+img_arr[i]+'" alt="">';
+            if(result.c_images){
+                var img_arr = String(result.c_images).split(",");
+                for(var i=0;i<img_arr.length;i++){
+                    img_all += '<img src="'+img_arr[i]+'" alt="">';
+                }
             }
+
             var likeClassName = "";
             (result.booked==10)?likeClassName = "active":likeClassName = "";
             var tpl_main =

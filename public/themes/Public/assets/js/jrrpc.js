@@ -61,11 +61,10 @@ jQuery.extend({
                 } else {
                     try{
                         //window.location.href = urll;
-
                         var response = $.parseJSON(obj);
-                        if (obj.code == 300) {
+                        if (response.code == 300) {
                             //清除浏览器缓存数据 跳转登录页面，
-                            $.cookie("delete", {
+                            /*$.cookie("delete", {
                                 name: 'login'
                             });
                             var login_flag = $.cookie("exist", {
@@ -76,8 +75,8 @@ jQuery.extend({
                                     name: 'login_flag'
                                 });
                             }
-                            localStorage.clear();
-                            window.location.href = urll;
+                            localStorage.clear();*/
+                            window.location.href = "../../Login/index.html";
                             return false;
                         }
                         successFunc(response);

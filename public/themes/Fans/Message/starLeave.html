@@ -192,10 +192,11 @@ $(function(){
     });
     var leave_btn = $(".leave_btn");
     leave_btn.html("给"+u_name+"留言").on("click",function(){
-        user_input.attr({"data-c_udid":"","data-c_parent":"","data-cid":u_sid,"placeholder":"给"+u_name+"留言"});
+        user_input.data({'c_udid':"",'c_parent':"",'cid':u_sid});
+        user_input.attr({"placeholder":"给"+u_name+"留言"});
     });
-    user_input.attr({"data-c_udid":"","data-c_parent":"","data-cid":u_sid,"placeholder":"给"+u_name+"留言"});
-
+    user_input.data({'c_udid':"",'c_parent':"",'cid':u_sid});
+    user_input.attr({"placeholder":"给"+u_name+"留言"});
     var leave_param = {
         url:'Circles/comList',
         data:{
