@@ -175,7 +175,7 @@ $(function(){
                     localStorage.u_nickname = result.data.u_nickname;
                     localStorage.u_avatar = result.data.u_avatar;
                     localStorage.u_score = result.data.u_score;
-                    localStorage.u_balance = result.data.u_balance;
+                    localStorage.u_balance = result.data.u_balance*100/100;
                     localStorage.udid = result.data.udid;
                     localStorage.token = result.token;
                     localStorage.u_type = result.data.u_type;

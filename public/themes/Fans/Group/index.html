@@ -55,108 +55,96 @@
 <include file="Public@scripts" />
 <script>
     headerMove(3);
-//    Homes/starList
+    $(function(){
+        var get_mySubscribe = function(){
+            var mySubscribe_param = {
+                url:'Users/mySubscribe',
+                data:{
 
-    var get_mySubscribe = function(){
-        var mySubscribe_param = {
-            url:'Users/mySubscribe',
-            data:{
-
-            }
-        };
-        $.JsonRpc(mySubscribe_param,function(data){
-            console.log(data);
-            var mySubscribe_data = data.data.list;
-            var tpl = "";
-            var le = mySubscribe_data.length;
-
-            if(le<8){
-                $(".liveTitle .follow_num").html('('+le+"人"+')');
-            }else {
-                $(".liveTitle .follow_num").html("8人");
-            }
-            $.each(mySubscribe_data,function(i){
-                if(i>7){
-                    return;
                 }
-                var live_class,live_txt;
-                (mySubscribe_data[i].live==1)?(live_class="",live_txt="直播中"):(live_class="star_page",live_txt="");
-                tpl +=
-                    '<li>'+
-                    '<a href='+mySubscribe_data[i].s_udid+'"../Page/index.html?u_sid=">'+
-                    '<img class="fl" src="'+mySubscribe_data[i].u_avatar+'" alt="">'+
-                    '<h4 class="star_name fl">'+mySubscribe_data[i].s_name+'</h4>'+
-                    '<span class="fr live_but '+live_class+'">'+live_txt+'</span>'+
-                    '</a>'+
-                    '</li>';
-            });
-            $(tpl).prependTo("#follow_wra");
-        })
-    };
+            };
+            $.JsonRpc(mySubscribe_param,function(data){
+                var mySubscribe_data = data.data.list;
+                var tpl = "";
+                var le = mySubscribe_data.length;
 
-    layui.use('flow', function(){
-        var $ = layui.jquery; //不用额外加载jQuery，flow模块本身是有依赖jQuery的，直接用即可。
-        var flow = layui.flow;
-        flow.load({
-            elem: '.leftBox' //指定列表容器
-            ,isAuto:false
-            ,done: function(page, next){ //到达临界点（默认滚动触发），触发下一页
-                var lis = [];
-                //以jQuery的Ajax请求为例，请求下一页数据（注意：page是从2开始返回）
-                var star_list_param = {
-                    url:'Homes/starList',
-                    data:{
-
+                if(le<8){
+                    $(".liveTitle .follow_num").html('('+le+"人"+')');
+                }else {
+                    $(".liveTitle .follow_num").html("8人");
+                }
+                $.each(mySubscribe_data,function(i){
+                    if(i>7){
+                        return;
                     }
-                };
-                $.JsonRpc(star_list_param,function(data){
-                    console.log(data);
-                    var star_list_data = data.data.list;
-
-                    layui.each(star_list_data, function(index, item){
-                        var listBoxClass = "";
-                        if((index+1)%4==0){
-                            listBoxClass = "tripleBox"
-                        }
-
-                        var tpl =
-                                '<div class="sg_list_wra '+listBoxClass+'">'+
-                                    '<a href="../Page/index.html?u_sid='+star_list_data[index].s_udid+'&u_name='+star_list_data[index].s_name+'"><img class="star_img" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
-                                        '<h4 class="star_name">'+star_list_data[index].s_name+'</h4>'+
-                                        '<p class="follow_num">'+star_list_data[index].s_booked+'人关注</p>'+
-                                iService.focus_status_btn(star_list_data[index].booked,star_list_data[index].s_udid)+
-
-                              /*  '<a class="follow_btn" href="javascript:void(0)">'+
-                                            '<i class="ic_follow"></i>关注'+
-                                        '</a>'+*/
-                                '</div>';
-                        lis.push(tpl);
-                    });
-                    next(lis.join(''), page < Math.ceil(data.data.num/20));
-                    $(".sg_list_wra").on("click",".focus_btn",function(){
-                        iService.focus_Fun(this);
-
-                    });
-
-                    $(".sg_list_wra").on("mouseover mouseout",".btn_cancel",function(event){
-                        if(event.type == "mouseover"){
-                            $(this).html("取消关注");
-                        }else if(event.type == "mouseout"){
-                            $(this).html("已关注");
-                        }
-                    });
-                    get_mySubscribe();
-
+                    var live_class,live_txt;
+                    (mySubscribe_data[i].live==1)?(live_class="",live_txt="直播中"):(live_class="star_page",live_txt="");
+                    tpl +=
+                            '<li>'+
+                            '<a href='+mySubscribe_data[i].s_udid+'"../Page/index.html?u_sid=">'+
+                            '<img class="fl" src="'+mySubscribe_data[i].u_avatar+'" alt="">'+
+                            '<h4 class="star_name fl">'+mySubscribe_data[i].s_name+'</h4>'+
+                            '<span class="fr live_but '+live_class+'">'+live_txt+'</span>'+
+                            '</a>'+
+                            '</li>';
                 });
-            }
+                $(tpl).prependTo("#follow_wra");
+            })
+        };
+
+        layui.use('flow', function(){
+            var $ = layui.jquery; //不用额外加载jQuery，flow模块本身是有依赖jQuery的，直接用即可。
+            var flow = layui.flow;
+            flow.load({
+                elem: '.leftBox' //指定列表容器
+                ,isAuto:false
+                ,done: function(page, next){ //到达临界点（默认滚动触发），触发下一页
+                    var lis = [];
+                    //以jQuery的Ajax请求为例，请求下一页数据（注意：page是从2开始返回）
+                    var star_list_param = {
+                        url:'Homes/starList',
+                        data:{
+
+                        }
+                    };
+                    $.JsonRpc(star_list_param,function(data){
+                        var star_list_data = data.data.list;
+                        layui.each(star_list_data, function(index, item){
+                            var listBoxClass = "";
+                            if((index+1)%4==0){
+                                listBoxClass = "tripleBox"
+                            }
+                            var tpl =
+                                    '<div class="sg_list_wra '+listBoxClass+'">'+
+                                    '<a href="../Page/index.html?u_sid='+star_list_data[index].s_udid+'&u_name='+star_list_data[index].s_name+'"><img class="star_img" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
+                                    '<h4 class="star_name">'+star_list_data[index].s_name+'</h4>'+
+                                    '<p class="follow_num">'+star_list_data[index].s_booked+'人关注</p>'+
+                                    iService.focus_status_btn(star_list_data[index].booked,star_list_data[index].s_udid)+
+
+                                        /*  '<a class="follow_btn" href="javascript:void(0)">'+
+                                         '<i class="ic_follow"></i>关注'+
+                                         '</a>'+*/
+                                    '</div>';
+                            lis.push(tpl);
+                        });
+                        next(lis.join(''), page < Math.ceil(data.data.num/20));
+                        $(".sg_list_wra").on("click",".focus_btn",function(){
+                            iService.focus_Fun(this);
+                        });
+
+                        $(".sg_list_wra").on("mouseover mouseout",".btn_cancel",function(event){
+                            if(event.type == "mouseover"){
+                                $(this).html("取消关注");
+                            }else if(event.type == "mouseout"){
+                                $(this).html("已关注");
+                            }
+                        });
+                        get_mySubscribe();
+                    });
+                }
+            });
         });
-    });
-
-
-
-
-
-
+    })
 </script>
 </body>
 </html>

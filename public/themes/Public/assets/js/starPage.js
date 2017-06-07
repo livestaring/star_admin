@@ -16,11 +16,11 @@ $(function(){
     var u_name = iService.getQueryString("u_name");
 
     $(".secret_btn").on("click",function(){
-        window.location.href = "../StarMessage/starSecret.html?u_sid="+u_sid+"&u_name="+u_name;
+        window.location.href = "../Message/starSecret.html?u_sid="+u_sid+"&u_name="+u_name;
     });
 
     $(".leave_btn").on("click",function(){
-        window.location.href = "../StarMessage/starLeave.html?u_sid="+u_sid+"&u_name="+u_name;
+        window.location.href = "../Message/starLeave.html?u_sid="+u_sid+"&u_name="+u_name;
     });
 
     //明星主页预告列表
@@ -213,6 +213,10 @@ $(function(){
             var send_data = data.data.list;
             var tpl="";
             $.each(send_data,function(k){
+                var img_bg='<img src="/themes//Public/assets/img/logo.png" alt="">';
+                if(send_data[k].l_image){
+                    img_bg = '<img src="'+send_data[k].l_image+'" alt="">';
+                }
                 tpl +=
                     '<li class="clearfix">'+
                     '<div class="sp_money_info fl">'+
@@ -223,7 +227,7 @@ $(function(){
                     '</div>'+
                     '</div>'+
                     '<a class="sp_star_play fr" href="##">'+
-                    '<img src="'+send_data[k].l_image+'" alt="">'+
+                    img_bg+
                     '<i></i>'+
                     '</a>'+
                     '</li>';
@@ -273,7 +277,7 @@ $(function(){
         layui.use('element', function() {
             var element = layui.element();
             element.on('tab(tab_gift)', function(data){
-                console.log(data);
+                //console.log(data);
                 switch(data.index)
                 {
                     case 0:
@@ -289,7 +293,7 @@ $(function(){
         });
 
     }
-    //明星圈列表
+    //动态列表
     function get_circles(){
         layui.use('flow', function(){
             var $ = layui.jquery; //不用额外加载jQuery，flow模块本身是有依赖jQuery的，直接用即可。
@@ -318,20 +322,22 @@ $(function(){
                             (star_list_data[index].booked==10)?likeClassName = "active":likeClassName = "";
                             var creat_time = star_list_data[index].c_createtime.slice(0,15);
                             var img_all = "";
-                            var img_arr = String(star_list_data[index].c_images).split(",");
-                            for(var i=0;i<img_arr.length;i++){
-                                img_all += '<a href="../starCircle/detail.html?cid='+star_list_data[index].cid+'"><img src="'+img_arr[i]+'" alt=""></a>';
+                            if(star_list_data[index].c_images) {
+                                var img_arr = String(star_list_data[index].c_images).split(",");
+                                for(var i=0;i<img_arr.length;i++){
+                                    img_all += '<a href="../Circle/detail.html?cid='+star_list_data[index].cid+'"><img src="'+img_arr[i]+'" alt=""></a>';
+                                }
                             }
                             var tpl =
                                 '<div class="sc_list_box" id="cid'+star_list_data[index].cid+'">'+
                                 '<div class="sc_title clearfix">'+
-                                '<a href="../Page/index.html?u_sid='+star_list_data[index].cid+'"><img class="star_img fl" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
+                                '<a href="../Page/index.html?u_sid='+star_list_data[index].c_udid+'"><img class="star_img fl" src="'+star_list_data[index].u_avatar+'" alt=""></a>'+
                                 '<div class="fl">'+
                                 '<h4 class="star_name">'+star_list_data[index].u_nickname+'</h4>'+
                                 '<p class="star_publish_time">'+creat_time+'</p>'+
                                 '</div>'+
                                 '</div>'+
-                                '<p class="star_publish_txt"><a href="../starCircle/detail.html?cid='+star_list_data[index].cid+'">'+star_list_data[index].c_content+'</a></p>'+
+                                '<p class="star_publish_txt"><a href="../Circle/detail.html?cid='+star_list_data[index].cid+'">'+star_list_data[index].c_content+'</a></p>'+
                                 '<div class="imgWra clearfix">'+
                                 img_all+
                                 '</div>'+

@@ -4,7 +4,7 @@ html,body{
     height: 100%;
     color: #fff;
     padding-bottom: 0;
-
+    background: #171b29;
 }
 body{
 
@@ -13,8 +13,8 @@ body{
     width: 1200px;
     height: 606px;
     margin: 0 auto;
-    background: url("../img/room_bg.png") no-repeat;
-    background-size: cover;
+    /*background: url("../img/room_bg.png") no-repeat;*/
+    /*background-size: cover;*/
 }
 #live-wrap{
     width: 960px;
@@ -124,6 +124,8 @@ ul.live-gift-wrap li span.gift-content{
 
 .rewarded-list-wrap{
     padding: 0 10px;
+    height: 148px;
+    overflow: auto;
 
 }
 .live-prize-wrap p.tips{

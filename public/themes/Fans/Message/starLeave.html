@@ -249,8 +249,8 @@ $(function(){
             });
             $(".sl_list_wra").html(tpl);
             $(".reply_btn").off("click").on("click",function(){
-                user_input.attr({"data-c_udid":$(this).data("c_udid"),"data-c_parent":$(this).data("c_parent"),"data-name":$(this).data("name"),"placeholder":"回复"+$(this).data("name")});
-//                $(this).parents("li").find(".sub_comment_list").addC
+                user_input.data({'c_udid':$(this).data("c_udid"),'c_parent':$(this).data("c_parent"),'name':$(this).data("name")});
+                user_input.attr({"placeholder":"回复"+$(this).data("name")});
                 $(this).parents("li").addClass("active").siblings("li").removeClass("active");
             });
         }
@@ -280,7 +280,7 @@ $(function(){
                                 '<p class="comment">'+data.comment.c_content+'</p>'+
                                 '<div class="sub_tool_group clearfix">'+
                                 '<span data-c_parent="'+data.comment.c_parent+'" data-c_udid="'+data.comment.c_udid+'" data-name="'+data.comment.u_nickname+'" class="reply_btn fl">回复</span>'+
-                                '<span class="detel_btn fr">删除</span>'+
+//                                '<span class="detel_btn fr">删除</span>'+
                                 '</div>'+
                                 '</div>';
                         $(tpl).appendTo($("li.active").find(".sub_comment_list"));
@@ -310,7 +310,8 @@ $(function(){
                 }
                 user_input.trigger("blur").val("");
                 $(".reply_btn").off("click").on("click",function(){
-                    user_input.attr({"data-c_udid":$(this).data("c_udid"),"data-c_parent":$(this).data("c_parent"),"data-name":$(this).data("name"),"placeholder":"回复"+$(this).data("name")});
+                    user_input.data({'c_udid':$(this).data("c_udid"),'c_parent':$(this).data("c_parent"),'name':$(this).data("name")});
+                    user_input.attr({"placeholder":"回复"+$(this).data("name")});
                     $(this).parents("li").addClass("active").siblings("li").removeClass("active");
                 });
             });

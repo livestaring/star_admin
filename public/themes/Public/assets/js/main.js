@@ -31,12 +31,13 @@ $(function(){
 
         });
     };
+
     var Live_Wrapper = $(".Live_Wrapper");
     var layer_pay_index;
-    Live_Wrapper.on("click",".livingBox .listPic",function(){
-        var live_url = $(this).data("live_url"),
-            l_channel = $(this).data("l_channel"),
-            s_price = $(this).data("s_price")*100/100;
+    var viewLive = function(that){
+        var live_url = $(that).data("live_url"),
+            l_channel = $(that).data("l_channel"),
+            s_price = $(that).data("s_price")*100/100;
 
         var pay_info_html =
             '<div class="pay_info_wra">'+
@@ -65,33 +66,43 @@ $(function(){
                 offset: '150px',
                 id: "212"
             });
-            $(".view_btn").on("click",function(){
-            //  支付观看直播
-                var live_param = {
-                    url:'Homes/payment',
-                    data:{
-                        channel: l_channel,
-                        price: s_price
-                    }
-                };
+            if(s_price>localStorage.u_balance){
+                $(".view_btn").html("去充值");
+                window.location.href = "../recharge/index.html"
+            }else {
+                $(".view_btn").html("确认观看");
+                $(".view_btn").on("click",function(){
+                    //  支付观看直播
+                    var live_param = {
+                        url:'Homes/payment',
+                        data:{
+                            channel: l_channel,
+                            price: s_price
+                        }
+                    };
 
-                $.JsonRpc(live_param,function(data){
-                    if(data.code==200){
-                        localStorage.u_balance = iService.accSub(localStorage.u_balance,s_price);
-                        window.location.href = live_url;
-                    }
+                    //解决拦截弹出式窗口  将window.open()放在click事件中
+                    var newWin = window.open();
+                    $.JsonRpc(live_param,function(data){
+                        if(data.code==200){
+                            localStorage.u_balance = data.data.u_balance;
+                            layer.close(layer_pay_index);
+                            newWin.location = live_url;
+                        }
+                    });
                 });
+            }
 
-            });
-            //console.log(layer_pay_index);
+
             $(".close_btn").on("click",function(){
                 layer.close(layer_pay_index);
-                //index = null;
             });
-
-
-
         });
+    };
+    Live_Wrapper.on("click",".livingBox .listPic",function(){
+
+        viewLive($(this));
+
     });
 
     var getLiveData = function(pageNum,ListNum,navIndex,callback){
@@ -225,7 +236,7 @@ $(function(){
         var page_total = page_t();
 
         var callList = function(callDataArray){
-            console.log(callDataArray);
+            //console.log(callDataArray);
             //呼唤列表数据
             var pushEveryCall = function(le){
                 var tpl="";
@@ -250,13 +261,18 @@ $(function(){
                 $(tpl).appendTo(".callBox");
                 $(".add_star_btn").off("click").on("click",function(){
                     var btn_now = $(this);
+                    if(btn_now.hasClass("ajaxDisable")){
+                        console.log("操作频繁，无效点击");
+                        return false;
+                    }else {
+                        btn_now.addClass("ajaxDisable");
+                    }
                     var shout_param = {
                         url:'Gifts/bright',
                         data:{
                             shout:$(this).data("s_id")
                         }
                     };
-
                     //=================================================================================================
                     var exchange_content =
                         '<div id="exchange_wrap">'+
@@ -275,6 +291,7 @@ $(function(){
                         '</div>';
 
                     $.JsonRpc(shout_param,function(data){
+                        btn_now.removeClass("ajaxDisable");
                         if(data.code==400){
                             //alert(data.data.message);
                             //呼唤明星兑换礼物
@@ -283,6 +300,7 @@ $(function(){
                                 var layer = layui.layer;
                                 layer.ready(function(){
                                     var index = layer.open({
+                                        id:"layer_exchange",
                                         type: 1,
                                         title: false,
                                         closeBtn: 0,
@@ -326,18 +344,23 @@ $(function(){
                                          },function(){
                                          $(this).removeClass("active");
                                          });*/
-                                        $(".exchange_btn").on('click',function(){
-
+                                        $(".exchange_btn").off("click").on('click',function(){
+                                            var exchange_btn_now = $(this);
+                                            if(exchange_btn_now.hasClass("ajaxDisable")){
+                                                return false;
+                                            }
+                                            exchange_btn_now.addClass("ajaxDisable");
                                             if(!$(".call_gift_wrap").children(".active")[0]){
                                                 layer.alert('请先选择购买次数', {title:false,closeBtn:0,offset:'200px'}, function(index1){
                                                     layer.close(index1);
+                                                    exchange_btn_now.removeClass("ajaxDisable");
                                                     return false;
                                                 });
                                             }
-
                                             if(localStorage.u_balance<call_gift_wrap.children(".active").data("value")){
                                                 layer.alert('L币不足，请点击充值', {title:false,closeBtn:0,offset:'200px'}, function(index2){
                                                     layer.close(index2);
+                                                    exchange_btn_now.removeClass("ajaxDisable");
                                                     return false;
                                                 });
                                             }
@@ -352,11 +375,13 @@ $(function(){
                                             $.JsonRpc(exchange_param,function(data){
                                                 console.log(data);
                                                 if(data.code==200){
-                                                    layer.close(index);
+                                                    //layer.close(index);
+                                                    layer.closeAll();
                                                     layer.alert(data.data.message,{title:false,closeBtn:0,offset:'150px'}, function(index3){
                                                         var u_balance_new = iService.accSub(localStorage.u_balance,call_gift_wrap.children(".active").data("value"));
                                                         localStorage.u_balance = u_balance_new;
                                                         $(".balance_wrap span").html(u_balance_new);
+                                                        exchange_btn_now.removeClass("ajaxDisable");
                                                         layer.close(index3);
                                                         return false;
                                                     });
@@ -366,25 +391,26 @@ $(function(){
                                     });
                                 });
                             });
-                        }
-                        var s_number_wrap = btn_now.parents(".call_item").find(".s_number");
-                        var add_num = btn_now.parents(".call_item").find(".add_num");
-                        data = data.data;
-                        var time_total;
-                        if(data.status == 10){
-                            time_total = data.number;
-                            s_number_wrap.html(time_total);
-                            add_num.html("+&nbsp;"+data.num);
-                            layui.use('layer', function(){
-                                var layer = layui.layer;
-                                layer.ready(function(){
-                                    layer.msg('加星成功',{icon: 1,offset:'150px',time: 2*1000});
-                                })
-                            });
-                        }else if(data.status == 20){
-                            /* time_rest = data.number; //剩余次数
-                             alert(data.message+"剩余次数："+time_rest);
-                             s_number_wrap.html(parseInt(s_number_wrap.html())-1);*/
+                        }else if(data.code==200){
+                            var s_number_wrap = btn_now.parents(".call_item").find(".s_number");
+                            var add_num = btn_now.parents(".call_item").find(".add_num");
+                            data = data.data;
+                            var time_total;
+                            if(data.status == 10){
+                                time_total = data.number;
+                                s_number_wrap.html(time_total);
+                                add_num.html("+&nbsp;"+data.num);
+                                layui.use('layer', function(){
+                                    var layer = layui.layer;
+                                    layer.ready(function(){
+                                        layer.msg('加星成功',{icon: 1,offset:'150px',time: 2*1000,shadeClose: false});
+                                    })
+                                });
+                            }else if(data.status == 20){
+                                /* time_rest = data.number; //剩余次数
+                                 alert(data.message+"剩余次数："+time_rest);
+                                 s_number_wrap.html(parseInt(s_number_wrap.html())-1);*/
+                            }
                         }
                     });
                 });
@@ -436,7 +462,7 @@ $(function(){
             }
         };
         $.JsonRpc(param,function(data){
-            console.log(data);
+            //console.log(data);
             var result = data;
             var liveHtml = "";
             var playHtml = "";
@@ -450,7 +476,6 @@ $(function(){
 
             $.each(playData,function(i){
                 //var liveTime = String(liveData[i].l_createtime).split(":");
-
                 if(navIndex==1){
                     //直播预告右侧边栏 精彩回放
                     var tripleBox ="";
@@ -538,10 +563,9 @@ $(function(){
         $.JsonRpc(param,function(data){
             var result = data.data.advance.list;
             var advanceNum = data.data.advance.num;
-            console.log(result);
+            //console.log(result);
             var advanceHtml = '';
             var timeHtml = '';
-
             $.each(result,function(i){
                 var dateArray = result[i].l_date.split("-");
                 var liveDate = dateArray[1]+"-"+dateArray[2];
@@ -618,7 +642,6 @@ $(function(){
             $(".viewPlace").on("click",function(){
                 var l_id = $(this).data("l_id");
                 var thisView = $(this);
-                console.log(l_id);
                 var req = {
                     url:'Homes/booked',
                     data:{
@@ -629,7 +652,6 @@ $(function(){
                 };
                 $.JsonRpc(req,function(data){
                     var status = data.data.status;
-                    console.log(data);
                     thisView.unbind('mouseenter').unbind('mouseleave');
                     if(status==10){
                         //订阅成功
@@ -676,7 +698,7 @@ $(function(){
             advancePageNum = 1;
             advanceListNum = 10;
             livePageNum = 1;
-            liveListNum = 1;
+            liveListNum = 6;
             playPageNum = 1;
             playListNum = 6;
             getAdvanceData(advancePageNum,advanceListNum);

@@ -23,7 +23,6 @@
 <script type="text/javascript" src="__TMPL__Public/assets/js/message.js"></script>
 <script>
     headerMove(6);
-
     $(function(){
         var obtain_param = {
             url:'Records/obtain',
@@ -31,7 +30,6 @@
             }
         };
         $.JsonRpc(obtain_param,function(data){
-            console.log(data);
             data = data.data.list;
             var tpl = "";
             $.each(data,function(i){
@@ -51,6 +49,12 @@
                         '</div>'+
                         '</li>';
                 }else if(data[i].o_type == 20){
+                    var get_gift_txt;
+                    if(data[i].g_status==30){
+                        get_gift_txt = "未领取"
+                    }else if(data[i].g_status==40){
+                        get_gift_txt = "已领取"
+                    }
                     tpl +=
                         '<li class="gp_wra">'+
                             '<div>'+
@@ -68,17 +72,14 @@
                                 '<p>领取商家：'+data[i].g_sponsor+'</p>'+
                                 '<p>咨询电话：<span class="font-blue">'+data[i].g_phone+'</span></p>'+
                                 '<p class="font-red">请于有效期内凭电子码及密码到指定商家领取，逾期视为自动放弃</p>'+
-                            '</div>'+
+                                '<span class="get-gift-mark">'+get_gift_txt+'</span>'+
+                        '</div>'+
                         '</li>';
                 }
             });
             $(".wf_list").html(tpl);
-
         });
     });
-
-
-
 </script>
 </body>
 </html>

@@ -243,6 +243,16 @@ function showMsg(msg) {
         subType = msg_test.userAction;
     }
 
+
+    var showtGiftMessage = function(){
+        var ids = $.parseJson(msg_test.ids);
+        $.each(ids,function(k){
+            var uid = ids[k].uid;//判断是否是当前用户，是当前用户弹出消息提示中奖
+            var tpl = '<span>'+ids[k].u_nickname+'、</span>';
+            $(tpl).appendTo(".rewarded-list-wrap");
+        });
+    };
+
     switch (subType) {
         case webim.GROUP_MSG_SUB_TYPE.MSG_NONE:     //0
 
@@ -289,10 +299,10 @@ function showMsg(msg) {
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_GIFT:   //6明星送礼消息
-
+            showtGiftMessage();
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_RED_PACKAGE:   //7明星发红包消息
-
+            showtGiftMessage();
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_GIFT:  //8
             var gift_msg= msg_test.msg.split(",");
