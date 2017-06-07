@@ -19,7 +19,7 @@ class Circle
             $where['c_udid'] = $suid;
         }
         $where['c_status'] = 10;
-        $data['list'] = $circle->field('c.id as cid,c.c_udid,c.c_content,c.c_images,c.c_like,c.c_share,c.c_comment,c.c_createtime,ifnull(s.s_status, 20) as booked,ud.u_nickname,ud.u_avatar')->alias('c')
+        $data['list'] = $circle->field('c.id as cid,c.c_udid,c.c_content,ifnull(c.c_images, "") as c_images,c.c_like,c.c_share,c.c_comment,c.c_createtime,ifnull(s.s_status, 20) as booked,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('Subscribe s','c.id = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 40','LEFT')
             ->join('UsersDetail ud','c.c_udid = ud.id')
             ->where($where)->page($page,20)->order('c.c_createtime desc')->select();
@@ -128,7 +128,7 @@ class Circle
     {
         if($type == 20){
             $circle = Db::name('Circle');
-            $data = $circle->field('c.id as cid,c.c_udid,c.c_content,c.c_images,c.c_like,c.c_share,c.c_comment,c.c_createtime,ifnull(s.s_status, 20) as booked,ud.u_nickname,ud.u_avatar')->alias('c')
+            $data = $circle->field('c.id as cid,c.c_udid,c.c_content,ifnull(c.c_images, "") as c_images,c.c_like,c.c_share,c.c_comment,c.c_createtime,ifnull(s.s_status, 20) as booked,ud.u_nickname,ud.u_avatar')->alias('c')
                 ->join('Subscribe s','c.id = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 40','LEFT')
                 ->join('UsersDetail ud','c.c_udid = ud.id')
                 ->where('c.id',$cid)->find();
