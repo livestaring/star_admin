@@ -318,7 +318,7 @@ function showMsg(msg) {
                 '<span class="user_leval_mark user_leval_1"></span>'+
                 '<span class="fans-name">'+msg_test.nickName+'</span>'+
                 '<span class="gift-content">送了鲜花</span>'+
-                '<span class="icon_mul"></span>'+
+                //'<span class="icon_mul"></span>'+
                 '<span class="gift-flower gift-flower'+(parseInt(gift_msg[1])+1)+'"></span>'+
                 '</li>';
             $(tpl6).appendTo(".live-gift-wrap");
