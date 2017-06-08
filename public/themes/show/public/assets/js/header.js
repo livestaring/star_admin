@@ -171,6 +171,47 @@ $(function(){
     //搜索
     var search_fun = function(){
         var open_search_wra = function(input_val){
+            function get_searchs(content){
+                var search_param = {
+                    url:'Abouts/search',
+                    data:{
+                        content:content
+                    }
+                };
+                $.JsonRpc(search_param,function(data){
+                    if(data.data.list.length==0){
+                        var prompt_info = "<li>未搜索到相关明星</li>";
+                        $(".search_list").html(prompt_info);
+                        return false;
+                    }
+                    data = data.data.list;
+                    var tpl="";
+                    $.each(data,function(k){
+                        tpl+=
+                            '<li class="clearfix">'+
+                            '<a href="##"><img class="star_img fl" src="'+data[k].u_avatar+'" alt=""></a>'+
+                            '<a href="##" class="info fl">'+
+                            '<h5>'+data[k].s_name+'</h5>'+
+                            '<p>'+data[k].s_booked+'人关注</p>'+
+                            '</a>'+iService.focus_status_btn(data[k].booked,data[k].suid)+
+                            '</li>'
+                        ;
+                    });
+                    var search_list = $(".search_list");
+                    search_list.html(tpl);
+                    search_list.off("click").on("click",".focus_btn",function(){
+                        iService.focus_Fun(this);
+                    });
+                    search_list.off("mouseover mouseout").on("mouseover mouseout",".btn_cancel",function(event){
+                        if(event.type == "mouseover"){
+                            $(this).html("取消关注");
+                        }else if(event.type == "mouseout"){
+                            $(this).html("已关注");
+                        }
+                    });
+
+                });
+            }
             var searchHtml =
                 '<div id="search_list_wra">'+
                 '<div class="search_top clearfix">'+
@@ -209,7 +250,22 @@ $(function(){
                         skin: 'layui-layer-molv',
                         content: searchHtml,
                         resize:true,
-                        offset:'150px'
+                        offset:'150px',
+                        success:function(){
+                            get_searchs(input_val);
+                            var $search_input_ac = $("#J_search");
+                            var $search_submit = $("#search_form").children(".submit");
+                            $search_input_ac.keydown(function(e) {
+                                if (e.keyCode == 13) {
+                                    get_searchs($search_input_ac.val());
+                                    $(".search_title").html('搜索：'+$search_input_ac.val());
+                                }
+                            });
+                            $search_submit.on("click",function(){
+                                get_searchs($($search_input_ac).val());
+                                $(".search_title").html('搜索：'+$search_input_ac.val());
+                            });
+                        }
                     });
                     //  layer.close(index);
                     //  console.log(index);
@@ -217,78 +273,6 @@ $(function(){
                         layer.close(index);
                     });
                 });
-            });
-
-
-
-            function get_searchs(content){
-                var search_param = {
-                    url:'Abouts/search',
-                    data:{
-                        content:content
-                    }
-                };
-                $.JsonRpc(search_param,function(data){
-                    if(data.data.list.length==0){
-                        var prompt_info = "<li>未搜索到相关明星</li>";
-                        $(".search_list").html(prompt_info);
-                        return false;
-                    }
-                    data = data.data.list;
-                    var tpl="";
-                    $.each(data,function(k){
-                        tpl+=
-                            '<li class="clearfix">'+
-                            '<a href="##"><img class="star_img fl" src="'+data[k].u_avatar+'" alt=""></a>'+
-                            '<a href="##" class="info fl">'+
-                            '<h5>'+data[k].s_name+'</h5>'+
-                            '<p>'+data[k].s_booked+'人关注</p>'+
-                            '</a>'+iService.focus_status_btn(data[k].booked,data[k].suid)+
-                            '</li>'
-                        ;
-                        /*if(data[k].s_status==10){
-                            tpl+=
-                                '<a data-s_status="'+data[k].s_status+'" data-sid = "'+data[k].sid+'" class="focus_btn btn_cancel fr" href="javascript:void(0)">'+
-                                '已关注'+
-                                '</a>';
-                        }else if(data[k].s_status==20){
-                            tpl+=
-                                '<a data-s_status="'+data[k].s_status+'" data-sid = "'+data[k].sid+'" class="focus_btn btn_confirm fr" href="javascript:void(0)">'+
-                                '关注'+
-                                '</a>';
-                        }
-                        tpl+='</li>';*/
-                    });
-
-                    $(".search_list").html(tpl);
-                    $(".search_list").on("click",".focus_btn",function(){
-                        iService.focus_Fun(this);
-                    });
-                    $(".search_list").on("mouseover mouseout",".btn_cancel",function(event){
-                        if(event.type == "mouseover"){
-                            $(this).html("取消关注");
-                        }else if(event.type == "mouseout"){
-                            $(this).html("已关注");
-                        }
-                    });
-                   /*
-                    $(".focus_btn.btn_cancel").hover(function(){
-                        $(this).html("取消关注");
-                    },function(){
-                        $(this).html("已关注");
-                    });*/
-                });
-            }
-            get_searchs(input_val);
-            var $search_input_ac = $("#J_search");
-            var $search_submit = $("#search_form").children(".submit");
-            $search_input_ac.keydown(function(e) {
-                if (e.keyCode == 13) {
-                    get_searchs($search_input_ac.val());
-                }
-            });
-            $search_submit.on("click",function(){
-                get_searchs($($search_input_ac).val());
             });
 
         };
@@ -306,8 +290,6 @@ $(function(){
         });
     };
     search_fun();
-
-
 });
 
 
