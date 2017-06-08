@@ -19,6 +19,13 @@ class Gift
             /**
              *可以开发不同等级的用户奖品不同。根据用户表的用户类型判断
              */
+            case 0:
+                $config = Db::name('Config');
+                $where['c_parent'] = 100;
+                $where['c_type'] = 10;
+                $where['c_enabled'] = array('gt',0);
+                $msg['list'] = $config->field('id as cid,c_name,c_value')->where($where)->order('c_sort asc')->select();
+                break;
             case 10:
                 $config = Db::name('Config');
                 $where['c_parent'] = 100;
@@ -49,10 +56,13 @@ class Gift
                 break;
             case 100:
                 $giftStar = Db::name('GiftStar');
-                $msg['list'] = $giftStar->field('gs.id as gid,gl.g_name,gl.g_sponsor,gs.g_amount,gs.g_use')->alias('gs')
+                $msg['list'] = $giftStar->field('gs.id as gid,gl.g_name,gl.g_sponsor,(gs.g_amount - gs.g_use) as g_amount')->alias('gs')
                     ->join('GiftList gl','gs.g_glid = gl.id')
                     ->where("g_udid = $udId AND gs.g_amount > gs.g_use")
                     ->limit('0,4')->select();
+                if(empty($msg['list'])){
+                    $msg['list'] = [];
+                }
                 break;
             case 250:
                 $config = Db::name('Config');
@@ -61,6 +71,7 @@ class Gift
                 $msg['list'] = $config->field('id as cid,c_name,c_value,c_sort')->where($where)->order('c_sort asc')->select();
                 break;
             default:
+                $msg['list'] = [];
                 $msg['message'] = '没有符合的礼品类型';
         }
         if($type != 100){
@@ -83,7 +94,6 @@ class Gift
         }else{
             $users = $this->giftReceive($channel,$amount,$udId);
             if(!empty($users)){
-
                 $data['i_udid'] = $udId;
                 $data['i_number'] = $amount;
                 $data['i_amount'] = $gid;
@@ -120,6 +130,7 @@ class Gift
                 $msg['list'] = $usersDetail->field('id as uid,u_nickname')->where('id','in',$detail)->select();
             }else{
                 $msg['message'] = '当前房间内没有用户';
+                $msg['code'] = 400;
             }
 
         }
@@ -163,10 +174,12 @@ class Gift
         }elseif (!empty($depotDb) && $cid == 101){
             Db::name('Depot')->where($where)->setDec('d_number');
             $msg['message'] = '已向明星送出 1朵 免费鲜花';
+            $msg['number'] = $depotDb['d_number'] -1;
         }elseif($usersDb['u_balance'] - $configDb['c_value']*100 < 0){
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
+            $msg['number'] = $depotDb['d_number'];
             $users->where('id',$udId)->setDec('u_balance',$configDb['c_value']*100);
             $users->where('id',$udId)->setInc('u_use',$configDb['c_value']*100);
             $users->where('id',$receive)->setInc('u_obtain',$configDb['c_value']*100);
@@ -232,6 +245,7 @@ class Gift
                 }
             }else{
                 $msg['message'] = '当前房间内没有用户';
+                $msg['code'] = 400;
             }
 
         }
