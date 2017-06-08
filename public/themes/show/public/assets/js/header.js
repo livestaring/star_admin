@@ -91,6 +91,13 @@ var headerMove = function(index){
 //取出用户信息
 $(function(){
 
+    var log_flag = $.cookie("exist", {
+        name: 'login'
+    });
+    if(!log_flag){
+        window.location.href="../../Login/index.html";
+    }
+
     var login_cookie = $.cookie("get", {
         name: 'login'
     });
