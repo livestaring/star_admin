@@ -72,7 +72,7 @@ class Login extends Controller
                 $user['u_nickname'] = input('post.name');
                 $user['u_avatar'] = input('post.icon');
                 $user['u_sex'] = input('post.gender');
-                $user['u_balance'] = '0';
+                $user['u_balance'] = LEVEL;
                 $user['u_type'] = '0';
                 $user['u_score'] = '0';
                 $user['level'] = '1';
@@ -122,6 +122,7 @@ class Login extends Controller
                         $detail['u_nickname'] = '新用户'.mb_substr($phone,7,4);
                         $detail['u_createip'] = $ip;
                         $detail['u_lastip'] = $ip;
+                        $detail['u_balance'] = LEVEL;
                         $detail_id = $usersDetail->insertGetId($detail);
                         $user['udid'] = $detail_id;
                         $user['u_nickname'] = $detail['u_nickname'];
@@ -260,38 +261,30 @@ class Login extends Controller
     {
         if (request()->isPost()) {
             $phone = input('post.phone');
-            $codes = session($phone);
-            $usersDetail = Db::name('UsersDetail');
-            $detail['u_phone'] = $phone;
-            $detailDb = $usersDetail->where($detail)->find();
-            if ($detailDb) {
-                if ($codes) {
-                    if (!empty($codes[input('post.code')])) {
-                        session($phone, null);
-                        $ip = request()->ip(1, true);
-                        $detail['u_password'] = $this->spPassword(input('post.password'));
-                        $detail['u_lastip'] = $ip;
-                        $usersDetail->where('id', $detailDb['id'])->update($detail);
-                        $code = 200;
-                        $token = NULL;
-                        $user['message'] = '密码重置成功';
-                        $content = input('post.');
-                    } else {
-                        $code = 400;
-                        $token = NULL;
-                        $user['message'] = '请检查验证码是否正确';
-                        $content = input('post.');
-                    }
+            $redisCode = cache($phone);
+            if ($redisCode) {
+                $code = input('post.code');
+                if ($redisCode == $code) {
+                    cache($phone, null);
+                    $ip = request()->ip(1, true);
+                    $detail['u_password'] = $this->spPassword(input('post.password'));
+                    $detail['u_lastip'] = $ip;
+                    $usersDetail = Db::name('UsersDetail');
+                    $usersDetail->where('u_phone', $phone)->update($detail);
+                    $code = 200;
+                    $token = NULL;
+                    $user['message'] = '密码重置成功';
+                    $content = input('post.');
                 } else {
                     $code = 400;
                     $token = NULL;
-                    $user['message'] = '请先获取验证码';
+                    $user['message'] = '请检查验证码是否正确';
                     $content = input('post.');
                 }
             } else {
                 $code = 400;
                 $token = NULL;
-                $user['message'] = '当前手机号未注册过';
+                $user['message'] = '请先获取验证码';
                 $content = input('post.');
             }
         } else {
