@@ -23,15 +23,15 @@ class MessageController extends HomebaseController
     }
     public function announce()
     {
-        return $this->fetch();
+        return $this->fetch("announce");
     }
     public function host()
     {
-        return $this->fetch();
+        return $this->fetch("host");
     }
     public function secret()
     {
-        return $this->fetch();
+        return $this->fetch("secret");
     }
 
 }

@@ -23,6 +23,6 @@ class BoardController extends HomebaseController
     }
     public function infoLeaveList()
     {
-        return $this->fetch();
+        return $this->fetch("infoLeaveList");
     }
 }

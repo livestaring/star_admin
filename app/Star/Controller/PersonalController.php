@@ -23,7 +23,7 @@ class PersonalController extends HomebaseController
     }
     public function hostPage()
     {
-        return $this->fetch();
+        return $this->fetch("hostPage");
     }
 
 }

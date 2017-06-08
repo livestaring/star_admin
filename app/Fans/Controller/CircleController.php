@@ -29,6 +29,6 @@ class CircleController extends HomebaseController
 
     public function detail()
     {
-        return $this->fetch();
+        return $this->fetch("detail");
     }
 }

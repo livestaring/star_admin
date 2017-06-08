@@ -24,11 +24,11 @@ class CommentController extends HomebaseController
 
     public function lists()
     {
-        return $this->fetch();
+        return $this->fetch("lists");
     }
     public function detail()
     {
-        return $this->fetch();
+        return $this->fetch("detail");
     }
 
 }

@@ -28,33 +28,38 @@ class MessageController extends HomebaseController
         }
     }
 
+    public function announce()
+    {
+        return $this->fetch("index");
+    }
+
     public function comments()
     {
-        return $this->fetch();
+        return $this->fetch("comments");
     }
 
     public function secret()
     {
-        return $this->fetch();
+        return $this->fetch("secret");
     }
 
     public function messLeave()
     {
-        return $this->fetch();
+        return $this->fetch("messLeave");
     }
 
     public function starLeave()
     {
-        return $this->fetch();
+        return $this->fetch("starLeave");
     }
 
     public function starSecret()
     {
-        return $this->fetch();
+        return $this->fetch("starSecret");
     }
 
     public function welfare()
     {
-        return $this->fetch();
+        return $this->fetch("welfare");
     }
 }

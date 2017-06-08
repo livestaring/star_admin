@@ -32,42 +32,42 @@ class PersonalController extends HomebaseController
 
     public function focus()
     {
-        return $this->fetch();
+        return $this->fetch("focus");
     }
 
     public function gift()
     {
-        return $this->fetch();
+        return $this->fetch("gift");
     }
 
     public function imgChange()
     {
-        return $this->fetch();
+        return $this->fetch("imgChange");
     }
 
     public function infoChange()
     {
-        return $this->fetch();
+        return $this->fetch("infoChange");
     }
 
     public function leval()
     {
-        return $this->fetch();
+        return $this->fetch("leval");
     }
 
     public function money()
     {
-        return $this->fetch();
+        return $this->fetch("money");
     }
 
     public function package()
     {
-        return $this->fetch();
+        return $this->fetch("package");
     }
     public function headPicChange()
     {
         $this->assign("spost", HTTP_WEB);
         $this->assign("simgs", HTTP_IMG.'Default');
-        return $this->fetch();
+        return $this->fetch("headPicChange");
     }
 }
