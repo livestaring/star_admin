@@ -156,4 +156,31 @@ class Gifts extends Controller
         $this->returnApi($types,$code,false,$content);
     }
 
+    /**
+     * 呼唤明星
+     */
+    public function bright()
+    {
+        if(request()->isPost()){
+            $udId = input('post.udid');
+            $token = input('post.token');
+            if($this->authentication($udId,$token)) {
+                $code = 200;
+                $gift = new Gift();
+                $shout = input('post.shout');
+                $types = $gift->bright($udId,$shout);
+                $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
+            }else{
+                return false;
+            }
+        }else{
+            $code = 500;
+            $types['message'] = '请求错误';
+            $content = input('param.');
+        }
+        $this->returnApi($types,$code,false,$content);
+    }
 }

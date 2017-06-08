@@ -186,7 +186,7 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $channel = input('post.channel');
-                $price = input('post.price');
+                $price = input('post.price') *100;
                 $types = $home->verify($udId,$channel,$price);
                 $content = input('post.');
                 if(!empty($types['code'])){
@@ -293,31 +293,6 @@ class Homes extends Controller
                 $home = new Home();
                 $follow = input('post.follow');
                 $types = $home->booked($udId,$follow);
-                $content = input('post.');
-            }else{
-                return false;
-            }
-        }else{
-            $code = 500;
-            $types['message'] = '请求错误';
-            $content = input('param.');
-        }
-        $this->returnApi($types,$code,false,$content);
-    }
-
-    /**
-     * 呼唤明星
-     */
-    public function shout()
-    {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $code = 200;
-                $home = new Home();
-                $shout = input('post.shout');
-                $types = $home->shout($udId,$shout);
                 $content = input('post.');
             }else{
                 return false;

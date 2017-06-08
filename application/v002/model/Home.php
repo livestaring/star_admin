@@ -27,7 +27,7 @@ class Home
     public function liveList($page,$amount= 20)
     {
         $live = Db::name("Live");
-        $data['list'] = $live->field("l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price")->alias('l')
+        $data['list'] = $live->field("l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price")->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
                         ->join('StarList sl','l.l_udid = sl.s_udid')
                         ->where('l_status',1)
@@ -74,7 +74,7 @@ class Home
     public function  advanceList($udId,$page,$amount= 20)
     {
         $liveList = Db::name('LiveList');
-        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('ll')
+        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price')->alias('ll')
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('StarList sl','ll.l_udid = sl.s_udid')
                                 ->join('Subscribe s','ll.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
@@ -92,7 +92,7 @@ class Home
         $where['ll.l_date'] = ['EGT','CURDATE()'];
         $where['ll.l_udid'] = $suid;
         $liveList = Db::name('LiveList');
-        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price')->alias('ll')
+        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price')->alias('ll')
             ->join('UsersDetail ud','ll.l_udid = ud.id')
             ->join('StarList sl','ll.l_udid = sl.s_udid')
             ->join('Subscribe s','ll.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
@@ -155,9 +155,20 @@ class Home
             $usersDetail->where('id',$receive)->setInc('u_balance',$price * ($star['s_ratio']/100));
             $usersDetail->where('id',$receive)->setInc('u_obtain',$price);
             $usersDetail = Db::name('UsersDetail');
-            $usersDetail->where('id',$udId)->setInc('u_score',$price/100*30);
+            $usersDetail->where('id',$udId)->setInc('u_score',$price *30);
             $msg['message'] = '支付成功';
+
+            $data['d_udid'] = $udId;
+            $data['d_cid'] = 101;
+            $data['d_channel'] = $channel;
+            $data['d_type'] = 20;
+            $data['d_number'] = 10;
+            $depot = Db::name('Depot');
+            $depot->insert($data);
         }
+        $user = new User();
+        $balance = $user->balance($udId);
+        $msg['u_balance'] = $balance['u_balance'];
         return $msg;
     }
 
@@ -170,9 +181,19 @@ class Home
                 $live->where('l_channel',$channel)->setInc('l_viewing');
                 $msg['url'] = $this->livePlayUrl($channel);
                 $msg['message'] = '成功进入房间';
-                $msg['msg'] = '温馨提示：倡导绿色文明直播，积极建立向上向善的网络生态环境，平台严禁摄政、涉枪、涉毒、涉保、涉黄、及谩骂等铭感词汇，网警24小时巡查，违规者将终身封号移交公安机关处理';
+                $msg['msg'] = WARNING_LIVE;
                 $usersDetail = Db::name('UsersDetail');
                 $usersDetail->where('id',$udId)->setInc('u_score',20);
+
+                $depot = Db::name('Depot');
+                $where['d_udid'] = $udId;
+                $where['d_type'] = 20;
+                $where['d_channel'] = $channel;
+                $free = $depot->where($where)->sum('d_number');
+                if(!$free){
+                    $free = 0;
+                }
+                $msg['free'] = $free;
                 break;
             case 3:
                 $live->where('l_channel',$channel)->setDec('l_click');
@@ -320,14 +341,15 @@ class Home
 
     public function shoutList($udId,$page,$shout=20)
     {
+        $where['sl.s_status'] = ['eq',10];
         $shoutList = Db::name('ShoutList');
-        $data['list'] = $shoutList->field('sl.id as s_id,sl.s_name,s_image,s_comment,ifnull(s.s_status, 20) as booked,sl.s_number + sl.s_virtual as s_number')->alias('sl')
-            ->join('Subscribe s','sl.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 30','LEFT')
-            ->where('sl.s_status','eq',10)
+        $data['list'] = $shoutList->field('sl.id as sid,sl.s_name,sl.s_image,sl.s_comment,sl.s_number + sl.s_virtual as s_number,count(s.s_follow) as num')->alias('sl')
+            ->join('Subscribe s','sl.id = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 30','LEFT')
+            ->where($where)
+            ->group('sl.id,s.s_follow')
             ->order('sl.s_number desc')
             ->page($page,$shout)->select();
-        $num = $shoutList->count();
-        $data['number'] = 100;
+        $num = $shoutList->alias('sl')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;

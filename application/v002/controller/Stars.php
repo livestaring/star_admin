@@ -74,7 +74,7 @@ class Stars extends Controller
                 $date = input('post.date');
                 $stars = input('post.star');
                 $end = input('post.end');
-                $price = input('post.price');
+                $price = input('post.price') *100;
                 $package = input('post.package');
                 $gift = input('post.gift');
                 $path = input('post.path') ? input('post.path') : 0;
@@ -127,14 +127,14 @@ class Stars extends Controller
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
-                $data['udId'] = $udId;
-                $url = '/Callbacks/createRoom';
-                $this->postData($data,$url);
-
                 $code = 200;
                 $star = new Star();
                 $types = $star->openPlay($udId);
                 $content = input('post.');
+                $data['udid'] = $udId;
+                $data['channel'] = $types['channel'];
+                $url = '/Callbacks/createRoom';
+                $this->postData($data,$url);
             }else{
                 return false;
             }
@@ -158,17 +158,14 @@ class Stars extends Controller
                 $code = 200;
                 $star = new Star();
                 $channel = input('post.channel');
-                $group = input('post.group');
                 $status = input('post.status');
                 $types = $star->editRoom($udId,$channel,$status);
+                $content = input('post.');
                 if($status == 3){
                     $data['channel'] = $channel;
-                    $data['group'] = $group;
-                    $data['udid'] = $udId;
                     $url = '/Callbacks/closeRoom';
                     $this->postData($data,$url);
                 }
-                $content = input('post.');
             }else{
                 return false;
             }

@@ -9,6 +9,7 @@
 namespace app\v002\controller;
 
 use app\v002\model\Model;
+use think\Log;
 
 class Controller
 {
@@ -40,13 +41,19 @@ class Controller
      */
     public function returnApi($data = [], $code = 100, $token = '',$content = [])
     {
+        if(empty($token) && $code == 200){
+            $token = sha1(json_encode($data));
+        }else{
+            $token = $this->tokenProduce($token);
+        }
         $result = [
             'data' => $data,
             'code' => $code,
-            'token' => $this->tokenProduce($token),
+            'token' => $token,
             'time' => $_SERVER['REQUEST_TIME'],
             'content'  => $content,
         ];
+        Log::write(json_encode($result),'info');
         echo json_encode($result);
     }
 
@@ -136,7 +143,7 @@ class Controller
         if(intval($aStatus["http_code"])==200){
             return $sContent;
         }else{
-            return false;
+            return $sContent;
         }
     }
 }

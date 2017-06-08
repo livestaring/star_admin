@@ -14,19 +14,22 @@ use alipay\AopClient;
 use qvideo\Videos;
 use think\Db;
 
+
+
 class Callbak
 {
     /**
-     * @param array $array 创建视频文件架
+     * @param array $array 创建视频文件架和群组
      */
     public function createRoom($array)
     {
+        $udid = $array['udid'];
         $starList = Db::name('StarList');
-        $class = $starList->where('s_udid',$array['udId'])->find();
+        $class = $starList->where('s_udid',$udid)->find();
         $video = new Videos();
         if(!$class['s_class']){
-            $classid = $video->createClass($array['udId']);
-            $starList->where('s_udid',$array['udId'])->update(['s_class'=>$classid]);
+            $classid = $video->createClass($udid);
+            $starList->where('s_udid',$udid)->update(['s_class'=>$classid]);
         }
     }
 
@@ -35,23 +38,30 @@ class Callbak
      */
     public function closeRoom($array)
     {
+        $channel = $array['channel'];
         $liveSet = new Lives();
-        $liveSet->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$array['channel'],0);//关闭推流
-
+        $liveSet->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$channel,0);//关闭推流
         $message = new Messages();
-        $message->destroy_group(array($array['group']));//解散群组
+        $message->destroy_group(array($channel));//解散群组
+    }
 
+    /**
+     * @param array $array 解散直播室群组/查询录制文件
+     */
+    public function closeGroup($array)
+    {
+        $channel = $array['GroupId'];
+        $udid = $array['Owner_Account'];
         $video = new Videos();
-        $plays = $video->describeVodPlayInfo((string)$array['channel']);//依照视频名称前缀获取视频信息
-        if(is_array($plays)) {
-            $TaskId = $video->concatVideo($plays, $array['group']);//视频拼接
-        }else{
-            $TaskId = '依照视频名称获取的视频信息不是数组。无法进行视频拼接';
-        }
+        do{
+            sleep(5);
+            $plays = $video->describeVodPlayInfo($channel);//依照视频名称前缀获取视频信息
+        }while(!is_array($plays));
+        $TaskId = $video->concatVideo($plays,$channel);//视频拼接
         if(!empty($TaskId)){
             $live = Db::name('Live');
-            $where['l_udid'] = $array['udid'];
-            $where['l_channel'] = $array['channel'];
+            $where['l_udid'] = $udid;
+            $where['l_channel'] = $channel;
             $upData['l_task'] = $TaskId;
             $upData['l_status'] = 5;
             $live->where($where)->update($upData);
@@ -79,7 +89,7 @@ class Callbak
                 $upData['l_task'] = $TaskId;
                 $live->where($where)->update($upData);
             }
-            $plays = $video->describeVodPlayInfo((string)$liveDb['l_channel']);//依照视频名称前缀获取视频信息
+            $plays = $video->describeVodPlayInfo($liveDb['l_channel']);//依照视频名称前缀获取视频信息
             if(is_array($plays)) {
                 foreach ($plays as $k => $v) {
                     $video->deleteVodFile($v['fileId']);//删除视频
@@ -118,15 +128,19 @@ class Callbak
     {
         $lives = new Lives();
         $lists = $lives->channelList(strtotime(date('Y-m-d H:i'))+300,null,0);
-        if(!empty($lists)){
+        if(!empty($lists) && is_array($lists)){
+            $groups = null;
             foreach($lists as $k => $list){
                 $groups[$k] = substr($list['channel_id'],5);
             }
-            Db::name('Live')->where('l_channel','in',$groups)->update(array('l_status'=>3));
+
+            $where['l_channel'] = ['in',$groups];
+            $where['l_status'] = 1;
+            Db::name('Live')->where($where)->update(['l_status'=>2]);
             $message = new Messages();
-            foreach ($groups as $group ){
+            foreach ($groups as $group){
                 $lives->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$group,0);
-                $message->destroy_group(array($group));
+                $message->destroy_group([$group]);
                 $video = new Videos();
                 $plays = $video->describeVodPlayInfo((string)$group);//依照视频名称前缀获取视频信息
                 if(is_array($plays)) {
@@ -154,7 +168,6 @@ class Callbak
     public function wxPay($content)
     {
         return 0;
-
     }
 
 }

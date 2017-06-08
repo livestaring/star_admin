@@ -58,7 +58,7 @@ class Star
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
         $starList = Db::name('StarList');
-        $data['s_price'] = $price * 100;
+        $data['s_price'] = $price;
         if($path && $file){
             $model = new Model();
             $image = $starList->field('s_image')->where('s_udid',$udId)->find();
@@ -106,9 +106,9 @@ class Star
     {
         $channel = microtime(true)*10000;
         $list = $this->livePushUrl($channel);
-        $list['msg'] = '温馨提示：倡导绿色文明直播，积极建立向上向善的网络生态环境，平台严禁摄政、涉枪、涉毒、涉保、涉黄、及谩骂等铭感词汇，网警24小时巡查，违规者将终身封号移交公安机关处理';
         $message = new Messages();
         $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
+        $list['msg'] = WARNING_LIVE;
         $where['l_channel'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
@@ -129,6 +129,7 @@ class Star
                 $where['l_udid'] = $udId;
                 $where['l_channel'] = $channel;
                 $msg['message'] = '已经开始直播';
+                $msg['msg'] = WARNING_LIVE;
                 $live->where($where)->update(array('l_status'=>1));
                 break;
             case 3:

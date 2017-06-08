@@ -26,6 +26,12 @@ class Callbacks extends Controller
         $call->closeRoom(input('post.'));
     }
 
+    public function closeGroup()
+    {
+        $call = new Callbak();
+        $call->closeGroup(input('post.'));
+    }
+
     public function liveList()
     {
         $call = new Callbak();

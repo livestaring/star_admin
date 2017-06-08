@@ -79,8 +79,29 @@ class Recharge
                 $msg = $this->apple($user,$commodity);
                 $order->where('id',$oid)->update(array('o_status',20));
                 break;
+            case 40:
+                $content = array(
+                    'body'=>$description,
+                    'subject'=>'LiveStar 用户账户充值',
+                    'number'=> $number,
+                    'amount'=>round($commodity['c_value'],2),
+                    'udid'=>$user['id']
+                );
+                $data['d_udid'] = $udId;
+                $data['d_cid'] = $commodity['id'];
+                $data['d_type'] = 10;
+                $data['d_number'] = $commodity['c_sort'];
+                Db::name('Depot')->insert($data);
+
+                Db::name('Order')->where('id',$oid)->update(array('o_status'=>50,'o_content'=>json_encode($content)));
+                $users = Db::name('UsersDetail');
+                $users->where('id',$udId)->setDec('u_balance',$commodity['c_value']);
+                $users->where('id',$udId)->setInc('u_use',$commodity['c_value']);
+                $users->where('id',$udId)->setInc('u_score',$commodity['c_value']*30);
+                $msg['message'] =  '兑换成功';
+                break;
             default:
-                $msg =  '请选择支付类型';
+                $msg['message'] =  '请选择支付类型';
 
         }
         return $msg;
@@ -96,11 +117,10 @@ class Recharge
     {
         $config = Db::name('Config');
         $where['id'] = $cid;
-        $where['c_parent'] = 200;
+        $where['c_enabled'] = 1;
         $where['c_value'] = $amount;
         $data = $config->where($where)->find();
         return $data;
-
     }
 
     public function user($udId)
@@ -109,4 +129,5 @@ class Recharge
         $data = $usersDetail->where('id',$udId)->find();
         return $data;
     }
+
 }

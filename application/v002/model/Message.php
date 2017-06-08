@@ -148,7 +148,7 @@ class Message
         $where['c.c_udid'] = ['neq',$udId];
         $comment->alias('c')->where($where)->update(array('c_status'=>20));
         unset($where['c.c_udid']);
-        $data = $comment->field('c.c_cid,ci.c_content,ci.c_images,sl.s_udid,sl.s_name')->alias('c')
+        $data = $comment->field('c.c_cid,ci.c_content,ifnull(ci.c_images, "") as c_images,sl.s_udid,sl.s_name')->alias('c')
             ->join('Circle ci','ci.id = c.c_cid')
             ->join('StarList sl','sl.s_udid = ci.c_udid')
             ->where($where)->find();
