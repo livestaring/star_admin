@@ -18,8 +18,7 @@ class BoardController extends HomebaseController
         $url = input("post.url");
         $data = Request::instance()->post('data/a');
         if($url && $data){
-            $postData =  $this->httpPost(HTTP_WEB.$url,$data);
-            echo json_encode($postData);
+            $this->httpPost(HTTP_WEB.$url,$data);
         }
     }
     public function infoLeaveList()

@@ -217,5 +217,7 @@ $configs = [
     // +----------------------------------------------------------------------
     'cmf_theme_path'          => 'themes/',
     'cmf_default_theme'       => 'show/',
+    'cmf_admin_theme_path'    => 'themes/',
+    'cmf_admin_default_theme' => 'admin/',
 ];
 return $configs;
