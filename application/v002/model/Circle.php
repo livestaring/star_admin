@@ -146,7 +146,7 @@ class Circle
                 $parent[$k] = $v['cid'];
             }
             $where['c.c_parent'] = ['in',$parent];
-            $comment2=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
+            $comment2=$comment->field('c.id as cid,c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
                 ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')->order('c.id asc')->where($where)->select();
             foreach ($comment1 as $k1=>$v1){
                 $data['list'][$k1] = $v1;
