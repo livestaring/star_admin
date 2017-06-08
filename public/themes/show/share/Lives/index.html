@@ -2,34 +2,78 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black">
+    <meta name="format-detection" content="telephone=no">
+    <meta http-equiv="Cache-Control" content="no-cache">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="-1">
     <title>首页</title>
     <include file="public@head" />
-    <link rel="stylesheet" href="__TMPL__public/assets/css/live.css">
     <script src="//imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
     <style>
         body{
             color: #00a2d4;
         }
-        .center{
-            width: 100%;
-            height: 100%;
+        #play_video{
+            position: relative;
         }
+        #top{
+            width: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 60px;
+            padding: 10px 16px;
+            box-sizing:border-box;
+            -moz-box-sizing:border-box; /* Firefox */
+            -webkit-box-sizing:border-box; /* Safari */
+            z-index: 2;
+        }
+        #host-avatar{
+            width: 40px;
+            height: 40px;
+            border-radius: 20px;
+            border: 1px solid #bebebe;
+        }
+        #top .info{
+            display: inline-block;
+            vertical-align: middle;
+        }
+        #top .info span{
+            display: block;
+        }
+        #top .host-sid {
+            float: right;
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 5px;
+        }
+
     </style>
+    <!--<link rel="stylesheet" href="__TMPL__public/assets/css/live.css">-->
+
     <cross-domain-policy>
         <allow-access-from domain="*.qq.com" secure="false"/>
     </cross-domain-policy>
 </head>
 <body>
+
 <if condition="!empty($star['msg'])">
     <h1 style="text-align: center;color: #00a2d4">{$star.msg}</h1>
     <else />
-    <div class="center">
-        <img src="{$star.u_avatar}" width="48">
-        <span class="fans-num">{$star.s_name} {$star.s_booked}</span>
-        <span class="host-sid">LSID：{$star.s_udid}</span>
-        <span class="live-mark">LiveStar</span>
-        <div id="play_video" style="width:100%; height:auto;"></div>
+    <div id="play_video" style="width:100%; height:auto;">
+        <section id="top">
+            <img id="host-avatar" src={$star.u_avatar}" >
+            <article class="info">
+                <span id="host-name">{$star.s_name}</span>
+                <span class="fans-num">{$star.s_booked}</span>
+            </article>
+            <span class="host-sid">LSID：{$star.s_udid}</span>
+        </section>
     </div>
 </if>
 
