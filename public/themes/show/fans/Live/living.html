@@ -168,7 +168,7 @@
             height : 120
         });
         function makeCode () {
-            qrcode.makeCode("http://{$_SERVER['HTTP_HOST']}{$_SERVER['REQUEST_URI']}");
+            qrcode.makeCode("http://{$_SERVER['HTTP_HOST']}/share/lives/index?channel="+roomid);
         }
         makeCode();
 
