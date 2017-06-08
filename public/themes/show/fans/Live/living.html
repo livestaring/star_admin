@@ -80,7 +80,6 @@
             <div class="comments-box">
                 <input class="video-discuss-input" maxlength="30" id="send_msg_text" placeholder="说点儿什么吧" type="text"><span class="fr video-discuss-button" onclick="onSendMsg(1)">发送</span>
             </div>
-
             <div class="gift-wrap">
                 <div class="gift-title clearfix">
                     <span class="fl line-left"></span>
@@ -162,7 +161,11 @@
     var roomid = String(iService.getQueryString("roomid"));
     var suid = String(iService.getQueryString("suid"));
     $(function(){
-
+        $(".video-discuss-input").keydown(function(e) {
+            if (e.keyCode == 13) {
+                onSendMsg(1);
+            }
+        });
         var qrcode = new QRCode(document.getElementById("qrcode"), {
             width : 120,
             height : 120

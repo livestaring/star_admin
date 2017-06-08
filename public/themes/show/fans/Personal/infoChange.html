@@ -140,17 +140,17 @@
             '</li>'+
             '<li>'+
             '<span>城市：</span>'+
-            '<span>'+u_province+u_city+u_region+'</span>'+
+            '<span>'+u_province+"—"+u_city+"—"+u_region+'</span>'+
             '</li>';
 
     $(".ic_user_info_wra").html(user_info_html);
 
     //修改信息
-
     $("#user_card_save").on("click",function(){
         var focus_param = {
             url:'Users/edit',
             data:{
+
             }
         };
         var user_nickname_val = $(".user_nickname").val();
@@ -184,12 +184,15 @@
 
                 if(focus_param.data.nickname){
                     login_cookie.data.u_nickname = focus_param.data.nickname;
+                    localStorage.u_nickname = focus_param.data.nickname;
                 }
                 if(focus_param.data.sex){
                     login_cookie.data.u_sex = focus_param.data.sex;
+                    localStorage.u_sex = focus_param.data.sex;
                 }
                 if(focus_param.data.age){
                     login_cookie.data.u_age = focus_param.data.age;
+                    localStorage.u_age = focus_param.data.age;
                 }
                 if(focus_param.data.province&&focus_param.data.city&&focus_param.data.region){
                     login_cookie.data.u_province = focus_param.data.province;
@@ -204,16 +207,9 @@
                 });
                 //login_cookie.data.u_nickname
                 location.reload();
-
             }
         });
-
     });
-
-
-
-
-
 
 </script>
 </body>

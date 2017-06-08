@@ -212,9 +212,8 @@ $(function(){
              var fr = new FileReader();
              fr.readAsDataURL($("#iuy")[0].files[0]);
              fr.onload = function(e){
-                console.log(this.result);
+             console.log(this.result);
              };*/
-
             $.ajax({
                 type: "post",
                 url: "{$spost}Abouts/upload",
@@ -237,13 +236,11 @@ $(function(){
                         $image.attr("src",img_url);
                         $(".hc_confirm_btn").attr({"data-file":data.data.file,"data-path":data.data.path})
                     }
-
                     if (data.code == 300) {
                         //清除浏览器缓存数据 跳转登录页面，
                         alert(data.data.message);
                         return false;
                     }
-
                 },
                 error: function (XMLHttpRequest, textStatus, errorThrown) {
                     console.log(XMLHttpRequest.readyState);

@@ -173,7 +173,7 @@
 
             <div class="main_comment clearfix">
                 <div class="clearfix user_input_wrap">
-                    <img class=" fl" src="__TMPL__public/assets/img/user_img.png" alt="">
+                    <img class=" fl" src="" alt="">
                     <!--user_input_focus-->
                     <textarea placeholder="我也来说两句" name="" id="" class="user_input fr" cols="30" rows="10"></textarea>
                 </div>
@@ -206,6 +206,8 @@
 <script>
     headerMove(2);
     $(function(){
+
+        $(".user_input_wrap img").attr("src",localStorage.u_avatar);
 //        sc_list_box
         var cid = iService.getQueryString("cid");
         var comments_wra = $(".comments_wra");
