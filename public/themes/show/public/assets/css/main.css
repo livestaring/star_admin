@@ -642,6 +642,8 @@ p.balance_acc,p.balance_acc_no{
 
 .listPic a{
     display: inline-block;
+    width: 100%;
+    height: 100%;
 }
 
 
@@ -675,13 +677,13 @@ p.balance_acc,p.balance_acc_no{
 
 .listPic img{
     transition: 0.3s all linear;
-
+    width: 100%;
+    height: 100%;
   /*  transform:scale(1.1);
     -ms-transform:scale(1.1); 	!* IE 9 *!
     -moz-transform:scale(1.1); 	!* Firefox *!
     -webkit-transform:scale(1.1); !* Safari 和 Chrome *!
     -o-transform:scale(1.1); 	!* Opera *!*/
-
 }
 
 .big{
@@ -690,6 +692,7 @@ p.balance_acc,p.balance_acc_no{
     -moz-transform:scale(1.1); 	/* Firefox */
     -webkit-transform:scale(1.1); /* Safari 和 Chrome */
     -o-transform:scale(1.1); 	/* Opera */
+
 }
 
 .list_user_info{

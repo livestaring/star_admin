@@ -258,7 +258,7 @@ $(function(){
             },
             success: function (obj) {
                 var result =  $.parseJSON(obj);
-                if(result.code==400){
+                if(result.code==200){
                     setCountVal(get_code_btn_current);
                 }
             },
