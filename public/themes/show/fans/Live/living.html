@@ -186,7 +186,6 @@
                 status:1
             }
         };
-        $(".balance-num").html(localStorage.u_balance);
         var play_url = [];
         $.JsonRpc(in_param,function(data){
             play_url = data.data.url;
@@ -228,6 +227,8 @@
                     }
                 };
                 $.JsonRpc(gift_list_param,function(data){
+                    $(".balance-num").html(data.data.u_balance*100/100);
+                    localStorage.u_balance = data.data.u_balance*100/100;
                     data = data.data.list;
                     var tpl = "";
                     $.each(data,function(k){
@@ -284,7 +285,6 @@
                 alert("请先选择礼物");
                 return false;
             }
-
             var gift_send_param = {
                 url:'Gifts/userSend',
                 data:{
@@ -297,8 +297,13 @@
                 if(data.code==200){
                     onSendMsg(8,data.data.message+","+$gift_active.index());
                     var balance_num = $(".balance-num");
-                    balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
-                    localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value"));
+                    if(data.data.number<0){
+                        $(".free-time i").html(0);
+                        balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
+                        localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value"));
+                    }else {
+                        $(".free-time i").html(data.data.number);
+                    }
                     $gift_active.removeClass("active");
                 }else {
                     alert(data.data.message);

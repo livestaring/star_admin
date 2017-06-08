@@ -178,7 +178,8 @@ ul.live-gift-wrap li span.fans-name{
     top: 16px;
     right: 10px;
     z-index: 1;
-
+    background: rgba(0,0,0,0.5);
+    padding: 0 6px;
 }
 .live-mark{
     display: inline-block;
@@ -255,6 +256,7 @@ ul.live-gift-wrap li span.fans-name{
     text-align: center;
     font-size: 14px;
     border-left: 2px solid #514f5d;
+    cursor: pointer;
 }
 .gift-wrap .gift-title span.line-left,.gift-wrap .gift-title span.line-right{
     width: 140px;
@@ -332,10 +334,12 @@ ul.live-gift-wrap li span.fans-name{
     display: inline-block;
     width: 14px;
     height: 14px;
+    line-height: 14px;
     background: #ff7533;
     color: #fff;
     text-align: center;
     margin-left: 4px;
+    vertical-align: middle;
 
 }
 .gift-content .free-time{

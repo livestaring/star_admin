@@ -250,12 +250,14 @@ function showMsg(msg) {
 
 
     var showtGiftMessage = function(){
-        var ids = $.parseJSON(msg_test.ids);
-        $.each(ids,function(k){
-            var uid = ids[k].uid;//判断是否是当前用户，是当前用户弹出消息提示中奖
-            var tpl = '<span>'+ids[k].u_nickname+'、</span>';
-            $(tpl).appendTo(".rewarded-list-wrap");
-        });
+        if(msg_test.ids){
+            var ids = $.parseJSON(msg_test.ids);
+            $.each(ids,function(k){
+                var uid = ids[k].uid;//判断是否是当前用户，是当前用户弹出消息提示中奖
+                var tpl = '<span>'+ids[k].u_nickname+'、</span>';
+                $(tpl).appendTo(".rewarded-list-wrap");
+            });
+        }
     };
 
     switch (subType) {
