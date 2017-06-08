@@ -86,7 +86,7 @@ $(function(){
             mobilePhone: {required: true,mobile:true},
             note_code:{required: true},
             r_password: {required: true},
-            repassword: {required: true,equalTo:""}
+            repassword: {required: true}
         },
         messages: {
             mobilePhone: {required: "手机号码不能为空",mobile:"手机号格式有误"},
@@ -181,13 +181,12 @@ $(function(){
                     localStorage.u_type = result.data.u_type;
                     localStorage.tim = result.data.tim;
                     localStorage.level = result.data.level;
-                    window.location.href = urlf;
-
-                    /*if(result.data.u_type == 100){
+                    //window.location.href = urlf;
+                    if(result.data.u_type == 100){
                      window.location.href = urls;
                      }else{
                      window.location.href = urlf;
-                     }*/
+                     }
                 }else {
                     //设置是否需要登录时有图片验证码
                     console.log(img_code_verify_flag);
@@ -199,81 +198,81 @@ $(function(){
                         });
                     }
                 }
-
-
             },
             error: function () {
                 console.log("error");
             }
         });
-
-
-
-
     });
 
-    var get_code_btn = $(".get_code_btn");
+    //var get_code_show = function(){
+        var get_code_btn = $(".get_code_btn");
+        //获取验证码倒计时
+        var setCountVal = function(that){
+            var count_down = 60;
+            var setVal = function(){
+                if(count_down==0){
+                    //count_down = 60;
+                    $(that).removeClass("disabled").html("获取验证码");
+                    return false;
+                }else {
+                    $(that).addClass("disabled");
+                    $(that).html("重新发送("+(count_down--)+")")
+                }
+                setTimeout(function(){
+                    setVal();
+                },1000);
 
-    //获取验证码倒计时
-    var setCountVal = function(that){
-        var count_down = 60;
-        var setVal = function(){
-            if(count_down==0){
-                //count_down = 60;
-                $(that).removeClass("disabled").html("获取验证码");
-                return false;
-            }else {
-                $(that).addClass("disabled");
-                $(that).html("重新发送("+(count_down--)+")")
-            }
-            setTimeout(function(){
-                setVal();
-            },1000);
-
+            };
+            setVal();
         };
-        setVal();
-    };
-    //获取验证码
-    get_code_btn.on("click",function(){
-        var get_code_btn_current = $(this);
-        if($(this).hasClass("disabled")){
-            return false;
-        }
-
-        //reset_wra
-        var form_now = $(this).parent("form");
-        var flag = form_now.validate(re_validateElement).element(form_now.children(".mobilePhone"));
-        if(!flag){
-            return false;
-        }
-        $.ajax({
-            type: "post",
-            url: urlp,
-            datatype: "JSON",
-            data: {
-                url:'Login/getVerifyCode',
-                data: {
-                    phone:$(".register_wra .mobilePhone").val()
-                }
-            },
-            success: function (obj) {
-                var result =  $.parseJSON(obj);
-                if(result.code==200){
-                    setCountVal(get_code_btn_current);
-                }
-            },
-            error: function () {
-                console.log("error");
+        //获取验证码
+        get_code_btn.on("click",function(){
+            var get_code_btn_current = $(this);
+            if($(this).hasClass("disabled")){
+                return false;
             }
+
+            //reset_wra
+            var form_now = $(this).parent("form");
+            var flag = form_now.validate(re_validateElement).element(form_now.children(".mobilePhone"));
+            if(!flag){
+                return false;
+            }
+            $.ajax({
+                type: "post",
+                url: urlp,
+                datatype: "JSON",
+                data: {
+                    url:'Login/getVerifyCode',
+                    data: {
+                        phone: get_code_btn_current.siblings(".mobilePhone").val()
+                    }
+                },
+                success: function (obj) {
+                    var result =  $.parseJSON(obj);
+                    if(result.code==200){
+                        setCountVal(get_code_btn_current);
+                    }
+                },
+                error: function () {
+                    console.log("error");
+                }
+            });
         });
-    });
+    //};
+
 
     //注册
     $("#register_btn").on("click",function(){
         var register_info = $(".register_wra");
-        re_validateElement.rules.repassword.equalTo = ".register_wra .r_password";
+        //re_validateElement.rules.repassword.equalTo = ".register_wra .r_password";
         register_info.validate(re_validateElement);
         if (!register_info.valid()) {
+            return false;
+        }
+        if($(".register_wra .r_password").val()!=$(".register_wra .repassword").val()){
+            alert("两次输入密码不一致");
             return false;
         }
 
@@ -308,9 +307,13 @@ $(function(){
     //重置密码
     $("#reset_btn").on("click",function(){
         var reset_info = $(".reset_wra");
-        re_validateElement.rules.repassword.equalTo = ".reset_wra .r_password";
+        //re_validateElement.rules.repassword.equalTo = ".reset_wra .r_password";
         reset_info.validate(re_validateElement);
         if (!reset_info.valid()) {
+            return false;
+        }
+        if($(".reset_wra .r_password").val()!=$(".reset_wra .repassword").val()){
+            alert("两次输入密码不一致");
             return false;
         }
         $.ajax({
