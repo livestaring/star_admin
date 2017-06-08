@@ -147,15 +147,29 @@ class Users extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $user = new User();
-                $nickname = input('post.nickname');
-                $sex = input('post.sex');
-                $province = input('post.province');
-                $city = input('post.city');
-                $region = input('post.region');
-                $age = input('post.age');
+                $data = null;
+
+                if(!empty(input('post.nickname'))){
+                    $data['u_nickname'] = input('post.nickname');
+                }
+
+                if(!empty(input('post.sex'))){
+                    $data['u_sex'] = input('post.sex');
+                }
+
+                if(!empty(input('post.age'))){
+                    $data['u_age'] = input('post.age');
+                }
+
+                if(!empty(input('post.province')) && !empty(input('post.city')) && !empty(input('post.region'))){
+                    $data['u_province'] = input('post.province');
+                    $data['u_city'] = input('post.city');
+                    $data['u_region'] = input('post.region');
+                }
+
                 $path = input('post.path') ? input('post.path') : 0;
                 $file = input('post.file') ? input('post.file') : 0;
-                $types = $user->edit($udId,$nickname,$sex,$province,$city,$region,$age,$path,$file);
+                $types = $user->edit($udId,$data,$path,$file);
                 $content = input('post.');
             }else{
                 return false;

@@ -109,24 +109,9 @@ class User
         return $msg;
     }
 
-    public function edit($udId,$nickname,$sex,$province,$city,$region,$age,$path,$file)
+    public function edit($udId,$data,$path,$file)
     {
-        $data = null;
         $usersDetail = Db::name('UsersDetail');
-        if(!empty($nickname)){
-            $data['u_nickname'] = $nickname;
-        }
-        if(!empty($sex)){
-            $data['u_sex'] = $sex;
-        }
-        if(!empty($age)){
-            $data['u_age'] = $age;
-        }
-        if(!empty($province) && !empty($city) && !empty($region)){
-            $data['u_province'] = $province;
-            $data['u_city'] = $city;
-            $data['u_region'] = $region;
-        }
         if($path && $file){
             $model = new Model();
             $avatar = $usersDetail->field('u_avatar')->where('id',$udId)->find();
