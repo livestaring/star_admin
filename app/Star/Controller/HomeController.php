@@ -6,7 +6,7 @@
  * Time: 09:45
  */
 
-namespace app\Star\Controller;
+namespace app\star\controller;
 
 use cmf\controller\HomeBaseController;
 use think\Request;

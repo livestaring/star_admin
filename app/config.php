@@ -6,11 +6,6 @@
 // +----------------------------------------------------------------------
 // | Author: Dean <zxxjjforever@163.com>
 // +----------------------------------------------------------------------
-if (file_exists(CMF_ROOT . "data/conf/config.php")) {
-    $runtimeConfig = include CMF_ROOT . "data/conf/config.php";
-} else {
-    $runtimeConfig = [];
-}
 $configs = [
     // +----------------------------------------------------------------------
     // | 应用设置
@@ -112,7 +107,7 @@ $configs = [
         'taglib_begin'    => '<',
         // 标签库标签结束标记
         'taglib_end'      => '>',
-        'taglib_build_in' => 'cmf\lib\taglib\Cmf,cx',
+      'taglib_build_in' => 'cmf\lib\taglib\Cmf,cx',
         'tpl_cache'       => APP_DEBUG ? false : true,
         'tpl_deny_php'    => false
     ],
@@ -221,6 +216,6 @@ $configs = [
     // | CMF 设置
     // +----------------------------------------------------------------------
     'cmf_theme_path'          => 'themes/',
-    'cmf_default_theme'       => '',
+    'cmf_default_theme'       => 'show/',
 ];
-return array_merge($configs, $runtimeConfig);
+return $configs;

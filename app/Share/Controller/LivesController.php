@@ -6,7 +6,7 @@
  * Time: 14:15
  */
 
-namespace app\Share\Controller;
+namespace app\share\controller;
 
 use cmf\controller\HomeBaseController;
 use think\Db;

@@ -4,6 +4,8 @@
 // +----------------------------------------------------------------------
 // | Copyright (c) 2013-2017 http://www.thinkcmf.com All rights reserved.
 // +----------------------------------------------------------------------
+// | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
+// +---------------------------------------------------------------------
 // | Author: Dean <zxxjjforever@163.com>
 // +----------------------------------------------------------------------
 namespace cmf\controller;
@@ -22,6 +24,7 @@ class BaseController extends Controller
      */
     public function __construct(Request $request = null)
     {
+
         if (is_null($request)) {
             $request = Request::instance();
         }
@@ -49,7 +52,6 @@ class BaseController extends Controller
     // 初始化视图配置
     protected function _initializeView()
     {
-
     }
 
     /**

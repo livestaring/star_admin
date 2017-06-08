@@ -6,7 +6,7 @@
  * Time: 14:15
  */
 
-namespace app\Fans\Controller;
+namespace app\fans\controller;
 
 use cmf\controller\HomeBaseController;
 use think\Request;

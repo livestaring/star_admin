@@ -4,9 +4,10 @@
 // +----------------------------------------------------------------------
 // | Copyright (c) 2013-2017 http://www.thinkcmf.com All rights reserved.
 // +----------------------------------------------------------------------
+// | Licensed ( http://www.apache.org/licenses/LICENSE-2.0 )
+// +---------------------------------------------------------------------
 // | Author: Dean <zxxjjforever@163.com>
 // +----------------------------------------------------------------------
-
 use think\Config;
 use think\Db;
 use think\Url;
@@ -19,7 +20,7 @@ use cmf\lib\Storage;
 // 应用公共文件
 
 //设置插件入口路由
-Route::get('plugin/[:_plugin]/[:_controller]/[:_action]', "\\cmf\\controller\\PluginController@index");
+Route::any('plugin/[:_plugin]/[:_controller]/[:_action]', "\\cmf\\controller\\PluginController@index");
 Route::get('captcha/new', "\\cmf\\controller\\CaptchaController@index");
 
 /**
@@ -105,17 +106,34 @@ function cmf_get_root()
  */
 function cmf_get_current_theme()
 {
-    $t     = 't';
-    $theme = config('cmf_default_theme');
-    if (isset($_GET[$t])) {
-        $theme = $_GET[$t];
-    } elseif (cookie('cmf_template')) {
-        $theme = cookie('cmf_template');
+    static $_currentTheme;
+
+    if (!empty($_currentTheme)) {
+        return $_currentTheme;
     }
 
-    cookie('cmf_template', $theme, 864000);
+    $t     = 't';
+    $theme = config('cmf_default_theme');
 
-    return null;
+    $cmfDetectTheme = config('cmf_detect_theme');
+    if ($cmfDetectTheme) {
+        if (isset($_GET[$t])) {
+            $theme = $_GET[$t];
+            cookie('cmf_template', $theme, 864000);
+        } elseif (cookie('cmf_template')) {
+            $theme = cookie('cmf_template');
+        }
+    }
+
+    $hookTheme = hook_one('switch_theme');
+
+    if ($hookTheme) {
+        $theme = $hookTheme;
+    }
+
+    $_currentTheme = $theme;
+
+    return $theme;
 }
 
 /**

@@ -6,7 +6,7 @@
  * Time: 14:15
  */
 
-namespace app\Login\Controller;
+namespace app\login\controller;
 
 use cmf\controller\HomeBaseController;
 use think\Request;

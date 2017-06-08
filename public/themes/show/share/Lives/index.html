@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>首页</title>
+    <include file="public@head" />
+    <link rel="stylesheet" href="__TMPL__public/assets/css/live.css">
+    <script src="//imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>
+    <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
+    <style>
+        body{
+            color: #00a2d4;
+        }
+        .center{
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+    <cross-domain-policy>
+        <allow-access-from domain="*.qq.com" secure="false"/>
+    </cross-domain-policy>
+</head>
+<body>
+<if condition="!empty($star['msg'])">
+    <h1 style="text-align: center;color: #00a2d4">{$star.msg}</h1>
+    <else />
+    <div class="center">
+        <img src="{$star.u_avatar}" width="48">
+        <span class="fans-num">{$star.s_name} {$star.s_booked}</span>
+        <span class="host-sid">LSID：{$star.s_udid}</span>
+        <span class="live-mark">LiveStar</span>
+        <div id="play_video" style="width:100%; height:auto;"></div>
+    </div>
+</if>
+
+<include file="public@footer" />
+<script type="text/javascript" src="__TMPL__public/assets/sdk/json2.js"></script>
+<script>
+    var player =  new TcPlayer('play_video', {
+        "m3u8": "{$url[2]}",
+        "flv":  "{$url[1]}", //增加了一个flv的播放地址，用于PC平台的播放
+        "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
+        "coverpic" : "__TMPL__public/assets/images/logo.png",
+        "width" :  '100%',//视频的显示宽度，请尽量使用视频分辨率宽度
+        "height" : '640' //视频的显示高度，请尽量使用视频分辨率高度
+    });
+</script>
+</body>
+</html>

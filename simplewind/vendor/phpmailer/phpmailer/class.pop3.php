@@ -151,7 +151,7 @@ class POP3
 
     /**
      * Authenticate with a POP3 server.
-     * A connect, Login, disconnect sequence
+     * A connect, login, disconnect sequence
      * appropriate for POP-before SMTP authorisation.
      * @access public
      * @param string $host The hostname to connect to
@@ -191,7 +191,7 @@ class POP3
                 return true;
             }
         }
-        // We need to disconnect regardless of whether the Login succeeded
+        // We need to disconnect regardless of whether the login succeeded
         $this->disconnect();
         return false;
     }
