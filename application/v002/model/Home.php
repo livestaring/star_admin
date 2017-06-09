@@ -27,7 +27,7 @@ class Home
     public function liveList($page,$amount= 20)
     {
         $live = Db::name("Live");
-        $data['list'] = $live->field("l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price")->alias('l')
+        $data['list'] = $live->field("l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,FORMAT(sl.s_price /100,2) as s_price")->alias('l')
                         ->join('UsersDetail ud','l.l_udid = ud.id')
                         ->join('StarList sl','l.l_udid = sl.s_udid')
                         ->where('l_status',1)
@@ -42,7 +42,7 @@ class Home
     public function playBackList($page,$amount= 20)
     {
         $live = Db::name("Live");
-        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,l.l_image,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image')->alias('l')
+        $data['list'] = $live->field('l.id as lid,l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,l.l_share,l.l_content,l.l_image,l.l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image')->alias('l')
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
             ->where('l_status',9)
@@ -59,7 +59,7 @@ class Home
         $live = Db::name("Live");
         $where['l.l_status'] = 9;
         $where['l.l_udid'] = $suid;
-        $data['list'] = $live->field('l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,l.l_image,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image')->alias('l')
+        $data['list'] = $live->field('l.id as lid,l.l_channel,l.l_udid,l.l_like,l.l_viewing,l.l_click,l.l_share,l.l_content,l.l_image,l.l_createtime,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image')->alias('l')
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
             ->where($where)
@@ -74,7 +74,7 @@ class Home
     public function  advanceList($udId,$page,$amount= 20)
     {
         $liveList = Db::name('LiveList');
-        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price')->alias('ll')
+        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,FORMAT(sl.s_price /100,2) as s_price')->alias('ll')
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('StarList sl','ll.l_udid = sl.s_udid')
                                 ->join('Subscribe s','ll.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
@@ -92,7 +92,7 @@ class Home
         $where['ll.l_date'] = ['EGT','CURDATE()'];
         $where['ll.l_udid'] = $suid;
         $liveList = Db::name('LiveList');
-        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,sl.s_price /100 as s_price')->alias('ll')
+        $data['list'] = $liveList->field('ll.id as l_id,ll.l_udid,ll.l_date,ll.l_startime,ll.l_endtime,ll.l_booked,ll.l_package,ll.l_gift,ll.l_description,ifnull(s.s_status, 20) AS booked,ud.u_nickname,ud.u_avatar,sl.s_name,sl.s_image,FORMAT(sl.s_price /100,2) as s_price')->alias('ll')
             ->join('UsersDetail ud','ll.l_udid = ud.id')
             ->join('StarList sl','ll.l_udid = sl.s_udid')
             ->join('Subscribe s','ll.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
@@ -162,7 +162,7 @@ class Home
             $data['d_cid'] = 101;
             $data['d_channel'] = $channel;
             $data['d_type'] = 20;
-            $data['d_number'] = 10;
+            $data['d_number'] = 3;
             $depot = Db::name('Depot');
             $depot->insert($data);
         }
@@ -374,5 +374,14 @@ class Home
         $circle = $star->circle($sid,1);
         $data['circle'] = $circle['num'];
         return $data;
+    }
+
+    public function shareLive($udId,$lid)
+    {
+        $live = Db::name('Live');
+        $live->where('id',$lid)->setInc('l_share');
+        $usersDetail = Db::name('UsersDetail');
+        $usersDetail->where('id',$udId)->setInc('u_score',10);
+        return $msg['message'] = '分享成功';
     }
 }
