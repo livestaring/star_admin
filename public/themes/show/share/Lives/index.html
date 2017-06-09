@@ -120,6 +120,38 @@
     });
     wx.ready(function () {
         // 在这里调用 API
+        'wx.hideOptionMenu',
+        'wx.showOptionMenu',
+        'onMenuShareTimeline',
+        'onMenuShareAppMessage'
+    });
+</script>
+<script>
+    $(function() {
+        wx.ready(function () {
+            wx.onMenuShareTimeline({
+                title: '标题',
+                link: "链接",
+                imgUrl: '图片',
+                success: function () {
+                },
+                cancel: function () {
+                }
+            });
+
+            wx.onMenuShareAppMessage({
+                title: '标题',
+                desc: '说明',
+                link: "链接",
+                imgUrl: '图片',
+                type: '',
+                dataUrl: '',
+                success: function () {
+                },
+                cancel: function () {
+                }
+            });
+        });
     });
 </script>
 </body>
