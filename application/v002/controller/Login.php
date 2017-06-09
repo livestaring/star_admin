@@ -49,7 +49,7 @@ class Login extends Controller
                 $user['u_balance'] = $users['u_balance']/100;
                 $user['u_type'] = $users['u_type'];
                 $user['u_score'] = $users['u_score'];
-                $user['level'] = ceil($users['u_score'] / LEVEL);
+                $user['level'] = floor($users['u_score'] / LEVEL);
                 if($users['u_type'] == 100){
                     $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detail_id)->find();
                     $user['s_name'] = $starList['s_name'];
@@ -109,7 +109,7 @@ class Login extends Controller
         if(request()->isPost()){
             $phone = input('post.phone');
             $code = input('post.code');
-            $codes = cache($phone.'-'.$code);
+            $codes = cache($phone);
             $usersDetail = Db::name('UsersDetail');
             $detail['u_phone'] = $phone;
             $DetailDb = $usersDetail->where($detail)->find();
@@ -195,7 +195,7 @@ class Login extends Controller
                 $user['u_balance'] = $detailDb['u_balance']/100;
                 $user['u_type'] = $detailDb['u_type'];
                 $user['u_score'] = $detailDb['u_score'];
-                $user['level'] = ceil($detailDb['u_score'] / LEVEL);
+                $user['level'] = floor($detailDb['u_score'] / LEVEL);
 
                 if($detailDb['u_type'] == 100){
                     $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detailDb['id'])->find();
