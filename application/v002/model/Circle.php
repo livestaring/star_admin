@@ -76,7 +76,6 @@ class Circle
     public function dynamic($udId,$description,$path,$file)
     {
         $circle = Db::name('Circle');
-
         $where['c_udid'] = $udId;
         $where['c_content'] = $description;
         $where['c_status'] = 10;
@@ -113,8 +112,21 @@ class Circle
             ->where('c.id',$id)
             ->find();
         $msg['message'] = '发送成功';
-        $circle = Db::name('Circle');
-        $circle->where('id',$cid)->setInc('c_comment');
+        switch ($type)
+        {
+            case 20:
+                if(empty($parent) && empty($pudid)){
+                    $circle = Db::name('Circle');
+                    $circle->where('id',$cid)->setInc('c_comment');
+                }
+                break;
+            case 50:
+                if(empty($parent) && empty($pudid)){
+                    $live = Db::name('Live');
+                    $live->where('id',$cid)->setInc('l_comment');
+                }
+                break;
+        }
         $usersDetail = Db::name('UsersDetail');
         $usersDetail->where('id',$udId)->setInc('u_score',6);
         if($type == 10){
@@ -196,7 +208,6 @@ class Circle
         $circle->where('id',$cid)->setInc('c_share');
         $usersDetail = Db::name('UsersDetail');
         $usersDetail->where('id',$udId)->setInc('u_score',10);
-        return $msg['msg'] = '分享成功';
-
+        return $msg['message'] = '分享成功';
     }
 }

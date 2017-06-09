@@ -104,9 +104,6 @@ class Circles extends Controller
                 $file = input('post.file') ? input('post.file') : 0;
                 $types = $circle->dynamic($udId,$description,$path,$file);
                 $content = input('post.');
-                if(!empty($types['code'])){
-                    $code = $types['code'];
-                }
             }else{
                 return false;
             }
