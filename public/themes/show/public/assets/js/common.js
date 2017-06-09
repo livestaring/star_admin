@@ -96,9 +96,49 @@ var iService = function(){
         }
         return null;
     }
+    //获取当前日期
+    function getNowFormatDate(pattern) {
+        var date = new Date();
+        var seperator1 = pattern;
+        var month = date.getMonth() + 1;
+        var strDate = date.getDate();
+        if (month >= 1 && month <= 9) {
+            month = "0" + month;
+        }
+        if (strDate >= 0 && strDate <= 9) {
+            strDate = "0" + strDate;
+        }
+        var currentdate = date.getFullYear() + seperator1 + month + seperator1 + strDate;
+        return currentdate;
+    }
+    /**
+     * 描述：日期增加/减少天数
+     * @author zhou zheng
+     * @param date   string日期格式，格式可以为：yyyyMMdd、yyyy-MM-dd、yyyy/MM/dd、yyyy,MM,dd  注意：月和日必须都是2位
+     * @param value  整型  正数或负数   正数：代表增加；负数：代表减少
+     * @returns new_date   8位长的日期字符串 格式：yyyyMMdd
+     */
+
+    function AddDaysUtil(date,value,pattern)
+    {
+        date=getDateFromString(date);
+        var new_date=new Date(date.setDate(date.getDate()+value));
+        return turnDateToString(new_date,pattern);
+    }
     //转化时间
     function timeFormat(time){
         return String(time).slice(0,16).replace(/-/g,".").replace(/ /,"-");
+    }
+    /**
+     * 描述：将日期格式化
+     * @author zhou zheng
+     * @param date Date 类型
+     * @param pattern -  或   ， 或   /  或  空字符串
+     * @returns {String}
+     */
+    function turnDateToString(date,pattern)
+    {
+        return date.getFullYear()+pattern+((date.getMonth()+1)<10?("0"+(date.getMonth()+1)):(date.getMonth()+1))+pattern+(date.getDate()<10?("0"+date.getDate()):date.getDate());
     }
 
     //加法
@@ -161,6 +201,9 @@ var iService = function(){
         getQueryString:getQueryString,
         timeFormat:timeFormat,
         accAdd:accAdd,
-        accSub:accSub
+        accSub:accSub,
+        getNowFormatDate:getNowFormatDate,
+        AddDaysUtil:AddDaysUtil,
+        turnDateToString:turnDateToString
     }
 }();

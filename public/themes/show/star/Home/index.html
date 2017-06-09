@@ -13,19 +13,19 @@
 <body>
 <include file="public@starnav" />
 
-<section class="center-s">
-    <article class="home_top text-center">
+<div class="center-s">
+    <div class="home_top text-center">
         <img class="star_avatar" src="" alt=""/>
         <p class="tips">Hi, <span class="star_name">刘涛</span>,大家都在期待着你的直播呢</p>
         <div class="live_set_tool">
             <!--<span id="test" class="btn-set">开播</span>-->
             <span class="btn-set live_time_set">设定</span>
         </div>
-    </article>
-    <article class="home_schedule">
+    </div>
+    <div class="home_schedule">
         <h2 class="title"><span>直播议程</span></h2>
         <div class="time_line_wrap">
-            <div class="clearfix time_item">
+            <!--<div class="clearfix time_item">
                 <h2 class="fl time_line">今天</h2>
                 <ul class="fl time_minute_wrap">
                     <h3 class="time_day">03-15</h3>
@@ -50,12 +50,12 @@
                         <span class="minute">11:30</span>
                     </li>
                 </ul>
-            </div>
+            </div>-->
         </div>
-    </article>
+    </div>
 
 
-</section>
+</div>
 <include file="public@footer" />
 
 <include file="public@starscripts" />
@@ -63,8 +63,70 @@
     headerMove(0);
 
     $(function(){
+
+        $(".star_avatar").attr("src",localStorage.u_avatar);
+
+        var home_param = {
+            url:'Stars/starHome',
+            data:{
+                page:1
+            }
+        };
+        var play_url = [];
+        //直播议程
+        $.JsonRpc(home_param,function(data){
+            if(data.code==200){
+                data = data.data.list;
+                var live_list = [];
+                var index = 0;
+                live_list[index] = [];
+                for(var k= 0,le=data.length;k<le;k++){
+                    live_list[index].push(data[k]);
+                    if(k==le-1){
+                        break ;
+                    }
+                    if(data[k].l_date!=data[k+1].l_date){
+                        index += 1;
+                        live_list[index] = [];
+                    }
+                }
+                var tpl = "";
+                $.each(live_list,function(i){
+                    var time_line_html="最近",time_day_html;
+                    time_day_html = live_list[i][0].l_date.slice(5,10);
+                    var day_now = iService.getNowFormatDate("-");
+                    if(day_now==live_list[i][0].l_date){
+                        time_line_html = "今天";
+                    }else if(AddDaysUtil(day_now,1,"-")==live_list[i][0].l_date){
+                        time_line_html = "明天";
+                    }
+                    tpl +=
+                        '<div class="clearfix time_item">'+
+                        '<h2 class="fl time_line">'+time_line_html+'</h2>'+
+                        '<ul class="fl time_minute_wrap">'+
+                            '<h3 class="time_day">'+time_day_html+'</h3>';
+                    $.each(live_list[i],function(n){
+                        var minute_html,tips_package_html,tips_gift_html;
+                        minute_html = live_list[i][n].l_startime.slice(0,5);
+                        (live_list[i][n].l_package==0)?tips_package_html="":tips_package_html='<span class="tips_package">预定有红包</span>';
+                        (live_list[i][n].l_gift==0)?tips_gift_html="":tips_gift_html='<span class="tips_gift">预定有礼品</span>';
+                        tpl+=
+                            '<li class="time_minute">'+
+                            '<span class="minute">'+minute_html+'</span>'+ tips_package_html+tips_gift_html+
+                            '</li>';
+                    });
+                    tpl +=
+                        '</ul>'+
+                        '</div>';
+                });
+            }
+
+            $(".time_line_wrap").html(tpl);
+
+        });
         var form_html =
                 '<form class="layui-form" id="live_content_wrap">'+
+                '<div class="title">设定<span class="close_btn fr"></span></div>'+
                 '<div class="item">'+
                 '<span>封面</span>'+
                 '<div class="layui-inline">'+
@@ -99,10 +161,10 @@
                 '</select>'+
                 '</div>'+
                 '</div>'+
-                '<p>价格设定一个月后才能更改</p>'+
+                '<p class="price-deadline">价格设定一个月后才能更改</p>'+
                 '<div class="confirm_tool clearfix">'+
-                '<span class="btn-set">发布</span>'+
-                '<span class="btn-set">取消</span>'+
+                '<span class="btn100 btn-s submit">发布</span>'+
+                '<span class="btn100 btn-c cancel">取消</span>'+
                 '</div>'+
                 '</form>';
 
@@ -131,18 +193,31 @@
                 layer.ready(function(){
                     var index = layer.open({
                         type: 1,
-                        title: "设定",
-                        closeBtn: 1,
-                        shadeClose: true, //开启遮罩关闭
+                        title: false,
+                        closeBtn: 0,
+                        shadeClose: false, //开启遮罩关闭
                         area: ['500px', '440px'],
                         skin: 'layui-layer-molv',
                         content: form_html,
                         resize:false,
-                        offset:'150px'
+                        offset:'150px',
+                        success:function(){
+                            var set_init_param = {
+                                url:'Stars/advanceEnter',
+                                data:{
+                                }
+                            };
+                            $.JsonRpc(set_init_param,function(data){
+                                console.log(data);
+                            });
+                        }
                     });
                     //  layer.close(index);
                     //  console.log(index);
-                    $(".cancel_btn").on("click",function(){
+                    $(".title .close_btn").on("click",function(){
+                        layer.close(index);
+                    });
+                    $(".confirm_tool .cancel").on("click",function(){
                         layer.close(index);
                     });
                 });
@@ -169,10 +244,9 @@
             /*  layui.use(['form'], function() {
              var form = layui.form();
              });*/
-
-
         });
-    })
+
+    });
 </script>
 </body>
 </html>
