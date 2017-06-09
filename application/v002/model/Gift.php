@@ -96,7 +96,8 @@ class Gift
             if(!empty($users)){
                 $data['i_udid'] = $udId;
                 $data['i_number'] = $amount;
-                $data['i_amount'] = $gid;
+                $data['i_amount'] = $giftStarDb['g_glid'];
+                $data['i_gsid'] = $gid;
                 $data['i_channel'] = $channel;
                 $data['i_type'] = 20;
                 $issue = Db::name('Issue')->insertGetId($data);
@@ -211,6 +212,7 @@ class Gift
                 $data['i_udid'] = $udId;
                 $data['i_number'] = $amount;
                 $data['i_amount'] = $money*100;
+                $data['i_gsid'] = 20;
                 $data['i_channel'] = $channel;
                 $data['i_type'] = 10;
                 $issue = Db::name('Issue')->insertGetId($data);
@@ -266,6 +268,7 @@ class Gift
                 $data['i_udid'] = $udId;
                 $data['i_number'] = $amount;
                 $data['i_amount'] = $money*100;
+                $data['i_gsid'] = 10;
                 $data['i_channel'] = $channel;
                 $data['i_type'] = 10;
                 $issue = Db::name('Issue')->insertGetId($data);
