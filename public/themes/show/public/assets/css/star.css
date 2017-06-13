@@ -236,30 +236,87 @@ span.cancel{
 }
 
 
+/*明星主页*/
+#account-info{
+    width: 356px;
+    margin: 8px auto 0;
+}
+#account-info .remain{
+    border-bottom: 1px solid #ebebeb;
+    text-align: center;
+}
+#account-info b{
+    margin: 24px 0 8px 0;
+}
+#account-info span{
+    padding-bottom: 12px;
+}
+#account-info b,#account-info span{
+    display: block;
+}
+#account-info .remain b{
+    font-size: 24px;
+    color: #FF3366;
+}
+#account-info .remain span{
+    font-size: 14px;
+    color: #666;
+}
+#account-info .income,#account-info .payout{
+    display: inline-block;
+    width: 50%;
+    text-align: center;
+    box-sizing: border-box;
+}
+#account-info .payout{
+    border-left: 1px solid #ebebeb;
+}
+#account-info .income b,#account-info .payout b{
+    font-size: 20px;
+    color: #333;
+}
+#account-info .income span,#account-info .payout span{
+    font-size: 12px;
+    color: #999;
+}
+
+#business-sponsor .business-list li{
+    height: 70px;
+    border-bottom: 1px solid #e6e6e6;
+}
+#business-sponsor .business-list li{
+    height: 70px;
+    border-bottom: 1px solid #e6e6e6;
+}
+#business-sponsor{
+    font-size: 14px;
+}
+#business-sponsor .tips{
+    color: #ff9898;
+    margin-bottom: 18px;
+}
+#business-sponsor .business-list li b{
+    display: block;
+    margin: 8px 0;
+    color: #333;
+}
+#business-sponsor .business-list li p{
+    color: #666;
+}
+#business-sponsor .business-list li span{
+    font-size: 12px;
+    color: #ccc;
+    margin-top: 14px;
+}
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+/*留言板样式*/
+.leave_list .auth_comment img{
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    margin-right: 10px;
+}
 
 
 

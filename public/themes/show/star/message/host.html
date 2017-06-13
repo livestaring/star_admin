@@ -21,28 +21,31 @@
     </div>
 </div>
 
-<!--<tc_include file="Public:footer" />-->
-<!--<tc_include file="Public:scripts" />-->
+<include file="public@footer" />
+<include file="public@starscripts" />
 <script type="text/javascript" src="__TMPL__public/assets/js/message.js"></script>
 <script>
     headerMove(6);
 
     $(function(){
-//        Abouts/bulletin
-
         var obtain_param = {
-            url:'Abouts/bulletin',
+            url:'Messages/msgList',
             data:{
+                type:10,
+                page:1
             }
         };
         $.JsonRpc(obtain_param,function(data){
+            console.log(data);
             data = data.data.list;
             var tpl = "";
             $.each(data,function(i){
-                var time = data[i].b_lasttime.slice(0,9);
+                var redClass;
+                (data[i].m_status==10)?redClass = "active":redClass="";
+                var time = data[i].m_createtime.slice(0,9);
                 tpl +=
                     '<li>'+
-                    '<p>'+data[i].b_description+'</p>'+
+                    '<p class='+redClass+'>'+data[i].m_title+'</p>'+
                     '<span>'+time+'</span>'+
                     '</li>';
             });

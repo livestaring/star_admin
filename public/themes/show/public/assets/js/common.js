@@ -3,6 +3,42 @@
  */
 
 var iService = function(){
+    var headerMove = function(index){
+        var nav = $("#headerWrapper ul li.nav_click");
+        nav.eq(index).children("a").addClass("active").siblings("i").removeClass("displayNone");
+        nav.hover(function(){
+            $(this).children("a").siblings("i").stop().removeClass("displayNone");
+            $(this).children("a").addClass("active");
+            //$(this).siblings("i").stop().fadeIn("fast").animateCss("fadeInDown");
+        },function(){
+            $(this).children("a").siblings("i").stop().addClass("displayNone");
+            $(this).children("a").removeClass("active");
+            nav.eq(index).children("a").addClass("active").siblings("i").removeClass("displayNone");
+        });
+        var addr_info = nav.eq(index).html();
+        if(index==6){
+            addr_info = "消息中心";
+            $("#icon_message").addClass("ic_message");
+        }else if(index==7){
+            addr_info = "个人中心";
+        }
+        if(index!=6){
+            $("#icon_message").parent("li").hover(function(){
+                $(this).children("#icon_message").addClass("ic_message");
+            },function(){
+                $(this).children("#icon_message").removeClass("ic_message");
+            });
+        }
+        /* var user_addr = '<p class="user_site">您的位置：<span>'+addr_info+'</span></p>';
+         $(".navWrapper").after(user_addr);*/
+
+        //$(user_addr).prependTo(".navWrapper");
+        $("#headerWrapper").find("#personal,#down_load_btn,#message_btn").hover(function(){
+            $(this).find("div").stop().slideDown("fast");
+        },function(){
+            $(this).find("div").stop().slideUp("fast");
+        });
+    };
     //粉丝等级
     var get_user_leval = function(u_score){
         var u_score_all = [0,3000,18000,40000,100000];
@@ -194,6 +230,7 @@ var iService = function(){
         return ((arg1 * m - arg2 * m) / m).toFixed(n);
     }
     return{
+        headerMove:headerMove,
         focus_Fun:focus_Fun,
         focus_status_btn:focus_status_btn,
         get_user_leval:get_user_leval,

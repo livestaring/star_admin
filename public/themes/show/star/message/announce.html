@@ -13,24 +13,17 @@
     <div class="an_right_wra fr">
         <h3>公告</h3>
         <ul class="an_list">
-            <!--<li>
-                <p class="active">测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试测试</p>
-                <span>2017-02-12</span>
-            </li>-->
         </ul>
     </div>
 </div>
 
-
-<!--<tc_include file="Public:footer" />-->
-<!--<tc_include file="Public:scripts" />-->
+<include file="public@footer" />
+<include file="public@starscripts" />
 <script type="text/javascript" src="__TMPL__public/assets/js/message.js"></script>
 <script>
 headerMove(6);
 
     $(function(){
-//        Abouts/bulletin
-
         var obtain_param = {
             url:'Abouts/bulletin',
             data:{
@@ -47,20 +40,9 @@ headerMove(6);
                     '<span>'+time+'</span>'+
                     '</li>';
             });
-
             $(".an_list").html(tpl);
-
-        })
-
-
-
-
-
-    })
-
-
-
-
+        });
+    });
 </script>
 </body>
 </html>

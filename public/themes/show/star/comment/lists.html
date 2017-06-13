@@ -2,9 +2,30 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta http-equiv="Access-Control-Allow-Origin" content="*">
+    <title></title>
+    <include file="public@head" />
+    <link rel="stylesheet" href="__TMPL__public/assets/css/star.css"/>
+
 </head>
 <body>
+<include file="public@starnav" />
 
+
+
+
+
+
+<include file="public@footer" />
+
+<include file="public@starscripts" />
+
+<script>
+    $(function(){
+        iService.headerMove(1);
+
+
+    })
+</script>
 </body>
 </html>

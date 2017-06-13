@@ -47,13 +47,13 @@
     <div class="fl leftBox">
         <div class="sp_top clearfix">
             <div id="sp_info_wra" class="fl">
-                <img class="sp_back_pic" src="__TMPL__public/assets/img/star.jpg" alt="背景图片">
+               <!-- <img class="sp_back_pic" src="__TMPL__public/assets/img/star.jpg" alt="背景图片">
                 <span class="sp_shade"></span>
                 <span id="sp_lsid">LSID：293968</span>
                 <div id="sp_info_base">
                     <div id="sp_head_wra" class="fl">
                         <img class="sp_head" src="__TMPL__public/assets/img/star.jpg" alt="">
-                        <a class="focus_btn fr" href="javascript:void(0)"><i class="ic_follow"></i>关注</a>
+                        &lt;!&ndash;<a class="focus_btn fr" href="javascript:void(0)"><i class="ic_follow"></i>关注</a>&ndash;&gt;
                     </div>
                     <div class="sp_text_wra fl">
                         <h4 class="sp_name">刘诗诗</h4>
@@ -64,12 +64,11 @@
                             <span>被关注：<i>223</i></span><span>人气：<i>323332</i></span>
                         </div>
                     </div>
-                </div>
+                </div>-->
             </div>
             <ul class="sp_list_btn fl">
-                <li><a href="##">正在直播<span class="arrow_r fr"></span></a></li>
-                <li class="secret_btn"><a href="javascript:void(0)">发私信<span class="arrow_r fr"></span></a></li>
-                <li class="leave_btn"><a href="javascript:void(0)">我要留言<span class="arrow_r fr"></span></a></li>
+                <li class="live-flag"><a class="displayNone" href="javascript:void(0)">正在直播<span class="arrow_r fr"></span></a></li>
+                <li class="modify_btn"><a href="javascript:void(0)">修改资料<span class="arrow_r fr"></span></a></li>
             </ul>
         </div>
         <div class="layui-tab layui-tab-brief" lay-filter="tab_star">
@@ -87,21 +86,36 @@
                     </div>
                 </div>
                 <div class="layui-tab-item">
+                    <div id="account-info">
 
+
+                    </div>
                 </div>
                 <div class="layui-tab-item">
-                    <div class="sp_dynamic_wra">
+                    <div id="business-sponsor">
+                        <p class="tips">为您推送的商家均已经经过官方核实资质，请放心合作</p>
+                        <ul class="business-list">
+                            <li>
+                                <div class="fl">
+                                    <b>京东商城</b>
+                                    <p>客服电话：21231322</p>
+                                </div>
+                                <span class="fr">06.14-13:12</span>
+                            </li>
+                            <li>
+                                <div class="fl">
+                                    <b>京东商城</b>
+                                    <p>客服电话：21231322</p>
+                                </div>
+                                <span class="fr">06.14-13:12</span>
+                            </li>
+                        </ul>
                     </div>
                 </div>
                 <div class="layui-tab-item">
                     <div id="sp_gift_wra" class="layui-tab layui-tab-brief" lay-filter="tab_gift">
                         <ul class="gift_list">
-                            <li class="title">
-                                <span>商家</span>
-                                <span>礼品</span>
-                                <span>数量</span>
-                                <span>时间</span>
-                            </li>
+
                         </ul>
                         <!--<ul class="layui-tab-title">
                             <li class="layui-this">发出的红包</li>
@@ -192,12 +206,7 @@
                             }
                         };
                         $.JsonRpc(playback_param,function(data){
-                            console.log(data);
                             var playback_data = data.data.list;
-                            /*resdata=[];
-                             for(i=0;i<10;i++){
-                             resdata[i] = {money:i}
-                             }*/
                             layui.each(playback_data, function(index, item){
                                 var listBoxClass = "";
                                 if((index+1)%2==0){
@@ -246,7 +255,6 @@
             });
 
         }
-
         //红包
         function get_package(){
             var send_param = {
@@ -282,7 +290,50 @@
                 $(".sp_money_list").html(tpl);
             });
         }
+        //账户信息
+        function get_account_info(){
+            var account_param = {
+                url:'Stars/account',
+                data:{
+                }
+            };
+            $.JsonRpc(account_param,function(data){
+                var tpl =
+                    '<div class="remain">'+
+                        '<b>'+data.data.u_balance+'</b><span>账户余额</span>'+
+                    '</div>'+
+                    '<div class="income">'+
+                        '<b>'+data.data.u_obtain+'</b><span>总收入</span>'+
+                    '</div><div class="payout">'+
+                        '<b>'+data.data.u_use+'</b><span>发红包</span>'+
+                    '</div>';
+                $("#account-info").html(tpl);
+            });
+        }
+        //合作商家
+        function get_sponsor_info(){
+            var sponsor_param = {
+                url:'Stars/business',
+                data:{
+                }
+            };
+            $.JsonRpc(sponsor_param,function(data){
+                var tpl = "";
+                data = data.data;
+                $.each(data,function(i){
+                    tpl +=
+                        '<li>'+
+                        '<div class="fl">'+
+                        '<b>京东商城</b>'+
+                        '<p>客服电话：'+data[i].g_phone+'</p>'+
+                        '</div>'+
+                        '<span class="fr">'+iService.timeFormat(data[i].g_edittime)+'</span>'+
+                        '</li>';
+                });
+                $(".business-list").html(tpl);
+            });
 
+        }
         //礼品
         function get_gift(){
             var send_param = {
@@ -294,22 +345,27 @@
             };
             $.JsonRpc(send_param,function(data){
                 var send_data = data.data.list;
-                var tpl="";
+                var tpl=
+                        '<li class="title">'+
+                            '<span>商家</span>'+
+                            '<span>礼品</span>'+
+                            '<span>数量</span>'+
+                            '<span>时间</span>'+
+                        '</li>';
                 $.each(send_data,function(k){
                     var send_date = send_data[k].i_createtime.split("-");
-                    var o_createtime = send_data[k].o_createtime.substr(0,16).replace(/-/g,".").replace(/ /g,"-");
+                    var o_createtime = send_data[k].i_createtime.substr(0,16).replace(/-/g,".").replace(/ /g,"-");
                     tpl+=
                         '<li>'+
                         '<span>'+send_data[k].g_sponsor+'</span>'+
                         '<span>'+send_data[k].g_name+'</span>'+
-                        '<span>'+send_data[k].i_amount+'</span>'+
+                        '<span>'+send_data[k].i_number+'</span>'+
                         '<span>'+o_createtime+'</span>'+
                         '</li>';
                 });
                 $(".gift_list").html(tpl);
             });
         }
-
         //动态列表
         function get_circles(){
             layui.use('flow', function(){
@@ -328,13 +384,8 @@
                             }
                         };
                         $.JsonRpc(myCircle_param,function(data){
-                            console.log(data);
                             var star_list_data = data.data.list;
                             layui.each(star_list_data, function(index, item){
-                                /*var listBoxClass = "";
-                                 if((index+1)%4==0){
-                                 listBoxClass = "tripleBox"
-                                 }*/
                                 var likeClassName = "";
                                 (star_list_data[index].booked==10)?likeClassName = "active":likeClassName = "";
                                 var creat_time = star_list_data[index].c_createtime.slice(0,15);
@@ -447,18 +498,13 @@
                         '<p class="fl">'+data_resume.s_record+
                         '</p>'+
                         '</li>';
-
                 $(".sp_profile_wra").html(tpl);
-
             });
         }
-
         layui.use('element', function(){
             var element = layui.element();
             //一些事件监听
             element.on('tab(tab_star)', function(data){
-                //console.log(this);
-                //console.log(data);
                 //Tab切换请求数据
                 switch(data.index)
                 {
@@ -466,10 +512,10 @@
                         get_playBack();
                         break;
                     case 1:
-//                        get_playBack();
+                        get_account_info();
                         break;
                     case 2:
-//                        get_circles();
+                        get_sponsor_info();
                         break;
                     case 3:
                         get_gift();
@@ -482,18 +528,16 @@
                 }
 
             });
-            element.on('tab(tab_gift)', function(data){
-                console.log(data);
-            });
         });
 
-        /*var starPage_param = {
+        var starPage_param = {
             url:'Homes/star',
             data:{
-                suid:u_sid
+                suid:localStorage.udid
             }
         };
         $.JsonRpc(starPage_param,function(data){
+            (data.data.live==3)?$(".sp_list_btn ．live-flag").children("a").removeClass("displayNone"):"";
             var star_info = data.data.star;
             var tpl =
                     '<img class="sp_back_pic" src="'+star_info.s_backdrop+'" alt="背景图片">'+
@@ -502,18 +546,6 @@
                     '<div id="sp_info_base">'+
                     '<div id="sp_head_wra" class="fl">'+
                     '<img class="sp_head" src="'+star_info.u_avatar+'" alt="">';
-
-            if(star_info.booked==10){
-                tpl+=
-                        '<a data-s_status="'+star_info.booked+'" data-sid = "'+star_info.s_udid+'" class="focus_btn btn_cancel fr" style="border:none;" href="javascript:void(0)">'+
-                        '已关注'+
-                        '</a>';
-            }else if(star_info.booked==20){
-                tpl+=
-                        '<a data-s_status="'+star_info.booked+'" data-sid = "'+star_info.s_udid+'" class="focus_btn btn_confirm fr" href="javascript:void(0)">'+
-                        '关注'+
-                        '</a>';
-            }
             tpl +=
                 //'<a class="focus_btn fr" href="javascript:void(0)"><i class="ic_follow"></i>关注</a>'+
                     '</div>'+
@@ -530,27 +562,16 @@
                     '</div>'+
                     '</div>';
             $("#sp_info_wra").html(tpl);
-            $("#sp_info_wra").on("mouseover mouseout",".btn_cancel",function(event){
-                if(event.type == "mouseover"){
-                    $(this).html("取消关注");
-                }else if(event.type == "mouseout"){
-                    $(this).html("已关注");
-                }
-            });
-            $(".focus_btn").on("click",function(){
-                iService.focus_Fun(this);
-            });
             //守护列表
             var getGuardData = function(){
                 var guard_param = {
                     url:'Homes/guard',
                     data:{
-                        suid:u_sid,
+                        suid:localStorage.udid,
                         page:1
                     }
                 };
                 $.JsonRpc(guard_param,function(data){
-                    console.log(data);
                     data = data.data.list;
                     var le = data.length;
                     var tpl1 = "";
@@ -602,12 +623,11 @@
                             $(".guardWrapper").html(tpl1);
                         });
                     }
-                    //预告默认
-                    get_playBack()
+                    get_playBack();
                 });
             };
             getGuardData();
-        });*/
+        });
     });
 </script>
 </body>
