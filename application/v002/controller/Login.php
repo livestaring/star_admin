@@ -50,11 +50,6 @@ class Login extends Controller
                 $user['u_type'] = $users['u_type'];
                 $user['u_score'] = $users['u_score'];
                 $user['level'] = floor($users['u_score'] / LEVEL);
-                if($users['u_type'] == 100){
-                    $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detail_id)->find();
-                    $user['s_name'] = $starList['s_name'];
-                    $user['s_image'] = $starList['s_image'];
-                }
             }else{
                 $detail['u_nickname'] = input('post.name');
                 $detail['u_avatar'] = input('post.icon');
@@ -72,6 +67,10 @@ class Login extends Controller
                 $user['u_nickname'] = input('post.name');
                 $user['u_avatar'] = input('post.icon');
                 $user['u_sex'] = input('post.gender');
+                $user['u_age'] = '0';
+                $user['u_province'] = '';
+                $user['u_city'] = '';
+                $user['u_region'] = '';
                 $user['u_balance'] = LEVEL;
                 $user['u_type'] = '0';
                 $user['u_score'] = '0';
@@ -85,7 +84,7 @@ class Login extends Controller
                 $depot->insert($data);
             }
             $message = new Messages();
-            $message->account_import(array((string)$detail_id,input('post.name'),input('post.icon')));
+            $message->account_import([(string)$detail_id,input('post.name'),input('post.icon')]);
             $user['tim'] = $message->usrsig($detail_id);
             $token = $detail_id;
             $content = input('post.');
@@ -108,24 +107,26 @@ class Login extends Controller
     {
         if(request()->isPost()){
             $phone = input('post.phone');
-            $code = input('post.code');
-            $codes = cache($phone);
             $usersDetail = Db::name('UsersDetail');
             $detail['u_phone'] = $phone;
             $DetailDb = $usersDetail->where($detail)->find();
             if(!$DetailDb){
+                $codes = cache($phone);
                 if($codes){
-                    if($codes == $code){
-                        cache($phone.'-'.$code, NULL);
+                    if($codes == input('post.code')){
+                        cache($phone, NULL);
                         $ip = request()->ip(1,true);
-                        $detail['u_password'] = $this->spPassword(input('post.password'));
-                        $detail['u_nickname'] = '新用户'.mb_substr($phone,7,4);
+                        $nickname = '新用户'.mb_substr($phone,7,4);
+                        $password = $this->spPassword(input('post.password'));
+                        $detail['u_password'] = $password;
+                        $detail['u_nickname'] = $nickname;
+                        $detail['u_avatar'] = '';
                         $detail['u_createip'] = $ip;
                         $detail['u_lastip'] = $ip;
                         $detail['u_balance'] = LEVEL;
                         $detail_id = $usersDetail->insertGetId($detail);
                         $user['udid'] = $detail_id;
-                        $user['u_nickname'] = $detail['u_nickname'];
+                        $user['u_nickname'] = $nickname;
                         $user['u_type'] = '0';
                         $user['u_score'] = '0';
                         $token = $detail_id;
@@ -178,35 +179,25 @@ class Login extends Controller
             $usersDetail = Db::name('UsersDetail');
             $detail['u_phone'] = input('post.phone');
             $detail['u_password'] = $this->spPassword(input('post.password'));
-            $detailDb = $usersDetail->where($detail)->find();
+            $detailDb = $usersDetail->field('id as udid,u_nickname,u_avatar,u_sex,u_age,u_province,u_city,u_region,FORMAT(u_balance /100,2) as u_balance,u_type,u_score')->where($detail)->find();
             if($detailDb){
                 $ip = request()->ip(1,true);
-                $token = $detailDb['id'];
-                $usersDetail->where('id',$detailDb['id'])->update(array('u_lastip'=>$ip));
-                $usersDetail->where('id',$detailDb['id'])->setInc('u_score');
-                $user['udid'] = $detailDb['id'];
-                $user['u_nickname'] = $detailDb['u_nickname'];
-                $user['u_avatar'] = $detailDb['u_avatar'];
-                $user['u_sex'] = $detailDb['u_sex'];
-                $user['u_age'] = $detailDb['u_age'];
-                $user['u_province'] = $detailDb['u_province'];
-                $user['u_city'] = $detailDb['u_city'];
-                $user['u_region'] = $detailDb['u_region'];
-                $user['u_balance'] = $detailDb['u_balance']/100;
-                $user['u_type'] = $detailDb['u_type'];
-                $user['u_score'] = $detailDb['u_score'];
-                $user['level'] = floor($detailDb['u_score'] / LEVEL);
+                $token = $detailDb['udid'];
+                $usersDetail->where('id',$detailDb['udid'])->update(array('u_lastip'=>$ip));
+                $usersDetail->where('id',$detailDb['udid'])->setInc('u_score');
 
-                if($detailDb['u_type'] == 100){
-                    $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detailDb['id'])->find();
-                    $user['s_name'] = $starList['s_name'];
-                    $user['s_image'] = $starList['s_image'];
-                }
                 $code = 200;
                 $content = input('post.');
                 $message = new Messages();
-                $message->account_import(array((string)$user['udid'],$user['u_nickname'],$user['u_avatar']));
-                $user['tim'] = $message->usrsig($user['udid']);
+                $message->account_import(array((string)$detailDb['udid'],$detailDb['u_nickname'],$detailDb['u_avatar']));
+                if($detailDb['u_type'] == 100){
+                    $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detailDb['udid'])->find();
+                    $user['s_name'] = $starList['s_name'];
+                    $user['s_image'] = $starList['s_image'];
+                }
+                $user['level'] = floor($detailDb['u_score'] / LEVEL);
+                $user['tim'] = $message->usrsig($detailDb['udid']);
+                $user = array_merge($detailDb,$user);
             }else{
                 $code = 400;
                 $token = NULL;
