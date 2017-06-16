@@ -23,7 +23,9 @@ class Recharges extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $recharges = new Recharge();
-                $types = $recharges->buy();
+                $type = input('post.type');
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $recharges->buy($type,$page);
                 $content = input('post.');
             }else{
                 return false;

@@ -15,13 +15,16 @@ use think\Db;
 
 class Recharge
 {
-    public function buy()
+    public function buy($type,$page)
     {
         $config = Db::name('Config');
         $where['c_enabled'] = array('gt',0);
         $where['c_parent'] = 200;
-        $where['c_type'] = 10;
-        $data = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
+        $where['c_type'] = $type;
+        $data['list'] = $config->field('id as cid,c_name,c_description,c_value')->where($where)->page($page,20)->order('c_sort asc')->select();
+        $num = $config->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
         return $data;
     }
 
