@@ -5,6 +5,7 @@
     <meta http-equiv="Access-Control-Allow-Origin" content="*">
     <title>直播间</title>
     <tc_include file="public:head" />
+    <link href="__TMPL__public/assets/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
     <link rel="stylesheet" href="__TMPL__public/assets/css/reset.css">
     <link rel="stylesheet" href="__TMPL__public/assets/css/main.css">
     <link rel="stylesheet" href="__TMPL__public/assets/css/live.css">
@@ -26,41 +27,54 @@
                 </div>
                 <span class="fr">关注</span>-->
             </div>
-            <ul class="live-gift-wrap">
-               <!-- <li>
-                    <span class="user_leval_mark user_leval_1"></span>
-                    <span class="fans-name">贝贝猫</span>
-                    <span class="gift-content">送了鲜花</span>
-                    &lt;!&ndash;<span class="icon_mul"></span>&ndash;&gt;
-                    <span class="gift-flower gift-flower6"></span>
-                </li>-->
-            </ul>
+            <div class="gift-message-wrap">
+                <ul class="live-gift-wrap">
+                    <!--<li>
+                        <span class="user_leval_mark user_leval_1"></span>
+                        <span class="fans-name">贝贝猫</span>
+                        <span class="gift-content">送了鲜花</span>
+                        &lt;!&ndash;<span class="icon_mul"></span>&ndash;&gt;
+                        <span class="gift-flower gift-flower6"></span>
+                    </li>-->
+                </ul>
+            </div>
             <div class="live-prize-wrap">
                 <h3 class="title">礼品公示名单</h3>
                 <p class="tips">请在消息中心中查看领取方式</p>
-                <div class="rewarded-list-wrap">
-                    <!--<span >棒棒仔66、</span>-->
+                <div class="rewarded-wrap">
+                    <div class="rewarded-list-wrap">
+                        <!-- <span >棒棒仔66、</span>
+                         <span >棒棒仔66、</span>
+                         <span >棒棒仔66、</span>
+                         <span >棒棒仔66、</span>-->
+                    </div>
                 </div>
-            </div>
-        </article>
-        <article class="fl live-middle-wrap">
-            <span class="fans-num"></span>
-            <span class="host-sid"></span>
-            <!--<span class="live-mark">LiveStar</span>-->
-            <div id="play_video">
 
             </div>
         </article>
+        <article class="fl live-middle-wrap" style="display: flex;align-items:center;">
+            <div style="position: relative; width: 100%; min-height: 500px;">
+                <span class="fans-num"></span>
+                <span class="host-sid"></span>
+                <!--<span class="live-mark">LiveStar</span>-->
+                <div id="play_video">
+
+                </div>
+            </div>
+        </article>
         <article class="fl live-right-wrap">
-            <ul id="video_sms_list" class="comments-list-wrap">
-                <!--<li>
-                    <div class="inline-bg">
-                    <span class="user_leval_mark user_leval_'+msg_test.level+'"></span>
-                    <span class="fans-name">'+msg_test.nickName+'</span>
-                    <span class="comments_text">'+msg_test.msg+'</span>
-                    </div>
-                </li>-->
-            </ul>
+            <div class="comments-wrap">
+                <ul id="video_sms_list" class="comments-list-wrap">
+                    <!--<li>
+                        <div class="inline-bg">
+                            <span class="user_leval_mark user_leval_'+msg_test.level+'"></span>
+                            <span class="fans-name">'+msg_test.nickName+'</span>
+                            <span class="comments_text">'+msg_test.msg+'</span>
+                        </div>
+                    </li>-->
+                </ul>
+            </div>
+
             <!--<ul class="comments-list-wrap">
                 <li>
                     <div class="inline-bg">
@@ -90,7 +104,7 @@
                 <div class="gift-content">
                     <span class="gift-tips">请选择数量</span>
                     <ul class="gift-list clearfix">
-                        <li class="fl">
+                       <!-- <li class="fl">
                             <span class="gift-flower gift-flower1"></span>
                         </li>
                         <li class="fl">
@@ -107,7 +121,7 @@
                         </li>
                         <li class="fl">
                             <span class="gift-flower gift-flower6"></span>
-                        </li>
+                        </li>-->
                     </ul>
                     <span class="free-time">免费<i>3</i></span>
                 </div>
@@ -118,23 +132,23 @@
                 <span class="fr gift-send-btn">赠送</span>
             </div>
         </article>
-        <div class="live-footer">
+
+    </section>
+    <div class="live-footer">
             <span class="app-code">
                 手机看
                 <img class="code displayNone" src="__TMPL__public/assets/img/app-code.png" alt="">
             </span>
-            <span class="share_font">分享：</span>
+        <span class="share_font">分享：</span>
             <span class="wx-share">
                 <img src="__TMPL__public/assets/img/icon_wx.png" alt="">
             </span>
 
-            <div id="qrcode" class="wx-code-pic displayNone">
+        <div id="qrcode" class="wx-code-pic displayNone">
 
-            </div>
-            <!--<span>分享</span>-->
         </div>
-
-    </section>
+        <!--<span>分享</span>-->
+    </div>
 
 </div>
 
@@ -151,6 +165,7 @@
 
 <include file="public@footer" />
 <include file="public@scripts" />
+<script src="__TMPL__public/assets/js/libs/scroll-bar/jquery.mCustomScrollbar.js"></script>
 <script type="text/javascript" src="__TMPL__public/assets/js/libs/qrcode.min.js"></script>
 <script type="text/javascript" src="__TMPL__public/assets/sdk/webim.js?v=1"></script>
 <script type="text/javascript" src="__TMPL__public/assets/sdk/json2.js"></script>
@@ -161,6 +176,9 @@
     var roomid = String(iService.getQueryString("roomid"));
     var suid = String(iService.getQueryString("suid"));
     $(function(){
+
+
+
         $(".video-discuss-input").keydown(function(e) {
             if (e.keyCode == 13) {
                 onSendMsg(1);
@@ -300,19 +318,24 @@
                 if(data.code==200){
                     onSendMsg(8,data.data.message+","+$gift_active.index());
                     var balance_num = $(".balance-num");
-                    if(data.data.number<0){
-                        $(".free-time i").html(0);
+
+                    if($gift_active.index()!=0){
                         balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
                         localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value"));
                     }else {
-                        $(".free-time i").html(data.data.number);
+                        if(data.data.number<0){
+                            $(".free-time i").html(0);
+                            balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
+                            localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value"));
+                        }else {
+                            $(".free-time i").html(data.data.number);
+                        }
                     }
                     $gift_active.removeClass("active");
                 }else {
                     alert(data.data.message);
                 }
             });
-
         });
 
         var player =  new TcPlayer('play_video', {
@@ -321,8 +344,8 @@
             "m3u8": play_url[2],
             "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
             "coverpic" : "__TMPL__public/assets/images/logo.png",
-            "width" :  '310',//视频的显示宽度，请尽量使用视频分辨率宽度
-            "height" : '546', //视频的显示高度，请尽量使用视频分辨率高度
+            "width" :  '100%',//视频的显示宽度，请尽量使用视频分辨率宽度
+            "height" : '100%', //视频的显示高度，请尽量使用视频分辨率高度
             "controls":"none",
             "live": true,
             wording: {
@@ -333,15 +356,36 @@
                 console.log(msg.type);
             }
         });
-
-
     });
 
+    var scroll_Init = function(){
+        var content=$(".comments-wrap"),autoScrollTimer=500,autoScrollTimerAdjust,gift_content = $(".gift-message-wrap"),rewarded_content = $(".rewarded-wrap");
+        content.mCustomScrollbar({
+            scrollButtons:{enable:false},
+            callbacks:{
+                whileScrolling:function(){
+//                    autoScrollTimerAdjust=autoScrollTimer*this.mcs.topPct/100;
+                },
+                onScroll:function(){
+                }
+            }
+        });
+        gift_content.mCustomScrollbar({
+            scrollButtons:{enable:false}
+        });
+        rewarded_content.mCustomScrollbar({
+            scrollButtons:{enable:false}
+        });
+    };
+    scroll_Init();
+    var scrollAuto = function(now_wrap){
+        $(now_wrap).mCustomScrollbar("scrollTo","bottom",{scrollInertia:500,scrollEasing:"easeInOutSmooth"});
+    };
+    scrollAuto();
 
     //官方 demo appid,需要开发者自己修改（托管模式）
     var sdkAppID = 1400023198;
     var accountType = 10056;
-
 
     var avChatRoomId = roomid; //默认房间群ID，群类型必须是直播聊天室（AVChatRoom）
 

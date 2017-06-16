@@ -197,7 +197,7 @@ function showMsg(msg) {
         fromAccountNick = '未知用户';
     }
     ul = document.getElementById("video_sms_list");
-    var maxDisplayMsgCount = 6;
+    var maxDisplayMsgCount = 50;
     //var opacityStep=(1.0/4).toFixed(2);
     var opacityStep = 0.2;
     var opacity;
@@ -211,7 +211,7 @@ function showMsg(msg) {
     }
 
     //礼物列表减少
-    var giftListMaxCount = 8;
+    var giftListMaxCount = 40;
     var giftChildrenLiList = $(".live-gift-wrap").children();
     if(giftChildrenLiList.length==giftListMaxCount){
         $(".live-gift-wrap").children(":first").remove();
@@ -274,7 +274,8 @@ function showMsg(msg) {
                 '</div>'+
                 '</li>';
             $(tpl1).appendTo(ul);
-            $(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
+            //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
+            scrollAuto($(".comments-wrap"));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE:   //2
             var tpl2=
@@ -286,7 +287,8 @@ function showMsg(msg) {
                 '</div>'+
                 '</li>';
             $(tpl2).appendTo(ul);
-            $(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
+            scrollAuto($(".comments-wrap"));
+            //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:    //3
             var tpl3=
@@ -322,6 +324,8 @@ function showMsg(msg) {
                 '<span class="gift-flower gift-flower'+(parseInt(gift_msg[1])+1)+'"></span>'+
                 '</li>';
             $(tpl6).appendTo(".live-gift-wrap");
+
+            scrollAuto($(".gift-message-wrap"));
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9

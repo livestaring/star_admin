@@ -9,35 +9,60 @@ html,body{
 body{
 
 }
+#play_video{
+    min-height: 500px;
+}
+.vcp-player{
+    min-height: 500px;
+}
 .center{
-    width: 1200px;
-    height: 606px;
+    /*width: 1200px;*/
+    width: 100%;
+    min-width: 1200px;
+    /*height: 606px;*/
     margin: 0 auto;
+
+    height: 100%;
+    box-sizing: border-box;
+    padding-bottom: 60px;
+
     /*background: url("../img/room_bg.png") no-repeat;*/
     /*background-size: cover;*/
 }
 #live-wrap{
-    width: 960px;
-    height: 546px;
+    /*width: 960px;*/
+    width: 80%;
+    height: 100%;
+    min-height: 546px;
     margin: 0 auto;
     background: url("../img/living_bg.png") no-repeat;
-    background-size: cover;
+    background-size: 100% 100%;
+    display:flex;
+    flex-flow:row;
 }
 .live-left-wrap{
-    width: 286px;
-
+    /*width: 286px;*/
+    flex:1;
+    display:flex;
+    display:-webkit-flex;
+    flex-direction: column;
 }
 .live-middle-wrap{
-    width: 310px;
-    background: #fff;
+    /*width: 310px;*/
+    background: #000;
     position: relative;
     height: 100%;
-
+    flex:1;
 }
 .live-right-wrap{
-    width: 364px;
+    /*width: 364px;*/
     height: 100%;
     position: relative;
+    flex:1;
+    display:flex;
+    display:-webkit-flex;
+    flex-direction: column;
+
 }
 .live-star-info{
     padding: 26px 22px;
@@ -55,12 +80,16 @@ body{
 .live-star-info .host-popular{
     font-size: 12px;
 }
-ul.live-gift-wrap{
-    height: 202px;
-    padding: 10px 16px;
+div.gift-message-wrap{
+    flex:1;
+    min-height: 202px;
+    padding: 10px 0 10px 16px;
     border-bottom: 1px solid #706a70;
     border-top: 1px solid #706a70;
     overflow: auto;
+}
+ul.live-gift-wrap{
+
 }
 ul.live-gift-wrap li{
     height: 24px;
@@ -130,34 +159,37 @@ ul.live-gift-wrap li span.fans-name{
     background-position: -224px -12px;
 
 }
-
-.rewarded-list-wrap{
-    padding: 0 10px;
-    height: 148px;
+.rewarded-wrap{
+    padding: 10px 0 10px 10px;
+    flex: 1;
     overflow: auto;
-
+    margin-top: 10px;
+}
+.live-prize-wrap{
+    flex: 1;
+    display: flex;
+    display: -webkit-flex;
+    flex-direction: column;
 }
 .live-prize-wrap p.tips{
     text-align: center;
     font-size: 12px;
     color: #999;
-
 }
 .live-prize-wrap h3.title{
+    width: 196px;
     height: 24px;
     line-height: 24px;
     font-size: 14px;
     text-align: center;
     background: url("../img/prize_title_bg.png") no-repeat center center;
     margin: 14px auto;
-
 }
 .rewarded-list-wrap span{
     display: inline-block;
     line-height: 24px;
     margin: 0 6px;
 }
-
 .fans-num{
     display: inline-block;
     width: 78px;
@@ -194,12 +226,15 @@ ul.live-gift-wrap li span.fans-name{
     right: 8px;
     font-size: 12px;
     z-index: 1;
-
+}
+.comments-wrap{
+    flex: 1;
+    padding: 16px 0 16px 16px;
+    /*height: 230px;*/
+    overflow: auto;
 }
 .comments-list-wrap{
-    padding: 16px;
-    height: 230px;
-    overflow: auto;
+
 
 }
 .comments-list-wrap li{
@@ -215,16 +250,14 @@ ul.live-gift-wrap li span.fans-name{
 }
 .comments-list-wrap li span.fans-name{
     display: inline-block;
-    max-width: 70px;
-
+    width: auto;
+    max-width: 100px;
 }
 .comments-list-wrap li .user_leval_mark{
     display: inline-block;
     width: 18px;
     height: 18px;
-
 }
-
 .comments-list-wrap li .inline-bg{
     display: inline-block;
     background: rgba(255,255,255,0.5);
@@ -239,14 +272,18 @@ ul.live-gift-wrap li span.fans-name{
 }
 .comments-box{
     border: 2px solid #514f5d;
+    display: flex;
+    display: -webkit-flex;
+    flex: row;
 }
 .comments-box input{
-    width: 302px;
+    /*width: 302px;*/
     height: 30px;
     line-height: 30px;
     border: none;
     text-indent: 8px;
     font-size: 12px;
+    flex:1
 }
 .comments-box span{
     width: 56px;
@@ -258,13 +295,14 @@ ul.live-gift-wrap li span.fans-name{
     border-left: 2px solid #514f5d;
     cursor: pointer;
 }
+.gift-wrap{
+    padding: 10px 0 50px 0;
+}
 .gift-wrap .gift-title span.line-left,.gift-wrap .gift-title span.line-right{
     width: 140px;
     height: 1px;
     background: #6b6974;
     margin-top: 12px;
-
-
 }
 .gift-wrap .gift-title span.line-left:after,.gift-wrap .gift-title span.line-right:before{
     display: inline-block;
@@ -282,9 +320,7 @@ ul.live-gift-wrap li span.fans-name{
 .gift-wrap .gift-title span.line-right:before{
     float: left;
     margin: -2px 0 0 -6px;
-
 }
-
 .gift-wrap .gift-title{
     height: 32px;
     margin: 28px 0 4px 0;
@@ -295,7 +331,6 @@ ul.live-gift-wrap li span.fans-name{
     font-size: 12px;
     color: #ffe6cd;
     line-height: 18px;
-
 }
 .gift-content .gift-tips{
     display: inline-block;
@@ -310,7 +345,7 @@ ul.live-gift-wrap li span.fans-name{
     width: 48px;
     height: 48px;
     line-height: 50px;
-    margin: 0 4px;
+    margin: 4px;
     border: 1px solid #6b6974;
     border-radius: 4px;
     background-color: rgba(0,0,0,0.3);
@@ -352,9 +387,9 @@ ul.live-gift-wrap li span.fans-name{
 
 .charge-wrap{
     width: 100%;
-    position: absolute;
-    left: 0;
-    bottom: 0;
+    /*position: absolute;*/
+    /*left: 0;*/
+    /*bottom: 0;*/
     height: 44px;
     line-height: 44px;
     background: #000;
@@ -381,14 +416,13 @@ ul.live-gift-wrap li span.fans-name{
 
 }
 
-#live-wrap .live-footer{
+.live-footer{
+    width: 80%;
     clear: both;
     height: 60px;
     line-height: 60px;
     background: url("../img/live-bot-bg.png");
-
-
-
+    margin: 0 auto;
 }
 .live-footer{
     color: #999;
