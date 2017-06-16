@@ -127,7 +127,7 @@ class Circles extends Controller
                 $code = 200;
                 $circle = new Circle();
                 $cid = input('post.cid');
-                $description = input('post.description');
+                $description = $this->filterEmoji(input('post.description'));
                 $type = input('post.type');
                 $parent = input('post.parent') ? input('post.parent') : 0;
                 $pudid = input('post.pudid') ? input('post.pudid') : 0;
