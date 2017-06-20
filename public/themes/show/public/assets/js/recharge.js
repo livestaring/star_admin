@@ -26,7 +26,10 @@ $.JsonRpc(balance_param,function(data) {
 
 
 var req = {
-    url:'Recharges/buy'
+    url:'Recharges/buy',
+    data:{
+        type:30
+    }
 };
 var rc_pay_num = $(".rc_pay_num");
 

@@ -165,6 +165,7 @@ var iService = function(){
     function timeFormat(time){
         return String(time).slice(0,16).replace(/-/g,".").replace(/ /,"-");
     }
+
     /**
      * 描述：将日期格式化
      * @author zhou zheng
@@ -229,6 +230,18 @@ var iService = function(){
         n = (r1 >= r2) ? r1 : r2;
         return ((arg1 * m - arg2 * m) / m).toFixed(n);
     }
+
+    function inputAnimate(input_now){
+        $(input_now).off("focus").on("focus",function(){
+            $(this).stop().animate({"height":"100px"}, "fast");
+        });
+        $(input_now).off("blur").on("blur",function(){
+            if($(this).val()==""){
+                $(this).stop().animate({"height":"28px"}, "fast");
+            }
+        });
+    }
+
     return{
         headerMove:headerMove,
         focus_Fun:focus_Fun,
@@ -241,6 +254,15 @@ var iService = function(){
         accSub:accSub,
         getNowFormatDate:getNowFormatDate,
         AddDaysUtil:AddDaysUtil,
-        turnDateToString:turnDateToString
+        turnDateToString:turnDateToString,
+        inputAnimate:inputAnimate
     }
 }();
+
+
+
+
+
+
+
+

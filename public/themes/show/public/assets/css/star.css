@@ -318,6 +318,70 @@ span.cancel{
     margin-right: 10px;
 }
 
+.comments_wra{
+    clear: both;
+}
+
+.comments_wra li img{
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    margin-right: 10px;
+
+}
+.main_comment{
+    padding-bottom: 20px;
+}
+
+
+.info .name{
+    color: #333;
+    font-size: 14px;
+
+}
+.info .time{
+    color: #ccc;
+    font-size: 12px;
+
+}
+li.comment_list{
+    padding: 20px 0 24px 0;
+    border-top: 1px solid #ebebeb;
+}
+.auth_comment .comment{
+    padding: 20px 0 12px 0;
+    line-height: 20px;
+    color: #666;
+}
+.sub_comment_list .comment{
+    padding: 10px 0 8px;
+    line-height: 20px;
+    color: #666;
+}
+.auth_comment .comment,.auth_comment .sub_tool_group{
+    padding-left: 44px;
+}
+
+.sub_tool_group{
+    margin-bottom: 14px;
+}
+
+.sub_tool_group .reply_btn{
+    color: #669966;
+    cursor: pointer;
+}
+
+.sub_comment_list{
+    border-left: 1px solid #e8e8e8;
+    margin-left: 44px;
+    padding-left: 16px;
+}
+
+.sub_comment .name{
+    color: #80aa9d;
+    margin-right: 14px;
+}
+
 
 
 
