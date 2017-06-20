@@ -40,7 +40,7 @@ class Login extends Controller
                 $detail_id = $users['id'];
                 $user['udid'] = $detail_id;
                 $user['u_nickname'] = $users['u_nickname'];
-                $user['u_avatar'] = $users['u_avatar'];
+                $user['u_avatar'] = $users['u_avatar'] ? $users['u_avatar'] :'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
                 $user['u_sex'] = $users['u_sex'];
                 $user['u_age'] = $users['u_age'];
                 $user['u_province'] = $users['u_province'];
@@ -120,7 +120,7 @@ class Login extends Controller
                         $password = $this->spPassword(input('post.password'));
                         $detail['u_password'] = $password;
                         $detail['u_nickname'] = $nickname;
-                        $detail['u_avatar'] = '';
+                        $detail['u_avatar'] = 'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
                         $detail['u_createip'] = $ip;
                         $detail['u_lastip'] = $ip;
                         $detail['u_balance'] = LEVEL;
