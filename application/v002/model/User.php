@@ -54,8 +54,7 @@ class User
     public function balance($udId)
     {
         $usersDetail = Db::name('UsersDetail');
-        $usersDetailDb = $usersDetail->field('FORMAT(u_balance /100,2) as u_balance')->where('id',$udId)->find();
-        return $usersDetailDb;
+        return $usersDetail->field('FORMAT(u_balance /100,2) as u_balance')->where('id',$udId)->find();
     }
 
     public function score($udId)
