@@ -151,7 +151,6 @@ class Homes extends Controller
 
     /**
      * 回放直播
-     * 如果要收费暂时做不了
      */
     public function video()
     {
