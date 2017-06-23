@@ -44,7 +44,7 @@ class Message
         $message = db('Message');
         $where['id'] = $mid;
         $where['m_receive'] = $udId;
-        $message->where($where)->update(array('m_status'=>20));
+        $message->where($where)->update(['m_status'=>20]);
         $messageDb = $message->field('m_title,m_description,m_createtime,m_type')->where($where)->find();
         return $messageDb;
     }
@@ -77,7 +77,7 @@ class Message
     {
         $comment = Db::name('Comment');
         $where['c.c_udid'] = ['neq',$udId];
-        $comment->where('id',$cid)->update(array('c_status'=>20));
+        $comment->where('id',$cid)->update(['c_status'=>20]);
         unset($where['c.c_udid']);
         $data=$comment->field('c.id as cid,c.c_cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')->where('c.id',$cid)->find();
@@ -86,7 +86,7 @@ class Message
         $data['list']=$comment->field('c.c_cid,c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
             ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')
             ->where($where)->page($page,20)->order('c.id desc')->select();
-        $comment->alias('c')->where($where)->update(array('c_status'=>20));
+        $comment->alias('c')->where($where)->update(['c_status'=>20]);
         $num = $comment->alias('c')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -129,7 +129,7 @@ class Message
         }
         $where['c.c_type'] = 40;
         $where['c.c_udid'] = ['neq',$udId];
-        $comment->alias('c')->where($where)->update(array('c_status'=>20));
+        $comment->alias('c')->where($where)->update(['c_status'=>20]);
         unset($where['c.c_udid']);
         $data['list']=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,ud1.u_type as ctype,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar,ud2.u_type as ctype')->alias('c')
             ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')
@@ -146,7 +146,7 @@ class Message
         $where['c.c_parent'] = $parent;
         $where['c.c_type'] = 20;
         $where['c.c_udid'] = ['neq',$udId];
-        $comment->alias('c')->where($where)->update(array('c_status'=>20));
+        $comment->alias('c')->where($where)->update(['c_status'=>20]);
         unset($where['c.c_udid']);
         $data = $comment->field('c.c_cid,ci.c_content,ifnull(ci.c_images, "") as c_images,sl.s_udid,sl.s_name')->alias('c')
             ->join('Circle ci','ci.id = c.c_cid')
@@ -166,7 +166,7 @@ class Message
             ->join('UsersDetail ud2','c.c_parudid = ud2.id')
             ->where($where)->page($page,20)->order('c.id desc')->select();
         $where['c.c_udid'] = ['neq',$udId];
-        $comment->alias('c')->where($where)->update(array('c_status'=>20));
+        $comment->alias('c')->where($where)->update(['c_status'=>20]);
         $num = $comment->alias('c')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -179,7 +179,7 @@ class Message
         $where['m_receive'] = $udId;
         $where['m_status'] = 10;
         $where['m_type'] = $type;
-        $message->where($where)->update(array('m_status'=>20));
+        $message->where($where)->update(['m_status'=>20]);
         $msg['message'] = '已全部标记为已读';
         return $msg;
     }
