@@ -17,7 +17,8 @@ class Star
 {
     public function livePushUrl($streamId){
         $live = new Lives();
-        $list['rtmp'] = $live->getPushUrl($streamId, strtotime(date('Y-m-d H:i'))+86400);
+        $time = strtotime(date('Y-m-d H:i')) +86400;
+        $list['rtmp'] = $live->getPushUrl($streamId,$time);
         $list['channel'] = $streamId;
         return $list;
     }
@@ -139,7 +140,6 @@ class Star
                 $where['l_channel'] = $channel;
                 $live->where($where)->update(array('l_status'=>3));
                 $msg['message'] = '关闭直播，退出房间';
-                $msg['tim'] = '聊天室已被解散';
                 break;
             default:
                 $msg['message'] = '当前房间暂无直播';
@@ -201,7 +201,7 @@ class Star
 
     public function account($udId){
         $usersDetail = Db::name('UsersDetail');
-        $data = $usersDetail->field('u_balance,u_use,u_obtain')
+        $data = $usersDetail->field('FORMAT(u_balance /100,2) as u_balance,FORMAT(u_use /100,2) as u_use,FORMAT(u_obtain /100,2) as u_obtain')
             ->where('id',$udId)
             ->find();
         return $data;
