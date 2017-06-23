@@ -142,6 +142,7 @@ class Handle
             $data = [
                 'code'    => $this->getCode($exception),
                 'message' => $this->getMessage($exception),
+                'param'    => input('param.'),
             ];
             Log::write($data,'alert');
 
