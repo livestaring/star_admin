@@ -143,10 +143,20 @@ class Handle
                 'code'    => $this->getCode($exception),
                 'message' => $this->getMessage($exception),
             ];
+            Log::write($data,'alert');
 
             if (!Config::get('show_error_msg')) {
                 // 不显示详细错误信息
-                $data['message'] = Config::get('error_message');
+                //$data['message'] = Config::get('error_message');
+
+                $result = [
+                    'data' => ['message'=>'不...不要...不要这样!!!你会把我玩坏的::>_<::'],
+                    'code' => 666,
+                    'token' => null,
+                    'time' => $_SERVER['REQUEST_TIME'],
+                    'content'  => Config::get('error_message'),
+                ];
+                $data['message'] = json_encode($result);
             }
         }
 

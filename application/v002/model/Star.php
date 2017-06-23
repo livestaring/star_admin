@@ -17,7 +17,8 @@ class Star
 {
     public function livePushUrl($streamId){
         $live = new Lives();
-        $list['rtmp'] = $live->getPushUrl($streamId, strtotime(date('Y-m-d H:i'))+86400);
+        $time = strtotime(date('Y-m-d H:i')) +86400;
+        $list['rtmp'] = $live->getPushUrl($streamId,$time);
         $list['channel'] = $streamId;
         return $list;
     }
@@ -26,10 +27,12 @@ class Star
     {
         $liveList = Db::name('LiveList');
         $date = date('Y-m-d');
+        $where['l_udid'] = $udId;
+        $where['l_status'] = 10;
         $data['list'] = $liveList->field('id as l_id,l_udid,l_date,l_gift,l_package,l_startime,l_endtime')
-            ->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->page($page,20)
-            ->order('l_top desc,l_status asc,id desc')->select();
-        $num = $liveList->where('l_udid',$udId)->whereTime('l_date', '>=', $date)->count();
+            ->where($where)->whereTime('l_date', '>=', $date)->page($page,20)
+            ->order('l_top desc,l_date asc,l_startime asc')->select();
+        $num = $liveList->where($where)->whereTime('l_date', '>=', $date)->count();
         $data['num'] = $num;
         $data['page'] = $page;
         return $data;
@@ -38,7 +41,7 @@ class Star
     public function  advanceEnter($udId)
     {
         $starList = Db::name('StarList');
-        $date = $starList->field('s_udid,s_name,s_price /100 as s_price,s_image,s_lasttime')->where('s_udid',$udId)->find();
+        $date = $starList->field('s_udid,s_name,FORMAT(s_price /100,2) as s_price,s_image,s_lasttime')->where('s_udid',$udId)->find();
         if(date('Y-m-d H:i:s',strtotime('-1 month')) > $date['s_lasttime']){
             $date['edit'] = 1;
         }else{
@@ -137,7 +140,6 @@ class Star
                 $where['l_channel'] = $channel;
                 $live->where($where)->update(array('l_status'=>3));
                 $msg['message'] = '关闭直播，退出房间';
-                $msg['tim'] = '聊天室已被解散';
                 break;
             default:
                 $msg['message'] = '当前房间暂无直播';
@@ -199,7 +201,7 @@ class Star
 
     public function account($udId){
         $usersDetail = Db::name('UsersDetail');
-        $data = $usersDetail->field('u_balance,u_use,u_obtain')
+        $data = $usersDetail->field('FORMAT(u_balance /100,2) as u_balance,FORMAT(u_use /100,2) as u_use,FORMAT(u_obtain /100,2) as u_obtain')
             ->where('id',$udId)
             ->find();
         return $data;

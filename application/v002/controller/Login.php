@@ -40,7 +40,7 @@ class Login extends Controller
                 $detail_id = $users['id'];
                 $user['udid'] = $detail_id;
                 $user['u_nickname'] = $users['u_nickname'];
-                $user['u_avatar'] = $users['u_avatar'];
+                $user['u_avatar'] = $users['u_avatar'] ? $users['u_avatar'] :'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
                 $user['u_sex'] = $users['u_sex'];
                 $user['u_age'] = $users['u_age'];
                 $user['u_province'] = $users['u_province'];
@@ -49,12 +49,7 @@ class Login extends Controller
                 $user['u_balance'] = $users['u_balance']/100;
                 $user['u_type'] = $users['u_type'];
                 $user['u_score'] = $users['u_score'];
-                $user['level'] = ceil($users['u_score'] / LEVEL);
-                if($users['u_type'] == 100){
-                    $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detail_id)->find();
-                    $user['s_name'] = $starList['s_name'];
-                    $user['s_image'] = $starList['s_image'];
-                }
+                $user['level'] = floor($users['u_score'] / LEVEL);
             }else{
                 $detail['u_nickname'] = input('post.name');
                 $detail['u_avatar'] = input('post.icon');
@@ -72,7 +67,11 @@ class Login extends Controller
                 $user['u_nickname'] = input('post.name');
                 $user['u_avatar'] = input('post.icon');
                 $user['u_sex'] = input('post.gender');
-                $user['u_balance'] = '0';
+                $user['u_age'] = '0';
+                $user['u_province'] = '';
+                $user['u_city'] = '';
+                $user['u_region'] = '';
+                $user['u_balance'] = LEVEL;
                 $user['u_type'] = '0';
                 $user['u_score'] = '0';
                 $user['level'] = '1';
@@ -85,7 +84,7 @@ class Login extends Controller
                 $depot->insert($data);
             }
             $message = new Messages();
-            $message->account_import(array((string)$detail_id,input('post.name'),input('post.icon')));
+            $message->account_import([(string)$detail_id,input('post.name'),input('post.icon')]);
             $user['tim'] = $message->usrsig($detail_id);
             $token = $detail_id;
             $content = input('post.');
@@ -108,23 +107,26 @@ class Login extends Controller
     {
         if(request()->isPost()){
             $phone = input('post.phone');
-            $code = input('post.code');
-            $codes = cache($phone.'-'.$code);
             $usersDetail = Db::name('UsersDetail');
             $detail['u_phone'] = $phone;
             $DetailDb = $usersDetail->where($detail)->find();
             if(!$DetailDb){
+                $codes = cache($phone);
                 if($codes){
-                    if($codes == $code){
-                        cache($phone.'-'.$code, NULL);
+                    if($codes == input('post.code')){
+                        cache($phone, NULL);
                         $ip = request()->ip(1,true);
-                        $detail['u_password'] = $this->spPassword(input('post.password'));
-                        $detail['u_nickname'] = '新用户'.mb_substr($phone,7,4);
+                        $nickname = '新用户'.mb_substr($phone,7,4);
+                        $password = $this->spPassword(input('post.password'));
+                        $detail['u_password'] = $password;
+                        $detail['u_nickname'] = $nickname;
+                        $detail['u_avatar'] = 'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
                         $detail['u_createip'] = $ip;
                         $detail['u_lastip'] = $ip;
+                        $detail['u_balance'] = LEVEL;
                         $detail_id = $usersDetail->insertGetId($detail);
                         $user['udid'] = $detail_id;
-                        $user['u_nickname'] = $detail['u_nickname'];
+                        $user['u_nickname'] = $nickname;
                         $user['u_type'] = '0';
                         $user['u_score'] = '0';
                         $token = $detail_id;
@@ -177,35 +179,25 @@ class Login extends Controller
             $usersDetail = Db::name('UsersDetail');
             $detail['u_phone'] = input('post.phone');
             $detail['u_password'] = $this->spPassword(input('post.password'));
-            $detailDb = $usersDetail->where($detail)->find();
+            $detailDb = $usersDetail->field('id as udid,u_nickname,u_avatar,u_sex,u_age,u_province,u_city,u_region,FORMAT(u_balance /100,2) as u_balance,u_type,u_score')->where($detail)->find();
             if($detailDb){
                 $ip = request()->ip(1,true);
-                $token = $detailDb['id'];
-                $usersDetail->where('id',$detailDb['id'])->update(array('u_lastip'=>$ip));
-                $usersDetail->where('id',$detailDb['id'])->setInc('u_score');
-                $user['udid'] = $detailDb['id'];
-                $user['u_nickname'] = $detailDb['u_nickname'];
-                $user['u_avatar'] = $detailDb['u_avatar'];
-                $user['u_sex'] = $detailDb['u_sex'];
-                $user['u_age'] = $detailDb['u_age'];
-                $user['u_province'] = $detailDb['u_province'];
-                $user['u_city'] = $detailDb['u_city'];
-                $user['u_region'] = $detailDb['u_region'];
-                $user['u_balance'] = $detailDb['u_balance']/100;
-                $user['u_type'] = $detailDb['u_type'];
-                $user['u_score'] = $detailDb['u_score'];
-                $user['level'] = ceil($detailDb['u_score'] / LEVEL);
+                $token = $detailDb['udid'];
+                $usersDetail->where('id',$detailDb['udid'])->update(array('u_lastip'=>$ip));
+                $usersDetail->where('id',$detailDb['udid'])->setInc('u_score');
 
-                if($detailDb['u_type'] == 100){
-                    $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detailDb['id'])->find();
-                    $user['s_name'] = $starList['s_name'];
-                    $user['s_image'] = $starList['s_image'];
-                }
                 $code = 200;
                 $content = input('post.');
                 $message = new Messages();
-                $message->account_import(array((string)$user['udid'],$user['u_nickname'],$user['u_avatar']));
-                $user['tim'] = $message->usrsig($user['udid']);
+                $message->account_import(array((string)$detailDb['udid'],$detailDb['u_nickname'],$detailDb['u_avatar']));
+                if($detailDb['u_type'] == 100){
+                    $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detailDb['udid'])->find();
+                    $user['s_name'] = $starList['s_name'];
+                    $user['s_image'] = $starList['s_image'];
+                }
+                $user['level'] = floor($detailDb['u_score'] / LEVEL);
+                $user['tim'] = $message->usrsig($detailDb['udid']);
+                $user = array_merge($detailDb,$user);
             }else{
                 $code = 400;
                 $token = NULL;
@@ -260,38 +252,30 @@ class Login extends Controller
     {
         if (request()->isPost()) {
             $phone = input('post.phone');
-            $codes = session($phone);
-            $usersDetail = Db::name('UsersDetail');
-            $detail['u_phone'] = $phone;
-            $detailDb = $usersDetail->where($detail)->find();
-            if ($detailDb) {
-                if ($codes) {
-                    if (!empty($codes[input('post.code')])) {
-                        session($phone, null);
-                        $ip = request()->ip(1, true);
-                        $detail['u_password'] = $this->spPassword(input('post.password'));
-                        $detail['u_lastip'] = $ip;
-                        $usersDetail->where('id', $detailDb['id'])->update($detail);
-                        $code = 200;
-                        $token = NULL;
-                        $user['message'] = '密码重置成功';
-                        $content = input('post.');
-                    } else {
-                        $code = 400;
-                        $token = NULL;
-                        $user['message'] = '请检查验证码是否正确';
-                        $content = input('post.');
-                    }
+            $redisCode = cache($phone);
+            if ($redisCode) {
+                $code = input('post.code');
+                if ($redisCode == $code) {
+                    cache($phone, null);
+                    $ip = request()->ip(1, true);
+                    $detail['u_password'] = $this->spPassword(input('post.password'));
+                    $detail['u_lastip'] = $ip;
+                    $usersDetail = Db::name('UsersDetail');
+                    $usersDetail->where('u_phone', $phone)->update($detail);
+                    $code = 200;
+                    $token = NULL;
+                    $user['message'] = '密码重置成功';
+                    $content = input('post.');
                 } else {
                     $code = 400;
                     $token = NULL;
-                    $user['message'] = '请先获取验证码';
+                    $user['message'] = '请检查验证码是否正确';
                     $content = input('post.');
                 }
             } else {
                 $code = 400;
                 $token = NULL;
-                $user['message'] = '当前手机号未注册过';
+                $user['message'] = '请先获取验证码';
                 $content = input('post.');
             }
         } else {

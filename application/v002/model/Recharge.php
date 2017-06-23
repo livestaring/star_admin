@@ -9,41 +9,44 @@
 namespace app\v002\model;
 
 use alipay\AopClient;
-use wxpay\database\WxPayUnifiedOrder;
+use pgpay\Apple;
 use wxpay\WxPayApi;
 use think\Db;
 
 class Recharge
 {
-    public function buy()
+    public function buy($type,$page)
     {
         $config = Db::name('Config');
         $where['c_enabled'] = array('gt',0);
         $where['c_parent'] = 200;
-        $where['c_type'] = 10;
-        $data = $config->field('id as c_id,c_name,c_value')->where($where)->order('c_sort asc')->select();
+        $where['c_type'] = $type;
+        $data['list'] = $config->field('id as cid,c_name,c_description,FORMAT(c_value /100,2) as c_value,c_sort')->where($where)->page($page,20)->order('c_sort asc')->select();
+        $num = $config->where($where)->count();
+        $data['num'] = $num;
+        $data['page'] = $page;
         return $data;
     }
 
-    public function pay($udId,$type,$cid,$amount)
+    public function pay($udId,$type,$cid,$money)
     {
         $user = $this->user($udId);
-        $commodity = $this->commodity($cid,$amount);
-        if(!empty($order)){
-            $msg['message'] = '您所购买的商品已经下架';
+
+        $commodity = $this->commodity($cid,$money /100,$type);
+        if(empty($commodity)){
+            $msg['message'] = '未找到您所购买的商品';
             $msg['code'] = 400;
             return $msg;
         }
-
-        $uid = $user['id'] + 10000000;
-        $cid = $commodity['id'] + 100000;
-        $number = date('ymd').$uid.$cid.date('His');
-        $description = $user['u_nickname'].' 购买了 '.$commodity['c_name'].$commodity['c_description'];
+        $uid = $udId + 10000000;
+        $number = date('ymd').$uid.date('His');
+        $description = $user['u_nickname'].' 购买了 '.$commodity['c_name'];
         $order = Db::name('Order');
         $where['o_number'] = $number;
-        $where['o_udid'] = $user['id'];
-        $where['o_cid'] = $commodity['id'];
-        $where['o_money'] = $commodity['c_value'];
+        $where['o_udid'] = $udId;
+        $where['o_cid'] = $cid;
+        $where['o_money'] = $money;
+        $where['o_amount'] = $commodity['c_value'];
         $where['o_type'] = $type;
         $where['o_status'] = 10;
         $where['o_description'] = $description;
@@ -55,10 +58,10 @@ class Recharge
                 $content = array(
                     'body'=>$description,
                     'trade'=> $number,
-                    'total'=>round($commodity['c_value'],2),
+                    'total'=>round($money,2),
                 );
                 $msg = $wxpay->pay($content);
-                $order->where('id',$oid)->update(array('o_status'=>30,'o_content'=>$msg));
+                $order->where('id',$oid)->update(array('o_status'=>20,'o_content'=>$msg));
                 break;
 
             case 20:
@@ -68,62 +71,101 @@ class Recharge
                     'subject'=>'LiveStar 用户账户充值',
                     'out_trade_no'=> $number,
                     'timeout_express'=>'30m',
-                    'total_amount'=>round($commodity['c_value'],2),
+                    'total_amount'=>round($money,2),
                     'product_code'=>'QUICK_MSECURITY_PAY',
-                    'seller_id'=>$user['id']
+                    'seller_id'=>$udId
                 );
                 $msg = $aop->pay($content);
-                $order->where('id',$oid)->update(array('o_status'=>30,'o_content'=>json_encode($content)));
+                $order->where('id',$oid)->update(array('o_status'=>20,'o_content'=>json_encode($content)));
                 break;
             case 30:
-                $msg = $this->apple($user,$commodity);
-                $order->where('id',$oid)->update(array('o_status',20));
+                $order->where('id',$oid)->update(array('o_status'=>30));
+                $msg = array(
+                    'receipt'=>'',
+                    'number'=> $number,
+                    'cid'=> $cid,
+                    'amount'=>round($money,2),
+                    'udid'=>$udId
+                );
                 break;
             case 40:
                 $content = array(
                     'body'=>$description,
-                    'subject'=>'LiveStar 用户账户充值',
+                    'subject'=>'LiveStar 呼唤次数兑换',
                     'number'=> $number,
-                    'amount'=>round($commodity['c_value'],2),
-                    'udid'=>$user['id']
+                    'amount'=>round($money,2),
+                    'udid'=>$udId
                 );
+                $order->where('id',$oid)->update(array('o_status'=>50,'o_content'=>json_encode($content)));
+
                 $data['d_udid'] = $udId;
-                $data['d_cid'] = $commodity['id'];
+                $data['d_cid'] = $cid;
                 $data['d_type'] = 10;
-                $data['d_number'] = $commodity['c_sort'];
+                $data['d_number'] = $commodity['c_value'];
                 Db::name('Depot')->insert($data);
 
-                Db::name('Order')->where('id',$oid)->update(array('o_status'=>50,'o_content'=>json_encode($content)));
                 $users = Db::name('UsersDetail');
-                $users->where('id',$udId)->setDec('u_balance',$commodity['c_value']);
-                $users->where('id',$udId)->setInc('u_use',$commodity['c_value']);
-                $users->where('id',$udId)->setInc('u_score',$commodity['c_value']*30);
+                $users->where('id',$udId)->setDec('u_balance',$money);
+                $users->where('id',$udId)->setInc('u_use',$money);
+                $users->where('id',$udId)->setInc('u_score',$money*30);
                 $msg['message'] =  '兑换成功';
                 break;
             default:
                 $msg['message'] =  '请选择支付类型';
-
+                $msg['code'] = 400;
         }
         return $msg;
     }
 
-    public function apple($user,$order)
+    public function apple($udId,$cid,$amount,$number,$receipt)
     {
-        return null;
+        $where['o_number'] = $number;
+        $where['o_udid'] = $udId;
+        $where['o_cid'] = $cid;
+        $where['o_money'] = $amount;
+        $where['o_type'] = 30;
+        $where['o_status'] = 30;
+        $orders = Db::name('Order');
+        $userOrder = $orders->where($where)->find();
+        if($userOrder){
+            $apple = new Apple();
+            $result = $apple->receiptData($receipt,true);
+            $pid = substr($result['message']['product_id'],'-3')+220;
+            if($pid != $cid){
+                $msg['message'] = '您支付的商品信息与订单商品不符';
+                $msg['code'] = 400;
+                return $msg;
+            }
+            if($result['status']){
+                $orders->where($where)->update(array('o_status'=>50,'o_content'=>json_encode($result['message'])));
+                Db::name('UsersDetail')->where('id',$udId)->setInc('u_balance',$userOrder['o_amount']);
+                $user = new User();
+                $msg = $user->balance($udId);
+                $msg['message'] = '支付成功,金额已到账';
+            }else{
+                $orders->where($where)->update(array('o_status'=>40,'o_content'=>$result['message']));
+                $msg['message'] = $result['message'];
+                $msg['code'] = 400;
+            }
+        }else{
+            $msg['message'] = '未查询到订单信息,请重新下单';
+            $msg['code'] = 400;
+        }
+        return $msg;
     }
 
-
-    public function commodity($cid,$amount)
+    private function commodity($cid,$amount,$type)
     {
         $config = Db::name('Config');
         $where['id'] = $cid;
         $where['c_enabled'] = 1;
-        $where['c_value'] = $amount;
+        $where['c_type'] = $type;
+        $where['c_sort'] = $amount;
         $data = $config->where($where)->find();
         return $data;
     }
 
-    public function user($udId)
+    private function user($udId)
     {
         $usersDetail = Db::name('UsersDetail');
         $data = $usersDetail->where('id',$udId)->find();

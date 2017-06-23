@@ -56,7 +56,7 @@ class Model
     public function verifyCode($phone)
     {
         $code = rand(1000,9999);
-        cache($phone.'-'.$code, $code,15*60);
+        cache($phone, $code,15*60);
         return $code;
     }
 

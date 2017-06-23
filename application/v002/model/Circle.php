@@ -76,7 +76,6 @@ class Circle
     public function dynamic($udId,$description,$path,$file)
     {
         $circle = Db::name('Circle');
-
         $where['c_udid'] = $udId;
         $where['c_content'] = $description;
         $where['c_status'] = 10;
@@ -99,27 +98,45 @@ class Circle
 
     public function comSend($udId,$description,$cid,$parent,$pudid,$type)
     {
-        $comment = Db::name('Comment');
-        $where['c_cid'] = $cid;
-        $where['c_udid'] = $udId;
-        $where['c_parent'] = $parent;
-        $where['c_parudid'] = $pudid;
-        $where['c_content'] = $description;
-        $where['c_status'] = 10;
-        $where['c_type'] = $type;
-        $id = $comment->insertGetId($where);
-        $msg['comment'] = $comment->field('c.id as cid,c.c_cid,c.c_udid,ud.u_nickname,ud.u_avatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')
-            ->where('c.id',$id)
-            ->find();
-        $msg['message'] = '发送成功';
-        $circle = Db::name('Circle');
-        $circle->where('id',$cid)->setInc('c_comment');
-        $usersDetail = Db::name('UsersDetail');
-        $usersDetail->where('id',$udId)->setInc('u_score',6);
-        if($type == 10){
-            $shoutList = Db::name('ShoutList');
-            $shoutList->where('id',$cid)->setInc('s_comment');
+        if(empty($description)){
+            $msg['code'] = '400';
+            $msg['message'] = '暂时不可发布Emoji表情';
+        }else{
+            $comment = Db::name('Comment');
+            $where['c_cid'] = $cid;
+            $where['c_udid'] = $udId;
+            $where['c_parent'] = $parent;
+            $where['c_parudid'] = $pudid;
+            $where['c_content'] = $description;
+            $where['c_status'] = 10;
+            $where['c_type'] = $type;
+            $id = $comment->insertGetId($where);
+            $msg['comment'] = $comment->field('c.id as cid,c.c_cid,c.c_udid,ud.u_nickname,ud.u_avatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid')->alias('c')
+                ->join('UsersDetail ud','c.c_udid = ud.id')
+                ->where('c.id',$id)
+                ->find();
+            $msg['message'] = '发送成功';
+            switch ($type)
+            {
+                case 20:
+                    if(empty($parent) && empty($pudid)){
+                        $circle = Db::name('Circle');
+                        $circle->where('id',$cid)->setInc('c_comment');
+                    }
+                    break;
+                case 50:
+                    if(empty($parent) && empty($pudid)){
+                        $live = Db::name('Live');
+                        $live->where('id',$cid)->setInc('l_comment');
+                    }
+                    break;
+            }
+            $usersDetail = Db::name('UsersDetail');
+            $usersDetail->where('id',$udId)->setInc('u_score',6);
+            if($type == 10){
+                $shoutList = Db::name('ShoutList');
+                $shoutList->where('id',$cid)->setInc('s_comment');
+            }
         }
         return $msg;
     }
@@ -136,6 +153,7 @@ class Circle
         $comment = Db::name('Comment');
         $where['c.c_cid'] = $cid;
         $where['c.c_parent'] = 0;
+        $where['c.c_status'] = ['lt',30];
         $where['c.c_type'] = $type;
         $num = $comment->alias('c')->where($where)->count();
         $comment1=$comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_avatar')->alias('c')
@@ -146,7 +164,7 @@ class Circle
                 $parent[$k] = $v['cid'];
             }
             $where['c.c_parent'] = ['in',$parent];
-            $comment2=$comment->field('c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
+            $comment2=$comment->field('c.id as cid,c.c_udid,ud1.u_nickname as cnickname,ud1.u_avatar as cavatar,c.c_content,c.c_createtime,c.c_parent,c.c_parudid,ud2.u_nickname as pnickname,ud2.u_avatar as pavatar')->alias('c')
                 ->join('UsersDetail ud1','c.c_udid = ud1.id')->join('UsersDetail ud2','c.c_parudid = ud2.id')->order('c.id asc')->where($where)->select();
             foreach ($comment1 as $k1=>$v1){
                 $data['list'][$k1] = $v1;
@@ -196,7 +214,6 @@ class Circle
         $circle->where('id',$cid)->setInc('c_share');
         $usersDetail = Db::name('UsersDetail');
         $usersDetail->where('id',$udId)->setInc('u_score',10);
-        return $msg['msg'] = '分享成功';
-
+        return $msg['message'] = '分享成功';
     }
 }

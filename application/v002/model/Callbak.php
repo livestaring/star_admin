@@ -111,7 +111,9 @@ class Callbak
         {
             $where['id'] = $liveDb['id'];
             $upData['l_status'] = 9;
-            $upData['l_image'] = $data['coverUrl'];
+            if(!empty($data['coverUrl'])){
+                $upData['l_image'] = $data['coverUrl'];
+            }
             $upData['l_video'] = $data['fileId'];
             $live->where($where)->update($upData);
         }

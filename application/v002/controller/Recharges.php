@@ -23,7 +23,9 @@ class Recharges extends Controller
             if($this->authentication($udId,$token)) {
                 $code = 200;
                 $recharges = new Recharge();
-                $types = $recharges->buy();
+                $type = input('post.type');
+                $page = input('post.page') ? input('post.page') : 1;
+                $types = $recharges->buy($type,$page);
                 $content = input('post.');
             }else{
                 return false;
@@ -48,7 +50,7 @@ class Recharges extends Controller
                 $code = 200;
                 $type = input('post.type');
                 $cid = input('post.cid');
-                $amount = input('post.amount');
+                $amount = input('post.amount') *100;
                 $recharge = new Recharge();
                 $types = $recharge->pay($udId,$type,$cid,$amount);
                 $content = input('post.');
@@ -67,19 +69,25 @@ class Recharges extends Controller
     }
 
     /**
-     * 购买类型
+     * Iphone支付
      */
-    public function convert()
+    public function apple()
     {
         if(request()->isPost()){
             $udId = input('post.udid');
             $token = input('post.token');
             if($this->authentication($udId,$token)) {
                 $code = 200;
-                $recharges = new Recharge();
                 $cid = input('post.cid');
-                $types = $recharges->convert($udId,$cid);
+                $amount = input('post.amount');
+                $number = input('post.number');
+                $receipt = input('post.receipt');
+                $recharge = new Recharge();
+                $types = $recharge->apple($udId,$cid,$amount,$number,$receipt);
                 $content = input('post.');
+                if(!empty($types['code'])){
+                    $code = $types['code'];
+                }
             }else{
                 return false;
             }
