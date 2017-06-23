@@ -74,11 +74,6 @@ class Gift
                 $msg['list'] = [];
                 $msg['message'] = '没有符合的礼品类型';
         }
-        if($type != 100){
-            $user = new User();
-            $balance = $user->balance($udId);
-            $msg['u_balance'] = $balance['u_balance'];
-        }
         return $msg;
     }
 
@@ -180,7 +175,11 @@ class Gift
             $msg['message'] = '您的账户余额不足';
             $msg['code'] = 400;
         }else{
-            $msg['number'] = $depotDb['d_number'];
+            if(empty($depotDb['d_number'])){
+                $msg['number'] = 0;
+            }else{
+                $msg['number'] = $depotDb['d_number'];
+            }
             $users->where('id',$udId)->setDec('u_balance',$configDb['c_value']*100);
             $users->where('id',$udId)->setInc('u_use',$configDb['c_value']*100);
             $users->where('id',$receive)->setInc('u_obtain',$configDb['c_value']*100);
@@ -196,6 +195,9 @@ class Gift
             $usersDetail->where('id',$udId)->setInc('u_score',$configDb['c_value']/100*30);
             $msg['message'] = '已向明星送出 '.$configDb['c_name'];
         }
+        $user = new User();
+        $balance = $user->balance($udId);
+        $msg['u_balance'] = $balance['u_balance'];
         return $msg;
     }
 
@@ -251,6 +253,9 @@ class Gift
             }
 
         }
+        $user = new User();
+        $balance = $user->balance($udId);
+        $msg['u_balance'] = $balance['u_balance'];
         return $msg;
     }
 
@@ -304,6 +309,9 @@ class Gift
                 $msg['code'] = 400;
             }
         }
+        $user = new User();
+        $balance = $user->balance($udId);
+        $msg['u_balance'] = $balance['u_balance'];
         return $msg;
     }
 	
