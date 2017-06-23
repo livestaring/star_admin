@@ -296,49 +296,6 @@ class Home
         return $msg;
     }
 
-    public function shout($udId,$shout)
-    {
-        $subscribe = Db::name('Subscribe');
-        $where['s_udid'] = $udId;
-        $where['s_follow'] = $shout;
-        $where['s_type'] = 30;
-        $Subscribe = $subscribe->where($where)->find();
-        $status = 0;
-        if($Subscribe){
-            $status = $Subscribe['s_status'];
-        }
-        switch ($status){
-            case 10:
-                $msg['message'] = '您已取消点亮';
-                $msg['status'] = '20';
-                $subscribe->where($where)->setField('s_status', 20);
-                $shoutList = Db::name('ShoutList');
-                $shoutList->where('id',$shout)->setDec('s_number');
-                break;
-            case 20:
-                $msg['message'] = '点亮成功';
-                $msg['status'] = '10';
-                $subscribe->where($where)->setField('s_status', 10);
-                $shoutList = Db::name('ShoutList');
-                $shoutList->where('id',$shout)->setInc('s_number');
-                break;
-            default:
-                $msg['message'] = '点亮成功';
-                $msg['status'] = '10';
-                $where['s_status'] = 10;
-                $subscribe->insert($where);
-                $shoutList = Db::name('ShoutList');
-                $shoutList->where('id',$shout)->setInc('s_number');
-                $usersDetail = Db::name('UsersDetail');
-                $usersDetail->where('id',$udId)->setInc('u_score',8);
-                break;
-        }
-        $shoutListDb = $shoutList->where('id',$shout)->find();
-        $msg['sid'] = $shoutListDb['id'];
-        $msg['number'] = $shoutListDb['s_number'];
-        return $msg;
-    }
-
     public function shoutList($udId,$page,$shout=20)
     {
         $where['sl.s_status'] = ['eq',10];
@@ -354,7 +311,6 @@ class Home
         $data['page'] = $page;
         return $data;
     }
-
 
     public function star($udId,$sid)
     {
