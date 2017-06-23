@@ -31,6 +31,7 @@ class Recharge
     public function pay($udId,$type,$cid,$money)
     {
         $user = $this->user($udId);
+
         $commodity = $this->commodity($cid,$money /100,$type);
         if(empty($commodity)){
             $msg['message'] = '未找到您所购买的商品';
@@ -136,11 +137,11 @@ class Recharge
                 return $msg;
             }
             if($result['status']){
+                $orders->where($where)->update(array('o_status'=>50,'o_content'=>json_encode($result['message'])));
+                Db::name('UsersDetail')->where('id',$udId)->setInc('u_balance',$userOrder['o_amount']);
                 $user = new User();
                 $msg = $user->balance($udId);
                 $msg['message'] = '支付成功,金额已到账';
-                $orders->where($where)->update(array('o_status'=>50,'o_content'=>json_encode($result['message'])));
-                Db::name('UsersDetail')->where('id',$udId)->setInc('u_obtain',$userOrder['o_amount']);
             }else{
                 $orders->where($where)->update(array('o_status'=>40,'o_content'=>$result['message']));
                 $msg['message'] = $result['message'];
@@ -152,7 +153,6 @@ class Recharge
         }
         return $msg;
     }
-
 
     private function commodity($cid,$amount,$type)
     {
