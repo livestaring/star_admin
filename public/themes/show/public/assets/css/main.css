@@ -1149,7 +1149,7 @@ ul.comments_wra p.user_comments {
     margin: 0 6px;
 }
 .comments_wra li{
-    margin-bottom: 16px;
+    margin-bottom: 0px;
 }
 .comments_wra .user_info .user_name{
     color: #333;
