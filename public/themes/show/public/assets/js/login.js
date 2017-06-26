@@ -145,63 +145,70 @@ $(function(){
             return false;
         }
 
-        $.ajax({
-            type: "post",
-            url: urlp,
-            datatype: "JSON",
-            data: {
-                url:'Login/signIn',
-                data: {
-                    phone:$(".login_wra .mobilePhone").val(),
-                    password:$(".login_wra .password").val()
-                }
-            },
-            success: function (obj) {
-                /* var result = obj;
-                 if(!typeof(obj) == "object"){
-                 result = $.parseJSON(obj);
-                 }
-                 console.log(result);*/
-                console.log(obj);
-                var result_txt = obj;
-                var result =  $.parseJSON(result_txt);
-                if(result.code==200){
-                    $.cookie("set", {
-                        duration: 365,
-                        name: 'login',
-                        value: result_txt
-                    });
-                    //经验值和余额
-                    localStorage.u_nickname = result.data.u_nickname;
-                    localStorage.u_avatar = result.data.u_avatar;
-                    localStorage.u_score = result.data.u_score;
-                    localStorage.u_balance = result.data.u_balance*100/100;
-                    localStorage.udid = result.data.udid;
-                    localStorage.token = result.token;
-                    localStorage.u_type = result.data.u_type;
-                    localStorage.tim = result.data.tim;
-                    localStorage.level = result.data.level;
-                    //window.location.href = urlf;
-                    if(result.data.u_type == 100){
-                     window.location.href = urls;
-                     }else{
-                     window.location.href = urlf;
-                     }
-                }else {
-                    //设置是否需要登录时有图片验证码
-                    console.log(img_code_verify_flag);
-                    if(!img_code_verify_flag){
-                        $.cookie("set", {
-                            duration: 365,
-                            name: 'login_flag',
-                            value: 0
-                        });
+        layui.use('layer', function(){
+            var layer = layui.layer;
+            layer.ready(function(){
+                var load_index = layer.load(0);
+                $.ajax({
+                    type: "post",
+                    url: urlp,
+                    datatype: "JSON",
+                    data: {
+                        url:'Login/signIn',
+                        data: {
+                            phone:$(".login_wra .mobilePhone").val(),
+                            password:$(".login_wra .password").val()
+                        }
+                    },
+                    success: function (obj) {
+                        /* var result = obj;
+                         if(!typeof(obj) == "object"){
+                         result = $.parseJSON(obj);
+                         }
+                         console.log(result);*/
+                        console.log(obj);
+                        var result_txt = obj;
+                        var result =  $.parseJSON(result_txt);
+                        if(result.code==200){
+                            $.cookie("set", {
+                                duration: 365,
+                                name: 'login',
+                                value: result_txt
+                            });
+                            //经验值和余额
+                            localStorage.u_nickname = result.data.u_nickname;
+                            localStorage.u_avatar = result.data.u_avatar;
+                            localStorage.u_score = result.data.u_score;
+                            localStorage.u_balance = result.data.u_balance.replace(/,/g,"")*100/100;
+                            localStorage.udid = result.data.udid;
+                            localStorage.token = result.token;
+                            localStorage.u_type = result.data.u_type;
+                            localStorage.tim = result.data.tim;
+                            localStorage.level = result.data.level;
+                            //window.location.href = urlf;
+                            if(result.data.u_type == 100){
+                             window.location.href = urls;
+                             }else{
+                             window.location.href = urlf;
+                             }
+                        }else {
+                            //设置是否需要登录时有图片验证码
+                            console.log(img_code_verify_flag);
+                            if(!img_code_verify_flag){
+                                $.cookie("set", {
+                                    duration: 365,
+                                    name: 'login_flag',
+                                    value: 0
+                                });
+                            }
+                        }
+                        layer.close(load_index);
+                    },
+                    error: function () {
+                        console.log("error");
                     }
-                }
-            },
-            error: function () {
-                console.log("error");
-            }
+                });
+            });
         });
     });
 
