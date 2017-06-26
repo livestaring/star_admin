@@ -157,40 +157,6 @@
                 <span class="fr cancel_btn">取消</span>
             </div>
         </li>
-
-        <li class="clearfix comment_list">
-            <div class="auth_comment">
-                <img class="fl auth_pic" src="http://avatar.kancloud.cn/0e/b52592bc13e5fa22465f5f3a14881a" alt="">
-                <div class="info fl">
-                    <p class="name">若璃23</p>
-                    <p class="time">2017-06-09 15:47</p>
-                </div>
-                <p class="comment" style="clear:both">看看</p>
-                <div class="sub_tool_group clearfix">
-                    <span data-name="若璃23" data-cid="32" data-c_udid="23" data-c_parudid="32" class="reply_btn fl">回复</span>
-                </div>
-            </div>
-            <div class="sub_comment_list">
-                <div class="sub_comment">
-                    <div class="info">
-                        <span class="name">若璃23：回复若璃23</span>
-                        <span class="time">2017-06-09 15:47</span>
-                    </div>
-                    <p class="comment">啦啦啦</p>
-                    <div class="sub_tool_group clearfix">
-                        <span data-name="若璃23" data-cid="33" data-c_udid="23" data-c_parudid="32" class="reply_btn fl">回复</span>
-                    </div>
-                </div>
-            </div>
-            <!--评论input-->
-            <div class="new_comment clearfix displayNone" style="display: block;">
-                <div class="clearfix user_input_wrap">
-                    <textarea placeholder="若璃回复若璃23" name="" id="" class="user_input fr" cols="30" rows="10" data-c_udid="23" data-user_name="若璃" data-reply_name="若璃23" data-parentid="32" style="height: 28px;"></textarea>
-                </div>
-                <span class="fr send_btn">回复</span>
-                <span class="fr cancel_btn">取消</span>
-            </div>
-        </li>
     </ul>
 </div>
 
@@ -200,6 +166,58 @@
 <script>
     $(function(){
         iService.headerMove(2);
+
+        //点击回复时候的改变
+        var reply_Fun = function(ele_cur){
+            var new_comment = ele_cur.parents("li").children(".new_comment"),user_input = new_comment.find(".user_input");
+            new_comment.slideDown("fast");
+            iService.inputAnimate(user_input);
+            var name = ele_cur.data("name"),c_parent = ele_cur.data("c_parent"),c_udid = ele_cur.data("c_udid");
+            user_input.attr("placeholder","回复"+name);
+            user_input.data({"c_parent":c_parent,"c_udid":c_udid,"name": name});
+        };
+
+        //回复留言消息
+        var send_Fun = function(send_now){
+            var user_input = send_now.parents(".new_comment").find(".user_input");
+            var comList_param = {
+                url:'Circles/comSend',
+                data:{
+                    cid: localStorage.udid,
+                    description: user_input.val(),
+                    parent: user_input.data("c_parent"),
+                    pudid: user_input.data("c_udid"),
+                    type: 30
+                }
+            };
+            $.JsonRpc(comList_param,function(data){
+                console.log(data);
+                if(data.code==200){
+                    data = data.data;
+                    console.log(data);
+                    var tpl =
+                        '<div class="sub_comment">'+
+                        '<div class="info">'+
+                        '<span class="name">'+localStorage.u_nickname+'回复：'+user_input.data("name")+'</span>'+
+                        '<span class="time">'+iService.timeFormat(data.comment.c_createtime)+'</span>'+
+                        '</div>'+
+                        '<p class="comment">'+data.comment.c_content+'</p>'+
+                        '<div class="sub_tool_group clearfix">'+
+                        '<span data-c_parent="'+data.comment.c_parent+'" data-c_udid="'+data.comment.c_udid+'" data-name="'+localStorage.u_nickname+'" class="reply_btn fl">回复</span>'+
+                        '</div>'+
+                        '</div>';
+                    var sub_comment_list_now = send_now.parents(".comment_list").find(".sub_comment_list");
+                    $(tpl).appendTo(sub_comment_list_now);
+
+                    user_input.val("").stop().animate({"height":"28px"}, "fast");
+                    send_now.parents(".new_comment").slideUp("fast");
+                    $(".reply_btn").off("click").on("click",function(){
+                        reply_Fun($(this));
+                    });
+                }
+            });
+        };
+
         var leave_param = {
             url:'Circles/comList',
             data:{
@@ -208,6 +226,8 @@
                 page: 1
             }
         };
+
+//        留言列表
         $.JsonRpc(leave_param,function(data){
             console.log(data);
             $(".message_total").html(data.data.num+"留言");
@@ -256,69 +276,17 @@
                 });
 
                 $(".comments_wra").html(tpl);
-
                 $(".reply_btn").off("click").on("click",function(){
-                    var new_comment = $(this).parents("li").children(".new_comment"),
-                        user_input = new_comment.find(".user_input");
-                    new_comment.slideDown("fast");
-                    iService.inputAnimate(user_input);
-                    var name = $(this).data("name"),c_parent = $(this).data("c_parent"),c_udid = $(this).data("c_udid");
-                    user_input.attr("placeholder","回复"+name);
-                    user_input.data({"c_parent":c_parent,"c_udid":c_udid,"name": name});
+                    reply_Fun($(this));
                 });
-
                 $(".cancel_btn").on("click",function(){
                     var new_comment = $(this).parents(".new_comment");
                     new_comment.slideUp("fast");
 
                 });
-
-
                 $(".send_btn").on("click",function(){
-
                     var send_now = $(this);
-
-                    var user_input = send_now.parents(".new_comment").find(".user_input");
-                    var comList_param = {
-                        url:'Circles/comSend',
-                        data:{
-                            cid: localStorage.udid,
-                            description: user_input.val(),
-                            parent: user_input.data("c_parent"),
-                            pudid: user_input.data("c_udid"),
-                            type: 30
-                        }
-                    };
-                    $.JsonRpc(comList_param,function(data){
-                        console.log(data);
-                        if(data.code==200){
-                            data = data.data;
-                            console.log(data);
-                            tpl =
-                                    '<div class="sub_comment">'+
-                                    '<div class="info">'+
-                                    '<span class="name">'+localStorage.u_nickname+'回复：'+user_input.data("name")+'</span>'+
-                                    '<span class="time">'+iService.timeFormat(data.comment.c_createtime)+'</span>'+
-                                    '</div>'+
-                                    '<p class="comment">'+data.comment.c_content+'</p>'+
-                                    '<div class="sub_tool_group clearfix">'+
-                                    '<span data-c_parent="'+data.comment.c_parent+'" data-c_udid="'+data.comment.c_udid+'" data-name="'+localStorage.u_nickname+'" class="reply_btn fl">回复</span>'+
-                                    '</div>'+
-                                    '</div>';
-                            var sub_comment_list_now = send_now.parents(".comment_list").find(".sub_comment_list");
-                            $(tpl).appendTo(sub_comment_list_now);
-                            user_input.val("").stop().animate({"height":"28px"}, "fast");
-                            send_now.parents(".new_comment").slideUp("fast");
-                            $(".reply_btn").off("click").on("click",function(){
-                                var new_comment = $(this).parents("li").children(".new_comment"),user_input = new_comment.find(".user_input");
-                                new_comment.slideDown("fast");
-                                iService.inputAnimate(user_input);
-                                var name = $(this).data("name"),c_parent = $(this).data("c_parent"),c_udid = $(this).data("c_udid");
-                                user_input.attr("placeholder","回复"+name);
-                                user_input.data({"c_parent":c_parent,"c_udid":c_udid,"name": name});
-                            });
-                        }
-                    });
+                    send_Fun(send_now);
                 });
             }
         })
