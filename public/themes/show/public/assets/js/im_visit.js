@@ -1,0 +1,473 @@
+/**
+ * Created by asus on 2017/6/23.
+ */
+
+$(function(){
+
+    //监听 申请加群 系统消息
+    function onApplyJoinGroupRequestNotify(notify) {
+        webim.Log.warn("执行 加群申请 回调：" + JSON.stringify(notify));
+        var timestamp = notify.MsgTime;
+        var reportTypeCh = "[申请加群]";
+        var content = notify.Operator_Account + "申请加入你的群";
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, timestamp);
+    }
+
+//监听 申请加群被同意 系统消息
+    function onApplyJoinGroupAcceptNotify(notify) {
+        webim.Log.warn("执行 申请加群被同意 回调：" + JSON.stringify(notify));
+        var reportTypeCh = "[申请加群被同意]";
+        var content = notify.Operator_Account + "同意你的加群申请，附言：" + notify.RemarkInfo;
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 申请加群被拒绝 系统消息
+    function onApplyJoinGroupRefuseNotify(notify) {
+        webim.Log.warn("执行 申请加群被拒绝 回调：" + JSON.stringify(notify));
+        var reportTypeCh = "[申请加群被拒绝]";
+        var content = notify.Operator_Account + "拒绝了你的加群申请，附言：" + notify.RemarkInfo;
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 被踢出群 系统消息
+    function onKickedGroupNotify(notify) {
+        webim.Log.warn("执行 被踢出群  回调：" + JSON.stringify(notify));
+        var reportTypeCh = "[被踢出群]";
+        var content = "你被管理员" + notify.Operator_Account + "踢出该群";
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 解散群 系统消息
+    function onDestoryGroupNotify(notify) {
+        webim.Log.warn("执行 解散群 回调：" + JSON.stringify(notify));
+        var reportTypeCh = "[群被解散]";
+        var content = "群主" + notify.Operator_Account + "已解散该群";
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 创建群 系统消息
+    function onCreateGroupNotify(notify) {
+        webim.Log.warn("执行 创建群 回调：" + JSON.stringify(notify));
+        var reportTypeCh = "[创建群]";
+        var content = "你创建了该群";
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 被邀请加群 系统消息
+    function onInvitedJoinGroupNotify(notify) {
+        webim.Log.warn("执行 被邀请加群  回调: " + JSON.stringify(notify));
+        var reportTypeCh = "[被邀请加群]";
+        var content = "你被管理员" + notify.Operator_Account + "邀请加入该群";
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 主动退群 系统消息
+    function onQuitGroupNotify(notify) {
+        webim.Log.warn("执行 主动退群  回调： " + JSON.stringify(notify));
+        var reportTypeCh = "[主动退群]";
+        var content = "你退出了该群";
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 被设置为管理员 系统消息
+    function onSetedGroupAdminNotify(notify) {
+        webim.Log.warn("执行 被设置为管理员  回调：" + JSON.stringify(notify));
+        var reportTypeCh = "[被设置为管理员]";
+        var content = "你被群主" + notify.Operator_Account + "设置为管理员";
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 被取消管理员 系统消息
+    function onCanceledGroupAdminNotify(notify) {
+        webim.Log.warn("执行 被取消管理员 回调：" + JSON.stringify(notify));
+        var reportTypeCh = "[被取消管理员]";
+        var content = "你被群主" + notify.Operator_Account + "取消了管理员资格";
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 群被回收 系统消息
+    function onRevokeGroupNotify(notify) {
+        webim.Log.warn("执行 群被回收 回调：" + JSON.stringify(notify));
+        var reportTypeCh = "[群被回收]";
+        var content = "该群已被回收";
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+//监听 用户自定义 群系统消息
+    function onCustomGroupNotify(notify) {
+        webim.Log.warn("执行 用户自定义系统消息 回调：" + JSON.stringify(notify));
+        var reportTypeCh = "[用户自定义系统消息]";
+        var content = notify.UserDefinedField;//群自定义消息数据
+        showGroupSystemMsg(notify.ReportType, reportTypeCh, notify.GroupId, notify.GroupName, content, notify.MsgTime);
+    }
+
+    //监听 群资料变化 群提示消息
+    function onGroupInfoChangeNotify(groupInfo) {
+        webim.Log.warn("执行 群资料变化 回调： " + JSON.stringify(groupInfo));
+        var groupId = groupInfo.GroupId;
+        var newFaceUrl = groupInfo.GroupFaceUrl;//新群组图标, 为空，则表示没有变化
+        var newName = groupInfo.GroupName;//新群名称, 为空，则表示没有变化
+        var newOwner = groupInfo.OwnerAccount;//新的群主id, 为空，则表示没有变化
+        var newNotification = groupInfo.GroupNotification;//新的群公告, 为空，则表示没有变化
+        var newIntroduction = groupInfo.GroupIntroduction;//新的群简介, 为空，则表示没有变化
+        if (newName) {
+            //更新群组列表的群名称
+            //To do
+            webim.Log.warn("群id=" + groupId + "的新名称为：" + newName);
+        }
+    }
+
+    //显示一条群组系统消息
+    function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg_time) {
+        var sysMsgStr = "收到一条群系统消息: type=" + type + ", typeCh=" + typeCh + ",群ID=" + group_id + ", 群名称=" + group_name + ", 内容=" + msg_content + ", 时间=" + webim.Tool.formatTimeStamp(msg_time);
+        webim.Log.warn(sysMsgStr);
+        alert(sysMsgStr);
+    }
+    //        im_group_notice--------------endendendendendendendendendendendendendend
+
+    //监听大群新消息（普通，点赞，提示，红包）
+    function onBigGroupMsgNotify(msgList) {
+        for (var i = msgList.length - 1; i >= 0; i--) {
+            //遍历消息，按照时间从后往前
+            var msg = msgList[i];
+            //console.warn(msg);
+            webim.Log.warn('receive a new avchatroom group msg: ' + msg.getFromAccountNick());
+            //显示收到的消息
+            console.log(msg);
+//                        showMsg(msg);
+        }
+    }
+
+    //监听新消息(私聊(包括普通消息、全员推送消息)，普通群(非直播聊天室)消息)事件
+    //newMsgList 为新消息数组，结构为[Msg]
+    function onMsgNotify(newMsgList) {
+        var newMsg;
+        for (var j in newMsgList) {
+            //遍历新消息
+            newMsg = newMsgList[j];
+//                        handlderMsg(newMsg);//处理新消息
+        }
+    }
+
+    var identifier = localStorage.udid||"",
+        headurl = localStorage.u_avatar||"",
+        identifierNick = localStorage.u_nickname||"",
+        userSig = localStorage.tim||"",
+        avChatRoomId = String(iService.getQueryString("channel"));
+
+    console.log(avChatRoomId);
+
+    /*sdkAppID	用户标识接入SDK的应用ID，必填	String
+     appIDAt3rd	App用户使用OAuth授权体系分配的Appid，和sdkAppID一样，必填	String
+     accountType	账号类型，必填	Integer
+     identifier	用户帐号，选填	String
+     identifierNick	用户昵称，选填	String
+     userSig*/
+
+    //发送消息的时候转成json字符串
+    var get_msg_string = function(msg,msg_type){
+        var msg_json = {
+            level: localStorage.level,
+            userId:localStorage.udid,
+            headPic:localStorage.u_avatar,
+            msg:msg,
+            nickName:localStorage.u_nickname,
+            userAction:msg_type
+        };
+        msg_json = JSON.stringify(msg_json);
+        //return msg_json.replace(new RegExp(/"/g),'&quot;');
+        return msg_json;
+    };
+
+    //接收消息的时候转成json对象
+    var get_msg_json = function(msg){
+        msg = msg.getElems()[0].getContent().getText();
+        msg = $.parseJSON(msg);
+        return msg;
+    };
+
+    var sdkAppID = 1400023198;
+    var accountType = 10056;
+    var loginInfo = {
+        'sdkAppID': sdkAppID, //用户所属应用id,必填
+        'appIDAt3rd': sdkAppID, //用户所属应用id，必填
+        'accountType': accountType, //用户所属应用帐号类型，必填
+        'identifier': identifier, //当前用户ID,必须是否字符串类型，选填
+        'identifierNick': identifierNick, //当前用户昵称，选填
+        'userSig': userSig, //当前用户身份凭证，必须是字符串类型，选填
+        'headurl': headurl //当前用户默认头像，选填
+    };
+    var selType = webim.SESSION_TYPE.GROUP;
+    var selToID = avChatRoomId;//当前选中聊天id（当聊天类型为私聊时，该值为好友帐号，否则为群号）
+    var selSess = null;//当前聊天会话
+    var selSessHeadUrl = ""; //默认群组头像
+
+    //发送消息(普通消息)
+    function onSendMsg(msgtype,gift_msg) {
+        if (!loginInfo.identifier) {
+            //未登录
+            if (accountMode == 1) {
+                //托管模式
+                //将account_type保存到cookie中,有效期是1天
+                webim.Tool.setCookie('accountType', loginInfo.accountType, 3600 * 24);
+                //调用tls登录服务
+                tlsLogin();
+            } else {
+                //独立模式
+                alert('请填写帐号和票据');
+            }
+            return;
+        }
+
+        if (!selToID) {
+            alert("您还没有进入房间，暂不能聊天");
+            $("#send_msg_text").val('');
+            return;
+        }
+        //获取消息内容
+        var msgtosend;
+        if(msgtype==1){
+            msgtosend = "文本框的字文本框的字文本框的字文本框的字文本框的字文本框的字";
+        }else if(msgtype==8){
+            msgtosend = gift_msg;
+        }else if(msgtype==3){
+            msgtosend = "退出了直播间";
+        }
+        var msgLen = webim.Tool.getStrBytes(msgtosend);
+        if (msgtosend.length < 1) {
+            alert("发送的消息不能为空!");
+            return;
+        }
+
+        var maxLen, errInfo;
+        /*   if (selType == webim.SESSION_TYPE.GROUP) {
+         maxLen = webim.MSG_MAX_LENGTH.GROUP;
+         errInfo = "消息长度超出限制(最多" + Math.round(maxLen / 3) + "汉字)";
+         } else {
+         maxLen = webim.MSG_MAX_LENGTH.C2C;
+         errInfo = "消息长度超出限制(最多" + Math.round(maxLen / 3) + "汉字)";
+         }*/
+        if (msgLen > maxLen) {
+            alert(errInfo);
+            return;
+        }
+
+        if (!selSess) {
+            selSess = new webim.Session(selType, selToID, selToID, selSessHeadUrl, Math.round(new Date().getTime() / 1000));
+        }
+        var isSend = true;//是否为自己发送
+        var seq = -1;//消息序列，-1表示sdk自动生成，用于去重
+        var random = Math.round(Math.random() * 4294967296);//消息随机数，用于去重
+        var msgTime = Math.round(new Date().getTime() / 1000);//消息时间戳
+        var subType;//消息子类型
+
+        if (selType == webim.SESSION_TYPE.GROUP) {
+            //群消息子类型如下：
+            //webim.GROUP_MSG_SUB_TYPE.COMMON-普通消息,
+            //webim.GROUP_MSG_SUB_TYPE.LOVEMSG-点赞消息，优先级最低
+            //webim.GROUP_MSG_SUB_TYPE.TIP-提示消息(不支持发送，用于区分群消息子类型)，
+            //webim.GROUP_MSG_SUB_TYPE.REDPACKET-红包消息，优先级最高
+            //subType = webim.GROUP_MSG_SUB_TYPE.COMMON;
+            subType = webim.GROUP_MSG_SUB_TYPE.MSG_NONE;
+        } else {
+            //C2C消息子类型如下：
+            //webim.C2C_MSG_SUB_TYPE.COMMON-普通消息,
+            subType = webim.C2C_MSG_SUB_TYPE.COMMON;
+        }
+        subType = msgtype;
+        var msg = new webim.Msg(selSess, isSend, seq, random, msgTime, loginInfo.identifier, subType, loginInfo.identifierNick);
+        //解析文本和表情
+        var expr = /\[[^[\]]{1,3}\]/mg;
+        var emotions = msgtosend.match(expr);
+        var text_obj, face_obj, tmsg, emotionIndex, emotion, restMsgIndex;
+        if (!emotions || emotions.length < 1) {
+            text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend,msgtype));
+            //text_obj = get_msg_string(msgtosend);
+            msg.addText(text_obj);
+        } else {
+            //有表情
+            for (var i = 0; i < emotions.length; i++) {
+                tmsg = msgtosend.substring(0, msgtosend.indexOf(emotions[i]));
+                if (tmsg) {
+                    text_obj = new webim.Msg.Elem.Text(tmsg);
+                    msg.addText(text_obj);
+                }
+                emotionIndex = webim.EmotionDataIndexs[emotions[i]];
+                emotion = webim.Emotions[emotionIndex];
+                if (emotion) {
+                    face_obj = new webim.Msg.Elem.Face(emotionIndex, emotions[i]);
+                    msg.addFace(face_obj);
+                } else {
+                    text_obj = new webim.Msg.Elem.Text(emotions[i]);
+                    msg.addText(text_obj);
+                }
+                restMsgIndex = msgtosend.indexOf(emotions[i]) + emotions[i].length;
+                msgtosend = msgtosend.substring(restMsgIndex);
+            }
+            if (msgtosend) {
+                text_obj = new webim.Msg.Elem.Text(msgtosend);
+                msg.addText(text_obj);
+            }
+        }
+        //msg.elems[0].content.text = get_msg_string(msg.elems[0].content);
+        webim.sendMsg(msg, function (resp) {
+            if (selType == webim.SESSION_TYPE.C2C) {
+                //私聊时，在聊天窗口手动添加一条发的消息，群聊时，长轮询接口会返回自己发的消息
+                showMsg(msg);
+            }
+            webim.Log.info("发消息成功");
+            if(msgtype==1){
+                $("#send_msg_text").val('');
+            }
+            //hideDiscussForm();//隐藏评论表单
+            //showDiscussTool();//显示评论工具栏
+            //hideDiscussEmotion();//隐藏表情
+        }, function (err) {
+            webim.Log.error("发消息失败:" + err.ErrorInfo);
+            alert("发消息失败:" + err.ErrorInfo);
+        });
+    }
+
+    //进入大群
+    function applyJoinBigGroup(groupId) {
+        var options = {
+            'GroupId': groupId//群id
+        };
+        webim.applyJoinBigGroup(
+            options,
+            function (resp) {
+                //JoinedSuccess:加入成功; WaitAdminApproval:等待管理员审批
+                if (resp.JoinedStatus && resp.JoinedStatus == 'JoinedSuccess') {
+                    webim.Log.info('进群成功');
+                    selToID = groupId;
+                    //    进入直播间=========STARTSTARTSTARTSTARTSTARTSTARTSTARTSTARTSTART
+                    if (!selSess) {
+                        selSess = new webim.Session(selType, selToID, selToID, selSessHeadUrl, Math.round(new Date().getTime() / 1000));
+                    }
+                    var isSend = true;//是否为自己发送
+                    var seq = -1;//消息序列，-1表示sdk自动生成，用于去重
+                    var random = Math.round(Math.random() * 4294967296);//消息随机数，用于去重
+                    var msgTime = Math.round(new Date().getTime() / 1000);//消息时间戳
+                    var subType;//消息子类型
+                    subType = webim.GROUP_MSG_SUB_TYPE.MSG_NONE;
+                    var msg = new webim.Msg(selSess, isSend, seq, random, msgTime, loginInfo.identifier, subType, loginInfo.identifierNick);
+                    var msgtosend = "进入了直播间";
+                    //解析文本和表情
+                    var expr = /\[[^[\]]{1,3}\]/mg;
+                    var emotions = msgtosend.match(expr);
+                    var text_obj, face_obj, tmsg, emotionIndex, emotion, restMsgIndex;
+                    if (!emotions || emotions.length < 1) {
+                        text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend,webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE));
+                        msg.addText(text_obj);
+                    }
+                    webim.sendMsg(msg, function (resp) {
+                        //showMsg(msg);
+                        console.log("进群成功+++++++++++++++++");
+                        webim.Log.info("发消息成功");
+                        //hideDiscussForm();//隐藏评论表单
+                        //showDiscussTool();//显示评论工具栏
+                        //hideDiscussEmotion();//隐藏表情
+                    }, function (err) {
+                        webim.Log.error("发消息失败:" + err.ErrorInfo);
+                        alert("发消息失败:" + err.ErrorInfo);
+                    });
+                    //    进入直播间=========ENDENDENDENDENDENDENDENDENDEND
+                } else {
+                    alert('进群失败');
+                }
+            },
+            function (err) {
+                alert(err.ErrorInfo);
+            }
+        );
+    }
+
+    //    聊天室
+    //sdk登录
+    function sdkLogin() {
+        //监听连接状态回调变化事件
+        var onConnNotify = function (resp) {
+            switch (resp.ErrorCode) {
+                case webim.CONNECTION_STATUS.ON:
+                    //webim.Log.warn('连接状态正常...');
+                    break;
+                case webim.CONNECTION_STATUS.OFF:
+                    webim.Log.warn('连接已断开，无法收到新消息，请检查下你的网络是否正常');
+                    break;
+                default:
+                    webim.Log.error('未知连接状态,status=' + resp.ErrorCode);
+                    break;
+            }
+        };
+
+        //位于js/demo_base.js中
+//IE9(含)以下浏览器用到的jsonp回调函数
+        function jsonpCallback(rspData) {
+//设置jsonp返回的
+            webim.setJsonpLastRspData(rspData);
+        }
+        var onGroupSystemNotifys = {
+            //"1": onApplyJoinGroupRequestNotify, //申请加群请求（只有管理员会收到,暂不支持）
+            //"2": onApplyJoinGroupAcceptNotify, //申请加群被同意（只有申请人能够收到,暂不支持）
+            //"3": onApplyJoinGroupRefuseNotify, //申请加群被拒绝（只有申请人能够收到,暂不支持）
+            //"4": onKickedGroupNotify, //被管理员踢出群(只有被踢者接收到,暂不支持)
+            "5": onDestoryGroupNotify, //群被解散(全员接收)
+            //"6": onCreateGroupNotify, //创建群(创建者接收,暂不支持)
+            //"7": onInvitedJoinGroupNotify, //邀请加群(被邀请者接收,暂不支持)
+            //"8": onQuitGroupNotify, //主动退群(主动退出者接收,暂不支持)
+            //"9": onSetedGroupAdminNotify, //设置管理员(被设置者接收,暂不支持)
+            //"10": onCanceledGroupAdminNotify, //取消管理员(被取消者接收,暂不支持)
+            "11": onRevokeGroupNotify, //群已被回收(全员接收)
+            "255": onCustomGroupNotify//用户自定义通知(默认全员接收)
+        };
+
+        //监听事件
+        var listeners = {
+            "onConnNotify": "", //选填
+            "jsonpCallback": "", //IE9(含)以下浏览器用到的jsonp回调函数,移动端可不填，pc端必填
+            "onBigGroupMsgNotify": onBigGroupMsgNotify, //监听新消息(大群)事件，必填
+            "onMsgNotify": onMsgNotify, //监听新消息(私聊(包括普通消息和全员推送消息)，普通群(非直播聊天室)消息)事件，必填
+            "onGroupSystemNotifys": onGroupSystemNotifys, //监听（多终端同步）群系统消息事件，必填
+            "onGroupInfoChangeNotify": ""//监听群资料变化事件，选填
+        };
+
+        var isAccessFormalEnv = true;//是否访问正式环境
+
+        if (webim.Tool.getQueryString("isAccessFormalEnv") == "false") {
+            isAccessFormalEnv = false;//访问测试环境
+        }
+
+        var isLogOn = true;//是否在浏览器控制台打印sdk日志
+
+        //其他对象，选填
+        var options = {
+            'isAccessFormalEnv': isAccessFormalEnv,//是否访问正式环境，默认访问正式，选填
+            'isLogOn': isLogOn//是否开启控制台打印日志,默认开启，选填
+        };
+
+        //web sdk 登录
+        webim.login(loginInfo, listeners, options,
+            function (identifierNick) {
+                //identifierNick为登录用户昵称(没有设置时，为帐号)，无登录态时为空
+                console.log('webim登录成功');
+                webim.Log.info('webim登录成功');
+                applyJoinBigGroup(avChatRoomId);//加入大群
+//                        hideDiscussForm();//隐藏评论表单
+//                        initEmotionUL();//初始化表情
+            },
+            function (err) {
+                alert(err.ErrorInfo);
+            }
+        );
+    }
+    sdkLogin();
+
+
+
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
