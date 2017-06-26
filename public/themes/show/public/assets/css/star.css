@@ -382,9 +382,226 @@ li.comment_list{
     margin-right: 14px;
 }
 
+/*动态列表*/
+.add-comment-wrap h4{
+    font-size: 14px;
+    color: #333;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #ebebeb;
+}
+.comment-input-wrap{
+    height: 112px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+}
+.add-comment-wrap span.upload-pic{
+    display: inline-block;
+    background-color: #f5f5f5;
+    width: 96px;
+    height: 112px;
+    border-right: 1px solid #ccc;
+    cursor: pointer;
+}
+#add-comment-input{
+    outline: none;
+    resize: none;
+    box-shadow: none;
+    text-decoration: none;
+    word-wrap: break-word;
+    padding: 10px;
+    width: 520px;
+    height: 92px;
+    line-height: 16px;
+    background: none;
+    overflow: auto;
+    border: none;
+    vertical-align: top;
+}
+.add-comment-wrap .pic-wrap{
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-top: none;
+}
+.add-comment-wrap .pic-wrap p.tips{
+    padding-bottom: 12px;
+}
 
 
 
+
+.add-comment-wrap .pic-wrap div.pic-cut-wrap{
+    position: relative;
+    display: inline-block;
+    width: 158px;
+    height: 120px;
+    vertical-align: middle;
+    overflow: hidden;
+    border: 1px solid #ccc;
+    margin: 0 6px 6px 0;
+}
+.add-comment-wrap .pic-wrap div.pic-cut-wrap img{
+    height: auto!important;
+    width: 100%;
+    min-height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -moz-transform: perspective(1px) translate(-50%,-50%);
+    -webkit-transform: perspective(1px) translate(-50%,-50%);
+    -o-transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+     transform: perspective(1px) translate(-50%,-50%);
+
+}
+
+.add-comment-wrap .pic-wrap div.pic-cut-wrap span.delete_btn{
+    width: 24px;
+    height: 20px;
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: url("../img/icon_cir_close.png") no-repeat;
+    background-size: contain;
+    cursor: pointer;
+}
+
+.add-comment-wrap .comment-publish{
+    width: 68px;
+    height: 44px;
+    background: #04dd98;
+    border-radius: 4px;
+    line-height: 44px;
+    text-align: center;
+    font-size: 16px;
+    color: #fff;
+    margin-top: 12px;
+    cursor: pointer;
+}
+
+/*动态详情*/
+
+.sc_detail_wra .user_input_wrap{
+    margin-top: 14px;
+}
+.sc_detail_wra .user_input_wrap img{
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    margin-top: 2px;
+
+}
+.sc_detail_wra .sc_list_box{
+    border: none;
+}
+.sc_detail_wra .user_input_wrap .user_input{
+    outline: none;
+    resize:none;
+    /*border-style: none;*/
+    box-shadow: none;
+    text-decoration: none;
+    /*border-width: 0px;*/
+    word-wrap: break-word;
+    /*line-height: 18px;*/
+    padding: 10px 6px 0 10px;
+    width: 580px;
+    height: 28px;
+    line-height: 16px;
+    border: 1px solid #ccc;
+    background: #f9f9f9;
+    border-radius: 4px;
+    overflow: auto;
+}
+/* .detail_comment_wrap .user_input_focus{
+     height: 100px;
+     overflow: auto;
+ }*/
+.sc_detail_wra .new_comment span.cancel_btn,.sc_detail_wra .main_comment span.cancel_btn{
+    color: #999;
+    font-size: 16px;
+    margin-top: 26px;
+    cursor: pointer;
+
+}
+.sc_detail_wra .new_comment span.send_btn,.sc_detail_wra .main_comment span.send_btn{
+    width: 68px;
+    height: 40px;
+    line-height: 40px;
+    color: #fff;
+    text-align: center;
+    background: #04dd98;
+    margin: 14px 0 0 30px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+
+}
+.sc_detail_wra .comments_wra{
+    clear: both;
+}
+
+.sc_detail_wra .comments_wra li img{
+    width: 34px;
+    height: 34px;
+    border-radius: 17px;
+    margin-right: 10px;
+
+}
+.sc_detail_wra .main_comment{
+    padding-bottom: 20px;
+}
+
+
+.sc_detail_wra .info .name{
+    color: #333;
+    font-size: 14px;
+
+}
+.sc_detail_wra .info .time{
+    color: #ccc;
+    font-size: 12px;
+
+}
+.sc_detail_wra li.comment_list{
+    padding: 20px 0 0px 0;
+    border-top: 1px solid #ebebeb;
+}
+.sc_detail_wra .auth_comment .comment{
+    padding: 20px 0 12px 0;
+    line-height: 20px;
+    color: #666;
+}
+.sc_detail_wra .sub_comment_list .comment{
+    padding: 10px 0 8px;
+    line-height: 20px;
+    color: #666;
+}
+.sc_detail_wra .auth_comment .comment,.sc_detail_wra .auth_comment .sub_tool_group{
+    padding-left: 44px;
+}
+
+.sc_detail_wra .sub_tool_group{
+    margin-bottom: 14px;
+}
+
+.sc_detail_wra .sub_tool_group .reply_btn{
+    color: #669966;
+    cursor: pointer;
+}
+
+.sc_detail_wra .sub_comment_list{
+    border-left: 1px solid #e8e8e8;
+    margin-left: 44px;
+    padding-left: 16px;
+}
+
+.sc_detail_wra .sub_comment .name{
+    color: #80aa9d;
+    margin-right: 14px;
+}
+
+.sc_detail_wra .new_comment{
+    margin-bottom: 10px;
+}
 
 
 
