@@ -329,7 +329,7 @@ $(function(){
                                         $.each(result,function(k){
                                             var li_text = result[k].c_name.split("LB");
                                             tpl +=
-                                                '<li data-cid="'+result[k].cid+'" data-value="'+result[k].c_value+'" class="call_gift_item fl">'+
+                                                '<li data-cid="'+result[k].cid+'" data-value="'+result[k].c_sort+'" class="call_gift_item fl">'+
                                                 '<span class="call_time">'+li_text[1]+'</span>'+
                                                 '<span class="exchange_money">'+li_text[0]+'L币</span>'+
                                                 '</li>';
