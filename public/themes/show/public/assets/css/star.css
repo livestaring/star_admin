@@ -173,7 +173,7 @@ div.home_top{
 #live_content_wrap{
     padding-bottom: 20px;
 }
-#live_content_wrap input,#live_content_wrap select{
+#live_content_wrap .set-wrap input,#live_content_wrap .set-wrap select{
     width: 290px;
 }
 #live_content_wrap .title{
@@ -222,6 +222,44 @@ h2.time_line{
 .confirm_tool span{
     margin-right: 14px;
 }
+
+.pic-cover-wrap{
+    width: 112px;
+    height: 82px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+.pic-cover-wrap img{
+    width: 100%;
+    height: auto!important;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -moz-transform: perspective(1px) translate(-50%,-50%);
+    -webkit-transform: perspective(1px) translate(-50%,-50%);
+    -o-transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+    transform: perspective(1px) translate(-50%,-50%);
+}
+.pic-cover-wrap span{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%!important;
+    height: 100%;
+    vertical-align: middle;
+    line-height: 82px;
+    color: #fff;
+    background: rgba(0,0,0,0.5);
+    z-index: 2;
+    text-align: center;
+}
+#cover-modify-wra .cover-img{
+    width: 112px;
+    height: 86px;
+}
+
 
 /*
 span.submit{
@@ -402,6 +440,9 @@ li.comment_list{
     border-right: 1px solid #ccc;
     cursor: pointer;
 }
+
+
+
 #add-comment-input{
     outline: none;
     resize: none;
@@ -602,14 +643,81 @@ li.comment_list{
 .sc_detail_wra .new_comment{
     margin-bottom: 10px;
 }
+#upload_form{
+    height: 100%;
+    background: url("../img/icon_upload_b.png") no-repeat center center;
+    position: relative;
+}
 
+#upload_form:hover{
+    background: url("../img/icon_upload.png") no-repeat center center;
+}
+.upload-form-active{
+    background: url("../img/icon_upload.png") no-repeat center center;
+}
+#upload_form:after {
+    content: '插入图片';
+    /* float: left; */
+    position: absolute;
+    left: 22px;
+    bottom: 14px;
+    color: #e1e1e1;
+}
+.upload-form-active:after{
+    color: #999!important;
+}
+#upload-btn{
+    filter: alpha(opacity=0);
+    -moz-opacity: 0;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+    height: 100%;
+}
+.sp_dynamic_wra .imgWra a{
+    float: left;
+    position: relative;
+    width: 158px;
+    height: 120px;
+    overflow: hidden;
+    margin: 0 8px 8px 0;
 
+}
+.sp_dynamic_wra .imgWra a img{
+    float: left;
+    height: auto!important;
+    width: 100%;
+    min-height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -moz-transform: perspective(1px) translate(-50%,-50%);
+    -webkit-transform: perspective(1px) translate(-50%,-50%);
+    -o-transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+    transform: perspective(1px) translate(-50%,-50%);
+}
+/*动态样式修改end*/
 
-
-
-
-
-
+#back_modify_wra{
+    padding-top: 18px;
+}
+.star_back_img{
+    width: 376px;
+    height: 284px;
+}
+#back_upload_confirm .back_new{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -moz-transform: perspective(1px) translate(-50%,-50%);
+    -webkit-transform: perspective(1px) translate(-50%,-50%);
+    -o-transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+    transform: perspective(1px) translate(-50%,-50%);
+}
+/*修改背景end*/
 
 
 
