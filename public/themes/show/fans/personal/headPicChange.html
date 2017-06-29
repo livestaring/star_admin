@@ -7,74 +7,7 @@
     <link rel="stylesheet" href="__TMPL__public/assets/js/cropper/cropper.css">
 
     <style>
-        .ic_edit_wra .user_img{
-            margin: 54px auto 8px;
-            border: 1px solid #c7c7c7;
-        }
-        #upTxt{
-            background: #fff;
-            width: 358px;
-            height: 32px;
-            border: 1px solid #ccc;
-            text-indent: 8px;
-        }
-        .uploadBtn {
-            height: 36px;
-            width: 80px;
-            position: relative;
-            display: inline-block;
-            text-align: center;
-            line-height: 32px;
-            /*border: 1px solid #c8c8c8;*/
-            color: #6a6a6a;
-            overflow: hidden;
-            font-size: 14px;
-            cursor: pointer;
-        }
 
-        .uploadBtn input {
-            position: absolute;
-            height: 40px;
-            z-index: 2;
-            right: 0;
-            top: 0;
-            filter: alpha(opacity=0);
-            -moz-opacity: 0;
-            opacity: 0;
-            cursor: pointer;
-            font-size: 16px;
-        }
-
-        #hc_center_wra{
-            text-align: center;
-        }
-
-        form{
-            margin: 40px 0 0 156px;
-        }
-
-        form .submit{
-            display: block;
-            font-size: 14px;
-            color: #209958;
-            margin: 46px 80px 0 0;
-            cursor: pointer;
-        }
-
-        #hc_upload_confirm .avatar_new{
-          /*  width: 242px;
-            height: 242px;
-            margin: 24px auto 30px;*/
-            width: 100%;
-            height: 100%;
-            border-radius: 50%;
-            border: 1px solid #c7c7c7;
-        }
-        #hc_upload_confirm span{
-            margin-right: 24px;
-            color: #209958;
-            cursor: pointer;
-        }
     </style>
 
 </head>
@@ -93,7 +26,7 @@
 
             <div id="hc_center_wra">
                 <img class="user_img" src="" alt=""><br />
-                <span>当前头像</span>
+                <span>当前头像</span><br />
                <!-- <form  method="post" action="postData" class=" clearfix" name="test2"  enctype="multipart/form-data">
                     <input name=img type="file">
                     <input name="url" type="text" value="Abouts/upload">
@@ -101,7 +34,7 @@
                     <input name=data[token] type="text" value="b8642715dff7ad19b76efb3d5f9e9b5e31dd7673">
                     <input type="submit">
                 </form>-->
-                <form id="hc_upload_form" class=" clearfix"  enctype='multipart/form-data'>
+                <form id="hc_upload_form" class="upload-form-com clearfix"  enctype='multipart/form-data'>
                     <input class="fl" id="upTxt" type="text" disabled>
                     <span class="uploadBtn small fl"><input id="iuy" onchange="$('#upTxt').val($(this).val())" type="file" accept="image/jpg,image/jpeg,image/png" name=img><span>浏览</span></span>
                     <div style="clear: both;"></div>
@@ -197,13 +130,13 @@ $(function(){
         var file_info = $("#upTxt").val();
         if(file_info!=""){
 //            var file_form = new FormData(document.getElementById("iuy"));
-            var login_cookie = $.cookie("get", {
+         /*   var login_cookie = $.cookie("get", {
                 name: 'login'
             });
 
             login_cookie = $.parseJSON(login_cookie);
             $("input[name=uid]").val(login_cookie.data.udid);
-            $("input[name=token]").val(login_cookie.token);
+            $("input[name=token]").val(login_cookie.token);*/
 
             var file_form = new FormData($('#hc_upload_form')[0]);//提交表单所有数据
             /*  var file_form = new FormData();

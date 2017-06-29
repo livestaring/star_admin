@@ -49,7 +49,8 @@ body{
     width: 48px;
     height: 48px;
     /*border: 1px solid green;*/
-    border-radius: 24px;
+    padding: 2px;
+    border-radius: 50%;
     /*behavior: url(ie-css3.htc)*/
 }
 
@@ -303,6 +304,7 @@ p.balance_acc,p.balance_acc_no{
     /*text-align: center;*/
     background: #00080f;
     padding: 12px 0;
+    z-index: 1;
 }
 #personal div a{
     display: block;
@@ -2295,7 +2297,7 @@ ul.sp_list_btn li a:hover{
 .user_card img{
     width: 56px;
     height: 56px;
-    border-radius: 28px;
+    border-radius: 50%;
     display: block;
     margin: 0 auto 12px;
     border: 1px solid #c7c7c7;
@@ -2336,7 +2338,78 @@ width:194px;
     width:100%;height:34px;padding:6px 12px;font-size:14px;line-height:1.42857143;color:#555;background-color:#fff;background-image:none;border:1px solid #ccc;border-radius:4px;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.075);box-shadow:inset 0 1px 1px rgba(0,0,0,.075);-webkit-transition:border-color ease-in-out .15s,-webkit-box-shadow ease-in-out .15s;-o-transition:border-color ease-in-out .15s,box-shadow ease-in-out .15s;transition:border-color ease-in-out .15s,box-shadow ease-in-out .15s}
 .form-control:focus{border-color:#66afe9;outline:0;-webkit-box-shadow:inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6);box-shadow:inset 0 1px 1px rgba(0,0,0,.075),0 0 8px rgba(102,175,233,.6)}
 */
+/*修改头像*/
+#hc_center_wra .user_img{
+    margin: 54px auto 8px;
+    border: 1px solid #c7c7c7;
+}
+#upTxt,#back-txt,.up-txt{
+    background: #fff;
+    width: 358px;
+    height: 32px;
+    border: 1px solid #ccc;
+    text-indent: 8px;
+}
 
+#hc_center_wra .uploadBtn,form.upload-form-com .uploadBtn{
+    height: 36px;
+    width: 80px;
+    position: relative;
+    display: inline-block;
+    text-align: center;
+    line-height: 32px;
+    /*border: 1px solid #c8c8c8;*/
+    color: #6a6a6a;
+    overflow: hidden;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#hc_center_wra .uploadBtn input,form.upload-form-com .uploadBtn input{
+    position: absolute;
+    height: 40px;
+    z-index: 2;
+    right: 0;
+    top: 0;
+    filter: alpha(opacity=0);
+    -moz-opacity: 0;
+    opacity: 0;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+#hc_center_wra{
+    text-align: center;
+}
+
+form.upload-form-com{
+    display: inline-block;
+    width: 440px;
+    margin: 40px 0 0 80px;
+}
+
+form.upload-form-com .submit{
+    display: block;
+    font-size: 14px;
+    color: #209958;
+    margin: 46px 26px 0 0;
+    cursor: pointer;
+}
+
+#hc_center_wra #hc_upload_confirm .avatar_new{
+    /*  width: 242px;
+      height: 242px;
+      margin: 24px auto 30px;*/
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1px solid #c7c7c7;
+}
+#hc_center_wra #hc_upload_confirm span,#back_upload_confirm span{
+    margin-right: 24px;
+    color: #209958;
+    cursor: pointer;
+}
 .ic_edit_wra{
     padding-top: 18px;
 }
@@ -2607,7 +2680,7 @@ p.vip_forward{
 .item_focus .user_img{
     width: 70px;
     height: 70px;
-    border-radius: 35px;
+    border-radius: 50%;
     margin: 0 10px 0 -4px;
 }
 
