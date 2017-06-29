@@ -157,7 +157,7 @@ class Gift
         $where['d_type'] = 20;
         $where['d_channel'] = $channel;
         $where['d_number'] = ['gt',0];
-        $depotDb =  Db::name('Depot')->where($where)->sum('d_number');
+        $depotDb =  Db::name('Depot')->where($where)->find();
 
         $live = Db::name('Live')->where('l_channel',$channel)->find();
         $configDb = Db::name('Config')->where('id',$cid)->find();
