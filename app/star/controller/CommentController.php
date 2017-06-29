@@ -18,12 +18,18 @@ class CommentController extends HomebaseController
         $url = input("post.url");
         $data = Request::instance()->post('data/a');
         if($url && $data){
+            if(input('file.img')){
+                $data['img'] = input("file.img");
+            }
             $this->httpPost(HTTP_WEB.$url,$data);
         }
     }
 
     public function lists()
     {
+
+        $this->assign("spost", HTTP_WEB);
+        $this->assign("simgs", HTTP_IMG.'Default');
         return $this->fetch("lists");
     }
     public function detail()

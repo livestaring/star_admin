@@ -16,6 +16,8 @@ class HomeController extends HomebaseController
 
     public function index()
     {
+        $this->assign("spost", HTTP_WEB);
+        $this->assign("simgs", HTTP_IMG.'Default');
         return $this->fetch();
     }
 

@@ -26,4 +26,10 @@ class PersonalController extends HomebaseController
         return $this->fetch("hostPage");
     }
 
+    public function modify()
+    {
+        $this->assign("spost", HTTP_WEB);
+        $this->assign("simgs", HTTP_IMG.'Default');
+        return $this->fetch("modify");
+    }
 }
