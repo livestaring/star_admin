@@ -73,15 +73,21 @@ class Circle
 
     }
 
-    public function dynamic($udId,$description,$path,$file)
+    public function dynamic($udId,$description,$paths,$files)
     {
         $circle = Db::name('Circle');
         $where['c_udid'] = $udId;
         $where['c_content'] = $description;
         $where['c_status'] = 10;
-        if($path && $file){
-            $path = json_decode($path,true);
-            $file = json_decode($file,true);
+        if($paths && $files){
+            $path = json_decode($paths,true);
+            $file = json_decode($files,true);
+            if(!is_array($path)){
+                $path = explode(',',$paths);
+            }
+            if(!is_array($file)){
+                $file = explode(',',$files);
+            }
             $filePath = null;
             if(count($path) && count($file)){
                 $model = new Model();
@@ -91,7 +97,12 @@ class Circle
                 $where['c_images'] = implode(',',$filePath);
             }
         }
-        $circle->insert($where);
+        $id = $circle->insertGetId($where);
+        $msg['circle'] = $circle->field('c.id as cid,c.c_udid,c.c_content,ifnull(c.c_images, "") as c_images,c.c_like,c.c_share,c.c_comment,c.c_createtime,ifnull(s.s_status, 20) as booked,ud.u_nickname,ud.u_avatar')->alias('c')
+            ->join('Subscribe s','c.id = s.s_follow AND s.s_udid = '.$udId.' AND s.s_type = 40','LEFT')
+            ->join('UsersDetail ud','c.c_udid = ud.id')
+            ->where('c.id',$id)
+            ->find();
         $msg['message'] = '动态已发送。';
         return $msg;
     }
@@ -180,28 +191,6 @@ class Circle
             }
         }else{
             $data['list'] = [];
-        }
-        $data['num'] = $num;
-        $data['page'] = $page;
-        return $data;
-    }
-
-    public function myCom($udId,$page)
-    {
-        $comment = Db::name('Comment');
-        $where['c.c_parudid'] = $udId;
-        $data['list'] = $comment->field('c.id as cid,c.c_udid,c.c_content,c.c_createtime,ud.u_nickname,ud.u_score,ud.u_avatar')->alias('c')
-            ->join('UsersDetail ud','c.c_udid = ud.id')
-            ->where($where)->page($page,20)->select();
-        $num = $comment->alias('c')->where($where)->count();
-        if($num){
-            $com = null;
-            foreach ($data['list'] as$k=>$v ){
-                $com[$k] = $v['cid'];
-            }
-            if($com){
-                $comment->where('id','in',$com)->update(array('c_status'=>20));
-            }
         }
         $data['num'] = $num;
         $data['page'] = $page;
