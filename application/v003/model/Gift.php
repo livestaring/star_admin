@@ -370,6 +370,9 @@ class Gift
             $depot->where($where)->setDec('d_number');
             $msg = $this->shout($udid,$shout);
         }else{
+            $user = new User();
+            $balance = $user->balance($udid);
+            $msg['u_balance'] = $balance['u_balance'];
             $msg['message'] = '没有次数了';
             $msg['code'] = 400;
         }
