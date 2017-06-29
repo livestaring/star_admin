@@ -55,12 +55,15 @@
     </div>
 
 
+
+
+
 </div>
 <include file="public@footer" />
 
 <include file="public@starscripts" />
 <script>
-    headerMove(0);
+    iService.headerMove(0);
 
     $(function(){
 
@@ -124,49 +127,7 @@
             $(".time_line_wrap").html(tpl);
 
         });
-        var form_html =
-                '<form class="layui-form" id="live_content_wrap">'+
-                '<div class="title">设定<span class="close_btn fr"></span></div>'+
-                '<div class="item">'+
-                '<span>封面</span>'+
-                '<div class="layui-inline">'+
-                '<input class="layui-input" type="text"/>'+
-                '</div>'+
-                '</div>'+
-                '<div class="item">'+
-                '<span>送福利</span>'+
-                '<div class="layui-inline">'+
-                '<input type="checkbox" name="" title="发红包" lay-skin="primary">'+
-                '<input type="checkbox" name="" title="送礼品" lay-skin="primary">'+
-                '</div>'+
-                '</div>'+
-                '<div class="item">'+
-                '<span>开播时间</span>'+
-                '<div class="layui-inline">'+
-                '<input class="layui-input" id="advance_time" placeholder="请选择预播时间">'+
-                '</div>'+
-                '</div>'+
-                '<!--<div class="item">'+
-                '<span>开始时间</span>'+
-                '<input type="text"/>'+
-                '</div>-->'+
-                '<div class="item">'+
-                '<span>价格</span>'+
-                '<div class="layui-inline">'+
-                '<select class="layui-input-inline" name="live_price" lay-verify="">'+
-                '<option value="">请选择价格</option>'+
-                '<option value="5">5L币</option>'+
-                '<option value="5">5L币</option>'+
-                '<option value="5">5L币</option>'+
-                '</select>'+
-                '</div>'+
-                '</div>'+
-                '<p class="price-deadline">价格设定一个月后才能更改</p>'+
-                '<div class="confirm_tool clearfix">'+
-                '<span class="btn100 btn-s submit">发布</span>'+
-                '<span class="btn100 btn-c cancel">取消</span>'+
-                '</div>'+
-                '</form>';
+
 
         /*layui.use('laydate', function(){
          var laydate = layui.laydate;
@@ -188,7 +149,14 @@
 
         var $live_set_btn = $(".live_time_set");
         $live_set_btn.on("click",function(){
+
             layui.use(['layer','laydate','form'], function(){
+                var form_html =
+                        '<div class="layui-form" id="live_content_wrap">'+
+                        '<div class="title">设定<span class="close_btn fr"></span></div>'+
+
+                        '</div>';
+
                 var layer = layui.layer;
                 layer.ready(function(){
                     var index = layer.open({
@@ -196,7 +164,7 @@
                         title: false,
                         closeBtn: 0,
                         shadeClose: false, //开启遮罩关闭
-                        area: ['500px', '440px'],
+                        area: ['520px', '440px'],
                         skin: 'layui-layer-molv',
                         content: form_html,
                         resize:false,
@@ -207,9 +175,192 @@
                                 data:{
                                 }
                             };
-                            $.JsonRpc(set_init_param,function(data){
+                            $.JsonRpc(set_init_param,setLiveInfo);
+                            function setLiveInfo(data){
                                 console.log(data);
-                            });
+                                data=data.data;
+                                var select_html = null;
+                                if(!data.edit){
+                                    //不可以编辑
+                                    select_html =
+                                            '<select disabled="disabled" class="layui-input-inline" name="live_price" lay-verify="">'+
+                                            '<option value="'+data.s_price+'">'+data.s_price+'L币</option>'+
+                                            '</select>';
+                                    $(".live-price-wrap").html();
+                                }else {
+                                    select_html =
+                                            '<select class="layui-input-inline" name="live_price" lay-verify="">'+
+                                            '<option value="">请选择价格</option>'+
+                                            '<option value="5">5L币</option>'+
+                                            '<option value="5">5L币</option>'+
+                                            '<option value="5">5L币</option>'+
+                                            '</select>';
+                                }
+                                var tpl =
+                                        '<form class="layui-form">'+
+                                        '<div class="set-wrap">'+
+                                        '<div class="item" style="height: auto;">'+
+                                        '<span>当前封面</span>'+
+                                        '<div class="layui-inline">'+
+                                        '<div class="pic-cover-wrap">' +
+                                        '<img class="pic-cover" src="'+data.s_image+'" /><span class="displayNone" style="display:none;">修改封面</span>' +
+                                        '</div>'+
+                                        '</div>'+
+                                        '</div>'+
+                                        '<div class="item">'+
+                                        '<span>送福利</span>'+
+                                        '<div class="layui-inline">'+
+                                        '<input type="checkbox" name="" title="发红包" lay-skin="primary">'+
+                                        '<input type="checkbox" name="" title="送礼品" lay-skin="primary">'+
+                                        '</div>'+
+                                        '</div>'+
+                                        '<div class="item">'+
+                                        '<span>开播时间</span>'+
+                                        '<div class="layui-inline">'+
+                                        '<input class="layui-input" id="advance_time" placeholder="请选择预播时间">'+
+                                        '</div>'+
+                                        '</div>'+
+                                        '<div class="item">'+
+                                        '<span>价格</span>'+
+                                        '<div class="layui-inline live-price-wrap">'+
+                                        select_html+
+                                        '</div>'+
+                                        '</div>'+
+                                        '<p class="price-deadline">价格设定一个月后才能更改</p>'+
+                                        '<div class="confirm_tool clearfix">'+
+                                        '<span class="btn100 btn-s submit">发布</span>'+
+                                        '<span class="btn100 btn-c cancel">取消</span>'+
+                                        '</div>'+
+                                        '</div>'+
+                                        '</form>'+
+                                        '<div id="cover-modify-wra" class="text-center displayNone">'+
+                                            '<img class="cover-img" src="'+data.s_image+'" alt=""><br />'+
+                                            '<span>当前封面</span><br />'+
+                                            '<form id="back_upload_form" class="upload-form-com clearfix"  enctype="multipart/form-data">'+
+                                                '<input class="fl up-txt" id="cover-txt" type="text" disabled>'+
+                                                '<span class="uploadBtn small fl"><input id="iuy" onchange="" type="file" accept="image/jpg,image/jpeg,image/png" name=img><span>浏览</span></span>'+
+                                                '<div style="clear: both;"></div>'+
+                                                '<span class="submit fr">上传</span>'+
+                                                '<input name=udid type="hidden" value="">'+
+                                                '<input name=token type="hidden" value="">'+
+                                            '</form>'+
+                                            '<div id="cover-upload-confirm" style="display:none;">'+
+                                                '<div style="width: 314px;height: 236px; position: relative; overflow: hidden; display: inline-block; margin: 24px auto 30px;">'+
+                                                    '<img class="cover-new" src="" alt="">'+
+                                               '</div>'+
+                                               '<div class="clearfix">'+
+                                                    '<span class="hc_confirm_btn fr" style="margin-right: 84px;">完成</span>'+
+                                                    '<span class="hc_back_btn fr">重新上传</span>'+
+                                                '</div>'+
+                                            '</div>'+
+                                        '</div>';
+                                $(tpl).appendTo("#live_content_wrap");
+                                $("#iuy").on("change",function(){
+                                    $('#cover-txt').val($(this).val());
+                                });
+
+                                $(".submit").on("click",function(){
+                                    var file_info = $("#cover-txt").val();
+
+                                    $("input[name=udid]").val(localStorage.udid);
+                                    $("input[name=token]").val(localStorage.token);
+
+                                    if(file_info!=""){
+                                        var file_form = new FormData($('#back_upload_form')[0]);//提交表单所有数据
+                                        $.ajax({
+                                            type: "post",
+                                            url: "{$spost}Abouts/upload",
+                                            data: file_form,
+                                            processData:false,
+                                            contentType:false,
+                                            async: true,
+                                            datatype: "JSON",
+                                            beforeSend: function(){
+                                                var uploading = true;
+                                                console.log(uploading);
+                                            },
+                                            success: function (obj) {
+                                                var data = $.parseJSON(obj);
+                                                if (data.code == 200) {
+                                                    $("#cover-upload-confirm").show();
+                                                    $("#back_upload_form").hide();
+                                                    var $image = $('#cover-upload-confirm .cover-new');
+                                                    var img_url = "{$simgs}/"+data.data.path+data.data.file;
+                                                    $image.attr("src",img_url);
+                                                    $(".pic-cover").attr("src",img_url);
+
+                                                    $("#cover-upload-confirm .hc_confirm_btn").attr({"data-file":data.data.file,"data-path":data.data.path})
+                                                }
+                                                if (data.code == 300) {
+                                                    //清除浏览器缓存数据 跳转登录页面，
+                                                    alert(data.data.message);
+                                                    return false;
+                                                }
+                                            },
+                                            error: function (XMLHttpRequest, textStatus, errorThrown) {
+                                                console.log(XMLHttpRequest.readyState);
+                                                console.log(textStatus);
+                                                console.log(errorThrown);
+                                            }
+                                        });
+                                    }
+
+                                    $("#cover-upload-confirm .hc_back_btn").on("click",function(){
+                                        $("#cover-upload-confirm").hide();
+                                        $("#back_upload_form").show();
+                                    });
+
+                                    $("#cover-upload-confirm .hc_confirm_btn").on("click",function(){
+                                        var focus_param = {
+                                            url:'Stars/backdrop',
+                                            data:{
+                                                path:$(this).data("path"),
+                                                file:$(this).data("file")
+                                            }
+                                        };
+                                        $.JsonRpc(focus_param,function(data){
+                                            if(data.code==200){
+                                                $(".set-wrap").show();
+                                                $("#cover-modify-wra").hide();
+                                            }
+                                        })
+                                    });
+                                });
+
+                                var form = layui.form();
+                                form.render(); //更新全部
+                                form.render('select'); //刷新select选择框渲染
+
+                                var laydate = layui.laydate;
+                                var start = {
+                                    min: laydate.now()
+                                    ,max: '2099-06-16 23:59:59'
+                                    ,istime:true
+                                    ,format: 'YYYY-MM-DD hh:mm:ss'
+                                    ,istoday: false
+                                    ,choose: function(datas){
+                                    }
+                                };
+                                document.getElementById('advance_time').onclick = function(){
+                                    start.elem = this;
+                                    laydate(start);
+                                };
+
+                                var pic_cover_wrap = $(".pic-cover-wrap");
+                                pic_cover_wrap.hover(function(){
+                                    $(this).children("span").show();
+                                },function(){
+                                    $(this).children("span").hide();
+                                });
+
+                                var cover_modify_wra = $("#cover-modify-wra"),
+                                set_wrap = $(".set-wrap");
+                                pic_cover_wrap.on("click",function(){
+                                    cover_modify_wra.show();
+                                    set_wrap.hide();
+
+                                });
+                            }
                         }
                     });
                     //  layer.close(index);
@@ -221,31 +372,12 @@
                         layer.close(index);
                     });
                 });
-                var form = layui.form();
-                form.render(); //更新全部
-                form.render('select'); //刷新select选择框渲染
 
-                var laydate = layui.laydate;
-                var start = {
-                    min: laydate.now()
-                    ,max: '2099-06-16 23:59:59'
-                    ,istime:true
-                    ,format: 'YYYY-MM-DD hh:mm:ss'
-                    ,istoday: false
-                    ,choose: function(datas){
-                    }
-                };
-                document.getElementById('advance_time').onclick = function(){
-                    start.elem = this;
-                    laydate(start);
-                }
+
+
+
             });
-
-            /*  layui.use(['form'], function() {
-             var form = layui.form();
-             });*/
         });
-
     });
 </script>
 </body>
