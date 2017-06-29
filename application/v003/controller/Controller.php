@@ -10,9 +10,38 @@ namespace app\v003\controller;
 
 use app\v003\model\Model;
 use think\Log;
+use think\Request;
 
 class Controller
 {
+    /**
+     * @var \think\Request Request实例
+     */
+    protected $request;
+
+    /**
+     * 构造方法
+     * @param Request $request Request对象
+     * @access public
+     */
+    public function __construct(Request $request = null)
+    {
+        if (is_null($request)) {
+            $request = Request::instance();
+        }
+        $this->request = $request;
+
+        // 控制器初始化
+        $this->_initialize();
+
+    }
+
+    // 初始化
+    protected function _initialize()
+    {
+
+    }
+
     /**
      * 登录验证
      */
@@ -69,36 +98,6 @@ class Controller
             $token = NULL;
         }
         return $token;
-    }
-
-    /**
-     * token销毁
-     */
-    public function tokenDestroy($name)
-    {
-        $model = new Model();
-        $model->tokenDestroy($name);
-    }
-
-    /**
-     * 密码生成
-     */
-    public function spPassword($password)
-    {
-        $model = new Model();
-        $pass = $model->spPassword($password);
-        return $pass;
-    }
-
-    /**
-     * 验证码下发
-     */
-    public function verifyCode($phone)
-    {
-        $model = new Model();
-        $code = $model->verifyCode($phone);
-        $result = "提醒您本次操作的验证码是：$code 有效期15分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线【Live Satr】";
-        return $result;
     }
 
     /**
