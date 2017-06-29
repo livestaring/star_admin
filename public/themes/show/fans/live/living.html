@@ -123,7 +123,7 @@
                             <span class="gift-flower gift-flower6"></span>
                         </li>-->
                     </ul>
-                    <span class="free-time">免费<i>3</i></span>
+                    <span class="free-time">免费<i></i></span>
                 </div>
             </div>
             <div class="charge-wrap">
@@ -149,11 +149,7 @@
         </div>
         <!--<span>分享</span>-->
     </div>
-    <div class="test-btn">Play</div>
-
 </div>
-
-
 
 <div class="video-discuss-form" id="video-discuss-form" style="display: none">
     <!--<input type="text" class="video-discuss-input" id="send_msg_text">-->
@@ -210,6 +206,7 @@
         var play_url = [];
         $.JsonRpc(in_param,function(data){
             play_url = data.data.url;
+            $(".free-time i").html(data.data.free);
             var live_info_param = {
                 url:'Homes/liveInfo',
                 data:{
@@ -248,8 +245,7 @@
                     }
                 };
                 $.JsonRpc(gift_list_param,function(data){
-                    $(".balance-num").html(data.data.u_balance.replace(/,/g,"")*100/100);
-                    localStorage.u_balance = data.data.u_balance.replace(/,/g,"")*100/100;
+                    $(".balance-num").html(localStorage.u_balance);
                     data = data.data.list;
                     var tpl = "";
                     $.each(data,function(k){
@@ -318,18 +314,15 @@
                 if(data.code==200){
                     onSendMsg(8,data.data.message+","+$gift_active.index());
                     var balance_num = $(".balance-num");
-
                     if($gift_active.index()!=0){
-                        balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
-                        localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value").replace(/,/g,""));
+                        localStorage.u_balance = data.data.u_balance.replace(/,/g,"");
+                        balance_num.html(localStorage.u_balance);
+//                        balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
+//                        localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value").replace(/,/g,""));
                     }else {
-                        if(data.data.number<0){
-                            $(".free-time i").html(0);
-                            balance_num.html(accSub(balance_num.html(),$gift_active.data("c_value")));
-                            localStorage.u_balance = accSub(balance_num.html(),$gift_active.data("c_value").replace(/,/g,""));
-                        }else {
-                            $(".free-time i").html(data.data.number);
-                        }
+                        $(".free-time i").html(data.data.number);
+                        localStorage.u_balance = data.data.u_balance.replace(/,/g,"");
+                        balance_num.html(localStorage.u_balance);
                     }
                     $gift_active.removeClass("active");
                 }else {
