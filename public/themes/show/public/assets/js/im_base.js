@@ -197,7 +197,7 @@ function showMsg(msg) {
         fromAccountNick = '未知用户';
     }
     ul = document.getElementById("video_sms_list");
-    var maxDisplayMsgCount = 50;
+    var maxDisplayMsgCount = 40;
     //var opacityStep=(1.0/4).toFixed(2);
     var opacityStep = 0.2;
     var opacity;
