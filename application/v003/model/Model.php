@@ -57,7 +57,8 @@ class Model
     {
         $code = rand(1000,9999);
         cache($phone, $code,15*60);
-        return $code;
+        $result = "提醒您本次操作的验证码是：$code 有效期15分钟。您不告诉别人验证码，也不会被打死哦。目前还没有客服热线【Live Satr】";
+        return $result;
     }
 
     /**
