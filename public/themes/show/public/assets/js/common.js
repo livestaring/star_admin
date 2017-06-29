@@ -79,7 +79,7 @@ var iService = function(){
                 thisView.html("订阅");
             }
 
-        })
+        });
     };
 
     //关注取消的状态

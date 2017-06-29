@@ -279,10 +279,6 @@ $(function(){
                         '<div class="title">亲，你的 <span class="tips">50次</span>免费加星机会已用光 <span class="close_btn fr"></span></div>'+
                         '<p class="cite">L币兑换加星机会</p>'+
                         '<ul class="call_gift_wrap clearfix">'+
-                        '<li class="call_gift_item fl">'+
-                        '<span class="call_time">10次</span>'+
-                        '<span class="exchange_money">1L币</span>'+
-                        '</li>'+
                         '</ul>'+
                         '<span class="exchange_btn">立即兑换</span>'+
                         '<div class="bot">'+
