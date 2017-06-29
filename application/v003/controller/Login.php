@@ -8,9 +8,8 @@
 
 namespace app\v003\controller;
 
-use bamikeji\Sms;
-use qmessage\Messages;
-use think\Db;
+use app\v003\validate\LoginV;
+use app\v003\model\LoginM;
 
 class Login extends Controller
 {
@@ -19,82 +18,25 @@ class Login extends Controller
      */
     public function registOther()
     {
-        if(request()->isPost()){
-            $usersAccount = Db::name('UsersAccount');
-            $usersDetail = Db::name('UsersDetail');
-
-            $account['u_openid'] = input('post.openid');
-
-            if(input('post.source')){
-                $account['u_source'] = input('post.source');
+        if($this->request->isPost()){
+            $validate = new LoginV();
+            $content = $this->request->post();
+            if ($validate->scene('other')->check($content)) {
+                $loginM = new LoginM();
+                $ip = $this->request->ip(1,true);
+                $user = $loginM->registOther($content,$ip);
+                $code = 200;
+                $token = $user['udid'];
             }else{
-                $account['u_source'] = 100;
+                $user['message'] = $validate->getError();
+                $code = 400;
+                $token = NULL;
             }
-
-            $accountDb = $usersAccount->where($account)->find();
-            $ip = request()->ip(1,true);
-            if($accountDb){
-                $users = $usersDetail->where('id',$accountDb['u_udid'])->find();
-                $usersDetail->where('id',$users['id'])->update(array('u_lastip'=>$ip));
-                $usersDetail->where('id',$users['id'])->setInc('u_score');
-                $detail_id = $users['id'];
-                $user['udid'] = $detail_id;
-                $user['u_nickname'] = $users['u_nickname'];
-                $user['u_avatar'] = $users['u_avatar'] ? $users['u_avatar'] :'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
-                $user['u_sex'] = $users['u_sex'];
-                $user['u_age'] = $users['u_age'];
-                $user['u_province'] = $users['u_province'];
-                $user['u_city'] = $users['u_city'];
-                $user['u_region'] = $users['u_region'];
-                $user['u_balance'] = $users['u_balance']/100;
-                $user['u_type'] = $users['u_type'];
-                $user['u_score'] = $users['u_score'];
-                $user['level'] = floor($users['u_score'] / LEVEL);
-            }else{
-                $detail['u_nickname'] = input('post.name');
-                $detail['u_avatar'] = input('post.icon');
-                $gender = input('post.gender') ? input('post.gender') : 0;
-                $detail['u_sex'] = $gender;
-                $detail['u_province'] = input('post.province');
-                $detail['u_city'] = input('post.city');
-                $detail['u_region'] = input('post.region');
-                $detail['u_createip'] = $ip;
-                $detail['u_lastip'] = $ip;
-                $detail_id = $usersDetail->insertGetId($detail);
-                $account['u_udid'] = $detail_id;
-                $usersAccount->insert($account);
-                $user['udid'] = $detail_id;
-                $user['u_nickname'] = input('post.name');
-                $user['u_avatar'] = input('post.icon');
-                $user['u_sex'] = input('post.gender');
-                $user['u_age'] = '0';
-                $user['u_province'] = '';
-                $user['u_city'] = '';
-                $user['u_region'] = '';
-                $user['u_balance'] = LEVEL;
-                $user['u_type'] = '0';
-                $user['u_score'] = '0';
-                $user['level'] = '1';
-                //此处后期需要封装
-                $data['d_udid'] = $detail_id;
-                $data['d_cid'] = 251;
-                $data['d_type'] = 10;
-                $data['d_number'] = 50;
-                $depot = Db::name('Depot');
-                $depot->insert($data);
-            }
-            $message = new Messages();
-            $message->account_import([(string)$detail_id,input('post.name'),input('post.icon')]);
-            $user['tim'] = $message->usrsig($detail_id);
-            $token = $detail_id;
-            $content = input('post.');
-            $code = 200;
-
         }else{
             $code = 500;
             $token = NULL;
             $user['message'] = '请求错误';
-            $content = input('param.');
+            $content = $this->request->param();
         }
         $this->returnApi($user,$code,$token,$content);
 
@@ -105,66 +47,37 @@ class Login extends Controller
      */
     public function registPhone()
     {
-        if(request()->isPost()){
-            $phone = input('post.phone');
-            $usersDetail = Db::name('UsersDetail');
-            $detail['u_phone'] = $phone;
-            $DetailDb = $usersDetail->where($detail)->find();
-            if(!$DetailDb){
-                $codes = cache($phone);
-                if($codes){
-                    if($codes == input('post.code')){
-                        cache($phone, NULL);
-                        $ip = request()->ip(1,true);
-                        $nickname = '新用户'.mb_substr($phone,7,4);
-                        $password = $this->spPassword(input('post.password'));
-                        $detail['u_password'] = $password;
-                        $detail['u_nickname'] = $nickname;
-                        $detail['u_avatar'] = 'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
-                        $detail['u_createip'] = $ip;
-                        $detail['u_lastip'] = $ip;
-                        $detail['u_balance'] = LEVEL;
-                        $detail_id = $usersDetail->insertGetId($detail);
-                        $user['udid'] = $detail_id;
-                        $user['u_nickname'] = $nickname;
-                        $user['u_type'] = '0';
-                        $user['u_score'] = '0';
-                        $token = $detail_id;
-                        $code = 200;
-                        $content = input('post.');
-                        $message = new Messages();
-                        $message->account_import(array((string)$detail_id,$detail['u_nickname'],''));
-                        $user['tim'] = $message->usrsig($detail_id);
-                        //此处后期需要封装
-                        $data['d_udid'] = $detail_id;
-                        $data['d_cid'] = 251;
-                        $data['d_type'] = 10;
-                        $data['d_number'] = 50;
-                        $depot = Db::name('Depot');
-                        $depot->insert($data);
-                    }else{
-                        $code = 400;
+        if($this->request->isPost()){
+            $validate = new LoginV();
+            $content = $this->request->post();
+            $codes = cache($content['phone']);
+            if($codes == $content['code']){
+                if ($validate->scene('phone')->check($content)) {
+                    cache($content['phone'], NULL);
+                    $loginM = new LoginM();
+                    $ip = $this->request->ip(1,true);
+                    $user = $loginM->registPhone($content,$ip);
+                    $token = $user['udid'];
+                    $code = 200;
+                    if(!empty($user['code'])){
+                        $code = $user['code'];
                         $token = NULL;
-                        $user['message'] = '请检查验证码是否正确';
-                        $content = input('post.');
                     }
                 }else{
+                    $user['message'] = $validate->getError();
                     $code = 400;
                     $token = NULL;
-                    $user['message'] = '请先获取验证码';
-                    $content = input('post.');
                 }
             }else{
                 $code = 400;
                 $token = NULL;
-                $user['message'] = '当前手机号已注册过';
-                $content = input('post.');
+                $user['message'] = '请检查验证码是否正确';
             }
         }else{
             $code = 500;
             $token = NULL;
             $user['message'] = '请求错误';
-            $content = input('param.');
+            $content = $this->request->param();
         }
         $this->returnApi($user,$code,$token,$content);
 
@@ -175,40 +88,29 @@ class Login extends Controller
      */
     public function signIn()
     {
-        if(request()->isPost()){
-            $usersDetail = Db::name('UsersDetail');
-            $detail['u_phone'] = input('post.phone');
-            $detail['u_password'] = $this->spPassword(input('post.password'));
-            $detailDb = $usersDetail->field('id as udid,u_nickname,u_avatar,u_sex,u_age,u_province,u_city,u_region,FORMAT(u_balance /100,2) as u_balance,u_type,u_score')->where($detail)->find();
-            if($detailDb){
-                $ip = request()->ip(1,true);
-                $token = $detailDb['udid'];
-                $usersDetail->where('id',$detailDb['udid'])->update(array('u_lastip'=>$ip));
-                $usersDetail->where('id',$detailDb['udid'])->setInc('u_score');
-
+        if($this->request->isPost()){
+            $validate = new LoginV();
+            $content = $this->request->post();
+            if ($validate->scene('signIn')->check($content)) {
+                $loginM = new LoginM();
+                $ip = $this->request->ip(1,true);
+                $user = $loginM->signIn($content,$ip);
                 $code = 200;
-                $content = input('post.');
-                $message = new Messages();
-                $message->account_import(array((string)$detailDb['udid'],$detailDb['u_nickname'],$detailDb['u_avatar']));
-                if($detailDb['u_type'] == 100){
-                    $starList = Db::name('StarList')->field('s_name,s_image')->where('s_udid',$detailDb['udid'])->find();
-                    $user['s_name'] = $starList['s_name'];
-                    $user['s_image'] = $starList['s_image'];
+                $token = $user['udid'];
+                if(!empty($user['code'])){
+                    $code = $user['code'];
+                    $token = NULL;
                 }
-                $user['level'] = floor($detailDb['u_score'] / LEVEL);
-                $user['tim'] = $message->usrsig($detailDb['udid']);
-                $user = array_merge($detailDb,$user);
             }else{
+                $user['message'] = $validate->getError();
                 $code = 400;
                 $token = NULL;
-                $user['message'] = '密码错误';
-                $content = input('post.');
             }
         }else{
             $code = 500;
             $token = NULL;
             $user['message'] = '请求错误';
-            $content = input('param.');
+            $content = $this->request->param();
         }
         $this->returnApi($user,$code,$token,$content);
 
@@ -219,30 +121,26 @@ class Login extends Controller
      */
     public function getVerifyCode()
     {
-        if(request()->isPost()){
-            $phone = input('post.phone');
-            $message['phonelist'] = $phone;
-            $message['content'] = $this->verifyCode($message['phonelist']);
-            $sms = new Sms();
-            $send = $sms->bindipSend($message);
-            if(!$send['code']){
+        if($this->request->isPost()){
+            $validate = new LoginV();
+            $content = $this->request->post();
+            if ($validate->scene('verifyCode')->check($content)) {
+                $loginM = new LoginM();
+                $user = $loginM->getVerifyCode($content);
                 $code = 200;
-                $token = NULL;
-                $user['message'] = '验证码已下发，请注意查收';
-                $content = input('post.');
+                if(!empty($user['code'])){
+                    $code = $user['code'];
+                }
             }else{
+                $user['message'] = $validate->getError();
                 $code = 400;
-                $token = NULL;
-                $user['message'] = '验证码下发失败';
-                $content = input('post.');
             }
         }else{
             $code = 500;
-            $token = NULL;
             $user['message'] = '请求错误';
-            $content = input('param.');
+            $content = $this->request->param();
         }
-        $this->returnApi($user,$code,$token,$content);
+        $this->returnApi($user,$code,NULL,$content);
     }
 
     /**
@@ -250,41 +148,30 @@ class Login extends Controller
      */
     public function setPassword()
     {
-        if (request()->isPost()) {
-            $phone = input('post.phone');
-            $redisCode = cache($phone);
-            if ($redisCode) {
-                $code = input('post.code');
-                if ($redisCode == $code) {
-                    cache($phone, null);
-                    $ip = request()->ip(1, true);
-                    $detail['u_password'] = $this->spPassword(input('post.password'));
-                    $detail['u_lastip'] = $ip;
-                    $usersDetail = Db::name('UsersDetail');
-                    $usersDetail->where('u_phone', $phone)->update($detail);
+        if($this->request->isPost()){
+            $validate = new LoginV();
+            $content = $this->request->post();
+            if (cache($content['phone']) == $content['code']) {
+                if ($validate->scene('setPassword')->check($content)) {
+                    cache($content['phone'], NULL);
+                    $loginM = new LoginM();
+                    $ip = $this->request->ip(1,true);
+                    $user = $loginM->setPassword($content,$ip);
                     $code = 200;
-                    $token = NULL;
-                    $user['message'] = '密码重置成功';
-                    $content = input('post.');
-                } else {
+                }else{
+                    $user['message'] = $validate->getError();
                     $code = 400;
-                    $token = NULL;
-                    $user['message'] = '请检查验证码是否正确';
-                    $content = input('post.');
                 }
             } else {
                 $code = 400;
-                $token = NULL;
-                $user['message'] = '请先获取验证码';
-                $content = input('post.');
+                $user['message'] = '请检查验证码是否正确';
             }
         } else {
             $code = 500;
-            $token = NULL;
             $user['message'] = '请求错误';
-            $content = input('param.');
+            $content = $this->request->param();
         }
-        $this->returnApi($user, $code, $token, $content);
+        $this->returnApi($user, $code, NULL, $content);
     }
 
     /**
@@ -292,22 +179,25 @@ class Login extends Controller
      */
     public function signOut()
     {
-        if(request()->isPost()){
-            $udId = input('post.udid');
-            $token = input('post.token');
-            if($this->authentication($udId,$token)) {
-                $this->tokenDestroy($udId);
-                $code = 200;
-                $token = NULL;
-                $user['message'] = '您的账户已退出';
-                $content = input('post.');
+        if($this->request->isPost()){
+            $validate = new LoginV();
+            $content = $this->request->post();
+            if ($validate->scene('signOut')->check($content)) {
+                if($this->authentication($content['udid'],$content['token'])) {
+                    $loginM = new LoginM();
+                    $user = $loginM->signOut($content);
+                    $code = 200;
+                }else{
+                    return false;
+                }
             }else{
-                return false;
+                $user['message'] = $validate->getError();
+                $code = 400;
             }
         }else{
             $code = 500;
             $user['message'] = '请求错误';
-            $content = input('param.');
+            $content = $this->request->param();
         }
         $this->returnApi($user,$code,false,$content);
     }
