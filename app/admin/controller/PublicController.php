@@ -60,20 +60,20 @@ class PublicController extends AdminBaseController
 
         $captcha = $this->request->param('captcha');
         if (empty($captcha)) {
-            $this->error(lang('CAPTCHA_REQUIRED'));
+            $this->error('验证码不能为空！');
         }
         //验证码
         if (!cmf_captcha_check($captcha)) {
-            $this->error(lang('CAPTCHA_NOT_RIGHT'));
+            $this->error('验证码错误！');
         }
 
         $name = $this->request->param("username");
         if (empty($name)) {
-            $this->error(lang('USERNAME_OR_EMAIL_EMPTY'));
+            $this->error('用户名或邮箱不能为空！');
         }
         $pass = $this->request->param("password");
         if (empty($pass)) {
-            $this->error(lang('PASSWORD_REQUIRED'));
+            $this->error('密码不能为空！');
         }
         if (strpos($name, "@") > 0) {//邮箱登陆
             $where['user_email'] = $name;
@@ -91,7 +91,7 @@ class PublicController extends AdminBaseController
                     ->where(["user_id" => $result["id"], "status" => 1])
                     ->value("role_id");
                 if ($result["id"] != 1 && (empty($groups) || empty($result['user_status']))) {
-                    $this->error(lang('USE_DISABLED'));
+                    $this->error('账户已被禁用！');
                 }
                 //登入成功页面跳转
                 session('ADMIN_ID', $result["id"]);
@@ -101,12 +101,12 @@ class PublicController extends AdminBaseController
                 Db::name('user')->update($result);
                 cookie("admin_username", $name, 3600 * 24 * 30);
                 session("__LOGIN_BY_CMF_ADMIN_PW__", null);
-                $this->success(lang('LOGIN_SUCCESS'), url("admin/Index/index"));
+                $this->success('登录成功', url("admin/Index/index"));
             } else {
-                $this->error(lang('PASSWORD_NOT_RIGHT'));
+                $this->error('密码错误！');
             }
         } else {
-            $this->error(lang('USERNAME_NOT_EXIST'));
+            $this->error('用户名不存在！');
         }
     }
 

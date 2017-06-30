@@ -5,7 +5,7 @@
     <!-- Set render engine for 360 browser -->
     <meta name="renderer" content="webkit">
     <meta charset="utf-8">
-    <title>ThinkCMF {:lang('ADMIN_CENTER')}</title>
+    <title>LiveStar 后台管理中心</title>
 
     <meta name="description" content="This is page-header (.page-header &gt; h1)">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -156,16 +156,14 @@
 </head>
 
 <body style="min-width:900px;overflow: hidden;">
-<div id="loading"><i class="loadingicon"></i><span>{:lang('LOADING')}</span></div>
+<div id="loading"><i class="loadingicon"></i><span>正在加载</span></div>
 <div id="right-tools-wrapper">
-    <!--<span id="right_tools_clearcache" title="清除缓存" onclick="javascript:openapp('{:url('admin/Setting/clearcache')}','right_tool_clearcache','清除缓存');"><i class="fa fa-trash-o right_tool_icon"></i></span>-->
-    <span id="refresh-wrapper" title="{:lang('REFRESH_CURRENT_PAGE')}"><i
-            class="fa fa-refresh right_tool_icon"></i></span>
+    <span id="refresh-wrapper" title="{:lang('REFRESH_CURRENT_PAGE')}"><i class="fa fa-refresh right_tool_icon"></i></span>
 </div>
 <div class="navbar navbar-default">
     <div class="container-fluid">
         <div class="navbar-header">
-            <a href="{:url('admin/index/index')}" class="navbar-brand" style="min-width: 200px;text-align: center;">ThinkCMF</a>
+            <a href="{:url('admin/index/index')}" class="navbar-brand" style="min-width: 200px;text-align: center;">LiveStar</a>
             <button class="navbar-toggle" type="button" data-toggle="collapse" data-target="#navbar-main">
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
@@ -180,7 +178,7 @@
                     <ul class="nav navbar-nav cmf-component-tab" id="task-content-inner">
                         <li class="cmf-component-tabitem noclose" app-id="0" app-url="{:url('main/index')}"
                             app-name="首页">
-                            <a class="cmf-tabs-item-text">{:lang('HOME')}</a>
+                            <a class="cmf-tabs-item-text">首页</a>
                         </li>
                     </ul>
                     <div style="clear:both;"></div>
@@ -199,27 +197,27 @@
                                  src="__TMPL__/public/assets/images/logo-18.png" alt="{$admin.user_login|default=''}">
                         </if>
                         <span class="user-info">
-								{:lang('WELCOME_USER',array('user_nickname' => empty($admin['user_nickname'] )? $admin['user_login'] : $admin['user_nickname']))}
+								欢迎 {:empty($admin['user_nickname'] )? $admin['user_login'] : $admin['user_nickname']}
 							</span>
                         <i class="fa fa-caret-down"></i>
                     </a>
                     <ul class="user-menu pull-right dropdown-menu dropdown-yellow dropdown-caret dropdown-closer">
                         <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/Setting/site')">
                             <li>
-                                <a href="javascript:openapp('{:url('setting/site')}','index_site','{:lang('ADMIN_SETTING_SITE')}');"><i
-                                        class="fa fa-cog"></i> {:lang('ADMIN_SETTING_SITE')}</a></li>
+                                <a href="javascript:openapp('{:url('setting/site')}','index_site','网站信息');"><i
+                                        class="fa fa-cog"></i> 网站信息</a></li>
                         </if>
                         <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/user/userinfo')">
                             <li>
-                                <a href="javascript:openapp('{:url('user/userinfo')}','index_userinfo','{:lang('ADMIN_USER_USERINFO')}');"><i
-                                        class="fa fa-user"></i> {:lang('ADMIN_USER_USERINFO')}</a></li>
+                                <a href="javascript:openapp('{:url('user/userinfo')}','index_userinfo','修改信息');"><i
+                                        class="fa fa-user"></i> 修改信息</a></li>
                         </if>
                         <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/Setting/password')">
                             <li>
-                                <a href="javascript:openapp('{:url('setting/password')}','index_password','{:lang('ADMIN_SETTING_PASSWORD')}');"><i
-                                        class="fa fa-lock"></i> {:lang('ADMIN_SETTING_PASSWORD')}</a></li>
+                                <a href="javascript:openapp('{:url('setting/password')}','index_password','修改密码');"><i
+                                        class="fa fa-lock"></i> 修改密码</a></li>
                         </if>
-                        <li><a href="{:url('Public/logout')}"><i class="fa fa-sign-out"></i> {:lang('LOGOUT')}</a></li>
+                        <li><a href="{:url('Public/logout')}"><i class="fa fa-sign-out"></i> 退出</a></li>
                     </ul>
                 </li>
             </ul>
@@ -231,25 +229,15 @@
 
     <div class="sidebar" id="sidebar">
         <div class="sidebar-shortcuts" id="sidebar-shortcuts">
-            <a class="btn btn-sm btn-warning" href="__ROOT__/" title="{:lang('WEBSITE_HOME_PAGE')}" target="_blank">
+            <a class="btn btn-sm btn-warning" href="__ROOT__/" title="网站首页" target="_blank">
                 <i class="fa fa-home"></i>
             </a>
 
-            <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/Setting/clearcache')">
-                <a class="btn btn-sm btn-danger"
-                   href="javascript:openapp('{:url('admin/Setting/clearcache')}','index_clearcache','{:lang('ADMIN_SETTING_CLEARCACHE')}',true);"
-                   title="{:lang('ADMIN_SETTING_CLEARCACHE')}">
-                    <i class="fa fa-trash-o"></i>
-                </a>
-            </if>
-
-            <if condition="APP_DEBUG">
-                <a class="btn btn-sm btn-default"
-                   href="javascript:openapp('{:url('admin/Menu/index')}','index_menu','{:lang('ADMIN_MENU_INDEX')}',true);"
-                   title="{:lang('ADMIN_MENU_INDEX')}">
-                    <i class="fa fa-list"></i>
-                </a>
-            </if>
+            <a class="btn btn-sm btn-danger"
+               href="javascript:openapp('{:url('admin/Setting/clearcache')}','index_clearcache','清除缓存',true);"
+               title="清除缓存">
+                <i class="fa fa-trash-o"></i>
+            </a>
 
         </div>
         <div id="nav-wrapper">
