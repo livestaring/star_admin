@@ -184,16 +184,16 @@
                                     //不可以编辑
                                     select_html =
                                             '<select disabled="disabled" class="layui-input-inline" name="live_price" lay-verify="">'+
-                                            '<option value="'+data.s_price+'">'+data.s_price+'L币</option>'+
+                                            '<option data-value = "'+data.s_price+'" value="'+data.s_price+'">'+data.s_price+'L币</option>'+
                                             '</select>';
                                     $(".live-price-wrap").html();
                                 }else {
                                     select_html =
                                             '<select class="layui-input-inline" name="live_price" lay-verify="">'+
                                             '<option value="">请选择价格</option>'+
-                                            '<option value="5">5L币</option>'+
-                                            '<option value="5">5L币</option>'+
-                                            '<option value="5">5L币</option>'+
+                                            '<option data-value="5.00" value="5">5L币</option>'+
+                                            '<option data-value="5.00" value="5">5L币</option>'+
+                                            '<option data-value="5.00" value="5">5L币</option>'+
                                             '</select>';
                                 }
                                 var tpl =
@@ -203,15 +203,15 @@
                                         '<span>当前封面</span>'+
                                         '<div class="layui-inline">'+
                                         '<div class="pic-cover-wrap">' +
-                                        '<img class="pic-cover" src="'+data.s_image+'" /><span class="displayNone" style="display:none;">修改封面</span>' +
+                                        '<img class="pic-cover" data-path="" data-file="" src="'+data.s_image+'" /><span class="displayNone" style="display:none;">修改封面</span>' +
                                         '</div>'+
                                         '</div>'+
                                         '</div>'+
                                         '<div class="item">'+
                                         '<span>送福利</span>'+
                                         '<div class="layui-inline">'+
-                                        '<input type="checkbox" name="" title="发红包" lay-skin="primary">'+
-                                        '<input type="checkbox" name="" title="送礼品" lay-skin="primary">'+
+                                        '<input type="checkbox" name="red_package_c" title="发红包" lay-skin="primary">'+
+                                        '<input type="checkbox" name="gift_c" title="送礼品" lay-skin="primary">'+
                                         '</div>'+
                                         '</div>'+
                                         '<div class="item">'+
@@ -245,8 +245,8 @@
                                                 '<input name=token type="hidden" value="">'+
                                             '</form>'+
                                             '<div id="cover-upload-confirm" style="display:none;">'+
-                                                '<div style="width: 314px;height: 236px; position: relative; overflow: hidden; display: inline-block; margin: 24px auto 30px;">'+
-                                                    '<img class="cover-new" src="" alt="">'+
+                                                '<div style="width: 216px;height: 180px; position: relative; overflow: hidden; display: inline-block; margin: 24px auto 30px;">'+
+                                                    '<img style="width:100%" class="cover-new" src="" alt="">'+
                                                '</div>'+
                                                '<div class="clearfix">'+
                                                     '<span class="hc_confirm_btn fr" style="margin-right: 84px;">完成</span>'+
@@ -259,7 +259,7 @@
                                     $('#cover-txt').val($(this).val());
                                 });
 
-                                $(".submit").on("click",function(){
+                                $("#back_upload_form .submit").on("click",function(){
                                     var file_info = $("#cover-txt").val();
 
                                     $("input[name=udid]").val(localStorage.udid);
@@ -287,7 +287,7 @@
                                                     var $image = $('#cover-upload-confirm .cover-new');
                                                     var img_url = "{$simgs}/"+data.data.path+data.data.file;
                                                     $image.attr("src",img_url);
-                                                    $(".pic-cover").attr("src",img_url);
+                                                    $(".pic-cover").attr("src",img_url).data({"path":data.data.path,"file":data.data.file});
 
                                                     $("#cover-upload-confirm .hc_confirm_btn").attr({"data-file":data.data.file,"data-path":data.data.path})
                                                 }
@@ -311,19 +311,8 @@
                                     });
 
                                     $("#cover-upload-confirm .hc_confirm_btn").on("click",function(){
-                                        var focus_param = {
-                                            url:'Stars/backdrop',
-                                            data:{
-                                                path:$(this).data("path"),
-                                                file:$(this).data("file")
-                                            }
-                                        };
-                                        $.JsonRpc(focus_param,function(data){
-                                            if(data.code==200){
-                                                $(".set-wrap").show();
-                                                $("#cover-modify-wra").hide();
-                                            }
-                                        })
+                                        $(".set-wrap").show();
+                                        $("#cover-modify-wra").hide();
                                     });
                                 });
 
@@ -358,7 +347,35 @@
                                 pic_cover_wrap.on("click",function(){
                                     cover_modify_wra.show();
                                     set_wrap.hide();
+                                });
 
+                                $(".confirm_tool .cancel").on("click",function(){
+                                    layer.close(index);
+                                });
+
+                                $(".confirm_tool .submit").on("click",function(){
+
+                                    var date_arr = document.getElementById("advance_time").value.split(" ");
+                                    var red_package_c,gift_c;
+                                    $("input[name=red_package_c]").is(":checked")?red_package_c=10:red_package_c=0;
+                                    $("input[name=gift_c]").is(":checked")?gift_c=10:gift_c=0;
+                                    var focus_param = {
+                                        url:'Stars/advance',
+                                        data:{
+                                            date:date_arr[0],
+                                            star:date_arr[1].slice(0,5),
+                                            end:0,
+                                            package:red_package_c,
+                                            gift:gift_c,
+                                            price:$("select[name=live_price] :selected").data("value"),
+                                            path:$(".pic-cover").data("path"),
+                                            file:$(".pic-cover").data("file")
+                                        }
+                                    };
+                                    $.JsonRpc(focus_param,function(data){
+                                        alert(data.data.message);
+                                        location.reload();
+                                    });
                                 });
                             }
                         }
@@ -368,14 +385,9 @@
                     $(".title .close_btn").on("click",function(){
                         layer.close(index);
                     });
-                    $(".confirm_tool .cancel").on("click",function(){
-                        layer.close(index);
-                    });
+
+
                 });
-
-
-
-
             });
         });
     });

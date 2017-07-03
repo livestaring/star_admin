@@ -18,6 +18,10 @@
     <script src="//imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
     <style>
+        *{
+            margin: 0;
+            padding: 0;
+        }
         html,body{
             height: 100%;
         }
@@ -59,6 +63,12 @@
             padding: 4px 8px;
             border-radius: 5px;
         }
+        #play_video .vcp-playing,#play_video .vcp-player{
+            margin: 0 auto;
+        }
+        .main{
+            margin: 0 auto;
+        }
 
     </style>
     <!--<link rel="stylesheet" href="__TMPL__public/assets/css/live.css">-->
@@ -68,31 +78,34 @@
     </cross-domain-policy>
 </head>
 <body>
-<!--<video src="movie.ogg" controls="controls">-->
-<h3 style="text-align: center;
+<div class="main">
+    <!--<video src="movie.ogg" controls="controls">-->
+    <h3 style="text-align: center;
     background: rgba(0,0,0,0.6);
     color: #fff;
     height: 2rem;
     line-height: 2rem;">
-    CaBrida
-</h3>
-<if condition="!empty($star['msg'])">
-    <h1 style="text-align: center;color: #00a2d4">{$star.msg}</h1>
-    <else />
-    <div id="play_video" style="width:100%; height:auto;">
-        <section id="top">
-            <img id="host-avatar" src={$star.u_avatar}" >
-            <article class="info">
-                <span id="host-name">{$star.s_name}</span>
-                <span class="fans-num">{$star.s_booked}</span>
-            </article>
-            <span class="host-sid">LSID：{$star.s_udid}</span>
-        </section>
-        <!--<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
+        CaBrida
+    </h3>
+    <if condition="!empty($star['msg'])">
+        <h1 style="text-align: center;color: #00a2d4">{$star.msg}</h1>
+        <else />
+        <div id="play_video" style="width:100%;">
+            <section id="top">
+                <img id="host-avatar" src={$star.u_avatar}" >
+                <article class="info">
+                    <span id="host-name">{$star.s_name}</span>
+                    <span class="fans-num">{$star.s_booked}</span>
+                </article>
+                <span class="host-sid">LSID：{$star.s_udid}</span>
+            </section>
+            <!--<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
 
-        </div>-->
-    </div>
-</if>
+            </div>-->
+        </div>
+    </if>
+</div>
+
 
 <!--<video autoplay webkit-playsinline>
     <source src={$url[2]} type="application/vnd.apple.mpegurl" />
@@ -113,7 +126,33 @@
 <script>
     $(function(){
 
+        function IsPC() {
+            var userAgentInfo = navigator.userAgent;
+            var Agents = ["Android", "iPhone",
+                "SymbianOS", "Windows Phone",
+                "iPad", "iPod"];
+            var flag = true;
+            for (var v = 0; v < Agents.length; v++) {
+                if (userAgentInfo.indexOf(Agents[v]) > 0) {
+                    flag = false;
+                    break;
+                }
+            }
+            return flag;
+        }
+        var flag = IsPC(); //true为PC端，false为手机端
+        var live_width,live_height;
 
+        if(flag){
+            $(".main").width(500);
+            live_width =500;
+            live_height = live_width*3/2;
+        }else {
+            live_width = window.screen.width;
+            live_height = live_width*3/2;
+        }
+
+        $("#play_video").height(live_height);
         var player =  new TcPlayer('play_video', {
               "m3u8": "{$url[2]}",
     //        "flv":  "{$url[1]}", //增加了一个flv的播放地址，用于PC平台的播放
@@ -123,8 +162,8 @@
                 "live": true,
                 "x5_type":"h5",
                 "x5_fullscreen":false,
-                "width" :  '100%',//视频的显示宽度，请尽量使用视频分辨率宽度
-                "height" : 'auto', //视频的显示高度，请尽量使用视频分辨率高度
+                "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
+                "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
                 listener: function (msg) {
                     // console.log('listener',msg);
                     if(msg.type == 'error'){
