@@ -1087,25 +1087,27 @@ a.live_more, a.back_more,a.star_group_more,a.call_more{
 }
 
 .sc_row_line .ic_praise{
-    width: 16px;
-    height: 17px;
     display: inline-block;
-    background: url("../img/icon_praise_no.png") center center;
+    background: url("../img/tool_sprite.png");
+
+    background-position: -5px -21px; width: 15px; height: 16px;
     cursor: pointer;
 }
 .sc_row_line i.active{
-    background: url("../img/sprite.png");
-    background-position: -29px -60px;
+    background: url("../img/tool_sprite.png");
+    background-position: -25px -0px; width: 15px; height: 16px;
 }
 .sc_row_line .ic_comment{
     display: inline-block;
-    background: url("../img/sprite.png");
-    background-position: -24px -81px; width: 15px; height: 15px;
+    background: url("../img/tool_sprite.png");
+
+    background-position: -25px -21px; width: 15px; height: 16px;
 }
 .sc_row_line .ic_share{
     display: inline-block;
-    background: url("../img/sprite.png");
-    background-position: -4px -71px; width: 16px; height: 18px;
+
+    background: url("../img/tool_sprite.png");
+    background-position: -5px -0px; width: 15px; height: 16px;
 }
 
 .sc_list_box a.comments_submit_btn{
@@ -1568,13 +1570,30 @@ ul.sp_list_btn li a:hover{
 
 .guardWrapper span.fans_rank{
     color: #666;
-
+    width: 20px;
+    height: 25px;
+    text-align: center;
+    margin-top: 14px;
+    line-height: 25px;
 }
 .guardWrapper span.fans_top_three{
     color: #ff3366;
     font-style: oblique;
 }
 
+.fans_top1{
+    background: url("../img/rank_1.png") no-repeat;
+}
+.fans_top2{
+    width: 20px;
+    height: 25px;
+    background: url("../img/rank_2.png") no-repeat;
+}
+.fans_top3{
+    width: 20px;
+    height: 25px;
+    background: url("../img/rank_3.png") no-repeat;
+}
 .guardWrapper img.fans_head{
     width: 34px;
     height: 34px;
@@ -1859,7 +1878,9 @@ ul.sp_list_btn li a:hover{
 .mes5_icon{
     background: url("../img/mes5.png") no-repeat;
 }
-
+.mes6_icon{
+    background: url("../img/mes6.png") no-repeat;
+}
 .an_list li{
     border-bottom: 1px solid #ebebeb;
     padding: 0 0 10px 10px;
@@ -2405,7 +2426,7 @@ form.upload-form-com .submit{
     border-radius: 50%;
     border: 1px solid #c7c7c7;
 }
-#hc_center_wra #hc_upload_confirm span,#back_upload_confirm span{
+#hc_center_wra #hc_upload_confirm span,#back_upload_confirm span,#cover-upload-confirm span{
     margin-right: 24px;
     color: #209958;
     cursor: pointer;
@@ -2599,12 +2620,35 @@ ul.ic_user_info_wra li{
 }
 
 
-.vip1_mark{
+.vip_mark{
     width: 49px;
     height: 55px;
     margin-left: -66px;
     background: url("../img/vip1_m.png") no-repeat;
 }
+.vip1_mark{
+    background: url("../img/vip1_m.png") no-repeat;
+}
+.vip2_mark{
+    background: url("../img/vip2_m.png") no-repeat;
+}
+.vip3_mark{
+    background: url("../img/vip3_m.png") no-repeat;
+}
+.vip4_mark{
+    background: url("../img/vip4_m.png") no-repeat;
+}
+
+li.active .vip2_mark{
+    background: url("../img/vip2_m_a.png") no-repeat;
+}
+li.active .vip3_mark{
+    background: url("../img/vip3_m_a.png") no-repeat;
+}
+li.active .vip4_mark{
+    background: url("../img/vip4_m_a.png") no-repeat;
+}
+
 .vip_enjoy{
     width: 480px;
     margin: 20px 0 22px 60px;

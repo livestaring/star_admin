@@ -40,12 +40,14 @@ body{
     display:flex;
     flex-flow:row;
 }
+
 .live-left-wrap{
     /*width: 286px;*/
     flex:1;
     display:flex;
     display:-webkit-flex;
     flex-direction: column;
+    min-width: 306px;
 }
 .live-middle-wrap{
     /*width: 310px;*/
@@ -62,6 +64,7 @@ body{
     display:flex;
     display:-webkit-flex;
     flex-direction: column;
+    min-width: 360px;
 
 }
 .live-star-info{
@@ -392,7 +395,7 @@ ul.live-gift-wrap li span.fans-name{
     /*bottom: 0;*/
     height: 44px;
     line-height: 44px;
-    background: #000;
+    background: #141723;
 }
 .charge-wrap .charge-add-bg{
     display: inline-block;
@@ -467,6 +470,16 @@ ul.live-gift-wrap li span.fans-name{
 .wx-code-pic img{
     margin: 10px auto;
 }
+
+@media only screen and (max-width:1200px){
+    #live-wrap{
+        width: 90%;
+    }
+    .live-footer{
+        width: 90%;
+    }
+}
+
 
 
 /*
