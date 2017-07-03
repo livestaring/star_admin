@@ -201,6 +201,7 @@ $(function(){
                                     value: 0
                                 });
                             }
+                            alert(result.data.message);
                         }
                         layer.close(load_index);
                     },

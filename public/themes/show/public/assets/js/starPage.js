@@ -578,15 +578,15 @@ $(function(){
                 var le = data.length;
                 var tpl1 = "";
                 var tpl2 = "";
-                var top_class_name;
+                var top_class_name,rank_num;
                 $(".guardTitle  .tips ").html('(前'+le+'名)');
                 if(le<=10){
                     $(".guardTitle .page_len ").html('1/1');
                     for(var i= 0;i<le;i++){
-                        (i<3)?top_class_name = "fans_top_three":top_class_name = "";
+                        (i<3)?(top_class_name = "fans_top_three",rank_num=""):(top_class_name = "",rank_num=(parseInt(i)+1));
                         tpl1 +=
                             '<li>'+
-                            '<span class="fl fans_rank '+top_class_name+'">'+(parseInt(i)+1)+'</span>'+
+                            '<span class="fl fans_rank fans_top'+(1+i)+' '+top_class_name+'">'+rank_num+'</span>'+
                             '<img class="fl fans_head" src="'+data[i].u_avatar+'" alt=""/>'+
                             '<h4 class="fl fans_name">'+data[i].u_nickname+'</h4><span class="user_leval_mark fans_leval user_leval_'+iService.get_user_leval(data[i].u_score)+'"></span>'+
                             '<span class="fr fans_lb_num">'+data[i].money+'L币</span>'+

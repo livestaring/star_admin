@@ -163,7 +163,7 @@ $(function(){
                         '<div class="list_user_info clearfix">'+
                         '<span class="fl list_user_name">'+liveData[i].s_name+'</span>'+
                         '<p class="fr num">'+
-                        '<span>26657</span>'+
+                        '<span>'+liveData[i].l_click+'</span>'+
                         '<i></i>'+
                         '</p>'+
                         '</div>'+
@@ -500,7 +500,7 @@ $(function(){
                         '<div class="list_user_info clearfix">'+
                         '<span class="fl list_user_name">'+playData[i].s_name+'</span>'+
                         '<p class="fr num">'+
-                        '<span>26657</span>'+
+                        '<span>'+playData[i].l_viewing+'</span>'+
                         '<i></i>'+
                         '</p>'+
                         '</div>'+
