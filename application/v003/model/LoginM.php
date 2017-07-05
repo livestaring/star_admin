@@ -91,6 +91,7 @@ class LoginM
             $udid = $this->insertDetail($date,$ip,0);
             $user = $this->detail($udid);
         }else{
+            $user['udid'] = NULL;
             $user['code'] = 400;
             $user['message'] = '当前手机号已注册过';
         }
@@ -114,6 +115,7 @@ class LoginM
                 $user = array_merge($user,$star);
             }
         }else{
+            $user['udid'] = NULL;
             $user['code'] = 400;
             $user['message'] = '账号或密码错误';
         }
