@@ -3,10 +3,7 @@
 <body>
 	<div class="wrap js-check-wrap">
 		<ul class="nav nav-tabs">
-			<li class="active"><a href="#A" data-toggle="tab">网站信息</a></li>
-			<li><a href="#B" data-toggle="tab">SEO设置</a></li>
-			<li><a href="#F" data-toggle="tab">用户名过滤</a></li>
-			<li><a href="#G" data-toggle="tab">CDN设置</a></li>
+			<li class="active"><a>网站信息</a></li>
 		</ul>
 		<form class="form-horizontal js-ajax-form margin-top-20" role="form" action="{:url('setting/sitePost')}" method="post">
 			<fieldset>
@@ -20,32 +17,9 @@
 								</div>
 							</div>
 							<div class="form-group">
-								<label for="input-admin_url_password" class="col-sm-2 control-label">后台加密码</label>
-								<div class="col-md-6 col-sm-10">
-									<input type="text" class="form-control" id="input-admin_url_password" name="admin_settings[admin_password]" value="{$admin_settings.admin_password|default=''}" id="js-site-admin-url-password">
-									<p class="help-block">英文字母数字</p>
-									<if condition="!empty($admin_settings.admin_password)">
-										<p class="help-block" style="color: red;">设置加密码后必须通过以下地址访问后台,请劳记此地址，为了安全，您也可以定期更换此加密码!</p>
-										<php>
-											$site_admin_url_password =config("SP_SITE_ADMIN_URL_PASSWORD");
-											$root=cmf_get_root();
-											$root=empty($root)?'':'/'.$root;
-											$site_domain = cmf_get_domain().$root;
-										</php>
-										<p class="help-block">后台登录地址：<span id="js-site-admin-url">{:$site_domain}/{$admin_settings.admin_password}</span></p>
-									</if>
-								</div>
-							</div>
-							<div class="form-group">
 								<label for="input-site_adminstyle" class="col-sm-2 control-label">后台风格</label>
 								<div class="col-md-6 col-sm-10">
-									<php>$site_admin_style=empty($admin_settings['admin_style'])?'':$admin_settings['admin_style'];</php>
-									<select class="form-control" name="admin_settings[admin_style]" id="input-site_adminstyle">
-										<foreach name="admin_styles" item="vo">
-											<php>$admin_style_selected = $site_admin_style == $vo ? "selected" : "";</php>
-											<option value="{$vo}" {$admin_style_selected}>{$vo}</option>
-										</foreach>
-									</select>
+									<input type="text" class="form-control" id="input-site_adminstyle" name="admin_settings[admin_style]" value="flatadmin" disabled>
 								</div>
 							</div>
 							<div class="form-group">
@@ -67,13 +41,6 @@
 								</div>
 							</div>
 							<div class="form-group">
-								<div class="col-sm-offset-2 col-sm-10">
-									<button type="submit" class="btn btn-primary js-ajax-submit" data-refresh="1">保存</button>
-								</div>
-							</div>
-						</div>
-						<div class="tab-pane" id="B">
-							<div class="form-group">
 								<label for="input-site_seo_title" class="col-sm-2 control-label">SEO标题</label>
 								<div class="col-md-6 col-sm-10">
 									<input type="text" class="form-control" id="input-site_seo_title" name="options[site_seo_title]" value="{$site_seo_title|default=''}">
@@ -91,26 +58,6 @@
 									<textarea class="form-control" id="input-site_seo_description" name="options[site_seo_description]">{$site_seo_description|default=''}</textarea>
 								</div>
 							</div>
-							<div class="form-group">
-								<div class="col-sm-offset-2 col-sm-10">
-									<button type="submit" class="btn btn-primary js-ajax-submit" data-refresh="0">保存</button>
-								</div>
-							</div>
-						</div>
-						<div class="tab-pane" id="F">
-							<div class="form-group">
-								<label for="input-banned_usernames" class="col-sm-2 control-label">特殊用户名</label>
-								<div class="col-md-6 col-sm-10">
-									<textarea class="form-control" id="input-banned_usernames" name="cmf_settings[banned_usernames]">{$cmf_settings.banned_usernames}</textarea>
-								</div>
-							</div>
-							<div class="form-group">
-								<div class="col-sm-offset-2 col-sm-10">
-									<button type="submit" class="btn btn-primary js-ajax-submit" data-refresh="0">保存</button>
-								</div>
-							</div>
-						</div>
-						<div class="tab-pane" id="G">
 							<div class="form-group">
 								<label for="input-cdn_static_root" class="col-sm-2 control-label">静态资源cdn地址</label>
 								<div class="col-md-6 col-sm-10">
