@@ -214,14 +214,17 @@ class Home
             ->where('sl.s_udid',$sid)->find();
 
         $live = Db::name('Live');
-        $l_click = $live->field('l_click,l_viewing')->where('l_channel',$channel)->find();
+        $l_click = $live->field('l_click,l_viewing,l_play')->where('l_channel',$channel)->find();
         $data['l_click'] = $l_click['l_click'];
         $data['l_viewing'] = $l_click['l_viewing'];
+        $data['l_play'] = $l_click['l_play'];
         $payment = Db::name('Payment');
-        $data['list'] = $payment->field('ud.u_avatar,ud.u_score')->alias('p')
+        $data['list'] = $payment->field('ud.u_avatar,ud.u_nickname,ud.u_score')->alias('p')
             ->join('UsersDetail ud','p.p_udid = ud.id')
-            ->where('p.p_channel',$channel)->limit(5)->order('p.id desc')->select();
+            ->where('p.p_channel',$channel)->limit(20)->order('p.id desc')->select();
 
+        $model = new Model();
+        $data['share'] = $model->share($data['s_name']);
         return $data;
     }
 
