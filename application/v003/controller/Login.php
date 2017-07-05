@@ -57,8 +57,8 @@ class Login extends Controller
                     $loginM = new LoginM();
                     $ip = $this->request->ip(1,true);
                     $user = $loginM->registPhone($content,$ip);
-                    $token = $user['udid'];
                     $code = 200;
+                    $token = $user['udid'];
                     if(!empty($user['code'])){
                         $code = $user['code'];
                         $token = NULL;
@@ -199,6 +199,6 @@ class Login extends Controller
             $user['message'] = '请求错误';
             $content = $this->request->param();
         }
-        $this->returnApi($user,$code,false,$content);
+        $this->returnApi($user,$code,NULL,$content);
     }
 }
