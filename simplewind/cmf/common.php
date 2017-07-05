@@ -1429,11 +1429,6 @@ function cmf_url($url = '', $vars = '', $suffix = true, $domain = false)
 {
     static $routes;
 
-    if (empty($routes)) {
-        $routeModel = new \app\admin\model\RouteModel();
-        $routes     = $routeModel->getRoutes();
-    }
-
     if (false === strpos($url, '://') && 0 !== strpos($url, '/')) {
         $info = parse_url($url);
         $url  = !empty($info['path']) ? $info['path'] : '';
