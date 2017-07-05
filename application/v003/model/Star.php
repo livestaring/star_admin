@@ -111,7 +111,11 @@ class Star
         $list = $this->livePushUrl($channel);
         $message = new Messages();
         $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
+        $starList = Db::name('StarList');
+        $starName = $starList->field('s_name')->where('s_udid',$udId)->find();
         $list['msg'] = WARNING_LIVE;
+        $model = new Model();
+        $list['share'] = $model->share($starName['s_name']);
         $where['l_channel'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
@@ -133,12 +137,13 @@ class Star
                 $where['l_channel'] = $channel;
                 $msg['message'] = '已经开始直播';
                 $msg['msg'] = WARNING_LIVE;
-                $live->where($where)->update(array('l_status'=>1));
+                $live->where($where)->update(['l_status'=>1]);
                 break;
             case 3:
                 $where['l_udid'] = $udId;
                 $where['l_channel'] = $channel;
-                $live->where($where)->update(array('l_status'=>3));
+                $play = $live->field('SEC_TO_TIME(TIMESTAMPDIFF(SECOND,l_createtime,NOW())) as play')->where($where)->find();
+                $live->where($where)->update(['l_status'=>3,'l_play'=>$play['play']]);
                 $msg['message'] = '关闭直播，退出房间';
                 break;
             default:
