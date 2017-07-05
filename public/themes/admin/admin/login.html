@@ -5,7 +5,6 @@
     <meta http-equiv="X-UA-Compatible" content="chrome=1,IE=edge"/>
     <meta name="renderer" content="webkit|ie-comp|ie-stand">
     <meta name="robots" content="noindex,nofollow">
-    <!-- HTML5 shim for IE8 support of HTML5 elements -->
     <link href="__TMPL__/public/assets/themes/{:cmf_get_admin_style()}/bootstrap.min.css" rel="stylesheet">
     <link href="__STATIC__/font-awesome/css/font-awesome.min.css" rel="stylesheet" type="text/css">
     <link href="__TMPL__/public/assets/themes/{:cmf_get_admin_style()}/login.css" rel="stylesheet">
@@ -25,10 +24,11 @@
     <div class="container">
         <div class="row">
             <!--[if lte IE 9]>
-            <h1 class="text-center">浏览器版本过低、无法使用此后台</h1>
-            <h1 class="text-center">请您更换浏览器、<a href="http://www.google.cn/intl/zh-CN/chrome/browser/" target="_blank">前往下载chrome</a></h1>
+            <h1 class="text-center">浏览器版本过低😱无法使用此后台</h1>
+            <h1 class="text-center">请您更换浏览器😏<a href="http://www.google.cn/intl/zh-CN/chrome/browser/" target="_blank">前往下载Chrome</a></h1>
+            <style type="text/css"> .letie9{display: none;}</style>
             <![endif]-->
-            <div class="col-md-4 col-md-offset-4">
+            <div class="col-md-4 col-md-offset-4 letie9">
                 <h1 class="text-center">Live Star</h1>
                 <form class="js-ajax-form" action="{:url('public/doLogin')}" method="post">
                     <div class="form-group">
@@ -46,8 +46,7 @@
                     <div class="form-group">
                         <div style="position: relative;">
                             <input type="text" name="captcha" placeholder="验证码" class="form-control captcha">
-                            <captcha height="32" width="150" font-size="18"
-                                     style="cursor: pointer;position:absolute;right:1px;top:1px;"/>
+                            <captcha height="32" width="150" font-size="18" style="cursor: pointer;position:absolute;right:1px;top:1px;"/>
                         </div>
                     </div>
 
