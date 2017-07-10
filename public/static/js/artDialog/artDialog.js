@@ -1205,7 +1205,7 @@ artDialog.fn = artDialog.prototype = {
 	 * 自定义按钮
 	 * @example
 		button({
-			name: 'Login',
+			name: 'login',
 			callback: function () {},
 			disabled: false,
 			focus: true
