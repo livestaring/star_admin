@@ -103,4 +103,60 @@ class AdminBaseController extends BaseController
         }
     }
 
+    public function upPath()
+    {
+        return date('Y/m/');
+    }
+
+    public function upName()
+    {
+        return (microtime (true)*10000);
+    }
+
+    public function moveImg($path,$file,$type)
+    {
+        $root = ROOT_PATH.IMG_LIVESTAR.VERSION_LIVESTAR.DS;
+        $original = $root.'Default'.DS.$path.$file;
+        switch ($type){
+            case 1:
+                $address = $root.'Users'.DS.$path;
+                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Users/'.$path.$file;
+                break;
+            case 2:
+                $address = $root.'Stars'.DS.$path;
+                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Stars/'.$path.$file;
+                break;
+            case 3:
+                $address = $root.'Circles'.DS.$path;
+                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Circles/'.$path.$file;
+                break;
+            default:
+                $address = $root.'Default'.DS.$path;
+                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Default/'.$path.$file;
+                break;
+        }
+        $this->checkPath($address);
+        $new = $address.$file;
+        rename($original, $new);
+        return $filePath;
+    }
+
+    public function deleteImg($pathFile)
+    {
+        $root = ROOT_PATH.IMG_LIVESTAR.$pathFile;
+        @unlink($root);
+    }
+
+    protected function checkPath($path)
+    {
+        if (is_dir($path)) {
+            return true;
+        }
+        if (mkdir($path, 0755, true)) {
+            return true;
+        } else {
+            $this->error = "目录 {$path} 创建失败！";
+            return false;
+        }
+    }
 }
