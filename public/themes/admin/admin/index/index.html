@@ -189,7 +189,7 @@
                 <div id="task-content">
                     <ul class="nav navbar-nav cmf-component-tab" id="task-content-inner">
                         <li class="cmf-component-tabitem noclose" app-id="0" app-url="{:url('main/index')}" app-name="首页">
-                            <a class="cmf-tabs-item-text">首页</a>
+                            <a class="cmf-tabs-item-text">后台首页</a>
                         </li>
                     </ul>
                     <div style="clear:both;"></div>
@@ -219,20 +219,16 @@
                                 </a>
                             </li>
                         </if>
-                        <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/user/userinfo')">
-                            <li>
-                                <a href="javascript:openapp('{:url('user/userinfo')}','index_userinfo','修改信息');">
-                                    <i class="fa fa-user"></i> 修改信息
-                                </a>
-                            </li>
-                        </if>
-                        <if condition="cmf_auth_check(cmf_get_current_admin_id(),'admin/Setting/password')">
-                            <li>
-                                <a href="javascript:openapp('{:url('setting/password')}','index_password','修改密码');">
-                                    <i class="fa fa-lock"></i> 修改密码
-                                </a>
-                            </li>
-                        </if>
+                        <li>
+                            <a href="javascript:openapp('{:url('user/userinfo')}','index_userinfo','修改信息');">
+                                <i class="fa fa-user"></i> 修改信息
+                            </a>
+                        </li>
+                        <li>
+                            <a href="javascript:openapp('{:url('user/password')}','index_password','修改密码');">
+                                <i class="fa fa-lock"></i> 修改密码
+                            </a>
+                        </li>
                         <li><a href="{:url('Public/logout')}"><i class="fa fa-sign-out"></i> 退出</a></li>
                     </ul>
                 </li>
