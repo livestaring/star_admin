@@ -130,6 +130,10 @@ class AdminBaseController extends BaseController
                 $address = $root.'Circles'.DS.$path;
                 $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Circles/'.$path.$file;
                 break;
+            case 4:
+                $address = $root.'Shout'.DS.$path;
+                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Shout/'.$path.$file;
+                break;
             default:
                 $address = $root.'Default'.DS.$path;
                 $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Default/'.$path.$file;
