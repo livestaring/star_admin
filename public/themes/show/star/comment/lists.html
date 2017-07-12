@@ -84,6 +84,7 @@
             $.JsonRpc(dynamic_param,function(data){
                 console.log(data);
                 if(data.code==200){
+                    location.reload();
                     data=data.data;
                     var likeClassName = "";
                     (data.circle.booked==10)?likeClassName = "active":likeClassName = "";
@@ -125,9 +126,7 @@
                             '</div>';
 
                     $(tpl).prependTo(".sp_dynamic_wra");
-
-
-
+                    upload_btn.attr("disabled",false);
                 }
             });
 
@@ -175,16 +174,22 @@
                             var num = $(".pic-cut-wrap").length;
                             if(num>0){
                                 $(".pic-wrap").fadeIn();
-                            };
-                            upload_num.html(num);
+                            }
+                            if(num==9){
+                                upload_btn.attr("disabled","disabled");
+                            }
+                            upload_num.html(num+"/9");
                             $(".delete_btn").on("click",function(){
 //                              delete $(this).parents(".pic-cut-wrap");
                                 $(this).parents(".pic-cut-wrap").remove();
                                 upload_btn.val("");
                                 var num = $(".pic-cut-wrap").length;
-                                upload_num.html(num);
+                                upload_num.html(num+"/9");
                                 if(!num>0){
                                     $(".pic-wrap").fadeOut();
+                                }
+                                if(num<9){
+                                    upload_btn.attr("disabled",false);
                                 }
                             });
                         }

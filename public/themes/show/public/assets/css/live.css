@@ -50,11 +50,12 @@ body{
     min-width: 306px;
 }
 .live-middle-wrap{
-    /*width: 310px;*/
     background: #000;
     position: relative;
     height: 100%;
     flex:1;
+    overflow: hidden;
+    min-width: 414px;
 }
 .live-right-wrap{
     /*width: 364px;*/
@@ -482,11 +483,34 @@ ul.live-gift-wrap li span.fans-name{
 
 
 
-/*
-.gift-title span.line-right:before{
 
+
+#play_video .vcp-playing,#play_video .vcp-player{
+    margin: 0 auto;
 }
-*/
+
+.play-btn{
+    display: inline-block;
+    position: absolute;
+    opacity: 1;
+    width: 80px;
+    height: 80px;
+    left: 50%;
+    top: 50%;
+    margin: -40px 0 0 -40px;
+    cursor: pointer;
+    background-position: 0 -81px;
+    background-image: url("../img/sprite_icon.png");
+    background-repeat: no-repeat;
+    z-index: 1000;
+    display: none;
+}
+.vcp-bigplay{
+    display: none!important;
+}
+
+
+
 
 
 

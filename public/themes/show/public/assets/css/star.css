@@ -521,6 +521,64 @@ li.comment_list{
 
 /*动态详情*/
 
+.dn_media_view,.media_show_box{
+    width: 640px;
+    min-height: 60px;
+    text-align: center;
+    margin: 24px auto;
+}
+.media_show_box img{
+    max-width: 640px;
+    -moz-user-select: none;
+    -webkit-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+.left-cursor{
+    cursor: url(http://img.t.sinajs.cn/t6/style/images/common/pic_prev.cur), auto;
+}
+.right-cursor{
+    cursor: url(http://img.t.sinajs.cn/t6/style/images/common/pic_next.cur), auto;
+}
+.small-cursor{
+    cursor: url(http://img.t.sinajs.cn/t6/style/images/common/small.cur), auto;
+}
+.big-cursor{
+    cursor: url(http://img.t.sinajs.cn/t6/style/images/common/big.cur), auto;
+}
+
+.pic_choose_box .stage_box ul.choose_box li{
+    width: 68px;
+    height: 68px;
+    box-sizing: border-box;
+    -webkit-box-sizing: border-box;
+    border: 2px solid #ccc;
+    margin-right: 2px;
+}
+.pic_choose_box .stage_box ul.choose_box li.current{
+    border: 2px solid #04dc97;
+}
+.pic_choose_box .stage_box ul.choose_box li a{
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+
+}
+.pic_choose_box .stage_box ul.choose_box li a img{
+    height: auto!important;
+    width: 100%;
+    min-height: 100%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    -moz-transform: perspective(1px) translate(-50%,-50%);
+    -webkit-transform: perspective(1px) translate(-50%,-50%);
+    -o-transform: translate(-50%,-50%);
+    -ms-transform: translate(-50%,-50%);
+    transform: perspective(1px) translate(-50%,-50%);
+}
+
 .sc_detail_wra .user_input_wrap{
     margin-top: 14px;
 }
