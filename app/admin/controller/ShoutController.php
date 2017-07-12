@@ -94,7 +94,6 @@ class ShoutController extends AdminBaseController
             ]);
             $validate->message([
                 's_name.require' => '姓名不可为空',
-                's_name.unique'  => '姓名已存在',
                 's_name.chsAlpha' => '姓名只能是汉字或字母',
                 's_name.max' => '最大姓名长度为8个汉字或字母',
                 's_virtual.require' => '预加呼唤数不可为空',
