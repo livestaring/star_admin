@@ -116,6 +116,7 @@ class Star
         $list['msg'] = WARNING_LIVE;
         $model = new Model();
         $list['share'] = $model->share($starName['s_name']);
+        $list['mall'] = $model->mall($udId);
         $where['l_channel'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
