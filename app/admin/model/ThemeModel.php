@@ -1,5 +1,10 @@
 <?php
-
+/**
+ * Created by PhpStorm.
+ * User: Powerless
+ * Date: 2017-6-30
+ * Time: 13:42
+ */
 namespace app\admin\model;
 
 use think\Model;
