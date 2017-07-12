@@ -15,7 +15,12 @@
         {$star.s_name} 正在直播
     </if></title>
     <include file="public@head" />
-    <script src="//imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>
+    <!--<script src="//imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>-->
+    <script src="__TMPL__public/assets/sdk/TcPlayer-2.2.0.js"></script>
+
+
+
+
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
     <style>
         *{
@@ -34,7 +39,7 @@
         #top{
             width: 100%;
             position: absolute;
-            top: 0;
+            top: 10px;
             left: 0;
             height: 60px;
             padding: 10px 16px;
@@ -66,9 +71,60 @@
         #play_video .vcp-playing,#play_video .vcp-player{
             margin: 0 auto;
         }
+        #play_video .vcp-player{
+            /*z-index: 3;*/
+
+        }
         .main{
             margin: 0 auto;
         }
+        /*play_bg_hide*/
+        .vcp-bigplay{
+            display: none!important;
+        }
+        .play-btn{
+            display: inline-block;
+            position: absolute;
+            opacity: 1;
+            width: 80px;
+            height: 80px;
+            left: 50%;
+            top: 50%;
+            margin: -40px 0 0 -40px;
+            cursor: pointer;
+            background-position: 0 -81px;
+            background-image: url("__TMPL__public/assets/img/sprite_icon.png");
+            background-repeat: no-repeat;
+            z-index: 1000;
+            display: none;
+        }
+
+        #shopping-wrap{
+            position: absolute;
+            top: 80px;
+            right: 0;
+            z-index: 2;
+
+        }
+
+        #shopping-wrap{
+            display:flex;
+            display:-webkit-flex;
+            flex-flow: column;
+            -webkit-flex-flow: column;
+        }
+        #shopping-wrap a{
+            flex: 1;
+            height: 80px;
+            background: red;
+            margin-bottom: 10px;
+            text-align: right;
+            min-width: 80px;
+        }
+        #shopping-wrap a img{
+            height: 100%;
+        }
+
 
     </style>
     <!--<link rel="stylesheet" href="__TMPL__public/assets/css/live.css">-->
@@ -85,9 +141,31 @@
     color: #fff;
     height: 2rem;
     line-height: 2rem;">
-        CaBrida - {$title}
+        CaBrida  0000
     </h3>
-    <if condition="!empty($star['msg'])">
+
+    <div id="play_video" style="width:100%;">
+        <section id="top">
+            <img id="host-avatar" src=" ">
+            <article class="info">
+                <span id="host-name"></span>
+                <span class="fans-num"></span>
+            </article>
+            <span class="host-sid">LSID：</span>
+        </section>
+        <aside id="shopping-wrap">
+            <a href=""><img src="" alt=""></a>
+            <a href=""><img src="" alt=""></a>
+            <a href="http://test.shop.livestaring.com/html/"><img src="__TMPL__public/assets/img/cabrida_img.jpg" alt="cabrida"></a>
+
+        </aside>
+        <span class="play-btn"></span>
+
+        <!--<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
+
+        </div>-->
+    </div>
+   <!-- <if condition="!empty($star['msg'])">
         <h1 style="text-align: center;color: #00a2d4">{$star.msg}</h1>
         <else />
         <div id="play_video" style="width:100%;">
@@ -99,11 +177,18 @@
                 </article>
                 <span class="host-sid">LSID：{$star.s_udid}</span>
             </section>
-            <!--<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
+            <aside id="shopping-wrap">
+                <a href=""><img src="" alt=""></a>
+                <a href=""><img src="" alt=""></a>
+                <a href="http://test.shop.livestaring.com/html/"><img src="__TMPL__public/assets/img/cabrida_img.jpg" alt="cabrida"></a>
+            </aside>
+            <span class="play-btn"></span>
 
-            </div>-->
+            &lt;!&ndash;<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
+
+            </div>&ndash;&gt;
         </div>
-    </if>
+    </if>-->
 </div>
 
 
@@ -140,16 +225,21 @@
             }
             return flag;
         }
+
+
         var flag = IsPC(); //true为PC端，false为手机端
         var live_width,live_height;
 
         if(flag){
             $(".main").width(500);
             live_width =500;
-            live_height = live_width*3/2;
+            live_height = live_width*16/9;
         }else {
             live_width = window.screen.width;
-            live_height = live_width*3/2;
+//            live_height = window.innerHeight-20;
+            live_height = live_width*16/9;
+            console.log(live_width);
+            console.log(live_height);
         }
 
         $("#play_video").height(live_height);
@@ -157,29 +247,38 @@
               "m3u8": "{$url[2]}",
     //        "flv":  "{$url[1]}", //增加了一个flv的播放地址，用于PC平台的播放
                 "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
-                "coverpic" : "__TMPL__public/assets/images/logo.png",
+                "coverpic" : {"style": "cover", "src": "__TMPL__public/assets/images/logo.png"},
                 "controls":"none",
                 "live": true,
+            "x5_player":true,
                 "x5_type":"h5",
-                "x5_fullscreen":false,
+                "x5_fullscreen":true,
                 "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
                 "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
                 listener: function (msg) {
                     // console.log('listener',msg);
                     if(msg.type == 'error'){
                         window.setTimeout(function(){
-                            player.load();//进行重连
+//                            player.load();//进行重连
                         },5000);
                     }
+                    var play_btn = $(".play-btn");
+                    function showPlayBtn (){
+                        if(player.playing()){
+                            play_btn.hide();
+                        }else {
+                            play_btn.show();
+                        }
+                    }
+                    showPlayBtn();
+                    play_btn.on("click",function(){
+                        player.play();
+                        play_btn.hide();
+                    });
                 }
             });
 
-
-
-
-
     });
-
 
 </script>
 
@@ -196,6 +295,10 @@
      * 邮件主题：【微信JS-SDK反馈】具体问题
      * 邮件内容说明：用简明的语言描述问题所在，并交代清楚遇到该问题的场景，可附上截屏图片，微信团队会尽快处理你的反馈。
      */
+
+    var title_share = iService.getQueryString("title"),
+    content_share = iService.getQueryString("content");
+
     wx.config({
         debug: true,
         appId: 'appId',
@@ -218,7 +321,7 @@
     $(function() {
         wx.ready(function () {
             wx.onMenuShareTimeline({
-                title: '标题',
+                title: title_share,
                 link: "链接",
                 imgUrl: '图片',
                 success: function () {
@@ -228,8 +331,8 @@
             });
 
             wx.onMenuShareAppMessage({
-                title: '标题',
-                desc: '说明',
+                title: title_share,
+                desc: content_share,
                 link: "链接",
                 imgUrl: '图片',
                 type: '',
