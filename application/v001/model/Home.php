@@ -30,7 +30,7 @@ class Home
                         ->join('UsersDetail ud','l.l_udid = ud.id')
                         ->join('StarList s','l.l_udid = s.s_udid')
                         ->where('l_status',$status)
-                        ->order('l.l_top desc,l.l_status asc,l.id desc')
+                        ->order('l.l_top asc,l.l_status asc,l.id desc')
                         ->limit(($page - 1)*20 .',20')->select();
         $num = $live->where('l_status',$status)->count();
         $data['num'] = $num;
@@ -45,7 +45,7 @@ class Home
                                 ->join('UsersDetail ud','ll.l_udid = ud.id')
                                 ->join('StarList s','ll.l_udid = s.s_udid')
                                 ->where('ll.l_date','EGT','CURDATE()')
-                                ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
+                                ->order('ll.l_top asc,ll.l_status asc,ll.id desc')
                                 ->limit(($page - 1)*20 .',20')->select();
         $num = $liveList->where('ll.l_date','EGT','CURDATE()')->count();
         $data['num'] = $num;
