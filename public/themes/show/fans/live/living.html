@@ -59,7 +59,7 @@
             </div>
         </article>
         <article class="fl live-middle-wrap" style="display: flex;display: flex; flex:1;align-items:center; vertical-align: middle;">
-            <div style="width: 100%; min-height: 500px;">
+            <div style="width: 100%; min-height: 500px; text-align: center;">
                 <!--<span class="live-mark">LiveStar</span>-->
                 <div id="play_video" style="position: relative; display: inline-block;">
                     <span class="fans-num"></span>
@@ -337,8 +337,37 @@
 
 //        "m3u8": play_url[2],
 
-        var live_width = $(".live-middle-wrap").width();
-        var live_height = $(".live-middle-wrap").width()*900/520;
+      /*  var live_width = $(".live-middle-wrap").width();
+        var live_height = $(".live-middle-wrap").width()*900/520;*/
+
+        function liveSizeInit(){
+            var live_width,live_height,live_size;
+            var refer_pos = 520/900;
+            var refer_width = $(".live-middle-wrap").width();
+            var refer_height = $(".live-middle-wrap").height();
+            if(refer_width/refer_height>refer_pos){
+                live_width = refer_height*520/900;
+                live_height = refer_height;
+            }else {
+                live_width = refer_width;
+                live_height = refer_width*900/520;
+            }
+            return live_size ={
+                live_width:live_width,
+                live_height:live_height
+            }
+        }
+        var live_width = liveSizeInit().live_width;
+        var live_height = liveSizeInit().live_height;
+
+        $(window).resize(function() {
+            var live_size = liveSizeInit();
+            var live_nw = live_size.live_width;
+            var live_nh = live_size.live_height;
+            //将会覆盖原有所有行间样式
+            $(".vcp-player").attr("style",'width:'+live_nw+"px!important;"+'height:'+live_nh+"px!important;");
+            $("video").attr("style",'width:'+live_nw+"px!important;"+'height:'+live_nh+"px!important;");
+        });
 
         var player =  new TcPlayer('play_video', {
 //            rtmp: play_url[0],
@@ -375,14 +404,7 @@
         });
 
 
-        $(window).resize(function() {
-            var live_width = $(".live-middle-wrap").width();
-            var live_height = $(".live-middle-wrap").width()*900/520;
-            player.resize(live_width,live_height);
-//            location.reload();
-//            $(".live-middle-wrap").width();
-//            $(".live-middle-wrap").height();
-        });
+
 
 
 
