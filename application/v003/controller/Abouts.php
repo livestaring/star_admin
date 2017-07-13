@@ -126,7 +126,7 @@ class Abouts extends Controller
         /**
          * web 端上传图片需要跨域支持。
          */
-        header("Access-Control-Allow-Origin: http://livestaring.com");
+        header("Access-Control-Allow-Origin: http://test.livestaring.com");
         header('Access-Control-Allow-Methods: POST');
         header('Access-Control-Max-Age: 3600');
         $this->returnApi($types,$code,false,$content);
