@@ -23,10 +23,7 @@ class PersonalController extends HomebaseController
         $url = input("post.url");
         $data = Request::instance()->post('data/a');
         if($url && $data){
-            if(input('file.img')){
-                $data['img'] = input("file.img");
-            }
-            $this->httpPost(HTTP_WEB.VERSION_LIVESTAR.DS.$url,$data);
+            $this->httpPost(HTTP_WEB.$url,$data);
         }
     }
 
@@ -66,8 +63,8 @@ class PersonalController extends HomebaseController
     }
     public function headPicChange()
     {
-        $this->assign("spost", HTTP_WEB.VERSION_LIVESTAR.DS);
-        $this->assign("simgs", HTTP_IMG.VERSION_LIVESTAR.DS.'Default');
+        $this->assign("spost", HTTP_WEB);
+        $this->assign("simgs", HTTP_IMG.VERSION_LIVESTAR.'/Default/');
         return $this->fetch("headPicChange");
     }
 }

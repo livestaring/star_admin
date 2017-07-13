@@ -35,11 +35,11 @@ define('RUNTIME_PATH', CMF_ROOT . 'data/runtime/');
 define('THINKCMF_VERSION', '5.0');
 
 if (PATH_SEPARATOR==':') {
-    define("HTTP_WEB", 'http://test.api.livestaring.com/');
+    define("HTTP_WEB", 'http://test.api.livestaring.com/v003/');
     define("HTTP_IMG", 'http://test.img.livestaring.com/');
     define('VERSION_LIVESTAR', 'v003');
 } else {
-    define("HTTP_WEB", 'http://192.168.1.111:8080/');
+    define("HTTP_WEB", 'http://192.168.1.111:8080/v004/');
     define("HTTP_IMG", 'http://192.168.1.111:8083/');
     define('VERSION_LIVESTAR', 'v004');
 }

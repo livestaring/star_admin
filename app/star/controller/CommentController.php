@@ -21,15 +21,15 @@ class CommentController extends HomebaseController
             if(input('file.img')){
                 $data['img'] = input("file.img");
             }
-            $this->httpPost(HTTP_WEB.VERSION_LIVESTAR.DS.$url,$data);
+            $this->httpPost(HTTP_WEB.$url,$data);
         }
     }
 
     public function lists()
     {
 
-        $this->assign("spost", HTTP_WEB.VERSION_LIVESTAR.DS);
-        $this->assign("simgs", HTTP_IMG.VERSION_LIVESTAR.DS.'Default');
+        $this->assign("spost", HTTP_WEB);
+        $this->assign("simgs", HTTP_IMG.VERSION_LIVESTAR.'/Default/');
         return $this->fetch("lists");
     }
     public function detail()

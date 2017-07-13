@@ -18,7 +18,7 @@ class PersonalController extends HomebaseController
         $url = input("post.url");
         $data = Request::instance()->post('data/a');
         if($url && $data){
-            $this->httpPost(HTTP_WEB.VERSION_LIVESTAR.DS.$url,$data);
+            $this->httpPost(HTTP_WEB.$url,$data);
         }
     }
     public function hostPage()
@@ -28,8 +28,8 @@ class PersonalController extends HomebaseController
 
     public function modify()
     {
-        $this->assign("spost", HTTP_WEB.VERSION_LIVESTAR.DS);
-        $this->assign("simgs", HTTP_IMG.VERSION_LIVESTAR.DS.'Default');
+        $this->assign("spost", HTTP_WEB);
+        $this->assign("simgs", HTTP_IMG.VERSION_LIVESTAR.'/Default/');
         return $this->fetch("modify");
     }
 }

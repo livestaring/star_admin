@@ -23,7 +23,7 @@ class LiveController extends HomebaseController
         $url = input("post.url");
         $data = Request::instance()->post('data/a');
         if($url && $data){
-            $this->httpPost(HTTP_WEB.VERSION_LIVESTAR.DS.$url,$data);
+            $this->httpPost(HTTP_WEB.$url,$data);
         }
     }
 }
