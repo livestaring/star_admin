@@ -1,0 +1,270 @@
+<include file="public@header" />
+</head>
+<style type="text/css">
+    .file-wrap{
+        height:34px;
+        width: 82px;
+        position: relative;
+        display: inline-block;
+        text-align: center;
+        line-height: 34px;
+        overflow: hidden;
+        font-size: 14px;
+        cursor: pointer;
+        color: #fff;
+        vertical-align: middle;
+        background-color: #1a242f;
+        border-color: #161f29;
+    }
+    .file-wrap input{
+        position: absolute;
+        height: 40px;
+        z-index: 2;
+        right: 0;
+        top: 0;
+        filter: alpha(opacity=0);
+        -moz-opacity: 0;
+        opacity: 0;
+        cursor: pointer;
+        font-size: 16px;
+    }
+</style>
+<body>
+	<div class="wrap">
+		<ul class="nav nav-tabs">
+			<li><a href="{:url('star/index')}">明星列表</a></li>
+			<li class="active"><a href="{:url('star/add')}">明星添加</a></li>
+		</ul>
+		<form method="post" class="form-horizontal js-ajax-form margin-top-20" action="{:url('star/addpost')}">
+			<div class="form-group">
+				<label class="col-sm-2 control-label"><span class="form-required">*</span>用户昵称</label>
+				<div class="col-md-6 col-sm-10">
+					<input class="form-control" type="text" required value="" placeholder="请选择要关联的用户" onclick="doSelectCategory();" id="js-categories-name-input" readonly/>
+					<input class="form-control" type="hidden" value="" name="s_udid" id="js-categories-id-input"/>
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_name" class="col-sm-2 control-label"><span class="form-required">*</span>姓名</label>
+				<div class="col-md-6 col-sm-10">
+					<input type="text" class="form-control" id="input-s_name" name="s_name">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_price" class="col-sm-2 control-label"><span class="form-required">*</span>直播金额（分）</label>
+				<div class="col-md-6 col-sm-10">
+					<input type="number" class="form-control" id="input-s_price" name="s_price" min="0" max="1000">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_ratio" class="col-sm-2 control-label"><span class="form-required">*</span>分成比例（%）</label>
+				<div class="col-md-6 col-sm-10">
+					<input type="number" class="form-control" id="input-s_ratio" name="s_ratio" min="0" max="100">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_image1" class="col-sm-2 control-label"><span class="form-required">*</span>封面/背景</label>
+				<div class="col-md-3 col-sm-5">
+					<img src="__TMPL__/public/assets/images/default-thumbnail.png" id="img1" width="128" style="cursor: pointer"/>
+					<div id="file-wrap1" class="file-wrap">
+						<input type="file" onchange="upload1(this)" accept="image/jpg,image/jpeg,image/png" id="input-s_image1" name="file" style="display: inline"/>
+						选择图片
+					</div>
+					<input type="button" class="btn btn-default" id="cancel_img1" onclick="cancel1();" value="取消图片" style="display: none">
+					<input type="hidden" name="path1" id="path1" value="">
+					<input type="hidden" name="file1" id="file1" value="">
+					<p class="help-block">封面支持jpg,png,jpeg格式,文件大小最大不能超过1M</p>
+				</div>
+				<div class="col-md-3 col-sm-5">
+					<img src="__TMPL__/public/assets/images/default-thumbnail.png" id="img2" width="128" style="cursor: pointer"/>
+					<div id="file-wrap2" class="file-wrap">
+						<input type="file" onchange="upload2(this)" accept="image/jpg,image/jpeg,image/png" id="input-s_image2" name="file" style="display: inline"/>
+						选择图片
+					</div>
+					<input type="button" class="btn btn-default" id="cancel_img2" onclick="cancel2();" value="取消图片" style="display: none">
+					<input type="hidden" name="path2" id="path2" value="">
+					<input type="hidden" name="file2" id="file2" value="">
+					<p class="help-block">背景支持jpg,png,jpeg格式,文件大小最大不能超过1M</p>
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_language" class="col-sm-2 control-label"><span class="form-required">*</span>语言</label>
+				<div class="col-md-6 col-sm-10">
+					<input type="text" class="form-control" id="input-s_language" name="s_language">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_astro" class="col-sm-2 control-label"><span class="form-required">*</span>星座</label>
+				<div class="col-md-6 col-sm-10">
+					<input type="text" class="form-control" id="input-s_astro" name="s_astro">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_born" class="col-sm-2 control-label"><span class="form-required">*</span>出生地</label>
+				<div class="col-md-6 col-sm-10">
+					<input type="text" class="form-control" id="input-s_born" name="s_born">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_agency" class="col-sm-2 control-label"><span class="form-required">*</span>经济公司</label>
+				<div class="col-md-6 col-sm-10">
+					<input type="text" class="form-control" id="input-s_agency" name="s_agency">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_musictype" class="col-sm-2 control-label"><span class="form-required">*</span>音乐类型</label>
+				<div class="col-md-6 col-sm-10">
+					<input type="text" class="form-control" id="input-s_musictype" name="s_musictype">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_debut" class="col-sm-2 control-label"><span class="form-required">*</span>出道时间</label>
+				<div class="col-md-6 col-sm-10">
+					<input type="number" class="form-control" id="input-s_debut" name="s_debut">
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_works" class="col-sm-2 control-label"><span class="form-required">*</span>代表作品</label>
+				<div class="col-md-6 col-sm-10">
+					<textarea class="form-control" id="input-s_works"  name="s_works" style="height: 50px;" placeholder="请填写代表作品"></textarea>
+				</div>
+			</div>
+			<div class="form-group">
+				<label for="input-s_record" class="col-sm-2 control-label"><span class="form-required">*</span>主要成就</label>
+				<div class="col-md-6 col-sm-10">
+					<textarea class="form-control" id="input-s_record"  name="s_record" style="height: 50px;" placeholder="请填写主要成就"></textarea>
+				</div>
+			</div>
+			<div class="form-group">
+				<div class="col-sm-offset-2 col-sm-10">
+					<button type="submit" class="btn btn-primary js-ajax-submit">添加</button>
+				</div>
+			</div>
+		</form>
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+<script type="application/javascript">
+
+    function cancel1() {
+        $('#file-wrap1').show();
+        $('#input-s_image1').val('').attr('style','display: inline');
+        $('#img1').attr('src',"__TMPL__/public/assets/images/default-thumbnail.png");
+        $('#cancel_img1').attr('style','display: none');
+        $('#pat1').attr('value','');
+        $('#file1').attr('value','');
+    }
+
+    function cancel2() {
+        $('#file-wrap2').show();
+        $('#input-s_image2').val('').attr('style','display: inline');
+        $('#img2').attr('src',"__TMPL__/public/assets/images/default-thumbnail.png");
+        $('#cancel_img2').attr('style','display: none');
+        $('#pat2').attr('value','');
+        $('#file2').attr('value','');
+    }
+
+    function upload1(obj) {
+        var $fileinput = $(obj);
+        Wind.css("jcrop");
+        Wind.use("ajaxfileupload", "jcrop", "noty", function () {
+            $.ajaxFileUpload({
+                url: "{:url('star/uploadImg')}",
+                secureuri: false,
+                fileElementId: "input-s_image1",
+                dataType: 'json',
+                data: {},
+                success: function (data, status) {
+                    if (data.code) {
+                        $("#file-wrap1").hide();
+                        $('#cancel_img1').show();
+                        var src  = '{$simgs}'+ data.data.path + data.data.file;
+                        $('#img1').attr('src',src);
+                        $('#path1').attr('value',data.data.path);
+                        $('#file1').attr('value',data.data.file);
+                    } else {
+                        noty({
+                            text: data.msg,
+                            type: 'error',
+                            layout: 'center',
+                            callback: {
+                                afterClose: function () {
+                                    reloadPage(window);
+                                }
+                            }
+                        });
+                        cancel1();
+                    }
+                },
+                error: function (data, status, e) {
+                    cancel1();
+                    alert(e + '\r选择的图片文件错误。请重新选择！');
+                }
+            });
+        });
+        return false;
+    }
+
+    function upload2(obj) {
+        var $fileinput = $(obj);
+        Wind.css("jcrop");
+        Wind.use("ajaxfileupload", "jcrop", "noty", function () {
+            $.ajaxFileUpload({
+                url: "{:url('star/uploadImg')}",
+                secureuri: false,
+                fileElementId: "input-s_image2",
+                dataType: 'json',
+                data: {},
+                success: function (data, status) {
+                    if (data.code) {
+                        $("#file-wrap2").hide();
+                        $('#cancel_img2').show();
+                        var src  = '{$simgs}'+ data.data.path + data.data.file;
+                        $('#img2').attr('src',src);
+                        $('#path2').attr('value',data.data.path);
+                        $('#file2').attr('value',data.data.file);
+                    } else {
+                        noty({
+                            text: data.msg,
+                            type: 'error',
+                            layout: 'center',
+                            callback: {
+                                afterClose: function () {
+                                    reloadPage(window);
+                                }
+                            }
+                        });
+                        cancel1();
+                    }
+                },
+                error: function (data, status, e) {
+                    cancel1();
+                    alert(e + '\r选择的图片文件错误。请重新选择！');
+                }
+            });
+        });
+        return false;
+    }
+
+    function doSelectCategory() {
+        var selectedCategoriesId = $('#js-categories-id-input').val();
+        openIframeLayer("{:url('star/users')}?ids=" + selectedCategoriesId, '请选择用户', {
+            area: ['800px', '500px'],
+            btn: ['确定', '取消'],
+            yes: function (index, layero) {
+                //do something
+
+                var iframeWin          = window[layero.find('iframe')[0]['name']];
+                var selectedCategories = iframeWin.confirm();
+                if (selectedCategories.selectedCategoriesId.length == 0) {
+                    layer.msg('请选择用户');
+                    return;
+                }
+                $('#js-categories-id-input').val(selectedCategories.selectedCategoriesId.join(','));
+                $('#js-categories-name-input').val(selectedCategories.selectedCategoriesName.join(' '));
+                //console.log(layer.getFrameIndex(index));
+                layer.close(index); //如果设定了yes回调，需进行手工关闭
+            }
+        });
+    }
+</script>
+</body>
+</html>

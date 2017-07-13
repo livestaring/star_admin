@@ -1,0 +1,67 @@
+<include file="public@header" />
+</head>
+<body>
+	<div class="wrap js-check-wrap">
+		<form class="well form-inline" method="post" action="{:url('star/users')}">
+			姓名:
+            <input type="text" class="form-control" name="u_nickname" value="{$u_nickname}" placeholder="请输入昵称" style="width:200px;display: inline-block;">
+            <input type="number" class="form-control" name="u_phone" value="{$u_phone}" placeholder="请输入手机号" style="width:200px;display: inline-block;">
+			<input type="submit" class="btn btn-primary" value="搜索" />
+			<a class="btn btn-danger" href="{:url('star/users')}">清空</a>
+		</form>
+		<table class="table table-hover table-bordered">
+			<thead>
+				<tr>
+					<th width="10"></th>
+					<th width="50">ID</th>
+                    <th>昵称</th>
+                    <th>电话</th>
+					<th>年龄</th>
+					<th>省 - 市 - 区</th>
+					<th>注册时间</th>
+				</tr>
+			</thead>
+			<tbody>
+				<foreach name="user" item="vo">
+				<tr>
+					<td>
+						<input type="radio" class="js-radio" name="udid" value="{$vo.id}" data-name="{$vo.u_nickname}">
+					</td>
+					<td>{$vo.id}</td>
+					<td>{$vo.u_nickname}</td>
+                    <td>{$vo.u_phone}</td>
+					<td>{$vo.u_age}</td>
+					<td>{$vo.u_province} - {$vo.u_city} - {$vo.u_region}</td>
+					<td>{$vo.u_createtime}</td>
+				</tr>
+				</foreach>
+			</tbody>
+		</table>
+		<div class="pagination">{$page}</div>
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+	<script>
+        function confirm() {
+            var selectedCategoriesId   = [];
+            var selectedCategoriesName = [];
+            var selectedCategories     = [];
+            $('.js-radio:checked').each(function () {
+                var $this = $(this);
+                selectedCategoriesId.push($this.val());
+                selectedCategoriesName.push($this.data('name'));
+
+                selectedCategories.push({
+                    id: $this.val(),
+                    name: $this.data('name')
+                });
+            });
+
+            return {
+                selectedCategories: selectedCategories,
+                selectedCategoriesId: selectedCategoriesId,
+                selectedCategoriesName: selectedCategoriesName
+            };
+        }
+	</script>
+</body>
+</html>
