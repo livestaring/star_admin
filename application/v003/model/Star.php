@@ -31,7 +31,7 @@ class Star
         $where['l_status'] = 10;
         $data['list'] = $liveList->field('id as l_id,l_udid,l_date,l_gift,l_package,l_startime,l_endtime')
             ->where($where)->whereTime('l_date', '>=', $date)->page($page,20)
-            ->order('l_top desc,l_date asc,l_startime asc')->select();
+            ->order('l_top asc,l_date asc,l_startime asc')->select();
         $num = $liveList->where($where)->whereTime('l_date', '>=', $date)->count();
         $data['num'] = $num;
         $data['page'] = $page;
@@ -57,7 +57,7 @@ class Star
         $where['l_package'] = $package;
         $where['l_gift'] = $gift;
         $where['l_status'] = 10;
-        $where['l_top'] = 10;
+        $where['l_top'] = 20;
         $where['l_startime'] = $star;
         $where['l_endtime'] = $end;
         $starList = Db::name('StarList');
@@ -222,7 +222,7 @@ class Star
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
             ->where($where)
-            ->order('l.l_top desc,l.l_status asc,l.id desc')
+            ->order('l.l_top asc,l.l_status asc,l.id desc')
             ->page($page,20)->select();
         $num = $live->alias('l')->where($where)->count();
         $data['num'] = $num;
@@ -239,7 +239,7 @@ class Star
             ->join('UsersDetail ud','ll.l_udid = ud.id')
             ->join('StarList sl','ll.l_udid = sl.s_udid')
             ->where($where)
-            ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
+            ->order('ll.l_top asc,ll.l_status asc,ll.id desc')
             ->page($page,20)->select();
         $num = $liveList->alias('ll')->where($where)->count();
         $data['num'] = $num;

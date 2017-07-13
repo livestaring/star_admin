@@ -43,7 +43,7 @@ class User
             ->join('UsersDetail ud','ll.l_udid = ud.id')
             ->join('StarList sl','ll.l_udid = sl.s_udid')
             ->where($where)
-            ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
+            ->order('ll.l_top asc,ll.l_status asc,ll.id desc')
             ->page($page,20)->select();
         $num = $subscribe->alias('s')->where($where)->count();
         $data['num'] = $num;

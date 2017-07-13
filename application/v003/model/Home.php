@@ -31,7 +31,7 @@ class Home
                         ->join('UsersDetail ud','l.l_udid = ud.id')
                         ->join('StarList sl','l.l_udid = sl.s_udid')
                         ->where('l_status',1)
-                        ->order('l.l_top desc,l.l_status asc,l.id desc')
+                        ->order('l.l_top asc,l.l_status asc,l.id desc')
                         ->page($page,$amount)->select();
         $num = $live->where('l_status',1)->count();
         $data['num'] = $num;
@@ -46,7 +46,7 @@ class Home
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
             ->where('l_status',9)
-            ->order('l.l_top desc,l.l_status asc,l.id desc')
+            ->order('l.l_top asc,l.l_status asc,l.id desc')
             ->page($page,$amount)->select();
         $num = $live->where('l_status',9)->count();
         $data['num'] = $num;
@@ -63,7 +63,7 @@ class Home
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
             ->where($where)
-            ->order('l.l_top desc,l.l_status asc,l.id desc')
+            ->order('l.l_top asc,l.l_status asc,l.id desc')
             ->page($page,20)->select();
         $num = $live->alias('l')->where($where)->count();
         $data['num'] = $num;
@@ -79,7 +79,7 @@ class Home
                                 ->join('StarList sl','ll.l_udid = sl.s_udid')
                                 ->join('Subscribe s','ll.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
                                 ->where('ll.l_date','EGT','CURDATE()')
-                                ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
+                                ->order('ll.l_top asc,ll.l_status asc,ll.id desc')
                                 ->page($page,$amount)->select();
         $num = $liveList->where('l_date','EGT','CURDATE()')->count();
         $data['num'] = $num;
@@ -97,7 +97,7 @@ class Home
             ->join('StarList sl','ll.l_udid = sl.s_udid')
             ->join('Subscribe s','ll.id = s.s_follow AND `s`.`s_udid` = '.$udId.' AND `s`.`s_type` = 20','LEFT')
             ->where($where)
-            ->order('ll.l_top desc,ll.l_status asc,ll.id desc')
+            ->order('ll.l_top asc,ll.l_status asc,ll.id desc')
             ->page($page,20)->select();
         $num = $liveList->alias('ll')->where($where)->count();
         $data['num'] = $num;
