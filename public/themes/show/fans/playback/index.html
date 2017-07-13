@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Access-Control-Allow-Origin" content="*">
+    <title>回放</title>
+    <tc_include file="public:head" />
+    <link href="__TMPL__public/assets/js/libs/scroll-bar/jquery.mCustomScrollbar.css" rel="stylesheet" type="text/css"/>
+    <link rel="stylesheet" href="__TMPL__public/assets/css/reset.css">
+    <link rel="stylesheet" href="__TMPL__public/assets/css/main.css">
+    <link rel="stylesheet" href="__TMPL__public/assets/css/live.css">
+    <!--<script src="http://imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>-->
+    <script src="__TMPL__public/assets/sdk/TcPlayer-2.2.0.js"></script>
+
+    <cross-domain-policy>
+        <allow-access-from domain="*.qq.com" secure="false"/>
+        <allow-access-from domain="qzonestyle.gtimg.cn" secure="false"/>
+    </cross-domain-policy>
+
+</head>
+<body>
+<div class="center">
+    <section id="live-wrap">
+        <article class="fl live-left-wrap">
+            <div class="live-star-info clearfix">
+                <!--<img class="fl host-avatar" src="" alt="">
+                <div class="fl">
+                    <h4 class="host-name"></h4>
+                    <p class="host-popular"></p>
+                </div>
+                <span class="fr">关注</span>-->
+            </div>
+
+
+        </article>
+        <article class="fl live-middle-wrap" style="display: flex;display: flex; flex:1;align-items:center; vertical-align: middle;">
+            <div style="width: 100%; min-height: 500px;">
+                <!--<span class="live-mark">LiveStar</span>-->
+                <div id="play_video" style="position: relative; display: inline-block;">
+                    <span class="fans-num"></span>
+                    <span class="host-sid"></span>
+                    <span class="play-btn"></span>
+                </div>
+            </div>
+        </article>
+        <article class="fl live-right-wrap">
+
+
+        </article>
+
+    </section>
+    <div class="live-footer">
+            <span class="app-code">
+                手机看
+                <img class="code displayNone" src="__TMPL__public/assets/img/app-code.png" alt="">
+            </span>
+        <span class="share_font">分享：</span>
+            <span class="wx-share">
+                <img src="__TMPL__public/assets/img/icon_wx.png" alt="">
+            </span>
+
+        <div id="qrcode" class="wx-code-pic displayNone">
+
+        </div>
+        <!--<span>分享</span>-->
+    </div>
+</div>
+
+<include file="public@footer" />
+<include file="public@scripts" />
+<script src="__TMPL__public/assets/js/libs/scroll-bar/jquery.mCustomScrollbar.js"></script>
+<script type="text/javascript" src="__TMPL__public/assets/js/libs/qrcode.min.js"></script>
+
+<!--<script type="text/javascript" src="__TMPL__public/assets/sdk/webim.js?v=1"></script>
+<script type="text/javascript" src="__TMPL__public/assets/sdk/json2.js"></script>&lt;!&ndash;webim demo js&ndash;&gt;
+<script type="text/javascript" src="__TMPL__public/assets/js/im_base.js"></script>
+<script type="text/javascript" src="__TMPL__public/assets/js/im_group_notice.js"></script>-->
+
+</body>
+</html>
