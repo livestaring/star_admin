@@ -165,7 +165,7 @@ $(function(){
                         $("#hc_upload_confirm").show();
                         $("#hc_upload_form").hide();
                         var $image = $('.avatar_new');
-                        var img_url = "{$simgs}/"+data.data.path+data.data.file;
+                        var img_url = "{$simgs}"+data.data.path+data.data.file;
                         $image.attr("src",img_url);
                         $(".hc_confirm_btn").attr({"data-file":data.data.file,"data-path":data.data.path})
                     }

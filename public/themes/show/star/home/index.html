@@ -285,7 +285,7 @@
                                                     $("#cover-upload-confirm").show();
                                                     $("#back_upload_form").hide();
                                                     var $image = $('#cover-upload-confirm .cover-new');
-                                                    var img_url = "{$simgs}/"+data.data.path+data.data.file;
+                                                    var img_url = "{$simgs}"+data.data.path+data.data.file;
                                                     $image.attr("src",img_url);
                                                     $(".pic-cover").attr("src",img_url).data({"path":data.data.path,"file":data.data.file});
 
