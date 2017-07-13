@@ -149,7 +149,7 @@
                                 $("#back_upload_confirm").show();
                                 $("#back_upload_form").hide();
                                 var $image = $('#back_upload_confirm .back_new');
-                                var img_url = "{$simgs}/"+data.data.path+data.data.file;
+                                var img_url = "{$simgs}"+data.data.path+data.data.file;
                                 $image.attr("src",img_url);
                                 $("#back_upload_confirm .hc_confirm_btn").attr({"data-file":data.data.file,"data-path":data.data.path})
                             }
@@ -182,7 +182,7 @@
                     };
                     $.JsonRpc(focus_param,function(data){
                         if(data.code==200){
-                            localStorage.s_backdrop = "{$simgs}/"+data.content.path+data.content.file;
+                            localStorage.s_backdrop = "{$simgs}"+data.content.path+data.content.file;
                             location.reload();
                         }
                     })
@@ -212,7 +212,7 @@
                                 $("#hc_upload_confirm").show();
                                 $("#hc_upload_form").hide();
                                 var $image = $('.avatar_new');
-                                var img_url = "{$simgs}/"+data.data.path+data.data.file;
+                                var img_url = "{$simgs}"+data.data.path+data.data.file;
                                 $image.attr("src",img_url);
                                 $(".hc_confirm_btn").attr({"data-file":data.data.file,"data-path":data.data.path})
                             }

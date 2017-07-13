@@ -39,7 +39,7 @@
         #top{
             width: 100%;
             position: absolute;
-            top: 10px;
+            top: 0px;
             left: 0;
             height: 60px;
             padding: 10px 16px;
@@ -101,7 +101,7 @@
 
         #shopping-wrap{
             position: absolute;
-            top: 80px;
+            top: 60px;
             right: 0;
             z-index: 2;
 
@@ -125,6 +125,10 @@
             height: 100%;
         }
 
+        .vcp-player video{
+            margin: 0 auto;
+        }
+
 
     </style>
     <!--<link rel="stylesheet" href="__TMPL__public/assets/css/live.css">-->
@@ -139,12 +143,12 @@
     <h3 style="text-align: center;
     background: rgba(0,0,0,0.6);
     color: #fff;
-    height: 2rem;
-    line-height: 2rem;">
-        CaBrida  0000
+    height: 40px;
+    line-height: 40px;">
+        CaBrida
     </h3>
 
-    <div id="play_video" style="width:100%;">
+   <!-- <div id="play_video" style="width:100%;">
         <section id="top">
             <img id="host-avatar" src=" ">
             <article class="info">
@@ -161,11 +165,11 @@
         </aside>
         <span class="play-btn"></span>
 
-        <!--<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
+        &lt;!&ndash;<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
 
-        </div>-->
-    </div>
-   <!-- <if condition="!empty($star['msg'])">
+        </div>&ndash;&gt;
+    </div>-->
+    <if condition="!empty($star['msg'])">
         <h1 style="text-align: center;color: #00a2d4">{$star.msg}</h1>
         <else />
         <div id="play_video" style="width:100%;">
@@ -177,18 +181,19 @@
                 </article>
                 <span class="host-sid">LSID：{$star.s_udid}</span>
             </section>
-            <aside id="shopping-wrap">
+            <aside id="shopping-wrap" style="display: none;">
+                <a href=""><img src="" alt=""></a>
                 <a href=""><img src="" alt=""></a>
                 <a href=""><img src="" alt=""></a>
                 <a href="http://test.shop.livestaring.com/html/"><img src="__TMPL__public/assets/img/cabrida_img.jpg" alt="cabrida"></a>
             </aside>
             <span class="play-btn"></span>
 
-            &lt;!&ndash;<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
+            <!--<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
 
-            </div>&ndash;&gt;
+            </div>-->
         </div>
-    </if>-->
+    </if>
 </div>
 
 
@@ -236,8 +241,8 @@
             live_height = live_width*16/9;
         }else {
             live_width = window.screen.width;
-//            live_height = window.innerHeight-20;
-            live_height = live_width*16/9;
+            live_height = window.innerHeight;
+//            live_height = live_width*16/9;
             console.log(live_width);
             console.log(live_height);
         }
@@ -273,6 +278,7 @@
                     showPlayBtn();
                     play_btn.on("click",function(){
                         player.play();
+                        $("#shopping-wrap").show();
                         play_btn.hide();
                     });
                 }

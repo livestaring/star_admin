@@ -164,7 +164,7 @@
                     success: function (obj) {
                         var data = $.parseJSON(obj);
                         if (data.code == 200) {
-                            var img_url = "{$simgs}/"+data.data.path+data.data.file;
+                            var img_url = "{$simgs}"+data.data.path+data.data.file;
                             var tpl =
                                     '<div class="pic-cut-wrap" data-path="'+data.data.path+'"  data-file="'+data.data.file+'">'+
                                         '<img src="'+img_url+'" alt="">'+
