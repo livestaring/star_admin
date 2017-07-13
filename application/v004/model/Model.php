@@ -160,4 +160,21 @@ class Model
         $data['content'] = '快来观看直播吧';
         return $data;
     }
+
+    public function mall($udid)
+    {
+        $data[0]['img'] ='http://misc.360buyimg.com/mtd/pc/index/home/images/logo.v2.png';
+        $data[0]['url'] = 'https://www.jd.com/';
+        $data[0]['title'] = '京东';
+        $data[1]['img'] ='https://img.alicdn.com/tfs/TB1MaLKRXXXXXaWXFXXXXXXXXXX-480-260.png';
+        $data[1]['url'] = 'https://www.tmall.com/';
+        $data[1]['title'] = '天猫';
+        $data[2]['img'] ='http://image2.suning.cn/uimg/cms/img/149260278208811058.png';
+        $data[2]['url'] = 'https://www.suning.com/';
+        $data[2]['title'] ='苏宁';
+        $data[3]['img'] ='http://s.cn.bing.net/th?id=OJ.Zegz6RD3D4x1pA&w=75&h=75&pid=MSNJVFeeds';
+        $data[3]['url'] = 'https://www.amazon.cn/';
+        $data[3]['title'] = '亚马逊';
+        return $data;
+    }
 }

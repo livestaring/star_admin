@@ -225,6 +225,7 @@ class Home
 
         $model = new Model();
         $data['share'] = $model->share($data['s_name']);
+        $data['mall'] = $model->mall($udId);
         return $data;
     }
 
