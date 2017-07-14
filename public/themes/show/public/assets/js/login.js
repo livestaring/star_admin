@@ -148,7 +148,7 @@ $(function(){
         layui.use('layer', function(){
             var layer = layui.layer;
             layer.ready(function(){
-                var load_index = layer.load(0);
+                var load_index = layer.load(0,{shade: [0.2, '#333']});
                 $.ajax({
                     type: "post",
                     url: urlp,
@@ -203,7 +203,7 @@ $(function(){
                             }
                             alert(result.data.message);
                         }
-                        layer.close(load_index);
+                        //layer.close(load_index);
                     },
                     error: function () {
                         console.log("error");
