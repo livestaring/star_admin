@@ -96,7 +96,7 @@ class PublicController extends AdminBaseController
                 $result['last_login_ip']   = get_client_ip(0, true);
                 $result['last_login_time'] = time();
                 Db::name('user')->update($result);
-                cookie("admin_username", $name, 3600 * 24 * 30);
+                cookie("admin_username", $name, 3600 * 24 * 3);
                 session("__LOGIN_BY_CMF_ADMIN_PW__", null);
                 $this->success('登录成功', url("admin/Index/index"));
             } else {
