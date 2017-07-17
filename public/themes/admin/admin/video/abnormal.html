@@ -1,0 +1,46 @@
+<include file="public@header" />
+</head>
+<body>
+	<div class="wrap js-check-wrap">
+		<ul class="nav nav-tabs">
+            <li><a href="{:url('video/index')}">直播列表</a></li>
+            <li class="active"><a href="{:url('video/abnormal')}">异常关闭</a></li>
+            <li><a href="{:url('video/playback')}">回放列表</a></li>
+		</ul>
+		<form class="well form-inline margin-top-20" method="post" action="{:url('video/abnormal')}">
+			姓名:
+			<input type="text" class="form-control" name="s_name" value="{$s_name}" placeholder="请输入姓名">
+			<input type="submit" class="btn btn-primary" value="搜索" />
+			<a class="btn btn-danger" href="{:url('video/abnormal')}">清空</a>
+		</form>
+		<table class="table table-hover table-bordered">
+			<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th>明星姓名</th>
+					<th>点赞数</th>
+					<th>总计观看</th>
+					<th>当前观看</th>
+                    <th>分享数</th>
+                    <th>评论数</th>
+				</tr>
+			</thead>
+			<tbody>
+				<foreach name="live" item="vo">
+				<tr>
+					<td>{$vo.id}</td>
+					<td>{$vo.s_name}</td>
+					<td>{$vo.l_like}</td>
+					<td>{$vo.l_viewing}</td>
+					<td>{$vo.l_click}</td>
+					<td>{$vo.l_share}</td>
+					<td>{$vo.l_content}</td>
+				</tr>
+				</foreach>
+			</tbody>
+		</table>
+		<div class="pagination">{$page}</div>
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>
