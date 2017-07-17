@@ -464,7 +464,6 @@ ul.live-gift-wrap li span.fans-name{
     margin: 10px auto;
 }
 
-
 @media only screen and (min-width:1280px){
     #live-wrap{
         width: 1200px;
@@ -483,8 +482,6 @@ ul.live-gift-wrap li span.fans-name{
     }
 
 }
-
-
 
 
 
@@ -511,6 +508,10 @@ ul.live-gift-wrap li span.fans-name{
 .vcp-bigplay{
     display: none!important;
 }
+
+
+
+
 
 
 
