@@ -19,8 +19,15 @@ class StarController extends AdminBaseController
         $param    = $this->request->param();
         $s_name = isset($param['s_name']) ? $param['s_name'] : '';
         $where = null;
-        if($s_name){ $where['s_name'] = ['like', "%$s_name%"];}else{ unset($param['s_name']);}
-        $star = Db::name('star_list')->where($where)->order(['id' => 'DESC'])->paginate(20);
+        if($s_name){ $where['sl.s_name'] = ['like', "%$s_name%"];}else{ unset($param['s_name']);}
+        $star = Db::name('star_list')->field('sl.id,sl.s_udid,sl.s_name,sl.s_booked,sl.s_price,sl.s_ratio,ud.u_balance,sum(if(d.d_amount,d_amount,0)) as d_amount')
+            ->alias('sl')
+            ->join('users_detail ud','sl.s_udid = ud.id')
+            ->join('deduction d','sl.s_udid = d.d_udid','LEFT')
+            ->where($where)
+            ->group('sl.s_udid')
+            ->order(['sl.id' => 'DESC'])
+            ->paginate(20);
         $star->appends($param);
         $page = $star->render();
         $this->assign("s_name", $s_name);
@@ -267,4 +274,90 @@ class StarController extends AdminBaseController
         }
     }
 
+    public function withdraw()
+    {
+        $param    = $this->request->param();
+        $deduction = Db::name('deduction')
+            ->field('d.id,sl.s_name,d.d_name,d.d_account,d.d_amount,d.d_phone,d.d_createtime,d.d_image')
+            ->alias('d')
+            ->join('star_list sl','d.d_udid = sl.s_udid')
+            ->where(['d_udid'=>$param['id']])
+            ->order(['id' => 'DESC'])
+            ->paginate(20);
+        $deduction->appends($param);
+        $page = $deduction->render();
+        $this->assign("deduction", $deduction);
+        $this->assign("page", $page);
+        return $this->fetch();
+    }
+
+    public function deduction()
+    {
+        $id    = $this->request->param('id', 0, 'intval');
+        $star = DB::name('star_list')->where(['id' => $id])->find();
+        $this->assign("simgs", HTTP_IMG.VERSION_LIVESTAR.'/Default/');
+        $this->assign("star", $star);
+        return $this->fetch();
+    }
+
+    public function deductionPost()
+    {
+        if ($this->request->isPost()) {
+            $validate = new Validate([
+                'd_udid' => 'require|number',
+                'd_name' => 'require|chsAlpha|min:4|max:12',
+                'd_account' => 'require|number|min:14|max:18',
+                'd_phone' => 'require|number|max:11',
+                'd_amount' => 'require|number',
+                'd_description' => 'chsAlpha|max:128',
+                'path' => 'require',
+                'file' => 'require',
+            ]);
+            $validate->message([
+                'd_udid.require' => '请选择收款明星',
+                'd_udid.number' => '当前明星错误',
+                'd_name.require' => '银行名称不可为空',
+                'd_name.chsAlpha' => '银行名称只能是汉字或字母',
+                'd_name.min' => '银行卡号最小长度为4个汉字或字母',
+                'd_name.max' => '银行卡号最大长度为12个汉字或字母',
+                'd_account.require' => '银行卡号不可为空',
+                'd_account.number' => '银行卡号只能是数字',
+                'd_account.max' => '银行卡号最大长度为18个数字',
+                'd_account.min' => '银行卡号最小长度为14个数字',
+                'd_phone.require' => '手机号不可为空',
+                'd_phone.number' => '手机号只能是数字',
+                'd_phone.max' => '银行卡号最大长度为11个数字',
+                'd_amount.require' => '打款金额不可为空',
+                'd_amount.number' => '打款金额只能是数字',
+                'd_description.chsAlpha' => '备注只能是汉字或字母',
+                'd_description.max' => '备注最大长度为128个汉字或字母',
+                'path.require' => '打款截图不可为空',
+                'file.require' => '打款截图不可为空',
+            ]);
+            $data = $this->request->post();
+            if ($validate->check($data)) {
+                $detail = Db::name('users_detail')->where(['id'=>$data['d_udid']])->find();
+                if($detail['u_balance'] < $data['d_amount']){
+                    $this->error('当前明星账户余额不足');
+                }
+                $path = $data['path'];
+                $file = $data['file'];
+                if($path && $file){
+                    $data['d_image'] = $this->moveImg($path,$file,5);
+                }
+                unset($data['file']);
+                unset($data['path']);
+                $data['d_userid'] = cmf_get_current_admin_id();
+                $udid = $data['d_udid'];
+                $amount = $data['d_amount'];
+                Db::name('users_detail')->where(['id'=>$udid])->setDec('u_balance',$amount);
+                Db::name('deduction')->insert($data);
+                $this->success('扣款成功',url('star/index'));
+            }else{
+                $this->error($validate->getError());
+            }
+        }else{
+            $this->error('请求错误');
+        }
+    }
 }

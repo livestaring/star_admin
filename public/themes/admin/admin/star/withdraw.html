@@ -1,0 +1,42 @@
+<include file="public@header" />
+</head>
+<body>
+	<div class="wrap js-check-wrap">
+		<ul class="nav nav-tabs">
+			<li><a href="{:url('star/index')}">明星列表</a></li>
+			<li><a href="{:url('star/add')}">明星添加</a></li>
+			<li class="active"><a>扣款记录</a></li>
+		</ul>
+		<table class="table table-hover table-bordered">
+			<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th>明星姓名</th>
+					<th>银行名称</th>
+					<th>银行账户</th>
+					<th>提现金额</th>
+					<th>联系电话</th>
+					<th>扣款时间</th>
+					<th>打款凭证</th>
+				</tr>
+			</thead>
+			<tbody>
+				<foreach name="deduction" item="vo">
+				<tr>
+					<td>{$vo.id}</td>
+					<td>{$vo.s_name}</td>
+					<td>{$vo.d_name}</td>
+					<td>{$vo.d_account}</td>
+					<td>{$vo.d_amount/100}元</td>
+					<td>{$vo.d_phone}</td>
+					<td>{$vo.d_createtime}</td>
+					<td><a href="javascript:parent.imagePreviewDialog('{$vo.d_image}');">查看凭证</a></td>
+				</tr>
+				</foreach>
+			</tbody>
+		</table>
+		<div class="pagination">{$page}</div>
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

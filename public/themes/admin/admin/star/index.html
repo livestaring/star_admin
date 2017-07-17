@@ -20,7 +20,9 @@
 					<th>关注人数</th>
 					<th>直播金额</th>
 					<th>分成比例</th>
-					<th width="60">操作</th>
+					<th>账户余额</th>
+					<th>累计提现</th>
+					<th width="90">操作</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -31,8 +33,11 @@
 					<td>{$vo.s_booked}</td>
 					<td>{$vo.s_price/100}元</td>
 					<td>{$vo.s_ratio}%</td>
+					<td>{:number_format($vo.u_balance/100,2)}元</td>
+					<td><a href='{:url("star/withdraw",array("id"=>$vo["s_udid"]))}'>{:number_format($vo.d_amount/100,2)}元</a></td>
 					<td>
-						<a href='{:url("star/edit",array("id"=>$vo["id"]))}'>编辑</a>
+						<a href='{:url("star/edit",array("id"=>$vo["id"]))}'>编辑</a> |
+						<a href="{:url('star/deduction',array('id'=>$vo['id']))}">扣款</a>
 					</td>
 				</tr>
 				</foreach>
