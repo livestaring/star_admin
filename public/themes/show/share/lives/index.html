@@ -15,7 +15,6 @@
         {$star.s_name} 正在直播
     </if></title>
     <include file="public@head" />
-    <!--<script src="//imgcache.qq.com/open/qcloud/video/vcplayer/TcPlayer.js" charset="utf-8"></script>-->
     <script src="__TMPL__public/assets/sdk/TcPlayer-2.2.0.js"></script>
 
 
@@ -131,15 +130,12 @@
 
 
     </style>
-    <!--<link rel="stylesheet" href="__TMPL__public/assets/css/live.css">-->
-
     <cross-domain-policy>
         <allow-access-from domain="*.qq.com" secure="false"/>
     </cross-domain-policy>
 </head>
 <body>
 <div class="main">
-    <!--<video src="movie.ogg" controls="controls">-->
     <h3 style="text-align: center;
     background: rgba(0,0,0,0.6);
     color: #fff;
@@ -147,28 +143,6 @@
     line-height: 40px;">
         CaBrida
     </h3>
-
-   <!-- <div id="play_video" style="width:100%;">
-        <section id="top">
-            <img id="host-avatar" src=" ">
-            <article class="info">
-                <span id="host-name"></span>
-                <span class="fans-num"></span>
-            </article>
-            <span class="host-sid">LSID：</span>
-        </section>
-        <aside id="shopping-wrap">
-            <a href=""><img src="" alt=""></a>
-            <a href=""><img src="" alt=""></a>
-            <a href="http://test.shop.livestaring.com/html/"><img src="__TMPL__public/assets/img/cabrida_img.jpg" alt="cabrida"></a>
-
-        </aside>
-        <span class="play-btn"></span>
-
-        &lt;!&ndash;<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
-
-        </div>&ndash;&gt;
-    </div>-->
     <if condition="!empty($star['msg'])">
         <h1 style="text-align: center;color: #00a2d4">{$star.msg}</h1>
         <else />
@@ -182,37 +156,18 @@
                 <span class="host-sid">LSID：{$star.s_udid}</span>
             </section>
             <aside id="shopping-wrap" style="display: none;">
-                <a href=""><img src="" alt=""></a>
-                <a href=""><img src="" alt=""></a>
-                <a href=""><img src="" alt=""></a>
-                <a href="http://test.shop.livestaring.com/html/"><img src="__TMPL__public/assets/img/cabrida_img.jpg" alt="cabrida"></a>
+                <foreach name="mall" item="vo">
+                    <a href="{$vo.url}"><img src="{$vo.img}" alt="{$vo.title}"></a>
+                </foreach>
             </aside>
             <span class="play-btn"></span>
-
-            <!--<div class="play-btn-wrap" style="position: absolute;width: 100%; height: 100%; background: #000; z-index: 2">
-
-            </div>-->
         </div>
     </if>
 </div>
 
-
-<!--<video autoplay webkit-playsinline>
-    <source src={$url[2]} type="application/vnd.apple.mpegurl" />
-    <source src={$url[1]} type="" />
-    <source src={$url[0]} type="" />
-    <p class="warning">Your browser does not support HTML5 video.</p>
-</video>-->
-
-
-
 <include file="public@footer" />
 <script src="__TMPL__public/assets/js/jquery.min.js"></script>
 <script src="__TMPL__public/assets/js/common.js"></script>
-<!--<script type="text/javascript" src="__TMPL__public/assets/sdk/webim.js?v=1"></script>
-<script type="text/javascript" src="__TMPL__public/assets/sdk/json2.js"></script>
-<script src="__TMPL__public/assets/js/im_visit.js"></script>-->
-
 <script>
     $(function(){
 
