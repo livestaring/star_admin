@@ -178,7 +178,8 @@
         <input name="password" class="password" type="password" placeholder="密码：">
         <div class="verify_code_wra displayNone">
             <input name="verify_code" class="verify_code" type="text" placeholder="图片验证码">
-            <captcha height="40" width="170" font-size="20"/>
+            <!--<captcha height="40" width="170" font-size="20"/>-->
+            <span style="float: right;border: 1px solid #ccc;cursor: pointer;"><img id="img-verify" src="{:captcha_src()}" height="40" width="170" font-size="20" alt="captcha" onclick="this.src='/captcha/new.html?time='+Math.random();" /></span>
         </div>
         <a id="pw_find_btn" href="javascript:void(0)">忘记密码?</a>
         <a id="login_btn" href="javascript:void(0)">登录</a>

@@ -50,7 +50,9 @@ body{
     height: 48px;
     /*border: 1px solid green;*/
     padding: 2px;
+    border: 1px solid #c7c7c7;
     border-radius: 50%;
+    background: #fff;
     /*behavior: url(ie-css3.htc)*/
 }
 
@@ -1598,7 +1600,7 @@ ul.sp_list_btn li a:hover{
     width: 34px;
     height: 34px;
     border-radius: 17px;
-    margin: 8px 6px 8px 16px;
+    margin: 8px 6px 8px 8px;
 }
 
 .fans_info{
@@ -2842,12 +2844,48 @@ ul.pk_list li span,ul.gift_list li span{
     background: #fff;
 }
 
+/*回放页面*/
+.live-right-wrap h3.playback-rank{
+    height: 44px;
+    color: #fff;
+    font-size: 16px;
+    text-align: center;
+    padding: 10px;
+}
+.live-right-wrap h3.playback-rank span{
+    display: inline-block;
+    height: 44px;
+    padding: 0 10px;
+    border-bottom: 2px solid #04dd98;
+    line-height: 44px;
+}
+.playback-guard{
+    padding: 10px;
+}
+.playback-info-wrap{
+    border-top: 1px solid #6d6a70;
+    padding-top: 18px;
+}
+.playback-info-wrap span{
+    display: inline-block;
+    width: 50%;
+    text-align: center;
+}
+.playback-info-wrap span i,.playback-info-wrap span b{
+    display: block;
 
+}
+.playback-info-wrap span i{
+    font-size: 20px;
+    color: #fff;
+    font-family: Arial;
+    margin: 6px auto 8px;
+}
 
-
-
-
-
+.playback-info-wrap span b{
+    color: #ccc;
+    font-size: 14px;
+}
 
 
 

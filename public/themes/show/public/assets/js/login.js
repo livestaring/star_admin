@@ -128,8 +128,10 @@ $(function(){
                         data= $.parseJSON(data);
                         if(data.code==0){
                             img_flag=false;
+                            $("#img-verify").attr("src",'/captcha/new.html?time='+Math.random());
 
                             alert(data.data);
+
                             return false;
                         }else if(data.code==1){
                             img_flag=true;
@@ -203,7 +205,7 @@ $(function(){
                             }
                             alert(result.data.message);
                         }
-                        //layer.close(load_index);
+                        layer.close(load_index);
                     },
                     error: function () {
                         console.log("error");

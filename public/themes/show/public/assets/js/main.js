@@ -490,8 +490,8 @@ $(function(){
                 }else {
                     playHtml +=
                         '<div class="listBox">'+
-                        '<div class="listPic">'+
-                        '<a href="javascript:void(0)">'+
+                        '<div class="listPic" data-l_channel = "'+playData[i].l_channel+'" data-s_price="'+playData[i].s_price+'"  data-back_url="../playback/index?roomid='+playData[i].l_channel+'&suid='+playData[i].l_udid+'">'+
+                        '<a href="../playback/index?roomid='+playData[i].l_channel+'&suid='+playData[i].l_udid+'">'+
                         '<img src="'+playData[i].s_image+'" alt="">'+
                         '<p class="time">回放</p>'+
                         '<span class="play_layer"><i></i></span>'+

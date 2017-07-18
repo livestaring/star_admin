@@ -231,7 +231,7 @@
                         }
                     }
                     showPlayBtn();
-                    play_btn.on("click",function(){
+                    play_btn.off("click").on("click",function(){
                         player.play();
                         $("#shopping-wrap").show();
                         play_btn.hide();
