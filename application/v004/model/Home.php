@@ -300,7 +300,7 @@ class Home
         return $msg;
     }
 
-    public function shoutList($udId,$page,$shout=20)
+    public function shoutList($udId,$page,$amount=20)
     {
         $where['sl.s_status'] = ['eq',10];
         $shoutList = Db::name('ShoutList');
@@ -309,7 +309,7 @@ class Home
             ->where($where)
             ->group('sl.id,s.s_follow')
             ->order('sl.s_number desc')
-            ->page($page,$shout)->select();
+            ->page($page,$amount)->select();
         $num = $shoutList->alias('sl')->where($where)->count();
         $data['num'] = $num;
         $data['page'] = $page;
