@@ -316,8 +316,8 @@ class Homes extends Controller
                 $code = 200;
                 $home = new Home();
                 $page = input('post.page') ? input('post.page') : 1;
-                $shout = input('post.shout') ? input('post.shout') : 20;
-                $types = $home->shoutList($udId,$page,$shout);
+                $amount = input('post.amount') ? input('post.amount') : 20;
+                $types = $home->shoutList($udId,$page,$amount);
                 $content = input('post.');
             }else{
                 return false;
