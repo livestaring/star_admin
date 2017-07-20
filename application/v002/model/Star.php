@@ -115,7 +115,7 @@ class Star
         $where['l_channel'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;
-        $where['l_top'] = 10;
+        $where['l_top'] = 20;
         $live = Db::name('Live');
         if(!$live->where($where)->find()){
             $live->insert($where);
