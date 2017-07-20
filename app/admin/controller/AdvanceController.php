@@ -40,7 +40,7 @@ class AdvanceController extends AdminBaseController
         $id    = $this->request->param('id', 0, 'intval');
         $live = DB::name('live_list')->where(["id" => $id])->find();
         $star = DB::name('star_list')->where(["s_udid" => $live['l_udid']])->find();
-        $this->assign("video", $live);
+        $this->assign("live", $live);
         $this->assign("star", $star);
         return $this->fetch();
     }
