@@ -42,10 +42,10 @@
 					<td>
 						<a href='{:url("gift/edit",array("id"=>$vo["id"]))}'>编辑</a> |
 						<if condition="$vo['g_status'] eq 10">
-							<a href="{:url('gift/enabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要停用此明星吗？">停用</a> |
+							<a href="{:url('gift/enabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要停用此礼物吗？">停用</a> |
 							<a href="{:url('gift/issued',array('id'=>$vo['id']))}">下发</a>
 							<else />
-							<a href="{:url('gift/enabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要启用此明星吗？"><b style="color: red">启用</b></a>
+							<a href="{:url('gift/enabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要启用此礼物吗？"><b style="color: red">启用</b></a>
 						</if>
 					</td>
 				</tr>
