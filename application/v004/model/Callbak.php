@@ -34,7 +34,7 @@ class Callbak
     }
 
     /**
-     * @param array $array 解散直播室群组/查询录制文件
+     * @param array $array 关闭推流回调
      */
     public function closeRoom($array)
     {
@@ -46,7 +46,7 @@ class Callbak
     }
 
     /**
-     * @param array $array 解散直播室群组/查询录制文件
+     * @param array $array 解散直播室群组回调
      */
     public function closeGroup($array)
     {
