@@ -21,7 +21,7 @@
 					<th>分享数</th>
 					<th>评论数</th>
 					<th>发布时间</th>
-					<th width="90">操作</th>
+					<th width="50">操作</th>
 				</tr>
 			</thead>
 			<tbody>
@@ -35,7 +35,6 @@
 					<td>{$vo.c_comment}</td>
 					<td>{$vo.c_createtime}</td>
 					<td>
-						<a href='{:url("dynamic/edit",array("id"=>$vo["id"]))}'>编辑</a> |
                         <if condition="$vo['c_status'] eq 10">
                             <a href="{:url('dynamic/enabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要显示此动态吗？">屏蔽</a>
                             <else />
