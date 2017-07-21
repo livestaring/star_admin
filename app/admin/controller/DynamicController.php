@@ -24,7 +24,7 @@ class DynamicController extends AdminBaseController
             ->alias('c')
             ->join('star_list sl','c.c_udid = sl.s_udid')
             ->where($where)
-            ->order(["c.c_status" => "ASC","c.id" => "DESC"])
+            ->order(['c.c_status' => 'ASC','c.id' => 'DESC'])
             ->paginate(20);
         $circle->appends($param);
         $page = $circle->render();
@@ -49,7 +49,7 @@ class DynamicController extends AdminBaseController
             ->join('comment c2','c1.id = c2.c_parent','LEFT')
             ->join('UsersDetail ud1','c1.c_udid = ud1.id')
             ->where(["c1.c_cid" => $param['id'],'c1.c_type'=>20,'c1.c_parent'=>0,'c1.c_parudid'=>0])
-            ->order(["c1.c_status" => "ASC","c1.id" => "DESC"])
+            ->order(['c1.c_status' => 'ASC','c1.id' => 'DESC'])
             ->group('c1.id')
             ->paginate(20);
         $comment->appends($param);
@@ -69,7 +69,7 @@ class DynamicController extends AdminBaseController
             ->join('UsersDetail ud1','c.c_udid = ud1.id')
             ->join('UsersDetail ud2','c.c_parudid = ud2.id')
             ->where(["c.c_cid" => $param['cid'],'c.c_type'=>20,'c.c_parent'=>$param['parent']])
-            ->order(["c.c_status" => "ASC","c.id" => "DESC"])
+            ->order(['c.c_status' => 'ASC','c.id' => 'DESC'])
             ->paginate(20);
         $comment->appends($param);
         $page = $comment->render();
