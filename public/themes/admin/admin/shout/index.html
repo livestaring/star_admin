@@ -23,9 +23,9 @@
 				<tr>
 					<th width="50">ID</th>
 					<th>明星姓名</th>
-					<th>真实呼唤数</th>
-					<th>添加呼唤数</th>
-					<th>状态</th>
+					<th>真实数</th>
+					<th>添加数</th>
+					<th>评论数</th>
 					<th>添加日期</th>
 					<th width="90">操作</th>
 				</tr>
@@ -37,7 +37,7 @@
 					<td>{$vo.s_name}</td>
 					<td>{$vo.s_number}</td>
 					<td>{$vo.s_virtual}</td>
-					<td>{$vo.s_status}</td>
+					<td>{$vo.s_comment}</td>
 					<td>{$vo.s_createtime}</td>
 					<td>
 						<a href='{:url("shout/edit",array("id"=>$vo["id"]))}'>编辑</a> |
