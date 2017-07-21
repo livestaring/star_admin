@@ -44,10 +44,10 @@ class DynamicController extends AdminBaseController
             ->where(["c.id" => $param['id']])
             ->find();
         $comment = DB::name('comment')
-            ->field('c1.id,c1.c_content,c1.c_createtime,c1.c_status,count(c2.c_parent) as c_comment,ud1.u_nickname as cnickname')
+            ->field('c1.id,c1.c_content,c1.c_createtime,c1.c_status,count(c2.c_parent) as c_comment,ud.u_nickname')
             ->alias('c1')
             ->join('comment c2','c1.id = c2.c_parent','LEFT')
-            ->join('UsersDetail ud1','c1.c_udid = ud1.id')
+            ->join('UsersDetail ud','c1.c_udid = ud.id')
             ->where(["c1.c_cid" => $param['id'],'c1.c_type'=>20,'c1.c_parent'=>0,'c1.c_parudid'=>0])
             ->order(['c1.c_status' => 'ASC','c1.id' => 'DESC'])
             ->group('c1.id')

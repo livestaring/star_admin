@@ -56,7 +56,7 @@
 				<foreach name="comment" item="vo">
 				<tr>
 					<td>{$vo.id}</td>
-                    <td>{$vo.cnickname}</td>
+                    <td>{$vo.u_nickname}</td>
                     <td>{$vo.c_content}</td>
                     <td><a href="{:url('dynamic/child',array('cid'=>$circle['id'],'parent'=>$vo['id']))}">{$vo.c_comment}</a></td>
 					<td>{$vo.c_createtime}</td>
