@@ -34,9 +34,9 @@
 				<td>{$vo.c_createtime}</td>
 				<td>
 					<if condition="$vo['c_status'] lt 30">
-						<a href="{:url('leave/disabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要屏蔽此动态吗？">屏蔽</a>
+						<a href="{:url('leave/disabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要屏蔽此留言吗？">屏蔽</a>
 						<else />
-						<a href="{:url('leave/disabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要显示此动态吗？"><b style="color: red">显示</b></a>
+						<a href="{:url('leave/disabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要显示此留言吗？"><b style="color: red">显示</b></a>
 					</if>
 				</td>
 			</tr>
