@@ -71,11 +71,11 @@ class LeaveController extends AdminBaseController
         switch ($shout['c_status']){
             case 20:
                 DB::name('comment')->where(["id" => $id])->setField('c_status', 30);
-                $this->success('您已屏蔽此评论');
+                $this->success('您已屏蔽此留言');
                 break;
             case 30:
                 DB::name('comment')->where(["id" => $id])->setField('c_status', 20);
-                $this->success('您已显示此评论');
+                $this->success('您已显示此留言');
                 break;
             default:
                 DB::name('comment')->where(["id" => $id])->setField('c_status', 30);
