@@ -22,11 +22,37 @@ class LeaveController extends AdminBaseController
         $where['c1.c_parudid'] = 0;
         if($c_content){ $where['c1.c_content'] = ['like', "%$c_content%"];}else{ unset($param['c_content']);}
         $comment = DB::name('comment')
-            ->field('c1.id,c1.c_cid,c1.c_content,c1.c_createtime,c1.c_status,count(c2.c_parent) as c_comment,sl.s_name,ud1.u_nickname as cnickname')
+            ->field('c1.id,c1.c_cid,c1.c_content,c1.c_createtime,c1.c_status,count(c2.c_parent) as c_comment,sl.s_name,ud.u_nickname')
             ->alias('c1')
             ->join('comment c2','c1.id = c2.c_parent','LEFT')
             ->join('star_list sl','c1.c_cid = sl.s_udid')
-            ->join('UsersDetail ud1','c1.c_udid = ud1.id')
+            ->join('UsersDetail ud','c1.c_udid = ud.id')
+            ->where($where)
+            ->order(['c1.c_status' => 'ASC','c1.id' => 'DESC'])
+            ->group('c1.id')
+            ->paginate(20);
+        $comment->appends($param);
+        $page = $comment->render();
+        $this->assign("c_content", $c_content);
+        $this->assign("comment", $comment);
+        $this->assign("page", $page);
+        return $this->fetch();
+    }
+
+    public function shout()
+    {
+        $param    = $this->request->param();
+        $c_content = isset($param['c_content']) ? $param['c_content'] : '';
+        $where['c1.c_type'] = 10;
+        $where['c1.c_parent'] = 0;
+        $where['c1.c_parudid'] = 0;
+        if($c_content){ $where['c1.c_content'] = ['like', "%$c_content%"];}else{ unset($param['c_content']);}
+        $comment = DB::name('comment')
+            ->field('c1.id,c1.c_cid,c1.c_content,c1.c_createtime,c1.c_status,count(c2.c_parent) as c_comment,sl.s_name,ud.u_nickname')
+            ->alias('c1')
+            ->join('comment c2','c1.id = c2.c_parent','LEFT')
+            ->join('shout_list sl','c1.c_cid = sl.id')
+            ->join('UsersDetail ud','c1.c_udid = ud.id')
             ->where($where)
             ->order(['c1.c_status' => 'ASC','c1.id' => 'DESC'])
             ->group('c1.id')

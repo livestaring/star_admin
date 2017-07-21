@@ -3,7 +3,8 @@
 <body>
 <div class="wrap js-check-wrap">
 	<ul class="nav nav-tabs">
-		<li class="active"><a href="{:url('leave/index')}">留言列表</a></li>
+        <li class="active"><a href="{:url('leave/index')}">明星留言</a></li>
+        <li><a href="{:url('leave/shout')}">呼唤留言</a></li>
 	</ul>
 	<form class="well form-inline margin-top-20" method="post" action="{:url('leave/index')}">
 		留言内容:
@@ -28,7 +29,7 @@
 			<tr>
 				<td>{$vo.id}</td>
 				<td>{$vo.s_name}</td>
-				<td>{$vo.cnickname}</td>
+				<td>{$vo.u_nickname}</td>
 				<td><a href="{:url('leave/info',array('cid'=>$vo['c_cid'],'parent'=>$vo['id']))}">{$vo.c_content}</a></td>
 				<td>{$vo.c_comment}</td>
 				<td>{$vo.c_createtime}</td>
