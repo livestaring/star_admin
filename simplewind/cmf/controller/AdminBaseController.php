@@ -138,6 +138,10 @@ class AdminBaseController extends BaseController
                 $address = $root.'Deduction'.DS.$path;
                 $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Deduction/'.$path.$file;
                 break;
+            case 6:
+                $address = $root.'Advert'.DS.$path;
+                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Advert/'.$path.$file;
+                break;
             default:
                 $address = $root.'Default'.DS.$path;
                 $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Default/'.$path.$file;
