@@ -16,7 +16,8 @@
 		<tr>
 			<th width="50">ID</th>
 			<th>留言人</th>
-			<th>私信内容</th>
+			<th>首条内容</th>
+			<th>私信数量</th>
 			<th>明星</th>
 			<th>发布时间</th>
 			<th width="50">操作</th>
@@ -28,6 +29,7 @@
 				<td>{$vo.id}</td>
 				<td>{$vo.u_nickname}</td>
 				<td><a href="{:url('letter/info',array('cid'=>$vo['c_cid'],'parent'=>$vo['c_parent']))}">{$vo.c_content}</a></td>
+				<td>{$vo.number}</td>
 				<td>{$vo.s_name}</td>
 				<td>{$vo.c_createtime}</td>
 				<td>

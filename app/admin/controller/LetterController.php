@@ -21,7 +21,7 @@ class LetterController extends AdminBaseController
         if($c_content){ $where['c.c_content'] = ['like', "%$c_content%"];}else{ unset($param['c_content']);}
 
         $comment = DB::name('comment')
-            ->field('c.id,c.c_cid,c.c_content,c.c_createtime,c.c_parent,c.c_status,ud.u_nickname,sl.s_name')
+            ->field('c.id,c.c_cid,c.c_content,c.c_createtime,c.c_parent,c.c_status,ud.u_nickname,sl.s_name,count(c.id) as number')
             ->alias('c')
             ->join('UsersDetail ud','c.c_udid = ud.id')
             ->join('star_list sl','c.c_cid = sl.s_udid')
