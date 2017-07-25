@@ -132,7 +132,7 @@ class AdvertController extends AdminBaseController
                     if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
                         $this->deleteImg($imgUrl['path']);
                     }
-                    $data['a_image'] = $this->moveImg($path,$file,4);
+                    $data['a_image'] = $this->moveImg($path,$file,6);
                 }
                 unset($data['path']);
                 unset($data['file']);
