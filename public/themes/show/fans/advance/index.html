@@ -32,16 +32,18 @@
             </li>-->
         </ul>
         <div class="clearfix"></div>
+        <div class="layui-flow-more"><a href="javascript:;"><i class="layui-anim layui-anim-rotate layui-anim-loop layui-icon"></i></a></div>
         <p class="advance_more"></p>
     </div>
     <div class="fr rightBox">
         <div class="liveTitle clearfix">
             <h4 class="fl">正在直播</h4>
-            <b class="page_len"></b>
-            <b class="page_next fr"></b>
-            <b class="page_prev fr"></b>
+            <b class="page_len"><i class="live-page-now"></i>/<i class="live-page-total"></i></b>
+            <b class="page_next disabled fr"></b>
+            <b class="page_prev disabled fr"></b>
         </div>
         <ul class="livingWrapper" style="min-height: 260px;">
+            <div class="layui-flow-more"><a href="javascript:;"><i class="layui-anim layui-anim-rotate layui-anim-loop layui-icon"></i></a></div>
             <!--<li>
                 <img class="fl" src="../__TMPL__public/assets/img/user_img.png" alt=""/>
                 <div class="fl">
@@ -52,14 +54,14 @@
             </li>-->
         </ul>
         <div class="live_all_but">全部直播<span></span></div>
-
         <div class="playTitle clearfix">
             <h4 class="fl">精彩回放</h4>
-            <b class="page_len"></b>
+            <b class="page_len"><i class="back-page-now"></i>/<i class="back-page-total"></i></b>
             <b class="page_next fr"></b>
             <b class="page_prev fr"></b>
         </div>
         <ul class="playWrapper clearfix" style="min-height: 190px;">
+            <div class="layui-flow-more"><a href="javascript:;"><i class="layui-anim layui-anim-rotate layui-anim-loop layui-icon"></i></a></div>
             <!--<li>
                 <a href="#">
                     <img src="../__TMPL__public/assets/img/star.jpg" alt="">
@@ -82,10 +84,417 @@
 </div>
 <include file="public@footer" />
 <include file="public@scripts" />
-<script type="text/javascript" src="__TMPL__public/assets/js/main.js"></script>
+<!--<script type="text/javascript" src="__TMPL__public/assets/js/main.js"></script>-->
 
 <script>
     headerMove(1);
+
+    $(function(){
+        var living_box = $(".livingWrapper"),
+            back_box = $(".playWrapper"),
+            advance_more = $(".advance_more"),
+            load_mark = $(".layui-flow-more"),
+            left_box = $(".leftBox"),
+            time_line_wrap = $(".advanceWrapper .timeLine"),
+            time_list_wrap = $(".advanceWrapper .advanceList"),
+            live_page_next = $(".liveTitle .page_next"),
+            live_page_prev = $(".liveTitle .page_prev"),
+            back_page_next = $(".playTitle .page_next"),
+            back_page_prev = $(".playTitle .page_prev"),
+            live_page_now_wrap = $(".live-page-now"),
+            live_page_total_wrap = $(".live-page-total"),
+            back_page_now_wrap = $(".back-page-now"),
+            back_page_total_wrap = $(".back-page-total"),
+            live_null_html = '<div class="null-tips"><a href="javascript:;"><i>当前没有明星直播！</i></a></div>',
+            advance_null_html = '<div class="null-tips"><a href="javascript:;"><i>当前没有明星预播！</i></a></div>',
+            back_null_html = '<div class="null-tips"><a href="javascript:;"><i>当前没有回放！</i></a></div>';
+
+        var arr_advance_init = [
+            {
+                btn_more:advance_more,
+                page_now:1,
+                amount:10,
+                interface_now:"Homes/advanceList"
+            },
+            {
+                btn_prev:live_page_prev,
+                btn_next:live_page_next,
+                page_now_wrap:live_page_now_wrap,
+                page_total_wrap:live_page_total_wrap,
+                page_now:1,
+                page_total:"",
+                amount:6,
+                interface_now:"Homes/liveList",
+                pushData:pushLiveData,
+                data_arr:[]
+            },
+            {
+                btn_prev:back_page_prev,
+                btn_next:back_page_next,
+                page_now_wrap:back_page_now_wrap,
+                page_total_wrap:back_page_total_wrap,
+                page_now:1,
+                page_total:"",
+                amount:6,
+                interface_now:"Homes/playBackList",
+                pushData:pushBackData,
+                data_arr:[]
+            }
+        ];
+
+        var live_data_arr = [],play_data_arr = [];
+
+
+        function pushAdvanceData (advance_list){
+            var timeHtml = "",
+                advanceHtml = "";
+            $.each(advance_list,function(i){
+                var dateArray = advance_list[i].l_date.split("-");
+                var liveDate = dateArray[1]+"-"+dateArray[2];
+                var day = new Date(Date.parse(advance_list[i].l_date.replace(/-/g, '/')));
+                var today = new Array('星期日','星期一','星期二','星期三','星期四','星期五','星期六');
+                var week = today[day.getDay()];
+                var booked,bookClass;
+                //booked,20没有预定,10已预定
+                (advance_list[i].booked==10)?(booked="已订阅",bookClass="viewPlace viewPlace_add"):(booked="订阅",bookClass="viewPlace");
+                var l_package="";
+                var l_gift = "";
+                (advance_list[i].l_package==10)?l_package = '<span class="l_package fl"><i></i>红包</span>':l_package="";
+                (advance_list[i].l_gift==10)?l_gift = '<span class="l_gift fl"><i></i>礼品</span>':l_gift="";
+                timeHtml +=
+                        '<li>'+
+                        '<span class="month">'+liveDate+'</span>'+
+                        '<i></i>'+
+                        '<span class="week">'+week+'</span>'+
+                        '</li>';
+
+                var start_time = String(advance_list[i].l_startime).split(":");
+                advanceHtml +=
+                        '<li>'+
+                        '<span class="fl time">'+start_time[0]+":"+start_time[1]+'</span>'+
+                        '<img class="fl starImg" src="'+advance_list[i].s_image+'" alt="头像">'+
+                        '<div class="fl txtInfo">'+
+                        '<h4 class="">'+advance_list[i].s_name+'</h4>'+
+                        '<span class="fl booked_num">'+advance_list[i].l_booked+'人已订阅</span>'+
+                        l_package+l_gift+
+                        '</div>'+
+                        '<span class="fr '+bookClass+'" data-l_id="'+advance_list[i].l_id+'" data-status="'+advance_list[i].booked+'">'+booked+'</span>'+
+                        '</li>';
+
+            });
+
+            $(timeHtml).appendTo(time_line_wrap);
+            $(advanceHtml).appendTo(time_list_wrap);
+           /* if(advanceNum<=param.advance||advanceNum<=$(".advanceList li").length){
+                advance_more.html("更多预告敬请期待");
+                advance_more.off("click");
+            }else {
+                advance_more.html("加载更多");
+            }*/
+        }
+
+        function pushLiveData(page_num){
+            var page_total = arr_advance_init[1].page_total;
+            arr_advance_init[1].page_now_wrap.html(page_num);
+            if(arr_advance_init[1].page_total==1){
+                live_page_next.addClass("disabled");
+                live_page_prev.addClass("disabled");
+            }else {
+                if(page_num<page_total&&page_num>1){
+                    live_page_next.removeClass("disabled");
+                    live_page_prev.removeClass("disabled");
+                }else if(page_num==1){
+                    live_page_prev.addClass("disabled");
+                    live_page_next.removeClass("disabled");
+                }else if(page_num==page_total){
+                    live_page_next.addClass("disabled");
+                    live_page_prev.removeClass("disabled");
+                }
+            }
+            var liveData = arr_advance_init[1].data_arr[page_num-1];
+            var tpl_live = "";
+            $.each(liveData,function(i){
+                var l_createtime = String(liveData[i].l_createtime).split(":");
+                tpl_live +=
+                        '<li data-l_channel = "'+liveData[i].l_channel+'" data-s_price="'+liveData[i].s_price+'" data-live_url="../Live/living?roomid='+liveData[i].l_channel+'&suid='+liveData[i].l_udid+'">'+
+                        '<a href="javascript:void(0)">'+
+                        '<img class="fl" src="'+liveData[i].u_avatar+'" alt="">'+
+                        '<div class="fl">'+
+                        '<h4 class="star_name">'+liveData[i].s_name+'</h4>'+
+                        '<p class="live_time">已开播'+l_createtime[0]+'小时'+l_createtime[1]+'分</p>'+
+                        '</div>'+
+                        '<span class="fr live_but">直播中</span>'+
+                        '</a>'+
+                        '</li>';
+            });
+            living_box.html(tpl_live);
+        }
+
+        function pushBackData(page_num){
+            var page_total = arr_advance_init[2].page_total;
+            arr_advance_init[2].page_now_wrap.html(page_num);
+            if(arr_advance_init[2].page_total==1){
+                back_page_next.addClass("disabled");
+                back_page_prev.addClass("disabled");
+            }else {
+                if(page_num<page_total&&page_num>1){
+                    back_page_next.removeClass("disabled");
+                    back_page_prev.removeClass("disabled");
+                }else if(page_num==1){
+                    back_page_prev.addClass("disabled");
+                    back_page_next.removeClass("disabled");
+                }else if(page_num==page_total){
+                    back_page_next.addClass("disabled");
+                    back_page_prev.removeClass("disabled");
+                }
+            }
+            var playData = arr_advance_init[2].data_arr[page_num-1];;
+            var tpl = "";
+            $.each(playData,function(i){
+                var tripleBox ="";
+                ((i+1)%3 == 0)?tripleBox="tripleBox":tripleBox="";
+                tpl +=
+                        '<li class="'+tripleBox+'">'+
+                        '<a href="../playback/index?roomid='+playData[i].l_channel+'&suid='+playData[i].l_udid+'">'+
+                        '<img src="'+playData[i].s_image+'" alt="">'+
+                        '<i></i>'+
+                        '</a>'+
+                        '<b>'+playData[i].s_name+'</b>'+
+                        '</li>';
+            });
+            back_box.html(tpl);
+        }
+
+        var getHomeData = function(){
+            var param = {
+                url:'Homes/homeList',
+                data:{
+                    page:'1',
+                    live:'6',
+                    advance:'10',
+                    play:'6',
+                    shout:'0'
+                }
+            };
+
+            $.JsonRpc(param,function(data) {
+                console.log(data);
+                var live_data = data.data.live,
+                        shout_data = data.data.shout,
+                        playback_data = data.data.play,
+                        advance_data = data.data.advance;
+
+                if(!advance_data.num){
+                    advance_more.html("更多预告敬请期待").addClass("disabled");
+                    left_box.html(advance_null_html);
+                }else {
+                    var tpl_call = "";
+                    var advance_num= advance_data.num;
+                    var advance_list = advance_data.list;
+                    var advanceNowPage = shout_data.page;
+                    if(Math.ceil(advance_num/advance_list.length)==advanceNowPage){
+                        advance_more.html("更多预告敬请期待").addClass("disabled");
+                    }else {
+                        advance_more.html("加载更多");
+                    }
+                    pushAdvanceData(advance_list);
+                    iService.bookHover();
+                    $(".viewPlace").off("click").on("click",function(){
+                        iService.book_Fun($(this));
+                    });
+                    load_mark.eq(0).hide();
+                }
+                if(!live_data.num){
+                    live_page_next.addClass("disabled");
+                    live_page_prev.addClass("disabled");
+                    living_box.html(live_null_html);
+                }else {
+                    var live_list = live_data.list;
+                    arr_advance_init[1].data_arr.push(live_list);
+                    arr_advance_init[1].page_total = Math.ceil(live_data.num/arr_advance_init[1].amount);
+                    pushLiveData(1);
+                    arr_advance_init[1].page_now_wrap.html(arr_advance_init[1].page_now);
+                    arr_advance_init[1].page_total_wrap.html(arr_advance_init[1].page_total);
+                    load_mark.eq(1).hide();
+                }
+                if(!playback_data.num){
+                    back_page_next.addClass("disabled");
+                    back_page_prev.addClass("disabled");
+                    back_box.html(back_null_html);
+                }else {
+                    var playback_list = playback_data.list;
+                    arr_advance_init[2].data_arr.push(playback_list);
+                    arr_advance_init[2].page_total = Math.ceil(playback_data.num/arr_advance_init[2].amount);
+                    pushBackData(1);
+                    arr_advance_init[2].page_now_wrap.html(arr_advance_init[2].page_now);
+                    arr_advance_init[2].page_total_wrap.html(arr_advance_init[2].page_total);
+                    load_mark.eq(2).hide();
+                }
+            });
+        };
+        getHomeData();
+
+        function getListData(list_now,index){
+            var param = {
+                url:list_now.interface_now,
+                data:{
+                    page:list_now.page_now,
+                    amount:list_now.amount
+                }
+            };
+            load_mark.eq(index).show();
+            if(index==1){
+                living_box.html('<div class="layui-flow-more"><a href="javascript:;"><i class="layui-anim layui-anim-rotate layui-anim-loop layui-icon"></i></a></div>');
+            }else if(index==2){
+                back_box.html('<div class="layui-flow-more"><a href="javascript:;"><i class="layui-anim layui-anim-rotate layui-anim-loop layui-icon"></i></a></div>');
+            }
+            $.JsonRpc(param,function(data) {
+                //list_now.pushData(data.data);
+                var amount = data.content.amount;
+                data = data.data;
+                var list_num= data.num;
+                var list_data = data.list;
+                var nowPage = data.page;
+                var totalPage = Math.ceil(list_num/amount);
+                if(index==0){
+                    if(Math.ceil(list_num/amount)==nowPage){
+                        advance_more.html("更多预告敬请期待").addClass("disabled");
+                    }else {
+                        advance_more.html("加载更多");
+                    }
+                    pushAdvanceData(list_data);
+                    load_mark.eq(index).hide();
+                }else if(index==1){
+                    arr_advance_init[1].data_arr.push(list_data);
+                    pushLiveData(nowPage);
+                    load_mark.eq(index).hide();
+                }else if(index==2){
+                    arr_advance_init[2].data_arr.push(list_data);
+                    pushBackData(nowPage);
+                    load_mark.eq(index).hide();
+                }
+
+            });
+        }
+
+        advance_more.on("click",function(){
+            if(!$(this).hasClass("disabled")){
+                arr_advance_init[0].page_now += 1;
+                var page_now = arr_advance_init[0].page_now;
+                getListData(arr_advance_init[0],0);
+            }else {
+                return false;
+            }
+        });
+
+        $.each(arr_advance_init,function(i){
+            if(i){
+                arr_advance_init[i].btn_next.on("click",function(){
+                    if(!$(this).hasClass("disabled")){
+                        arr_advance_init[i].page_now +=1;
+                        if(arr_advance_init[i].page_now==arr_advance_init[i].page_total){
+                            $(this).addClass("disabled");
+                        }
+                        var page_now = arr_advance_init[i].page_now;
+                        if(arr_advance_init[i].data_arr[page_now-1]){
+                            arr_advance_init[i].pushData(page_now);
+                        }else {
+                            getListData(arr_advance_init[i],i);
+                        }
+                    }else {
+                        return false;
+                    }
+                });
+                arr_advance_init[i].btn_prev.on("click",function(){
+                    if(!$(this).hasClass("disabled")){
+                        arr_advance_init[i].page_now -=1;
+                        var page_now = arr_advance_init[i].page_now;
+                        arr_advance_init[i].pushData(page_now);
+                    }else {
+                        return false;
+                    }
+                });
+
+            }
+        });
+
+        /*live_page_next.on("click",function(){
+            if(!$(this).hasClass("disabled")){
+                arr_advance_init[1].page_now +=1;
+                if(arr_advance_init[1].page_now==arr_advance_init[1].page_total){
+                    live_page_next.addClass("disabled");
+                }
+                var page_now = arr_advance_init[1].page_now;
+                if(live_data_arr[page_now-1]){
+                    pushLiveData(page_now);
+                }else {
+                    getListData(arr_advance_init[1],1);
+                }
+            }else {
+                return false;
+            }
+        });
+
+        live_page_prev.on("click",function(){
+            if(!$(this).hasClass("disabled")){
+                arr_advance_init[1].page_now -=1;
+                var page_now = arr_advance_init[1].page_now;
+                pushLiveData(page_now);
+            }else {
+                return false;
+            }
+        });
+
+
+        back_page_next.on("click",function(){
+            if(!$(this).hasClass("disabled")){
+                arr_advance_init[2].page_now +=1;
+                if(arr_advance_init[2].page_now==arr_advance_init[2].page_total){
+                    back_page_next.addClass("disabled");
+                }
+                var page_now = arr_advance_init[2].page_now;
+                if(play_data_arr[page_now-1]){
+                    pushBackData(page_now);
+                }else {
+                    getListData(arr_advance_init[2],2);
+                }
+            }else {
+                return false;
+            }
+        });
+
+        back_page_prev.on("click",function(){
+            if(!$(this).hasClass("disabled")){
+                arr_advance_init[2].page_now -=1;
+                var page_now = arr_advance_init[2].page_now;
+                pushBackData(page_now);
+            }else {
+                return false;
+            }
+        });*/
+
+
+
+
+    })
+
+
+
+
 </script>
 </body>
 </html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
