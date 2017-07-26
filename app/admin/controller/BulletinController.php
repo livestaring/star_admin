@@ -109,8 +109,8 @@ class BulletinController extends AdminBaseController
                 $data['b_udid'] = 0;
                 $data['b_type'] = 10;
                 $data['b_userid'] = cmf_get_current_admin_id();
-                Db::name('bulletin')->insert($data);
-                $this->success('添加成功','bulletin/index');
+                Db::name('bulletin')->update($data);
+                $this->success('更新成功','bulletin/index');
             }else{
                 $this->error($validate->getError());
             }
