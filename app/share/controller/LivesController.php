@@ -32,16 +32,16 @@ class LivesController extends HomeBaseController
 
         $data[0]['img'] ='http://misc.360buyimg.com/mtd/pc/index/home/images/logo.v2.png';
         $data[0]['url'] = 'https://www.jd.com/';
-        $data[0]['title'] = '京东';
+        $data[0]['title'] = 'A';
         $data[1]['img'] ='https://img.alicdn.com/tfs/TB1MaLKRXXXXXaWXFXXXXXXXXXX-480-260.png';
         $data[1]['url'] = 'https://www.tmall.com/';
-        $data[1]['title'] = '天猫';
+        $data[1]['title'] = 'B';
         $data[2]['img'] ='http://image2.suning.cn/uimg/cms/img/149260278208811058.png';
         $data[2]['url'] = 'https://www.suning.com/';
-        $data[2]['title'] ='苏宁';
+        $data[2]['title'] ='C';
         $data[3]['img'] ='__TMPL__public/assets/img/cabrida_img.jpg';
         $data[3]['url'] = 'http://test.shop.livestaring.com/html/';
-        $data[3]['title'] = 'cabrida';
+        $data[3]['title'] = 'D';
         $this->assign("mall", $data);
         $url = $this->getPlayUrl($channel);
         $this->assign("url", $url);
