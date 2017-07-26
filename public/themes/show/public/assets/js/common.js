@@ -50,11 +50,18 @@ var iService = function(){
         }
     };
 
+    function bookHover(){
+        $('.viewPlace_add').off('mouseenter mouseleave').on('mouseenter',function(){
+            $(this).html("取消订阅");
+        }).on('mouseleave',function(){
+            $(this).html("已订阅");
+        });
+    }
+
     //订阅取消
     var book_Fun = function(that){
         var thisView = $(that);
         var l_id = thisView.data("l_id");
-        console.log(l_id);
         var req = {
             url:'Homes/booked',
             data:{
@@ -247,6 +254,7 @@ var iService = function(){
         focus_Fun:focus_Fun,
         focus_status_btn:focus_status_btn,
         get_user_leval:get_user_leval,
+        bookHover:bookHover,
         book_Fun:book_Fun,
         getQueryString:getQueryString,
         timeFormat:timeFormat,
