@@ -87,8 +87,7 @@ class Abouts extends Controller
             $code = 200;
             $about = new About();
             $type = input('post.type');
-            $digital = input('post.digital');
-            $types = $about->advertising($digital,$type);
+            $types = $about->advertising($type);
             $content = input('post.');
         }else{
             $code = 500;

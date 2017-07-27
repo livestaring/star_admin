@@ -51,12 +51,12 @@ class About
         return $msg;
     }
 		
-    public function advertising($digital,$type)
+    public function advertising($type)
     {
         $advertising = Db::name('Advertising');
-        $where['a_digital'] = $digital;
+        $where['a_digital'] = VERSION_LIVESTAR;
         $where['a_type'] = $type;
-        $data = $advertising->field('a_path,a_file')->where($where)->order('a_sort asc')->select();
+        $data['list'] = $advertising->field('a_url')->where($where)->order('a_sort asc')->select();
         return $data;
     }
 
