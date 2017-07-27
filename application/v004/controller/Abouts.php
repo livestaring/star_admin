@@ -81,13 +81,13 @@ class Abouts extends Controller
     /**
      * 广告页
      */
-    public function advertising()
+    public function advert()
     {
         if(request()->isPost()){
             $code = 200;
             $about = new About();
             $type = input('post.type');
-            $types = $about->advertising($type);
+            $types = $about->advert($type);
             $content = input('post.');
         }else{
             $code = 500;

@@ -51,7 +51,7 @@ class About
         return $msg;
     }
 		
-    public function advertising($type)
+    public function advert($type)
     {
         $advertising = Db::name('Advertising');
         $where['a_digital'] = VERSION_LIVESTAR;
