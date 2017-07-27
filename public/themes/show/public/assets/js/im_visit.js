@@ -107,8 +107,35 @@ $(function(){
         }
     }
 
+    //退出大群
+    function quitBigGroup() {
+        var options = {
+            'GroupId': avChatRoomId//群id
+        };
+        onSendMsg(3);
+        webim.quitBigGroup(
+            options,
+            function (resp) {
+                webim.Log.info('退群成功');
+                //$("#video_sms_list").find("li").remove();
+                //webim.Log.error('进入另一个大群:'+avChatRoomId2);
+                //applyJoinBigGroup(avChatRoomId2);//加入大群
+            },
+            function (err) {
+                alert(err.ErrorInfo);
+            }
+        );
+    }
+
+
     //显示一条群组系统消息
     function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg_time) {
+        if(type==5){
+            //群被解散
+            quitBigGroup();
+            location.reload();
+            return false;
+        }
         var sysMsgStr = "收到一条群系统消息: type=" + type + ", typeCh=" + typeCh + ",群ID=" + group_id + ", 群名称=" + group_name + ", 内容=" + msg_content + ", 时间=" + webim.Tool.formatTimeStamp(msg_time);
         webim.Log.warn(sysMsgStr);
         alert(sysMsgStr);
@@ -124,8 +151,186 @@ $(function(){
             webim.Log.warn('receive a new avchatroom group msg: ' + msg.getFromAccountNick());
             //显示收到的消息
             console.log(msg);
-//                        showMsg(msg);
+            showMsg(msg);
         }
+    }
+
+    //显示消息（群普通+点赞+提示+红包）
+    function showMsg(msg) {
+        var isSelfSend, fromAccount, fromAccountNick, sessType, subType;
+        var ul, li, paneDiv, textDiv, nickNameSpan, contentSpan;
+
+        fromAccount = msg.getFromAccount();
+        if (!fromAccount) {
+            fromAccount = '';
+        }
+        fromAccountNick = msg.getFromAccountNick();
+        if (!fromAccountNick) {
+            fromAccountNick = '未知用户';
+        }
+        ul = document.getElementById("video_sms_list");
+        var maxDisplayMsgCount = 40;
+        //var opacityStep=(1.0/4).toFixed(2);
+        var opacityStep = 0.2;
+        var opacity;
+        var childrenLiList = $("#video_sms_list").children();
+        if (childrenLiList.length == maxDisplayMsgCount) {
+            $("#video_sms_list").children(":first").remove();
+            for (var i = 0; i < maxDisplayMsgCount; i++) {
+                opacity = opacityStep * (i + 1) + 0.2;
+                $('#video_sms_list').children().eq(i).css("opacity", opacity);
+            }
+        }
+
+        //礼物列表减少
+        var giftListMaxCount = 40;
+        var giftChildrenLiList = $(".live-gift-wrap").children();
+        if(giftChildrenLiList.length==giftListMaxCount){
+            $(".live-gift-wrap").children(":first").remove();
+        }
+
+        li = document.createElement("li");
+        paneDiv = document.createElement("div");
+        paneDiv.setAttribute('class', 'video-sms-pane');
+        textDiv = document.createElement("div");
+        textDiv.setAttribute('class', 'video-sms-text');
+        nickNameSpan = document.createElement("span");
+
+        var colorList = ['red', 'green', 'blue', 'org'];
+        var index = Math.round(fromAccount.length % colorList.length);
+        var color = colorList[index];
+        nickNameSpan.setAttribute('class', 'user-name-' + color);
+        nickNameSpan.innerHTML = webim.Tool.formatText2Html(""+fromAccountNick + "");
+        contentSpan = document.createElement("span");
+
+        //解析消息
+        //获取会话类型，目前只支持群聊
+        //webim.SESSION_TYPE.GROUP-群聊，
+        //webim.SESSION_TYPE.C2C-私聊，
+        sessType = msg.getSession().type();
+        //获取消息子类型
+        //会话类型为群聊时，子类型为：webim.GROUP_MSG_SUB_TYPE
+        //会话类型为私聊时，子类型为：webim.C2C_MSG_SUB_TYPE
+        subType = msg.getSubType();
+
+        isSelfSend = msg.getIsSend();//消息是否为自己发的
+        var msg_test;
+        if(msg.getElems()[0].getContent().text){
+            msg_test = get_msg_json(msg);
+            subType = msg_test.userAction;
+        }
+
+
+        var showtGiftMessage = function(){
+            if(msg_test.ids){
+                var ids = $.parseJSON(msg_test.ids);
+                $.each(ids,function(k){
+                    var uid = ids[k].uid;//判断是否是当前用户，是当前用户弹出消息提示中奖
+                    var tpl = '<span>'+ids[k].u_nickname+'、</span>';
+                    $(tpl).appendTo(".rewarded-list-wrap");
+                });
+            }
+        };
+
+        switch (subType) {
+            case webim.GROUP_MSG_SUB_TYPE.MSG_NONE:     //0
+                break;
+            case webim.GROUP_MSG_SUB_TYPE.MSG_Text:    //1 文本消息
+                var tpl1 =
+                    '<li>'+
+                    '<div class="inline-bg">'+
+                    '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
+                    '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                    '<span class="comments_text">：'+msg_test.msg+'</span>'+
+                    '</div>'+
+                    '</li>';
+                $(tpl1).appendTo(ul);
+                //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
+                $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
+                //scrollAuto($(".comments-wrap"));
+                break;
+            case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE:   //2
+                var tpl2=
+                    '<li>'+
+                    '<div class="inline-bg-no">'+
+                    '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
+                    '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                    '<span class="comments_text">：'+msg_test.msg+'</span>'+
+                    '</div>'+
+                    '</li>';
+                $(tpl2).appendTo(ul);
+                $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
+                break;
+            case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:    //3
+                var tpl3=
+                    '<li>'+
+                    '<div class="inline-bg-no">'+
+                    '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
+                    '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                    '<span class="comments_text">：'+msg_test.msg+'</span>'+
+                    '</div>'+
+                    '</li>';
+                $(tpl3).appendTo(ul);
+                $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
+                break;
+            case webim.GROUP_MSG_SUB_TYPE.MSG_Like: //4
+
+                break;
+            case webim.GROUP_MSG_SUB_TYPE.MSG_BARRAGE:  //5
+
+                break;
+            case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_GIFT:   //6明星送礼消息
+                showtGiftMessage();
+                break;
+            case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_RED_PACKAGE:   //7明星发红包消息
+                showtGiftMessage();
+                break;
+            case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_GIFT:  //8
+                var gift_msg= msg_test.msg.split(",");
+                var tpl6 =
+                    '<li>'+
+                    '<span class="user_leval_mark user_leval_1"></span>'+
+                    '<span class="fans-name">'+msg_test.nickName+'</span>'+
+                    '<span class="gift-content">送了鲜花</span>'+
+                        //'<span class="icon_mul"></span>'+
+                    '<span class="gift-flower gift-flower'+(parseInt(gift_msg[1])+1)+'"></span>'+
+                    '</li>';
+                $(tpl6).appendTo(".live-gift-wrap");
+
+                scrollAuto($(".gift-message-wrap"));
+
+                break;
+            case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
+                window.close();
+                break;
+            /*case webim.GROUP_MSG_SUB_TYPE.COMMON://群普通消息
+             var message = $.parseJSON(String(convertMsgtoHtml(msg)));
+             var nickName = message.nickName,
+             msg = message.msg,
+             userId = message.userId,
+             headPic= message.headPic,
+             userAction =  message.userAction;
+             contentSpan.innerHTML = nickName+": "+msg;
+             break;
+             case webim.GROUP_MSG_SUB_TYPE.REDPACKET://群红包消息
+             contentSpan.innerHTML = "[群红包消息]" + convertMsgtoHtml(msg);
+             break;
+             case webim.GROUP_MSG_SUB_TYPE.LOVEMSG://群点赞消息
+             //业务自己可以增加逻辑，比如展示点赞动画效果
+             contentSpan.innerHTML = "[群点赞消息]" + convertMsgtoHtml(msg);
+             //展示点赞动画
+             showLoveMsgAnimation();
+             break;*/
+            case webim.GROUP_MSG_SUB_TYPE.TIP://群提示消息
+                contentSpan.innerHTML = "[群提示消息]" + convertMsgtoHtml(msg);
+                break;
+        }
+        /*    textDiv.appendChild(nickNameSpan);
+         textDiv.appendChild(contentSpan);
+
+         paneDiv.appendChild(textDiv);
+         li.appendChild(paneDiv);
+         ul.appendChild(li);*/
     }
 
     //监听新消息(私聊(包括普通消息、全员推送消息)，普通群(非直播聊天室)消息)事件
@@ -300,7 +505,7 @@ $(function(){
             }
         }
         //msg.elems[0].content.text = get_msg_string(msg.elems[0].content);
-        webim.sendMsg(msg, function (resp) {
+       /* webim.sendMsg(msg, function (resp) {
             if (selType == webim.SESSION_TYPE.C2C) {
                 //私聊时，在聊天窗口手动添加一条发的消息，群聊时，长轮询接口会返回自己发的消息
                 showMsg(msg);
@@ -315,7 +520,7 @@ $(function(){
         }, function (err) {
             webim.Log.error("发消息失败:" + err.ErrorInfo);
             alert("发消息失败:" + err.ErrorInfo);
-        });
+        });*/
     }
 
     //进入大群
@@ -350,7 +555,7 @@ $(function(){
                         text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend,webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE));
                         msg.addText(text_obj);
                     }
-                    webim.sendMsg(msg, function (resp) {
+                   /* webim.sendMsg(msg, function (resp) {
                         //showMsg(msg);
                         console.log("进群成功+++++++++++++++++");
                         webim.Log.info("发消息成功");
@@ -360,7 +565,7 @@ $(function(){
                     }, function (err) {
                         webim.Log.error("发消息失败:" + err.ErrorInfo);
                         alert("发消息失败:" + err.ErrorInfo);
-                    });
+                    });*/
                     //    进入直播间=========ENDENDENDENDENDENDENDENDENDEND
                 } else {
                     alert('进群失败');
@@ -427,19 +632,17 @@ $(function(){
             isAccessFormalEnv = false;//访问测试环境
         }
 
-        var isLogOn = true;//是否在浏览器控制台打印sdk日志
+        var isLogOn = false;//是否在浏览器控制台打印sdk日志
 
         //其他对象，选填
         var options = {
             'isAccessFormalEnv': isAccessFormalEnv,//是否访问正式环境，默认访问正式，选填
             'isLogOn': isLogOn//是否开启控制台打印日志,默认开启，选填
         };
-
         //web sdk 登录
         webim.login(loginInfo, listeners, options,
             function (identifierNick) {
                 //identifierNick为登录用户昵称(没有设置时，为帐号)，无登录态时为空
-                console.log('webim登录成功');
                 webim.Log.info('webim登录成功');
                 applyJoinBigGroup(avChatRoomId);//加入大群
 //                        hideDiscussForm();//隐藏评论表单
