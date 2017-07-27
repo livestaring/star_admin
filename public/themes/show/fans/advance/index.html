@@ -217,7 +217,7 @@
                 var l_createtime = String(liveData[i].l_createtime).split(":");
                 tpl_live +=
                         '<li data-l_channel = "'+liveData[i].l_channel+'" data-s_price="'+liveData[i].s_price+'" data-live_url="../Live/living?roomid='+liveData[i].l_channel+'&suid='+liveData[i].l_udid+'">'+
-                        '<a href="javascript:void(0)">'+
+                        '<a class="clearfix" href="javascript:void(0)">'+
                         '<img class="fl" src="'+liveData[i].u_avatar+'" alt="">'+
                         '<div class="fl">'+
                         '<h4 class="star_name">'+liveData[i].s_name+'</h4>'+

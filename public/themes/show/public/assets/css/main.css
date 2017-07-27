@@ -894,6 +894,8 @@ a.live_more, a.back_more,a.star_group_more,a.call_more{
 }
 
 .livingWrapper li{ height: 50px; }
+.livingWrapper li a{display: block;}
+.livingWrapper li a:hover{ background: #f5f5f5;}
 .livingWrapper .live_time{ font-size: 12px; color: #999;}
 .livingWrapper .star_name{ color: #666;}
 .livingWrapper .live_but{
