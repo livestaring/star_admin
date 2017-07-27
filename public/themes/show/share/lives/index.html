@@ -16,10 +16,6 @@
     </if></title>
     <include file="public@head" />
     <script src="__TMPL__public/assets/sdk/TcPlayer-2.2.0.js"></script>
-
-
-
-
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
     <style>
         *{
@@ -148,6 +144,68 @@
             align-items: center;
         }
 
+        .comments-wrap{
+            position: absolute;
+            width: 80%;
+            height: 40%;
+            left: 0;
+            bottom: 10px;
+            z-index: 10001;
+            overflow: hidden;
+            overflow-y: auto;
+        }
+        .comments-wrap::-webkit-scrollbar {display:none}
+        .fans-name {
+            width: 70px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            margin-left: 4px;
+            color: #ffbd34;
+        }
+        .comments-list-wrap li span {
+            vertical-align: middle;
+            line-height: 24px;
+        }
+
+        .comments-list-wrap li span.fans-name {
+            display: inline-block;
+            width: auto;
+            max-width: 100px;
+        }
+        .comments-list-wrap li span.comments_text {
+            color: #fff;
+        }
+
+
+        /*粉丝等级图标引入*/
+        /*用户等级图标*/
+        .user_leval_mark{
+            display: inline-block;
+            width: 22px;
+            height: 22px;
+            margin-left: 6px;
+        }
+        .user_leval_1{
+            background: url(__TMPL__public/assets/img/leval1.png) no-repeat;
+            background-size: cover;
+        }
+        .user_leval_2{
+            background: url(__TMPL__public/assets/img/leval1.png) no-repeat;
+            background-size: cover;
+        }
+        .user_leval_3{
+            background: url(__TMPL__public/assets/img/leval1.png) no-repeat;
+            background-size: cover;
+        }
+        .user_leval_4{
+            background: url(__TMPL__public/assets/img/leval1.png) no-repeat;
+            background-size: cover;
+        }
+        .user_leval_5{
+            background: url(__TMPL__public/assets/img/leval1.png) no-repeat;
+            background-size: cover;
+        }
     </style>
     <cross-domain-policy>
         <allow-access-from domain="*.qq.com" secure="false"/>
@@ -182,21 +240,27 @@
                         </foreach>
                         <!--<img src="{$vo.img}" alt="{$vo.title}">-->
                     </aside>
+
+                    <div class="comments-wrap">
+                        <ul id="video_sms_list" class="comments-list-wrap">
+
+                        </ul>
+                    </div>
                     <span class="play-btn"></span>
                 </div>
             </div>
         </div>
-
-
     </if>
 </div>
 
 <include file="public@footer" />
 <script src="__TMPL__public/assets/js/jquery.min.js"></script>
 <script src="__TMPL__public/assets/js/common.js"></script>
+<script src="__TMPL__public/assets/sdk/webim.js"></script>
+<script src="__TMPL__public/assets/sdk/json2.js"></script>
+<script src="__TMPL__public/assets/js/im_visit.js"></script>
 <script>
     $(function(){
-
         function IsPC() {
             var userAgentInfo = navigator.userAgent;
             var Agents = ["Android", "iPhone",
@@ -211,22 +275,19 @@
             }
             return flag;
         }
-
-
-        var flag = IsPC(); //true为PC端，false为手机端
+        var flag = IsPC();
+        //true为PC端，false为手机端
         var live_width,
                 live_height,
                 video_wrap = $(".video-wrap"),
                 video_android_bg = $(".video-wrap-bg"),
                 screen_height = window.screen.height,
                 inner_height = window.innerHeight,
-                video_height = inner_height - $(".share-title").height();
-
+                video_height = inner_height - $("#share-title").height();
         var video_android_bg = $(".video-wrap-bg");
         var u = navigator.userAgent;
-        var isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1; //android终端
-        var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/); //ios终端
-
+        var isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1;
+        var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
         if(flag){
             $(".main").width(500);
             live_width =500;
@@ -236,50 +297,51 @@
             live_height = Math.ceil(live_width*16/9);
             video_wrap.height(video_height);
         }
-
         $("#play_video").height(live_height);
         var player =  new TcPlayer('play_video', {
-              "m3u8": "{$url[2]}",
-      //        "flv":  "{$url[1]}", //增加了一个flv的播放地址，用于PC平台的播放
-                "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
+            "m3u8": "{$url[2]}",
+            //        "flv":  "{$url[1]}", //增加了一个flv的播放地址，用于PC平台的播放
+            "autoplay" : true,      //iOS下safari浏览器是不开放这个能力的
 //              "coverpic" : {"style": "cover", "src": "__TMPL__public/assets/images/logo.png"},
-                "coverpic" : "",
-                "controls":"none",
-                "live": true,
-                "x5_player":true,
-                "x5_type":"h5",
-                "x5_fullscreen":true,
-                "width" :  live_width,//视频的显示宽度，请尽量使用视频分辨率宽度
-                "height" : live_height, //视频的显示高度，请尽量使用视频分辨率高度
-                listener: function (msg) {
-                    // console.log('listener',msg);
-                    if(msg.type == 'error'){
-                        window.setTimeout(function(){
+            "coverpic" : "",
+            "controls":"none",
+            "live": true,
+            "x5_player":true,
+            "x5_type":"h5",
+            "x5_fullscreen":true,
+            "width" :  live_width,
+            //视频的显示宽度，请尽量使用视频分辨率宽度
+            "height" : live_height,
+            //视频的显示高度，请尽量使用视频分辨率高度
+            listener: function (msg) {
+                // console.log('listener',msg);
+                if(msg.type == 'error'){
+                    window.setTimeout(function(){
 //                            player.load();//进行重连
-                        },5000);
-                    }
-                    var play_btn = $(".play-btn");
-                    function showPlayBtn (){
-                        if(player.playing()){
-                            play_btn.hide();
-                            $("#shopping-wrap").show();
-                            if(isAndroid){
-                                video_android_bg.height(screen_height);
-                            }
-                        }else {
-                            video_android_bg.height(video_height);
-                            play_btn.show();
-                            $("#shopping-wrap").hide();
-                        }
-                    }
-                    showPlayBtn();
-                    play_btn.off("click").on("click",function(){
-                        player.play();
-                        $("#shopping-wrap").show();
-                        play_btn.hide();
-                    });
+                    },5000);
                 }
-            });
+                var play_btn = $(".play-btn");
+                function showPlayBtn (){
+                    if(player.playing()){
+                        play_btn.hide();
+                        $("#shopping-wrap").show();
+                        if(isAndroid){
+                            video_android_bg.height(screen_height);
+                        }
+                    }else {
+                        video_android_bg.height(video_height);
+                        play_btn.show();
+                        $("#shopping-wrap").hide();
+                    }
+                }
+                showPlayBtn();
+                play_btn.off("click").on("click",function(){
+                    player.play();
+                    $("#shopping-wrap").show();
+                    play_btn.hide();
+                });
+            }
+        });
 
     });
 
