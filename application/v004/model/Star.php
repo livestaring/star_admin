@@ -122,6 +122,10 @@ class Star
         $where['l_status'] = 0;
         $where['l_top'] = 20;
         $live = Db::name('Live');
+        $deviant = $live->where(['l_udid'=>$udId,'l_status'=>1])->order('id','desc')->find();
+        if($deviant){
+            $this->editRoom($udId,$deviant['l_channel'],3);
+        }
         if(!$live->where($where)->find()){
             $live->insert($where);
         }
