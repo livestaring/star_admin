@@ -172,11 +172,13 @@ class Home
         return $msg;
     }
 
-    public function editRoom($udId,$channel,$status=0)
+    public function editRoom($udId,$channel,$suid,$status=0)
     {
         $live = Db::name('Live');
         switch ($status) {
             case 1:
+                $data = $live->where(['l_udid'=>$suid,'l_status'=>1])->order('id','desc')->find();
+                $channel = $data['l_channel'];
                 $live->where('l_channel',$channel)->setInc('l_click');
                 $live->where('l_channel',$channel)->setInc('l_viewing');
                 $msg['url'] = $this->livePlayUrl($channel);
