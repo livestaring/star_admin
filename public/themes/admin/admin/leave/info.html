@@ -1,0 +1,64 @@
+<include file="public@header" />
+</head>
+<body>
+	<div class="wrap js-check-wrap">
+		<ul class="nav nav-tabs">
+            <li><a href="{:url('leave/index')}">留言列表</a></li>
+            <li><a href="{:url('leave/shout')}">呼唤留言</a></li>
+			<li class="active"><a>子留言列表</a></li>
+		</ul>
+        <form method="post" class="form-horizontal js-ajax-form margin-top-20">
+            <div class="form-group">
+                <label for="input-s_name" class="col-sm-2 control-label">发布人</label>
+                <div class="col-md-6 col-sm-10">
+                    <input type="text" class="form-control" id="input-s_name" value="{$parent.u_nickname}" disabled>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="input-c_createtime" class="col-sm-2 control-label">发布时间</label>
+                <div class="col-md-6 col-sm-10">
+                    <input type="text" class="form-control" id="input-c_createtime" value="{$parent.c_createtime}" disabled>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="input-c_content" class="col-sm-2 control-label">内容</label>
+                <div class="col-md-6 col-sm-10">
+                    <textarea class="form-control" id="input-c_content"  name="s_record" style="height: 50px;" disabled>{$parent.c_content}</textarea>
+                </div>
+            </div>
+        </form>
+		<table class="table table-hover table-bordered">
+			<thead>
+				<tr>
+					<th width="50">ID</th>
+					<th>留言人</th>
+					<th>评论内容</th>
+					<th>回复</th>
+					<th>发布时间</th>
+					<th width="50">操作</th>
+				</tr>
+			</thead>
+			<tbody>
+				<foreach name="comment" item="vo">
+				<tr>
+					<td>{$vo.id}</td>
+					<td>{$vo.cnickname}</td>
+                    <td>{$vo.c_content}</td>
+					<td>{$vo.pnickname}</td>
+					<td>{$vo.c_createtime}</td>
+					<td>
+						<if condition="$vo['c_status'] lt 30">
+							<a href="{:url('leave/disabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要屏蔽此留言吗？">屏蔽</a>
+							<else />
+							<a href="{:url('leave/disabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要显示此留言吗？"><b style="color: red">显示</b></a>
+						</if>
+					</td>
+				</tr>
+				</foreach>
+			</tbody>
+		</table>
+		<div class="pagination">{$page}</div>
+	</div>
+	<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>
