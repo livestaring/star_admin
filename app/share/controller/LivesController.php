@@ -19,37 +19,29 @@ class LivesController extends HomeBaseController
         $title = input('get.title');
         $content = input('get.content');
         $where['l_channel'] = $channel;
-        $star = Db::name('Live')->field("l.l_viewing,ud.u_avatar,sl.s_udid,sl.s_name,sl.s_booked")->alias('l')
+        $star = Db::name('Live')->field("l.l_image,l.l_video,l.l_viewing,ud.u_avatar,sl.s_udid,sl.s_name,sl.s_booked")->alias('l')
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
             ->where($where)->find();
         switch ($star['l_status']){
             case 1:
+                $code = '10';
                 $url = $this->getPlayUrl($channel);
-                $code ='10';
-                $data[0]['img'] ='http://misc.360buyimg.com/mtd/pc/index/home/images/logo.v2.png';
-                $data[0]['url'] = 'https://www.jd.com/';
-                $data[0]['title'] = 'A';
-                $data[1]['img'] ='https://img.alicdn.com/tfs/TB1MaLKRXXXXXaWXFXXXXXXXXXX-480-260.png';
-                $data[1]['url'] = 'https://www.tmall.com/';
-                $data[1]['title'] = 'B';
-                $data[2]['img'] ='http://image2.suning.cn/uimg/cms/img/149260278208811058.png';
-                $data[2]['url'] = 'https://www.suning.com/';
-                $data[2]['title'] ='C';
-                $data[3]['img'] ='__TMPL__public/assets/img/cabrida_img.jpg';
-                $data[3]['url'] = 'http://test.shop.livestaring.com/html/';
-                $data[3]['title'] = 'D';
-                $this->assign("mall", $data);
+                $mall = Db::name('Advertising')
+                    ->field('a_title,a_url,a_image')
+                    ->where(['a_digital'=>VERSION_LIVESTAR,'a_type'=>20,'a_udid'=>$star['s_udid'],'a_status'=>$code])
+                    ->order('a_sort asc,id desc')
+                    ->select();
+                $this->assign("mall", $mall);
                 break;
             case 9:
-                $star['msg'] ='观看回放';
                 $code ='20';
                 $url = $this->getVideoInfo($star['l_video']);
                 break;
             default:
+                $code = '30';
                 $star['msg'] ='直播已结束。';
-                $code ='30';
-                $url ='http://test.livestaring.com';
+                $url = 'http://test.livestaring.com';
         }
 
         $this->assign("title", $title);

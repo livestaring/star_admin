@@ -9,11 +9,7 @@
     <meta http-equiv="Cache-Control" content="no-cache">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="-1">
-    <title><if condition="!empty($star['msg'])">
-        {$star.msg}
-        <else />
-        {$star.s_name} 正在直播
-    </if></title>
+    <title><if condition="$code eq 10"> {$star.s_name} 正在直播 {$title}<else /> {$title}</if></title>
     <include file="public@head" />
     <script src="__TMPL__public/assets/sdk/TcPlayer-2.2.0.js"></script>
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
@@ -265,36 +261,33 @@
     line-height: 40px;">
         CaBrida
     </h3>
-    <if condition="!empty($star['msg'])">
-        <h1 style="text-align: center;color: #00a2d4">{$star.msg}</h1>
-        <else />
-        <!--<div class="video-wrap-bg" style="background: #000;">-->
-            <!--<div class="video-wrap">-->
-                <div id="play_video" style="width:100%; overflow: hidden; position: relative;">
-                    <section id="top">
-                        <img id="host-avatar" src={$star.u_avatar}" >
-                        <article class="info">
-                            <span id="host-name">{$star.s_name}</span>
-                            <span class="fans-num">{$star.s_booked}</span>
-                        </article>
-                        <span class="host-sid">LSID：{$star.s_udid}</span>
-                    </section>
-                    <aside id="shopping-wrap" style="display: none;">
-                        <foreach name="mall" item="vo">
-                            <a href="{$vo.url}"><img src="{$vo.img}" alt="{$vo.title}"></a>
-                        </foreach>
-                    </aside>
+    <if condition="$code eq 10">
+        <div id="play_video" style="width:100%; overflow: hidden; position: relative;">
+            <section id="top">
+                <img id="host-avatar" src={$star.u_avatar}" >
+                <article class="info">
+                    <span id="host-name">{$star.s_name}</span>
+                    <span class="fans-num">{$star.s_booked}</span>
+                </article>
+                <span class="host-sid">LSID：{$star.s_udid}</span>
+            </section>
+            <aside id="shopping-wrap" style="display: none;">
+                <foreach name="mall" item="vo">
+                    <a href="{$vo.url}"><img src="{$vo.img}" alt="{$vo.title}"></a>
+                </foreach>
+            </aside>
+            <div class="comments-wrap">
+                <ul id="video_sms_list" class="comments-list-wrap">
 
-                    <div class="comments-wrap">
-                        <ul id="video_sms_list" class="comments-list-wrap">
-
-                        </ul>
-                    </div>
-                    <span class="play-btn"></span>
-                </div>
-            <!--</div>-->
-        <!--</div>-->
-
+                </ul>
+            </div>
+            <span class="play-btn"></span>
+        </div>
+    <elseif  condition="$code eq 20"/>
+        回放代码
+    <else />
+        <h1 style="text-align: center;color: #00a2d4">{$star.msg} </h1>
+        <p style="text-align: center;color: #00a2d4"><a href="{$url}" target="_blank">登录查看更多</a></p>
     </if>
 
     <!--swiper-->
