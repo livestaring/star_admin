@@ -42,11 +42,11 @@ class LivesController extends HomeBaseController
                 $url = 'http://test.livestaring.com';
         }
 
-        $this->assign("title", input('get.title'));
-        $this->assign("content", input('get.content'));
         $this->assign("star", $star);
         $this->assign("code", $code);
         $this->assign("url", $url);
+        $this->assign("title", input('get.title'));
+        $this->assign("content", input('get.content'));
         return $this->fetch();
     }
 
