@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0,minimum-scale=1.0, user-scalable=0">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black">
     <meta name="format-detection" content="telephone=no">
@@ -17,6 +17,7 @@
     <include file="public@head" />
     <script src="__TMPL__public/assets/sdk/TcPlayer-2.2.0.js"></script>
     <script type="text/javascript" src="http://res.wx.qq.com/open/js/jweixin-1.2.0.js"></script>
+    <link rel="stylesheet" href="__TMPL__public/assets/js/swiper/swiper.min.css">
     <style>
         *{
             margin: 0;
@@ -116,20 +117,21 @@
             width: 40px;
             height: 40px;
             line-height: 40px;
-            border-radius: 20px;
+            /*border-radius: 20px;*/
             overflow: hidden;
-            background: rgba(0,0,0,0.3);
+            /*background: rgba(0,0,0,0.3);*/
             color: #fff;
             text-align: center;
             font-size: 24px;
         }
         #shopping-wrap a img{
             height: 100%;
-            background: rgba(255,255,255,0.5);
+            /*background: rgba(255,255,255,0.5);*/
         }
 
         .vcp-player video{
             margin: 0 auto;
+            object-fit: cover;
         }
 
         .video-wrap{
@@ -142,6 +144,7 @@
         .video-wrap-bg{
             display: flex;
             align-items: center;
+            position: relative;
         }
 
         .comments-wrap{
@@ -206,6 +209,48 @@
             background: url(__TMPL__public/assets/img/leval1.png) no-repeat;
             background-size: cover;
         }
+
+        /*swiper样式*/
+        .swiper-container {
+            width: 100%;
+            height: 130px;
+            margin: 10px auto;
+        }
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            background: #fff;
+            width: 130px;
+            /* Center slide text vertically */
+            display: -webkit-box;
+            display: -ms-flexbox;
+            display: -webkit-flex;
+            display: flex;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
+            -webkit-justify-content: center;
+            justify-content: center;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
+            -webkit-align-items: center;
+            align-items: center;
+        }
+        .playback-container{
+            position: relative;
+        }
+        .playback-wrap .item{
+            display: block;
+            width: 130px;
+            height: 130px;
+            background-size: cover;
+            background-position: center;
+        }
+        .playback-wrap .item:first-child{
+            margin-left: 8px;
+        }
+        .playback-wrap .item:last-child{
+            margin-right: 8px;
+        }
     </style>
     <cross-domain-policy>
         <allow-access-from domain="*.qq.com" secure="false"/>
@@ -223,9 +268,9 @@
     <if condition="!empty($star['msg'])">
         <h1 style="text-align: center;color: #00a2d4">{$star.msg}</h1>
         <else />
-        <div class="video-wrap-bg" style="background: #000;">
-            <div class="video-wrap">
-                <div id="play_video" style="width:100%;">
+        <!--<div class="video-wrap-bg" style="background: #000;">-->
+            <!--<div class="video-wrap">-->
+                <div id="play_video" style="width:100%; overflow: hidden; position: relative;">
                     <section id="top">
                         <img id="host-avatar" src={$star.u_avatar}" >
                         <article class="info">
@@ -236,9 +281,8 @@
                     </section>
                     <aside id="shopping-wrap" style="display: none;">
                         <foreach name="mall" item="vo">
-                            <a href="{$vo.url}">{$vo.title}</a>
+                            <a href="{$vo.url}"><img src="{$vo.img}" alt="{$vo.title}"></a>
                         </foreach>
-                        <!--<img src="{$vo.img}" alt="{$vo.title}">-->
                     </aside>
 
                     <div class="comments-wrap">
@@ -248,19 +292,47 @@
                     </div>
                     <span class="play-btn"></span>
                 </div>
-            </div>
-        </div>
+            <!--</div>-->
+        <!--</div>-->
+
     </if>
+
+    <!--swiper-->
+    <div class="swiper-container playback-container">
+        <div class="swiper-wrapper playback-wrap">
+            <div class="swiper-slide">
+                <a class="item" href="" style="background-image: url('__TMPL__public/assets/img/test_f.jpg')"></a>
+            </div>
+            <div class="swiper-slide"></div>
+            <div class="swiper-slide"></div>
+            <div class="swiper-slide"></div>
+            <div class="swiper-slide"></div>
+            <div class="swiper-slide">查看更多</div>
+        </div>
+    </div>
+
 </div>
 
 <include file="public@footer" />
 <script src="__TMPL__public/assets/js/jquery.min.js"></script>
+<script src="__TMPL__public/assets/js/swiper/swiper.min.js"></script>
 <script src="__TMPL__public/assets/js/common.js"></script>
 <script src="__TMPL__public/assets/sdk/webim.js"></script>
 <script src="__TMPL__public/assets/sdk/json2.js"></script>
 <script src="__TMPL__public/assets/js/im_visit.js"></script>
 <script>
     $(function(){
+
+        var swiper = new Swiper('.swiper-container', {
+            scrollbar: null,
+            scrollbarHide: true,
+            slidesPerView: 'auto',
+            centeredSlides: false,
+            spaceBetween: 8,
+            grabCursor: false,
+            momentumBounce:0
+        });
+
         function IsPC() {
             var userAgentInfo = navigator.userAgent;
             var Agents = ["Android", "iPhone",
@@ -295,9 +367,9 @@
         }else {
             live_width = window.screen.width;
             live_height = Math.ceil(live_width*16/9);
-            video_wrap.height(video_height);
+//            video_wrap.height(video_height);
         }
-        $("#play_video").height(live_height);
+//        $("#play_video").height(live_height);
         var player =  new TcPlayer('play_video', {
             "m3u8": "{$url[2]}",
             //        "flv":  "{$url[1]}", //增加了一个flv的播放地址，用于PC平台的播放
@@ -311,7 +383,7 @@
             "x5_fullscreen":true,
             "width" :  live_width,
             //视频的显示宽度，请尽量使用视频分辨率宽度
-            "height" : live_height,
+            "height" : video_height,
             //视频的显示高度，请尽量使用视频分辨率高度
             listener: function (msg) {
                 // console.log('listener',msg);
@@ -326,7 +398,7 @@
                         play_btn.hide();
                         $("#shopping-wrap").show();
                         if(isAndroid){
-                            video_android_bg.height(screen_height);
+//                            video_android_bg.height(screen_height);
                         }
                     }else {
                         video_android_bg.height(video_height);
