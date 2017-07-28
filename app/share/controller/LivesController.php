@@ -16,8 +16,6 @@ class LivesController extends HomeBaseController
     public function index()
     {
         $channel = input('get.channel');
-        $title = input('get.title');
-        $content = input('get.content');
         $where['l_channel'] = $channel;
         $star = Db::name('Live')->field("l.l_image,l.l_video,l.l_viewing,ud.u_avatar,sl.s_udid,sl.s_name,sl.s_booked")->alias('l')
             ->join('UsersDetail ud','l.l_udid = ud.id')
@@ -44,8 +42,8 @@ class LivesController extends HomeBaseController
                 $url = 'http://test.livestaring.com';
         }
 
-        $this->assign("title", $title);
-        $this->assign("content", $content);
+        $this->assign("title", input('get.title'));
+        $this->assign("content", input('get.content'));
         $this->assign("star", $star);
         $this->assign("code", $code);
         $this->assign("url", $url);
