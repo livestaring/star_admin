@@ -1,0 +1,48 @@
+<include file="public@header" />
+</head>
+<body>
+<div class="wrap js-check-wrap">
+	<ul class="nav nav-tabs">
+		<li class="active"><a href="{:url('order/index')}">订单列表</a></li>
+	</ul>
+	<form class="well form-inline margin-top-20" method="post" action="{:url('order/index')}">
+		订单号:
+		<input type="text" class="form-control" name="o_number" value="{$o_number}" placeholder="请输入订单号">
+		<input type="submit" class="btn btn-primary" value="搜索" />
+		<a class="btn btn-danger" href="{:url('order/index')}">清空</a>
+	</form>
+	<table class="table table-hover table-bordered">
+		<thead>
+		<tr>
+			<th width="50">ID</th>
+			<th>订单编号</th>
+			<th>用户昵称</th>
+			<th>订单金额</th>
+			<th>购买数量</th>
+			<th>订单类型</th>
+			<th>订单状态</th>
+			<th>创建时间</th>
+			<th>订单内容</th>
+		</tr>
+		</thead>
+		<tbody>
+		<foreach name="order" item="vo">
+			<tr>
+				<td>{$vo.id}</td>
+				<td>{$vo.o_number}</td>
+				<td>{$vo.u_nickname}</td>
+				<td>{$vo.o_money}</td>
+				<td>{$vo.o_amount}</td>
+				<td>{$vo.o_type}</td>
+				<td>{$vo.o_status}</td>
+				<td>{$vo.o_createtime}</td>
+				<td>{$vo.o_description}</td>
+			</tr>
+		</foreach>
+		</tbody>
+	</table>
+	<div class="pagination">{$page}</div>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>
