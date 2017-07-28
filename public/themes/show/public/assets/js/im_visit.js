@@ -572,7 +572,10 @@ $(function(){
                 }
             },
             function (err) {
-                alert(err.ErrorInfo);
+                if(err.ErrorCode==10010){
+                    //alert("房间不存在，主播可能暂时离开房间");
+                }
+                console.log(err.ErrorInfo);
             }
         );
     }
