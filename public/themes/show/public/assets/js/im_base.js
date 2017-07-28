@@ -170,7 +170,10 @@ function applyJoinBigGroup(groupId) {
                     //hideDiscussEmotion();//隐藏表情
                 }, function (err) {
                     webim.Log.error("发消息失败:" + err.ErrorInfo);
-                    alert("发消息失败:" + err.ErrorInfo);
+                    if(err.ErrorCode==10010){
+                        alert("主播已经离开房间,无法发送消息");
+                    }
+                    console.log("发消息失败:" + err.ErrorInfo);
                 });
             //    进入直播间=========ENDENDENDENDENDENDENDENDENDEND
             } else {
@@ -178,7 +181,11 @@ function applyJoinBigGroup(groupId) {
             }
         },
         function (err) {
-            alert(err.ErrorInfo);
+            if(err.ErrorCode==10010){
+                alert("主播已经离开房间");
+
+            }
+            console.log(err.ErrorInfo);
         }
     );
 }
