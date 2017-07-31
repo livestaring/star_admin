@@ -56,7 +56,8 @@ class About
         $advertising = Db::name('Advertising');
         $where['a_digital'] = VERSION_LIVESTAR;
         $where['a_type'] = $type;
-        $data['list'] = $advertising->field('a_url')->where($where)->order('a_sort asc')->select();
+        $where['a_status'] = 10;
+        $data['list'] = $advertising->field('a_url')->where($where)->order('a_sort asc,id desc')->select();
         return $data;
     }
 
