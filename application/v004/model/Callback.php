@@ -65,6 +65,7 @@ class Callback
             $classid = $video->createClass($udid);
             $starList->where('s_udid',$udid)->update(['s_class'=>$classid]);
         }
+        cache(substr($array['channel_id'],5),NULL);
     }
 
     /**
