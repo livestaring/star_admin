@@ -11,7 +11,7 @@ namespace qlive;
 class Lives
 {
 
-    const APPID = '1253124583'; //appid(cmd)
+    const APPID = '1253124583'; //appid
     const BIZID = '5853'; //bizid您在腾讯云分配到的bizid
     const KEY = 'dbc01eada3f9d4eeb796ef6ee1bbfe8c';//推流防盗链Key
     const APIKEY = '6dc130c3f562646591398c51bff3399c';//API鉴权Key
@@ -24,15 +24,24 @@ class Lives
     //https://www.qcloud.com/document/product/267/6110
     const API_BASE_GET_URL_PREFIX = 'http://statcgi.video.qcloud.com/common_access?';//统计信息查询接口。GET方式请求
     const API_BASE_LIVE_URL_PREFIX = 'http://fcgi.video.qcloud.com/common_access?';//
-    const GET_LIVESTAT = 'Get_LiveStat'; //统计信息查询 - 查询指定直播流的推流和播放信息
-    const GET_LIVEPUSHSTAT = 'Get_LivePushStat'; //统计信息查询 - 仅返回推流统计信息以提高查询效率
-    const GET_LIVEPLAYSTAT = 'Get_LivePlayStat'; //统计信息查询 - 仅返回播放统计信息以提高查询效率
+
+    const GET_LIVESTAT = 'Get_LiveStat'; //统计信息查询 - 查询推流和播放相关信息
+    const GET_LIVEPUSHSTAT = 'Get_LivePushStat'; //统计信息查询 - 查询推流相关信息
+    const GET_LIVEPLAYSTAT = 'Get_LivePlayStat'; //统计信息查询 - 查询播放相关信息
+    const GET_LIVEPUSHSTATHISTORY = 'Get_LivePushStatHistory'; //获取推流历史信息
+    const GET_LIVEPLAYSTATHISTORY = 'Get_LivePlayStatHistory'; //获取播放统计历史信息
+
     const LIVE_CHANNEL_GETSTATUS = 'Live_Channel_GetStatus'; //仅查询某条流的状态信息（旧版本接口）
     const LIVE_CHANNEL_SETSTATUS = 'Live_Channel_SetStatus'; //对某条流实行禁播操作，主要用于鉴黄场景
     const LIVE_TAPE_GETFILELIST = 'Live_Tape_GetFilelist'; //查询某条流在直播过程中的录制文件列表
     const LIVE_QUEUE_GET = 'Live_Queue_Get'; //查询某条流在直播过程中的截图文件列表
     const LIVE_CHANNEL_GETCHANNELLIST = 'Live_Channel_GetChannelList'; //查询频道列表
     const LIVE_CHANNEL_GETLIVECHANNELLIST = 'Live_Channel_GetLiveChannelList'; //查询直播中频道列表
+
+    const MIX_STREAMV2_START_MIX_STREAM_ADVANCED = 'mix_streamv2.start_mix_stream_advanced'; //云端混流操作接口
+    const CHANNEL_MANAGER = 'channel_manager'; //暂停并延迟恢复——可针对某路流禁止推流
+    const LIVE_TAPE_START = 'Live_Tape_Start'; //创建录制任务——可实现定时录制任务或者实时视频录制
+    const LIVE_TAPE_STOP = 'Live_Tape_Stop'; //结束录制任务
 
     /**
      * GET 请求
@@ -155,7 +164,7 @@ class Lives
     {
         if (!$this->checkAuth()) return false;
         $url = http_build_query(array(
-            'cmd' => self::APPID,
+            'appid' => self::APPID,
             'interface' => self::LIVE_CHANNEL_GETCHANNELLIST,
             't' => $time,
             'sign' => md5(self::APIKEY.$time),
@@ -186,7 +195,7 @@ class Lives
     {
         if (!$this->checkAuth()) return false;
         $url = http_build_query(array(
-            'cmd' => self::APPID,
+            'appid' => self::APPID,
             'interface' => self::LIVE_CHANNEL_GETLIVECHANNELLIST,
             't' => $time,
             'sign' => md5(self::APIKEY.$time)
@@ -212,7 +221,7 @@ class Lives
     {
         if (!$this->checkAuth()) return false;
         $url = http_build_query(array(
-            'cmd' => self::APPID,
+            'appid' => self::APPID,
             'interface' => self::LIVE_CHANNEL_GETSTATUS,
             't' => $time,
             'sign' => md5(self::APIKEY.$time),
@@ -240,7 +249,7 @@ class Lives
     {
         if (!$this->checkAuth()) return false;
         $url = http_build_query(array(
-            'cmd' => self::APPID,
+            'appid' => self::APPID,
             'interface' => self::LIVE_CHANNEL_SETSTATUS,
             't' => $time,
             'sign' => md5(self::APIKEY.$time),
@@ -270,7 +279,7 @@ class Lives
     {
         if (!$this->checkAuth()) return false;
         $url = http_build_query(array(
-            'cmd' => self::APPID,
+            'appid' => self::APPID,
             'interface' => self::LIVE_TAPE_GETFILELIST,
             't' => $time,
             'sign' => md5(self::APIKEY.$time),
@@ -300,7 +309,7 @@ class Lives
     {
         if (!$this->checkAuth()) return false;
         $url = http_build_query(array(
-            'cmd' => self::APPID,
+            'appid' => self::APPID,
             'interface' => self::LIVE_QUEUE_GET,
             't' => $time,
             'sign' => md5(self::APIKEY.$time),
