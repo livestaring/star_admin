@@ -132,8 +132,8 @@ $(function(){
     function showGroupSystemMsg(type, typeCh, group_id, group_name, msg_content, msg_time) {
         if(type==5){
             //群被解散
-            quitBigGroup();
             location.reload();
+            quitBigGroup();
             return false;
         }
         var sysMsgStr = "收到一条群系统消息: type=" + type + ", typeCh=" + typeCh + ",群ID=" + group_id + ", 群名称=" + group_name + ", 内容=" + msg_content + ", 时间=" + webim.Tool.formatTimeStamp(msg_time);
@@ -295,10 +295,8 @@ $(function(){
                         //'<span class="icon_mul"></span>'+
                     '<span class="gift-flower gift-flower'+(parseInt(gift_msg[1])+1)+'"></span>'+
                     '</li>';
-                $(tpl6).appendTo(".live-gift-wrap");
-
-                scrollAuto($(".gift-message-wrap"));
-
+                //$(tpl6).appendTo(".live-gift-wrap");
+                //scrollAuto($(".gift-message-wrap"));
                 break;
             case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
                 window.close();
