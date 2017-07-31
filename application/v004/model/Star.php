@@ -116,7 +116,11 @@ class Star
         $list['msg'] = WARNING_LIVE;
         $model = new Model();
         $list['share'] = $model->share($starName['s_name']);
-        $list['mall'] = $model->mall($udId);
+        $list['mall'] = Db::name('Advertising')
+            ->field('a_title,a_url,a_image')
+            ->where(['a_digital'=>VERSION_LIVESTAR,'a_type'=>20,'a_udid'=>$udId,'a_status'=>10])
+            ->order('a_sort asc,id desc')
+            ->select();;
         $where['l_channel'] = $channel;
         $where['l_udid'] = $udId;
         $where['l_status'] = 0;

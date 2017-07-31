@@ -131,10 +131,7 @@ class Stars extends Controller
                 $star = new Star();
                 $types = $star->openPlay($udId);
                 $content = input('post.');
-                $data['udid'] = $udId;
-                $data['channel'] = $types['channel'];
-                $url = '/Callbacks/createRoom';
-                $this->postData($data,$url);
+                cache($types['channel'], $udId);
             }else{
                 return false;
             }
@@ -161,11 +158,6 @@ class Stars extends Controller
                 $status = input('post.status');
                 $types = $star->editRoom($udId,$channel,$status);
                 $content = input('post.');
-                if($status == 3){
-                    $data['channel'] = $channel;
-                    $url = '/Callbacks/closeRoom';
-                    $this->postData($data,$url);
-                }
             }else{
                 return false;
             }
