@@ -15,15 +15,49 @@ use qvideo\Videos;
 use think\Db;
 
 
-
-class Callbak
+class Callback
 {
+    /**
+     * 检查关闭断流的直播室
+     */
+    public function liveList()
+    {
+        $lives = new Lives();
+        $lists = $lives->channelList(strtotime(date('Y-m-d H:i'))+300,null,0);
+        if(!empty($lists) && is_array($lists)){
+            $groups = null;
+            foreach($lists as $k => $list){
+                $groups[$k] = substr($list['channel_id'],5);
+            }
+            $where['l_channel'] = ['in',$groups];
+            $where['l_status'] = 1;
+            Db::name('Live')->where($where)->update(['l_status'=>2]);
+            $message = new Messages();
+            foreach ($groups as $group){
+                $lives->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$group,0);
+                $message->destroy_group([$group]);
+                $video = new Videos();
+                $plays = $video->describeVodPlayInfo((string)$group);//依照视频名称前缀获取视频信息
+                if(is_array($plays)) {
+                    foreach ($plays as $k => $v) {
+                        $video->deleteVodFile($v['fileId']);//删除视频
+                    }
+                }
+                sleep(3);
+            }
+        }
+        $play = $lives->channelList(strtotime(date('Y-m-d H:i'))+300,null,1);
+        if(empty($play) && is_array($play)){
+            Db::name('Live')->where('l_status',1)->update(['l_status'=>2]);
+        }
+    }
+
     /**
      * @param array $array 创建视频文件架和群组
      */
     public function createRoom($array)
     {
-        $udid = $array['udid'];
+        $udid = cache(substr($array['channel_id'],5));
         $starList = Db::name('StarList');
         $class = $starList->where('s_udid',$udid)->find();
         $video = new Videos();
@@ -38,11 +72,11 @@ class Callbak
      */
     public function closeRoom($array)
     {
-        $channel = $array['channel'];
+        $channel = substr($array['channel_id'],5);
         $liveSet = new Lives();
         $liveSet->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$channel,0);//关闭推流
         $message = new Messages();
-        $message->destroy_group(array($channel));//解散群组
+        $message->destroy_group([$channel]);//解散群组
     }
 
     /**
@@ -121,38 +155,6 @@ class Callbak
         $starList = Db::name('StarList');
         $starListDb = $starList->where('s_udid',$liveDb['l_udid'])->find();
         $video->modifyVodInfo($data['fileId'],$starListDb['s_class']);//修改视频属性
-    }
-
-    /**
-     * 检查关闭断流的直播室
-     */
-    public function liveList()
-    {
-        $lives = new Lives();
-        $lists = $lives->channelList(strtotime(date('Y-m-d H:i'))+300,null,0);
-        if(!empty($lists) && is_array($lists)){
-            $groups = null;
-            foreach($lists as $k => $list){
-                $groups[$k] = substr($list['channel_id'],5);
-            }
-
-            $where['l_channel'] = ['in',$groups];
-            $where['l_status'] = 1;
-            Db::name('Live')->where($where)->update(['l_status'=>2]);
-            $message = new Messages();
-            foreach ($groups as $group){
-                $lives->channelSetStatus(strtotime(date('Y-m-d H:i'))+300,$group,0);
-                $message->destroy_group([$group]);
-                $video = new Videos();
-                $plays = $video->describeVodPlayInfo((string)$group);//依照视频名称前缀获取视频信息
-                if(is_array($plays)) {
-                    foreach ($plays as $k => $v) {
-                        $video->deleteVodFile($v['fileId']);//删除视频
-                    }
-                }
-                sleep(3);
-            }
-        }
     }
 
     public function aliPay($content)

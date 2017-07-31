@@ -8,39 +8,43 @@
 
 namespace app\v004\controller;
 
-use app\v004\model\Callbak;
+use app\v004\model\Callback;
 use think\Log;
 
 class Callbacks extends Controller
 {
 
-    public function createRoom()
-    {
-        $call = new Callbak();
-        $call->createRoom(input('post.'));
-    }
-
-    public function closeRoom()
-    {
-        $call = new Callbak();
-        $call->closeRoom(input('post.'));
-    }
-
-    public function closeGroup()
-    {
-        $call = new Callbak();
-        $call->closeGroup(input('post.'));
-    }
-
+    //定时任务
     public function liveList()
     {
-        $call = new Callbak();
+        $call = new Callback();
         $call->liveList();
     }
 
+    //直播回调
+    public function editRoom()
+    {
+        $call = new Callback();
+        $data = input('post.');
+        if($data['errcode'] == 0){
+            $call->createRoom($data);
+        }
+        if($data['errcode'] == 21){
+            $call->closeRoom($data);
+        }
+    }
+
+    //IM回调
+    public function closeGroup()
+    {
+        $call = new Callback();
+        $call->closeGroup(input('post.'));
+    }
+
+    //点播回调
     public function video()
     {
-        $call = new Callbak();
+        $call = new Callback();
         $data = input('post.');
         if($data['eventType'] == 'ConcatComplete'){
             $call->splice($data['data']);
@@ -52,7 +56,7 @@ class Callbacks extends Controller
 
     public function aliPay()
     {
-        $call = new Callbak();
+        $call = new Callback();
         $call->aliPay(input('post.'));
         $data['Callbacks/aliPay'] = input('post.');
         Log::record(json($data));
@@ -60,7 +64,7 @@ class Callbacks extends Controller
 
     public function wxPay()
     {
-        $call = new Callbak();
+        $call = new Callback();
         $call->wxPay(input('post.'));
         $data['Callbacks/wxPay'] = input('post.');
         Log::record(json($data));
