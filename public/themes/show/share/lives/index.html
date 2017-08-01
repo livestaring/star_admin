@@ -20,7 +20,7 @@
             padding: 0;
         }
         html,body{
-            height: 100%;
+            min-height: 100%;
         }
         body{
             color: #00a2d4;
@@ -32,7 +32,7 @@
         #top{
             width: 100%;
             position: absolute;
-            top: 0px;
+            top: 26px;
             left: 0;
             height: 60px;
             padding: 10px 16px;
@@ -53,6 +53,8 @@
         }
         #top .info span{
             display: block;
+            color: #fff;
+
         }
         #top .host-sid {
             float: right;
@@ -137,21 +139,21 @@
             overflow: hidden;
             display: flex;
             align-items: center;
-            position: relative;
+            /*position: relative;*/
         }
 
         .video-wrap-bg{
             display: flex;
             align-items: center;
-            position: relative;
+            /*position: relative;*/
         }
 
         .comments-wrap{
             position: absolute;
             width: 80%;
-            height: 40%;
+            height: 30%;
             left: 0;
-            bottom: 10px;
+            bottom: 40px;
             z-index: 10001;
             overflow: hidden;
             overflow-y: auto;
@@ -250,6 +252,75 @@
         .playback-wrap .item:last-child{
             margin-right: 8px;
         }
+       /* input[type=text]{
+            height: 30px; line-height: 30px; position: absolute; bottom: 10px;left: 0; right: 0; z-index: 100000000000000;
+            border: 1px solid red;
+        }*/
+
+        #share-title{
+            width: 100%;
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+            color: #fff;
+            height: 26px;
+            line-height: 26px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        .footer{
+            width: 100%;
+            position: absolute;
+            bottom: 20px;
+            z-index: 1;
+            display: none;
+        }
+        .footer .tool-wrap{
+            height: 44px;
+            padding: 10px;
+        }
+        .footer #js-start-talk{
+            display: inline-block;
+            width: 44px;
+            height: 44px;
+            background: url(__TMPL__public/assets/img/icon_chat.png) no-repeat;
+            background-size: cover;
+
+        }
+
+        .footer #js-talk-ipt-wrap{
+            background: rgba(255,255,255,0.8);
+            position: relative;
+        }
+
+        .footer #js-talk-ipt-wrap #js-talk-ipt{
+            width: 100%;
+            height: 50px;
+            line-height: 30px;
+            display: block;
+            box-sizing: border-box;
+            padding: 10px 100px 10px 10px;
+            border: none;
+            background: none;
+
+        }
+        .footer #js-talk-ipt-wrap #js-send-talk-btn{
+            width: 80px;
+            text-align: center;
+            height: 30px;
+            line-height: 30px;
+            border-left: 1px solid #ccc;
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            -webkit-transform: translateY(-50%);
+
+        }
+
+
 
     </style>
     <cross-domain-policy>
@@ -258,18 +329,11 @@
 </head>
 <body>
 <div class="main">
-    <h3 id="share-title" style="text-align: center;
-    background: rgba(0,0,0,0.6);
-    color: #fff;
-    height: 40px;
-    line-height: 40px;">
-        CaBrida
-    </h3>
     <!--15012195369338  直播状态-->
     <!--15012195236149  直播结束-->
     <!--14972638689979  回放状态-->
     <if condition="$code eq 10">
-        <div id="play_video" style="width:100%; overflow: hidden; position: relative;">
+        <div id="play_video" style="width:100%; overflow: hidden;">
             <section id="top">
                 <img id="host-avatar" src={$star.u_avatar}" >
                 <article class="info">
@@ -288,10 +352,14 @@
 
                 </ul>
             </div>
+            <input type="text" style="">
             <span class="play-btn"></span>
         </div>
-    <elseif  condition="$code eq 20"/>
-        <div id="play_video" style="width:100%; overflow: hidden; position: relative;">
+        <elseif  condition="$code eq 20"/>
+        <div id="play_video" style="width:100%; overflow: hidden;">
+            <h3 id="share-title" style="">
+                CaBrida  00
+            </h3>
             <section id="top">
                 <img id="host-avatar" src={$star.u_avatar}" >
                 <article class="info">
@@ -301,13 +369,24 @@
                 <span class="host-sid">LSID：{$star.s_udid}</span>
             </section>
             <span class="play-btn"></span>
+
+            <div class="footer">
+                <div class="tool-wrap">
+                    <span class="talk talk-click" id="js-start-talk"></span>
+                </div>
+                <div class="talk-box" id="js-talk-ipt-wrap" style="display: none;">
+                    <input type="text" id="js-talk-ipt" class="talk-input" placeholder="点击这输入文字" value="" maxlength="200"><a href="javascript:;" class="talk-btn js-talk-btn" id="js-send-talk-btn">发送</a>
+                </div>
+            </div>
+
+
         </div>
-    <else />
-        <h1 style="text-align: center;color: #00a2d4">{$star.msg} </h1>
-        <p style="text-align: center;color: #00a2d4"><a href="{$url}" target="_blank">登录查看更多</a></p>
+        <else />
+        <h1 style="text-align: center;color: #222222; line-height: 30px;">{$star.msg}</h1>
+        <p style="text-align: center;color: #0089d4; line-height: 24px; "><a href="{$url}" target="_blank" style="text-decoration: underline;">登录查看更多</a></p>
     </if>
-<!--{:dump($star)}
-    {:dump($url)}-->
+    <!--{:dump($star)}
+        {:dump($url)}-->
     <!--swiper-->
     <div class="swiper-container playback-container"  style="display: none;">
         <div class="swiper-wrapper playback-wrap">
@@ -322,7 +401,11 @@
         </div>
     </div>
 
+
 </div>
+
+
+
 
 <include file="public@footer" />
 <script src="__TMPL__public/assets/js/jquery.min.js"></script>
@@ -333,6 +416,8 @@
 <script src="__TMPL__public/assets/js/im_visit.js"></script>
 <script>
     $(function(){
+
+
         var live_flag = true;
         var live_url = '';
         var live_flv_url = '';
@@ -347,15 +432,39 @@
 
         </if>
 
-       /* var swiper = new Swiper('.swiper-container', {
-            scrollbar: null,
-            scrollbarHide: true,
-            slidesPerView: 'auto',
-            centeredSlides: false,
-            spaceBetween: 8,
-            grabCursor: false,
-            momentumBounce:0
-        });*/
+        /* var swiper = new Swiper('.swiper-container', {
+         scrollbar: null,
+         scrollbarHide: true,
+         slidesPerView: 'auto',
+         centeredSlides: false,
+         spaceBetween: 8,
+         grabCursor: false,
+         momentumBounce:0
+         });*/
+        var btn_talk = $("#js-start-talk"),
+            talk_wrap = $("#js-talk-ipt-wrap"),
+            chat_input =  $("#js-talk-ipt"),
+            tool_wrap = $(".tool-wrap"),
+            btn_send = $("#js-send-talk-btn");
+
+        btn_talk.on("click",function(){
+            tool_wrap.hide();
+            talk_wrap.show();
+        });
+        chat_input.blur(function(){
+            if(!$(this).val()){
+                talk_wrap.hide();
+                tool_wrap.show();
+            }
+        });
+
+        btn_send.on("click",function(){
+            var chat_val = chat_input.val();
+            if(!chat_val){
+                //消息不为空，发送消息
+            }
+            chat_input.val("").focus();
+        });
 
         function IsPC() {
             var userAgentInfo = navigator.userAgent;
@@ -378,12 +487,13 @@
                 video_wrap = $(".video-wrap"),
                 video_android_bg = $(".video-wrap-bg"),
                 screen_height = window.screen.height,
+                andr_height = screen_height - 20,
                 inner_height = window.innerHeight,
-                video_height = inner_height - $("#share-title").height();
-        var video_android_bg = $(".video-wrap-bg");
+                video_height = inner_height;
         var u = navigator.userAgent;
         var isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1;
         var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+
         if(flag){
             $(".main").width(500);
             live_width =500;
@@ -394,6 +504,8 @@
             live_height = Math.ceil(live_width*16/9);
 //            video_wrap.height(video_height);
         }
+
+        var tool_footer = $(".footer");
 //        $("#play_video").height(live_height);
         var player =  new TcPlayer('play_video', {
             "m3u8": live_url,
@@ -418,14 +530,23 @@
                 function showPlayBtn (){
                     if(player.playing()){
                         play_btn.hide();
+                        tool_footer.show();
                         $("#shopping-wrap").show();
                         if(isAndroid){
-//                            video_android_bg.height(screen_height);
+                            $(".vcp-player").attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
+                            $("video").attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
                         }
+                        $("input").show();
                     }else {
-                        video_android_bg.height(video_height);
+                        tool_footer.hide();
                         play_btn.show();
+                        if(isAndroid){
+                            $(".vcp-player").attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
+                            $("video").attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
+                        }
+//                        video_android_bg.height(video_height);
                         $("#shopping-wrap").hide();
+//                        $("input").hide();
                     }
                 }
                 showPlayBtn();
