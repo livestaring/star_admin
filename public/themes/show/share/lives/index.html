@@ -263,7 +263,7 @@
     color: #fff;
     height: 40px;
     line-height: 40px;">
-        CaBrida   0000
+        CaBrida
     </h3>
     <!--15012195369338  直播状态-->
     <!--15012195236149  直播结束-->
@@ -347,7 +347,7 @@
 
         </if>
 
-        var swiper = new Swiper('.swiper-container', {
+       /* var swiper = new Swiper('.swiper-container', {
             scrollbar: null,
             scrollbarHide: true,
             slidesPerView: 'auto',
@@ -355,7 +355,7 @@
             spaceBetween: 8,
             grabCursor: false,
             momentumBounce:0
-        });
+        });*/
 
         function IsPC() {
             var userAgentInfo = navigator.userAgent;
@@ -389,6 +389,7 @@
             live_width =500;
             live_height = live_width*16/9;
         }else {
+            live_flv_url = "";
             live_width = window.screen.width;
             live_height = Math.ceil(live_width*16/9);
 //            video_wrap.height(video_height);
