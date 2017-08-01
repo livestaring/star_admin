@@ -151,9 +151,9 @@
         .comments-wrap{
             position: absolute;
             width: 80%;
-            height: 30%;
+            height: 100px;
             left: 0;
-            bottom: 40px;
+            bottom: 70px;
             z-index: 10001;
             overflow: hidden;
             overflow-y: auto;
@@ -317,6 +317,7 @@
             top: 50%;
             transform: translateY(-50%);
             -webkit-transform: translateY(-50%);
+            z-index: 2;
 
         }
 
@@ -334,6 +335,9 @@
     <!--14972638689979  回放状态-->
     <if condition="$code eq 10">
         <div id="play_video" style="width:100%; overflow: hidden;">
+            <h3 id="share-title" style="">
+                CaBrida
+            </h3>
             <section id="top">
                 <img id="host-avatar" src={$star.u_avatar}" >
                 <article class="info">
@@ -352,13 +356,20 @@
 
                 </ul>
             </div>
-            <input type="text" style="">
             <span class="play-btn"></span>
+            <div class="footer">
+                <div class="tool-wrap">
+                    <span class="talk talk-click" id="js-start-talk"></span>
+                </div>
+                <div class="talk-box" id="js-talk-ipt-wrap" style="display: none;">
+                    <input type="text" id="js-talk-ipt" class="talk-input" placeholder="点击这输入文字" value="" maxlength="200"><a href="javascript:;" class="talk-btn js-talk-btn" id="js-send-talk-btn">发送</a>
+                </div>
+            </div>
         </div>
         <elseif  condition="$code eq 20"/>
         <div id="play_video" style="width:100%; overflow: hidden;">
             <h3 id="share-title" style="">
-                CaBrida  00
+                CaBrida
             </h3>
             <section id="top">
                 <img id="host-avatar" src={$star.u_avatar}" >
@@ -369,16 +380,6 @@
                 <span class="host-sid">LSID：{$star.s_udid}</span>
             </section>
             <span class="play-btn"></span>
-
-            <div class="footer">
-                <div class="tool-wrap">
-                    <span class="talk talk-click" id="js-start-talk"></span>
-                </div>
-                <div class="talk-box" id="js-talk-ipt-wrap" style="display: none;">
-                    <input type="text" id="js-talk-ipt" class="talk-input" placeholder="点击这输入文字" value="" maxlength="200"><a href="javascript:;" class="talk-btn js-talk-btn" id="js-send-talk-btn">发送</a>
-                </div>
-            </div>
-
 
         </div>
         <else />
@@ -495,7 +496,7 @@
         var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 
         if(flag){
-            $(".main").width(500);
+            $(".main").width(500).css("position","relative");
             live_width =500;
             live_height = live_width*16/9;
         }else {
@@ -536,7 +537,6 @@
                             $(".vcp-player").attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
                             $("video").attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
                         }
-                        $("input").show();
                     }else {
                         tool_footer.hide();
                         play_btn.show();
@@ -546,7 +546,6 @@
                         }
 //                        video_android_bg.height(video_height);
                         $("#shopping-wrap").hide();
-//                        $("input").hide();
                     }
                 }
                 showPlayBtn();
