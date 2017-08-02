@@ -122,7 +122,7 @@ $(function(){
                 //applyJoinBigGroup(avChatRoomId2);//加入大群
             },
             function (err) {
-                alert(err.ErrorInfo);
+                console.log(err.ErrorInfo);
             }
         );
     }
@@ -138,7 +138,7 @@ $(function(){
         }
         var sysMsgStr = "收到一条群系统消息: type=" + type + ", typeCh=" + typeCh + ",群ID=" + group_id + ", 群名称=" + group_name + ", 内容=" + msg_content + ", 时间=" + webim.Tool.formatTimeStamp(msg_time);
         webim.Log.warn(sysMsgStr);
-        alert(sysMsgStr);
+        console.log(sysMsgStr);
     }
     //        im_group_notice--------------endendendendendendendendendendendendendend
 
@@ -299,7 +299,7 @@ $(function(){
                 //scrollAuto($(".gift-message-wrap"));
                 break;
             case webim.GROUP_MSG_SUB_TYPE.MSG_STAR_EXITLIVE:  //9
-                window.close();
+                location.reload();
                 break;
             /*case webim.GROUP_MSG_SUB_TYPE.COMMON://群普通消息
              var message = $.parseJSON(String(convertMsgtoHtml(msg)));
@@ -342,29 +342,17 @@ $(function(){
         }
     }
 
-    var identifier = localStorage.udid||"",
-        headurl = localStorage.u_avatar||"",
-        identifierNick = localStorage.u_nickname||"",
-        userSig = localStorage.tim||"",
+    var loginInfo = getLogInfo(),
         avChatRoomId = String(iService.getQueryString("channel"));
-
-    console.log(avChatRoomId);
-
-    /*sdkAppID	用户标识接入SDK的应用ID，必填	String
-     appIDAt3rd	App用户使用OAuth授权体系分配的Appid，和sdkAppID一样，必填	String
-     accountType	账号类型，必填	Integer
-     identifier	用户帐号，选填	String
-     identifierNick	用户昵称，选填	String
-     userSig*/
 
     //发送消息的时候转成json字符串
     var get_msg_string = function(msg,msg_type){
         var msg_json = {
-            level: localStorage.level,
-            userId:localStorage.udid,
-            headPic:localStorage.u_avatar,
+            level: localStorage.level||1,
+            userId:loginInfo.identifier,
+            headPic:loginInfo.headurl,
             msg:msg,
-            nickName:localStorage.u_nickname,
+            nickName:loginInfo.identifierNick,
             userAction:msg_type
         };
         msg_json = JSON.stringify(msg_json);
@@ -379,8 +367,15 @@ $(function(){
         return msg;
     };
 
-    var sdkAppID = 1400023198;
-    var accountType = 10056;
+    //游客信息
+   /* var sdkAppID = "{$user.sdkAppID}",
+        accountType = "{$user.accountType}",
+        identifierNick = "{$user.identifierNick}",//昵称
+        headurl = "{$user.headurl}",
+        identifier = "{$user.identifier}",
+        userSig = "{$user.userSig}",
+        avChatRoomId = String(iService.getQueryString("channel"));
+
     var loginInfo = {
         'sdkAppID': sdkAppID, //用户所属应用id,必填
         'appIDAt3rd': sdkAppID, //用户所属应用id，必填
@@ -389,11 +384,17 @@ $(function(){
         'identifierNick': identifierNick, //当前用户昵称，选填
         'userSig': userSig, //当前用户身份凭证，必须是字符串类型，选填
         'headurl': headurl //当前用户默认头像，选填
-    };
+    };*/
+
+
+
+
     var selType = webim.SESSION_TYPE.GROUP;
     var selToID = avChatRoomId;//当前选中聊天id（当聊天类型为私聊时，该值为好友帐号，否则为群号）
     var selSess = null;//当前聊天会话
     var selSessHeadUrl = ""; //默认群组头像
+    var chat_input =  $("#js-talk-ipt"),
+        btn_send = $("#js-send-talk-btn");
 
     //发送消息(普通消息)
     function onSendMsg(msgtype,gift_msg) {
@@ -420,7 +421,8 @@ $(function(){
         //获取消息内容
         var msgtosend;
         if(msgtype==1){
-            msgtosend = "文本框的字文本框的字文本框的字文本框的字文本框的字文本框的字";
+            msgtosend = chat_input.val();
+            chat_input.val('').focus();
         }else if(msgtype==8){
             msgtosend = gift_msg;
         }else if(msgtype==3){
@@ -503,7 +505,7 @@ $(function(){
             }
         }
         //msg.elems[0].content.text = get_msg_string(msg.elems[0].content);
-       /* webim.sendMsg(msg, function (resp) {
+        webim.sendMsg(msg, function (resp) {
             if (selType == webim.SESSION_TYPE.C2C) {
                 //私聊时，在聊天窗口手动添加一条发的消息，群聊时，长轮询接口会返回自己发的消息
                 showMsg(msg);
@@ -518,7 +520,7 @@ $(function(){
         }, function (err) {
             webim.Log.error("发消息失败:" + err.ErrorInfo);
             alert("发消息失败:" + err.ErrorInfo);
-        });*/
+        });
     }
 
     //进入大群
@@ -597,9 +599,9 @@ $(function(){
         };
 
         //位于js/demo_base.js中
-//IE9(含)以下浏览器用到的jsonp回调函数
+        //IE9(含)以下浏览器用到的jsonp回调函数
         function jsonpCallback(rspData) {
-//设置jsonp返回的
+            //设置jsonp返回的
             webim.setJsonpLastRspData(rspData);
         }
         var onGroupSystemNotifys = {
@@ -641,6 +643,7 @@ $(function(){
             'isLogOn': isLogOn//是否开启控制台打印日志,默认开启，选填
         };
         //web sdk 登录
+
         webim.login(loginInfo, listeners, options,
             function (identifierNick) {
                 //identifierNick为登录用户昵称(没有设置时，为帐号)，无登录态时为空
@@ -650,13 +653,21 @@ $(function(){
 //                        initEmotionUL();//初始化表情
             },
             function (err) {
-                alert(err.ErrorInfo);
+                console.log(err.ErrorInfo);
             }
         );
     }
     sdkLogin();
 
+    //游客发送消息
 
+    btn_send.on("click",function(){
+        var chat_val = chat_input.val();
+        if(chat_val){
+            //消息不为空，发送消息
+            onSendMsg(1);
+        }
+    });
 
 });
 

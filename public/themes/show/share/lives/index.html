@@ -21,6 +21,10 @@
         }
         html,body{
             min-height: 100%;
+            -webkit-user-select:none;
+            -moz-user-select:none;
+            -o-user-select:none;
+            user-select:none;
         }
         body{
             color: #00a2d4;
@@ -153,7 +157,7 @@
             width: 80%;
             height: 100px;
             left: 0;
-            bottom: 70px;
+            bottom: 80px;
             z-index: 10001;
             overflow: hidden;
             overflow-y: auto;
@@ -321,6 +325,10 @@
 
         }
 
+        #video_sms_list li{
+            line-height: 26px;
+            word-break: break-all;
+        }
 
 
     </style>
@@ -402,11 +410,7 @@
         </div>
     </div>
 
-
 </div>
-
-
-
 
 <include file="public@footer" />
 <script src="__TMPL__public/assets/js/jquery.min.js"></script>
@@ -414,11 +418,38 @@
 <script src="__TMPL__public/assets/js/common.js"></script>
 <script src="__TMPL__public/assets/sdk/webim.js"></script>
 <script src="__TMPL__public/assets/sdk/json2.js"></script>
+<script type="text/javascript">
+    function getLogInfo (){
+
+        var loginInfo = {
+            'sdkAppID': "", //用户所属应用id,必填
+            'appIDAt3rd': "", //用户所属应用id，必填
+            'accountType': "", //用户所属应用帐号类型，必填
+            'identifier': "", //当前用户ID,必须是否字符串类型，选填
+            'identifierNick': "", //当前用户昵称，选填
+            'userSig': "", //当前用户身份凭证，必须是字符串类型，选填
+            'headurl': "" //当前用户默认头像，选填
+        };
+
+        <if condition="$code eq 10">
+            loginInfo.sdkAppID = "{$user.sdkAppID}";
+            loginInfo.appIDAt3rd = "{$user.sdkAppID}";
+            loginInfo.accountType = "{$user.accountType}";
+            loginInfo.identifier = "{$user.identifier}";
+            loginInfo.identifierNick = "{$user.identifierNick}";
+            loginInfo.userSig = "{$user.userSig}";
+            loginInfo.headurl = "{$user.headurl}";
+            return loginInfo;
+            <elseif  condition="$code eq 20"/>
+            <else />
+        </if>
+        return loginInfo;
+    }
+
+</script>
 <script src="__TMPL__public/assets/js/im_visit.js"></script>
 <script>
     $(function(){
-
-
         var live_flag = true;
         var live_url = '';
         var live_flv_url = '';
@@ -442,16 +473,18 @@
          grabCursor: false,
          momentumBounce:0
          });*/
+
         var btn_talk = $("#js-start-talk"),
-            talk_wrap = $("#js-talk-ipt-wrap"),
-            chat_input =  $("#js-talk-ipt"),
-            tool_wrap = $(".tool-wrap"),
-            btn_send = $("#js-send-talk-btn");
+                talk_wrap = $("#js-talk-ipt-wrap"),
+                chat_input =  $("#js-talk-ipt"),
+                tool_wrap = $(".tool-wrap"),
+                btn_send = $("#js-send-talk-btn");
 
         btn_talk.on("click",function(){
             tool_wrap.hide();
             talk_wrap.show();
         });
+
         chat_input.blur(function(){
             if(!$(this).val()){
                 talk_wrap.hide();
@@ -459,13 +492,15 @@
             }
         });
 
-        btn_send.on("click",function(){
+        /*btn_send.on("click",function(){
             var chat_val = chat_input.val();
             if(!chat_val){
                 //消息不为空，发送消息
             }
             chat_input.val("").focus();
-        });
+        });*/
+
+
 
         function IsPC() {
             var userAgentInfo = navigator.userAgent;
@@ -505,7 +540,6 @@
             live_height = Math.ceil(live_width*16/9);
 //            video_wrap.height(video_height);
         }
-
         var tool_footer = $(".footer");
 //        $("#play_video").height(live_height);
         var player =  new TcPlayer('play_video', {
