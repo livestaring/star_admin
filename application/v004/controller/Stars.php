@@ -131,7 +131,7 @@ class Stars extends Controller
                 $star = new Star();
                 $types = $star->openPlay($udId);
                 $content = input('post.');
-                cache($types['channel'], $udId);
+                cache($types['channel'], $udId,5*60);
             }else{
                 return false;
             }
