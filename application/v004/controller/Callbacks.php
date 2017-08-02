@@ -26,12 +26,13 @@ class Callbacks extends Controller
     {
         $call = new Callback();
         $data = input('post.');
-        if($data['errcode'] == 0){
+        if($data['event_type'] == 1){
             $call->createRoom($data);
         }
-        if($data['errcode'] == 21){
+        if($data['event_type'] == 0){
             $call->closeRoom($data);
         }
+        echo '{ "code":0 }';
     }
 
     //IM回调

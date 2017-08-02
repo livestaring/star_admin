@@ -48,7 +48,25 @@ class Callback
         }
         $play = $lives->channelList(strtotime(date('Y-m-d H:i'))+300,null,1);
         if(empty($play) && is_array($play)){
-            Db::name('Live')->where('l_status',1)->update(['l_status'=>2]);
+            $liveDb = Db::name('Live')->where('l_status',1)->select();
+            if($liveDb){
+                $message = new Messages();
+                foreach ($liveDb as $live){
+                    $group = $live['l_channel'];
+                    $message->destroy_group([$group]);
+                    $video = new Videos();
+                    $plays = $video->describeVodPlayInfo((string)$group);//依照视频名称前缀获取视频信息
+                    if(is_array($plays)) {
+                        foreach ($plays as $k => $v) {
+                            $video->deleteVodFile($v['fileId']);//删除视频
+                        }
+                    }
+                    sleep(3);
+                }
+
+                Db::name('Live')->where('l_status',1)->update(['l_status'=>2]);
+            }
+
         }
     }
 
