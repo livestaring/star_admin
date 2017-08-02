@@ -46,7 +46,7 @@ class LivesController extends HomeBaseController
                     ->order('a_sort asc,id desc')
                     ->select();
                 $this->assign("mall", $mall);
-                $date['sdkAppID'] = 1400023198;
+                $date['sdkAppID'] = $this->sdkappid;
                 $date['accountType'] = 10056;
                 $date['identifier'] = mt_rand(100000000, 999999999);
                 $date['identifierNick'] = '未注册用户';
