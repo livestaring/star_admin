@@ -46,11 +46,14 @@ class LivesController extends HomeBaseController
                     ->order('a_sort asc,id desc')
                     ->select();
                 $this->assign("mall", $mall);
-                $date['udid'] = mt_rand(100000000, 999999999);
-                $date['u_nickname'] = '未注册的人';
-                $date['u_avatar'] = 'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
-                $this->account_import([(string)$date['udid'],$date['u_nickname'],$date['u_avatar']]);
-                $this->assign("tim", $this->usrsig($date['udid']));
+                $date['sdkAppID'] = 1400023198;
+                $date['accountType'] = 10056;
+                $date['identifier'] = mt_rand(100000000, 999999999);
+                $date['identifierNick'] = '未注册用户';
+                $date['headurl'] = 'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
+                $date['userSig'] = $this->usrsig($date['identifier']);
+                $this->account_import([(string)$date['identifier'],$date['identifierNick'],$date['headurl']]);
+                $this->assign("user", $date);
                 break;
             case 9:
                 $code ='20';
