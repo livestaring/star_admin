@@ -118,6 +118,10 @@ class AdminBaseController extends BaseController
         $root = ROOT_PATH.IMG_LIVESTAR.VERSION_LIVESTAR.DS;
         $original = $root.'Default'.DS.$path.$file;
         switch ($type){
+            case 0:
+                $address = $root.$path;
+                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/'.$path.$file;
+                break;
             case 1:
                 $address = $root.'Users'.DS.$path;
                 $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Users/'.$path.$file;
