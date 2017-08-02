@@ -29,7 +29,7 @@ class About
     public function version($type)
     {
         $version = Db::name('Version');
-        $data = $version->field('v_description,v_number,v_digital,v_forcibly,v_link,v_createtime')
+        $data = $version->field('v_description,v_number,v_digital,v_forcibly,v_link,v_updatetime,v_createtime')
         			->where('v_type',$type)->order('id desc')->find();
         return $data;
     }
