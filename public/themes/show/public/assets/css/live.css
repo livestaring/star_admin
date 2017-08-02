@@ -241,8 +241,9 @@ ul.live-gift-wrap li span.fans-name{
     line-height: 24px;
 }
 .comments-list-wrap li span.comments_text{
-    word-wrap: break-word;
-    word-break: normal;
+    /*word-wrap: break-word;*/
+    /*word-break: normal;*/
+    word-break: break-all;
 }
 .comments-list-wrap li span.fans-name{
     display: inline-block;
