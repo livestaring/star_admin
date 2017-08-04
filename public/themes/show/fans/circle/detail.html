@@ -125,6 +125,7 @@
             margin-right: 14px;
         }
 
+
     </style>
 
 </head>
@@ -295,11 +296,17 @@
         $.JsonRpc(comList_param,function(data){
             var result = data.data;
             data = result.list;
-            var img_all = "";
+            var img_all = "",li_all="";
             if(result.c_images){
                 var img_arr = String(result.c_images).split(",");
                 for(var i=0;i<img_arr.length;i++){
-                    img_all += '<img src="'+img_arr[i]+'" alt="">';
+                    img_all += '<a class="fl big-cursor" href="javascript:void(0)"><img src="'+img_arr[i]+'" alt=""></a>';
+                    li_all +=
+                            '<li class="fl" data-src="'+img_arr[i]+'">'+
+                            '<a href="javascript:;" class="fl">'+
+                            '<img class="S_line2" src="'+img_arr[i]+'" alt="">'+
+                            '</a>'+
+                            '</li>';
                 }
             }
 
@@ -318,6 +325,18 @@
                 '<div class="imgWra clearfix">'+
                 img_all+
                 '</div>'+
+                '<div class="dn_media_view displayNone">'+
+                '<div class="media_show_box" data-pic-length="'+img_arr.length+'" data-cur-index="">'+
+                '<img src="" alt="">'+
+                '</div>'+
+                '<div class="pic_choose_box">'+
+                '<div class="stage_box">'+
+                '<ul class="choose_box clearfix" style="margin-left: 1px;">'+
+                li_all+
+                '</ul>'+
+                '</div>'+
+                '</div>'+
+                '</div>'+
                 '<ul class="sc_row_line clearfix">'+
                 '<li>'+
                 '<span class="c_like">'+result.c_like+'</span>'+
@@ -334,6 +353,101 @@
                 '</ul>'+
                 '</div>';
             $(tpl_main).prependTo(".sc_list_box");
+            view_original_pic();
+            function view_original_pic(){
+
+                $(".imgWra a").on("click",function(){
+                    var cur_index = $(this).index();
+                    var cur_src = $(this).children("img").attr("src");
+                    $(this).parents(".imgWra").siblings(".dn_media_view").show();
+                    $(this).parents(".imgWra").siblings(".dn_media_view").find(".media_show_box").attr("data-cur-index",cur_index);
+                    $(this).parents(".imgWra").hide();
+                    $(this).parents(".imgWra").siblings(".dn_media_view").find(".media_show_box img").attr("src",cur_src);
+                    $(this).parents(".imgWra").siblings(".dn_media_view").find(".choose_box li").eq(cur_index).addClass("current").siblings("li").removeClass("current");
+
+
+                });
+
+
+                function getX(obj){
+                    var parObj=obj;
+                    var left=obj.offsetLeft;
+                    while(parObj=parObj.offsetParent){
+                        left+=parObj.offsetLeft;
+                    }
+                    return left;
+                }
+
+                function getY(obj){
+                    var parObj=obj;
+                    var top=obj.offsetTop;
+                    while(parObj = parObj.offsetParent){
+                        top+=parObj.offsetTop;
+                    }
+                    return top;
+                }
+
+                function DisplayCoord(media_show_wrap,event){
+                    var top,left,oDiv,cur_index,cur_length,pos_x;
+                    oDiv=media_show_wrap;
+                    top=getY(oDiv);
+                    left=getX(oDiv);
+                    pos_x = (event.clientX-left+document.body.scrollLeft);
+                    cur_index = $(oDiv).attr("data-cur-index");
+                    cur_length = $(oDiv).attr("data-pic-length")-1;
+                    console.log(cur_index+"==="+cur_length);
+                    $(oDiv).removeClass("small-cursor").removeClass("right-cursor").removeClass("left-cursor");
+                    if(pos_x<120&&cur_index>0){
+                        $(oDiv).addClass("left-cursor");
+                    }else if(pos_x>=120&&pos_x<=540){
+                        $(oDiv).addClass("small-cursor");
+                    }else if(pos_x>540&&cur_index<cur_length){
+                        $(oDiv).addClass("right-cursor");
+                    }
+//        document.getElementById("mp_y").innerHTML = (event.clientY-top+document.body.scrollTop) -2+"px";
+                }
+                $(".media_show_box").on("mousemove",function(e){
+                    DisplayCoord(this,e);
+                });
+
+                $(".media_show_box").on("click",function(e){
+                    DisplayCoord(this,e);
+                });
+
+                $(".dn_media_view").on("click",".right-cursor",function(){
+                    var cur_index,cur_li,cur_src;
+                    cur_index = parseInt($(this).attr("data-cur-index"))+1;
+                    $(this).attr("data-cur-index",cur_index);
+                    cur_li = $(this).parents(".dn_media_view").children(".pic_choose_box").find(".choose_box li").eq(cur_index);
+                    cur_li.addClass("current").siblings("li").removeClass("current");
+                    cur_src = cur_li.attr("data-src");
+                    $(this).children("img").attr("src",cur_src);
+                });
+                $(".dn_media_view").on("click",".left-cursor",function(){
+                    var cur_index,cur_li,cur_src;
+                    cur_index = $(this).attr("data-cur-index")-1;
+                    $(this).attr("data-cur-index",cur_index);
+                    cur_li = $(this).parents(".dn_media_view").children(".pic_choose_box").find(".choose_box li").eq(cur_index);
+                    cur_li.addClass("current").siblings("li").removeClass("current");
+                    cur_src = cur_li.attr("data-src");
+                    $(this).children("img").attr("src",cur_src);
+                });
+                $(".dn_media_view").on("click",".small-cursor",function(){
+                    $(this).parents(".dn_media_view").siblings(".imgWra").show();
+                    $(this).parents(".dn_media_view").hide();
+                });
+
+                $(".choose_box li").on("click",function(){
+                    var cur_src,cur_index;
+                    cur_src = $(this).attr("data-src");
+                    cur_index = $(this).index();
+                    $(this).addClass("current").siblings("li").removeClass("current");
+                    $(this).parents(".dn_media_view").children(".media_show_box").attr("data-cur-index",cur_index);
+                    $(this).parents(".dn_media_view").children(".media_show_box").children("img").attr("src",cur_src);
+                });
+
+            }
+
             //点赞帖子
             $(".ic_praise").on("click",function(){
                 var ic_prize_now = $(this);
