@@ -32,7 +32,7 @@ class LivesController extends HomeBaseController
     {
         $channel = input('get.channel');
         $where['l_channel'] = $channel;
-        $star = Db::name('Live')->field("l.l_image,l.l_video,l.l_viewing,l.l_status,ud.u_avatar,sl.s_udid,sl.s_name,sl.s_booked")->alias('l')
+        $star = Db::name('Live')->field("l.l_image,l.l_video,l.l_viewing,l.l_status,ud.u_avatar,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked")->alias('l')
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
             ->where($where)->find();
