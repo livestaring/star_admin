@@ -246,6 +246,7 @@ $(function(){
             }
         };
         $.JsonRpc(send_param,function(data){
+            console.log(data);
             var send_data = data.data.list;
             var tpl="";
             $.each(send_data,function(k){
@@ -256,7 +257,7 @@ $(function(){
                     '<p class="sp_actual_date">'+send_data[k].i_createtime.slice(0,16).replace(/-/,".").replace(/ /g,"-")+'</p>'+
                     '<div class="sp_actual_amount">'+
                     '<span class="sp_actual">'+send_data[k].g_name+'</span>'+
-                    '<span>'+send_data[k].i_amount+'</span>'+
+                    '<span>'+send_data[k].i_number+'</span>'+
                     '</div>'+
                     '</div>'+
                     '<a class="sp_star_play fr" href="##">'+
