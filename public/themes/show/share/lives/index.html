@@ -133,25 +133,10 @@
             height: 100%;
             /*background: rgba(255,255,255,0.5);*/
         }
-
         .vcp-player video{
             margin: 0 auto;
             object-fit: cover;
         }
-
-        .video-wrap{
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            /*position: relative;*/
-        }
-
-        .video-wrap-bg{
-            display: flex;
-            align-items: center;
-            /*position: relative;*/
-        }
-
         .comments-wrap{
             position: absolute;
             width: 80%;
@@ -420,7 +405,6 @@
 <script src="__TMPL__public/assets/sdk/json2.js"></script>
 <script type="text/javascript">
     function getLogInfo (){
-
         var loginInfo = {
             'sdkAppID': "", //用户所属应用id,必填
             'appIDAt3rd': "", //用户所属应用id，必填
@@ -430,7 +414,6 @@
             'userSig': "", //当前用户身份凭证，必须是字符串类型，选填
             'headurl': "" //当前用户默认头像，选填
         };
-
         <if condition="$code eq 10">
             loginInfo.sdkAppID = "{$user.sdkAppID}";
             loginInfo.appIDAt3rd = "{$user.sdkAppID}";
@@ -445,15 +428,40 @@
         </if>
         return loginInfo;
     }
-
 </script>
 <script src="__TMPL__public/assets/js/im_visit.js"></script>
 <script>
     $(function(){
-        var live_flag = true;
-        var live_url = '';
-        var live_flv_url = '';
-//        10 正在直播 20回放  else是停止
+
+        var live_flag = true, //类型：直播还是回放
+            live_url = '',    //移动端视频格式
+            live_flv_url = '',//PC端观看视频格式为MP4
+            shopping_wrap = $("#shopping-wrap"),//右侧广告
+            play_btn = $(".play-btn"),
+            tool_footer = $(".footer"),
+            btn_talk = $("#js-start-talk"), //聊天图标
+            talk_wrap = $("#js-talk-ipt-wrap"),//聊天容器
+            chat_input =  $("#js-talk-ipt"),//聊天input
+            tool_wrap = $(".tool-wrap"), //图标容器
+            btn_send = $("#js-send-talk-btn"), //发消息按钮
+            flag = IsPC(), //true为PC端，false为手机端
+            live_width = 0,
+            live_height = 0,
+            screen_height = window.screen.height,//屏幕高度
+            andr_height = screen_height - 20, //安卓手机视频高度设为满屏减去20
+            inner_height = window.innerHeight,//窗口的文档显示区的高度
+            video_height = inner_height,
+            u = navigator.userAgent,
+            isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1,
+            isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
+
+        if(isiOS){
+            document.addEventListener('touchmove', function(e) {
+                e.preventDefault();
+            });
+        }
+
+        //10 正在直播 20回放  else是停止
         <if condition="$code eq 10">
             live_url = "{$url[2]}";
             live_flv_url = "{$url[1]}";
@@ -461,9 +469,9 @@
             live_flag = false;
             live_url = "{$url['transcodeList'][2]['url']}";
             <else />
+        </if>;
 
-        </if>
-
+        //回放滑动列表  仿照快手
         /* var swiper = new Swiper('.swiper-container', {
          scrollbar: null,
          scrollbarHide: true,
@@ -473,12 +481,6 @@
          grabCursor: false,
          momentumBounce:0
          });*/
-
-        var btn_talk = $("#js-start-talk"),
-                talk_wrap = $("#js-talk-ipt-wrap"),
-                chat_input =  $("#js-talk-ipt"),
-                tool_wrap = $(".tool-wrap"),
-                btn_send = $("#js-send-talk-btn");
 
         btn_talk.on("click",function(){
             tool_wrap.hide();
@@ -491,16 +493,6 @@
                 tool_wrap.show();
             }
         });
-
-        /*btn_send.on("click",function(){
-            var chat_val = chat_input.val();
-            if(!chat_val){
-                //消息不为空，发送消息
-            }
-            chat_input.val("").focus();
-        });*/
-
-
 
         function IsPC() {
             var userAgentInfo = navigator.userAgent;
@@ -516,19 +508,6 @@
             }
             return flag;
         }
-        var flag = IsPC();
-        //true为PC端，false为手机端
-        var live_width,
-                live_height,
-                video_wrap = $(".video-wrap"),
-                video_android_bg = $(".video-wrap-bg"),
-                screen_height = window.screen.height,
-                andr_height = screen_height - 20,
-                inner_height = window.innerHeight,
-                video_height = inner_height;
-        var u = navigator.userAgent;
-        var isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1;
-        var isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 
         if(flag){
             $(".main").width(500).css("position","relative");
@@ -538,10 +517,8 @@
             live_flv_url = "";
             live_width = window.screen.width;
             live_height = Math.ceil(live_width*16/9);
-//            video_wrap.height(video_height);
         }
-        var tool_footer = $(".footer");
-//        $("#play_video").height(live_height);
+
         var player =  new TcPlayer('play_video', {
             "m3u8": live_url,
             "flv":  live_flv_url, //增加了一个flv的播放地址，用于PC平台的播放
@@ -561,32 +538,30 @@
 //                            player.load();//进行重连
                     },5000);
                 }
-                var play_btn = $(".play-btn");
-                function showPlayBtn (){
+                var player_vcp = $(".vcp-player"),
+                        player_video = $("video");
+                function playToggle (){
                     if(player.playing()){
                         play_btn.hide();
                         tool_footer.show();
-                        $("#shopping-wrap").show();
+                        shopping_wrap.show();
                         if(isAndroid){
-                            $(".vcp-player").attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
-                            $("video").attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
+                            player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
+                            player_video.attr("style",'width:'+live_width+"px!important;"+'height:'+andr_height+"px!important;");
                         }
                     }else {
+                        shopping_wrap.hide();
                         tool_footer.hide();
                         play_btn.show();
                         if(isAndroid){
-                            $(".vcp-player").attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
-                            $("video").attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
+                            player_vcp.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
+                            player_video.attr("style",'width:'+live_width+"px!important;"+'height:'+video_height+"px!important;");
                         }
-//                        video_android_bg.height(video_height);
-                        $("#shopping-wrap").hide();
                     }
                 }
-                showPlayBtn();
+                playToggle();
                 play_btn.off("click").on("click",function(){
                     player.play();
-                    $("#shopping-wrap").show();
-                    play_btn.hide();
                 });
             }
         });
