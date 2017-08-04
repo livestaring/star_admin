@@ -35,6 +35,21 @@ class AdvertController extends AdminBaseController
         return $this->fetch();
     }
 
+    public function stars()
+    {
+        $param    = $this->request->param();
+        $s_name = isset($param['s_name']) ? $param['s_name'] : '';
+        $where = null;
+        if($s_name){ $where['s_name'] = ['like', "%$s_name%"];}else{ unset($param['s_name']);}
+        $star = Db::name('star_list')->where($where)->order(['id' => 'DESC'])->paginate(5);
+        $star->appends($param);
+        $page = $star->render();
+        $this->assign("s_name", $s_name);
+        $this->assign("star", $star);
+        $this->assign("page", $page);
+        return $this->fetch();
+    }
+
     public function add()
     {
         $this->assign("simgs", HTTP_IMG.VERSION_LIVESTAR.'/Default/');
@@ -47,6 +62,8 @@ class AdvertController extends AdminBaseController
         if ($this->request->isPost()) {
             $validate = new Validate([
                 'a_digital' => 'require|alphaNum',
+                'a_title' => 'require|chsAlphaNum|max:16',
+                'a_udid' => 'number',
                 'a_sort' => 'require|number|between:1,100',
                 'a_url' => 'min:16|max:128',
                 'a_status' => 'require|number|between:0,1000',
@@ -57,15 +74,19 @@ class AdvertController extends AdminBaseController
             $validate->message([
                 'a_digital.require' => '版本号不能为空',
                 'a_digital.alphaNum' => '版本号只能为字母和数字',
+                'a_title.require' => '广告标题不能为空',
+                'a_title.alphaNum' => '广告标题只能是汉字、字母和数字',
+                'a_title.max' => '广告标题最大长度为16个字符',
+                'a_udid.number' => '请选择明星',
                 'a_sort.require' => '排序编号不可为空',
                 'a_sort.number' => '排序编号只能是数字',
                 'a_sort.between' => '排序编号只能在1~100之间',
-                'a_status.require' => '请选择类型',
                 'a_url.min' => '跳转链接最小长度为16个字符',
                 'a_url.max' => '跳转链接最大长度为128个字符',
-                'a_status.number' => '类型只能是数字',
-                'a_type.require' => '请选择状态',
-                'a_type.number' => '状态只能是数字',
+                'a_type.require' => '请选择广告类型',
+                'a_type.number' => '请选择广告类型',
+                'a_status.number' => '请选择状态',
+                'a_status.require' => '请选择状态',
                 'path.require' => '广告图不可为空',
                 'file.require' => '广告图不可为空',
             ]);
@@ -93,6 +114,13 @@ class AdvertController extends AdminBaseController
     {
         $id    = $this->request->param('id', 0, 'intval');
         $advertising = DB::name('advertising')->where(["id" => $id])->find();
+        if($advertising['a_type'] == 20 && $advertising['a_udid'] != 0){
+            $star = DB::name('star_list')->where(["s_udid" => $advertising['a_udid']])->find();
+            $star = $star['s_name'];
+        }else{
+            $star = '全部明星';
+        }
+        $this->assign("star", $star);
         $this->assign("advertising", $advertising);
         $this->assign("simgs", HTTP_IMG.VERSION_LIVESTAR.'/Default/');
         $this->assign("version", VERSION_LIVESTAR);
@@ -104,23 +132,24 @@ class AdvertController extends AdminBaseController
         if ($this->request->isPost()) {
             $validate = new Validate([
                 'a_digital' => 'require|alphaNum',
+                'a_title' => 'require|chsAlphaNum|max:16',
                 'a_sort' => 'require|number|between:1,100',
                 'a_url' => 'min:16|max:128',
                 'a_status' => 'require|number|between:0,1000',
-                'a_type' => 'require|number|between:0,100',
             ]);
             $validate->message([
                 'a_digital.require' => '版本号不能为空',
                 'a_digital.alphaNum' => '版本号只能为字母和数字',
+                'a_title.require' => '广告标题不能为空',
+                'a_title.alphaNum' => '广告标题只能是汉字、字母和数字',
+                'a_title.max' => '广告标题最大长度为16个字符',
                 'a_sort.require' => '排序编号不可为空',
                 'a_sort.number' => '排序编号只能是数字',
                 'a_sort.between' => '排序编号只能在1~100之间',
                 'a_url.min' => '跳转链接最小长度为16个字符',
                 'a_url.max' => '跳转链接最大长度为128个字符',
-                'a_status.require' => '请选择类型',
-                'a_status.number' => '类型只能是数字',
-                'a_type.require' => '请选择状态',
-                'a_type.number' => '状态只能是数字',
+                'a_status.number' => '请选择状态',
+                'a_status.require' => '请选择状态',
             ]);
             $data = $this->request->post();
             if ($validate->check($data)) {

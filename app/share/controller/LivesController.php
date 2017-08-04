@@ -16,7 +16,7 @@ class LivesController extends HomeBaseController
     protected $sdkappid = 1400023198;
     protected $usersig = '';
     protected $identifier = 'admin';
-    protected $private_pem_path = __DIR__ . '/../key/private_key';
+    protected $private_pem_path = EXTEND_PATH . '/qmessage/key/private_key';
     protected $http_type = 'https://';
 
     #app基本信息
@@ -32,7 +32,7 @@ class LivesController extends HomeBaseController
     {
         $channel = input('get.channel');
         $where['l_channel'] = $channel;
-        $star = Db::name('Live')->field("l.l_image,l.l_video,l.l_viewing,l.l_status,ud.u_avatar,sl.s_udid,sl.s_name,sl.s_booked")->alias('l')
+        $star = Db::name('Live')->field("l.l_image,l.l_video,l.l_viewing,l.l_status,ud.u_avatar,sl.s_udid,sl.s_name,sl.s_image,sl.s_booked")->alias('l')
             ->join('UsersDetail ud','l.l_udid = ud.id')
             ->join('StarList sl','l.l_udid = sl.s_udid')
             ->where($where)->find();
@@ -46,11 +46,14 @@ class LivesController extends HomeBaseController
                     ->order('a_sort asc,id desc')
                     ->select();
                 $this->assign("mall", $mall);
-                $date['udid'] = mt_rand(100000000, 999999999);
-                $date['u_nickname'] = '未注册的人';
-                $date['u_avatar'] = 'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
-                $this->account_import([(string)$date['udid'],$date['u_nickname'],$date['u_avatar']]);
-                $this->assign("tim", $this->usrsig($date['udid']));
+                $date['sdkAppID'] = $this->sdkappid;
+                $date['accountType'] = 10056;
+                $date['identifier'] = mt_rand(100000000, 999999999);
+                $date['identifierNick'] = '游客';
+                $date['headurl'] = 'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
+                $date['userSig'] = $this->usrsig($date['identifier']);
+                $this->account_import([(string)$date['identifier'],$date['identifierNick'],$date['headurl']]);
+                $this->assign("user", $date);
                 break;
             case 9:
                 $code ='20';
@@ -167,16 +170,16 @@ class LivesController extends HomeBaseController
              */
             if(is_64bit()){
                 if(PATH_SEPARATOR==':'){
-                    $signature = __DIR__."/../signature/linux-signature64";
+                    $signature = EXTEND_PATH . "/qmessage/signature/linux-signature64";
                 }else{
-                    $signature = __DIR__."\\..\\signature\\windows-signature64.exe";
+                    $signature = EXTEND_PATH."\\qmessage\\signature\\windows-signature64.exe";
                 }
             }else{
                 if(PATH_SEPARATOR==':')
                 {
-                    $signature = __DIR__."/../signature/linux-signature32";
+                    $signature = EXTEND_PATH . "/qmessage/signature/linux-signature32";
                 }else{
-                    $signature = __DIR__."\\..\\signature\\windows-signature32.exe";
+                    $signature = EXTEND_PATH."\\qmessage\\signature\\windows-signature32.exe";
                 }
             }
             $ret = $this->generate_user_sig($identifier,180 * 86400, $this->private_pem_path, $signature);

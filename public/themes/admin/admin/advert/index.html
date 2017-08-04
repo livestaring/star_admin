@@ -34,6 +34,7 @@
                     <th width="50">排序</th>
 					<th width="50">ID</th>
 					<th>版本号</th>
+					<th>标题</th>
 					<th>类型</th>
                     <th>查看图片</th>
                     <th>添加日期</th>
@@ -46,7 +47,16 @@
                     <td><input name="a_sort[{$vo.id}]" class="input-order" type="text" value="{$vo.a_sort}"></td>
 					<td>{$vo.id}</td>
 					<td>{$vo.a_digital}</td>
-					<td>{$vo.a_type}</td>
+					<td>{$vo.a_title}</td>
+					<td>
+						<if condition="$vo['a_type'] eq 10">
+							启动页
+							<elseif condition="$vo['a_type'] eq 20" />
+							直播页
+							<else />
+						其他页
+						</if>
+					</td>
                     <td><a href="javascript:parent.imagePreviewDialog('{$vo.a_image}')";>
                         点击查看
                         </a></td>

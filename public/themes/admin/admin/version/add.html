@@ -37,15 +37,15 @@
 		</ul>
 		<form method="post" class="form-horizontal js-ajax-form margin-top-20" action="{:url('version/addpost')}">
 			<div class="form-group">
-				<label for="input-v_number" class="col-sm-2 control-label"><span class="form-required">*</span>版本号</label>
+				<label for="input-v_number" class="col-sm-2 control-label"><span class="form-required">*</span>接口版本</label>
 				<div class="col-md-6 col-sm-10">
                     <input type="text" class="form-control" id="input-v_number" name="v_number" maxlength="4" value="{$version}">
 				</div>
 			</div>
             <div class="form-group">
-                <label for="input-v_digital" class="col-sm-2 control-label"><span class="form-required">*</span>数字编号</label>
+                <label for="input-v_digital" class="col-sm-2 control-label"><span class="form-required">*</span>版本号</label>
                 <div class="col-md-6 col-sm-10">
-                    <input type="number" class="form-control" id="input-v_digital" name="v_digital" maxlength="6">
+                    <input type="text" class="form-control" id="input-v_digital" name="v_digital" maxlength="8">
                 </div>
             </div>
             <div class="form-group">

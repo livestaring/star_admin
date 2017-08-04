@@ -43,6 +43,30 @@
 				</div>
 			</div>
             <div class="form-group">
+                <label for="input-a_title" class="col-sm-2 control-label"><span class="form-required">*</span>广告标题</label>
+                <div class="col-md-6 col-sm-10">
+                    <input type="text" class="form-control" id="input-a_title" name="a_title" maxlength="16" value="">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="input-a_type" class="col-sm-2 control-label"><span class="form-required">*</span>广告类型</label>
+                <div class="col-md-6 col-sm-10" id="input-a_type">
+                    <select class="form-control" name="a_type" id="a_type" onchange="status()">
+                        <option>请选择</option>
+                        <option value="10">启动页</option>
+                        <option value="20">直播页</option>
+                        <option value="30">其他页</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group" id="star" style="display: none">
+                <label class="col-sm-2 control-label">明星</label>
+                <div class="col-md-6 col-sm-10">
+                    <input class="form-control" type="text" value="" placeholder="全部明星" onclick="doSelectCategory();" id="js-categories-name-input" readonly/>
+                    <input class="form-control" type="hidden" value="0" name="a_udid" id="js-categories-id-input"/>
+                </div>
+            </div>
+            <div class="form-group">
                 <label for="input-a_sort" class="col-sm-2 control-label"><span class="form-required">*</span>排序</label>
                 <div class="col-md-6 col-sm-10">
                     <input type="number" class="form-control" id="input-a_sort" name="a_sort" min="1" max="100" value="99">
@@ -69,20 +93,10 @@
 
                 </div>
             </div>
-            <div class="form-group">
-                <label for="input-a_status" class="col-sm-2 control-label"><span class="form-required">*</span>类型</label>
-                <div class="col-md-6 col-sm-10" id="input-a_status">
-                    <select class="form-control" name="a_status">
-                        <option>请选择</option>
-                        <option value="10">启动页</option>
-                        <option value="20">其他页</option>
-                    </select>
-                </div>
-            </div>
 			<div class="form-group">
-				<label for="input-a_type" class="col-sm-2 control-label"><span class="form-required">*</span>状态</label>
-				<div class="col-md-6 col-sm-10" id="input-a_type">
-                    <select class="form-control" name="a_type">
+				<label for="input-a_status" class="col-sm-2 control-label"><span class="form-required">*</span>状态</label>
+				<div class="col-md-6 col-sm-10" id="input-a_status">
+                    <select class="form-control" name="a_status">
                         <option>请选择</option>
                         <option value="10">启用</option>
                         <option value="20">停用</option>
@@ -98,6 +112,17 @@
 	</div>
 	<script src="__STATIC__/js/admin.js"></script>
 	<script type="application/javascript">
+
+        function status() {
+            var options=$("#a_type option:selected");
+            if(options.val() == 20){
+                $('#star').attr('style','display: block');
+            }else{
+                $('#star').attr('style','display: none');
+                $('#js-categories-name-input').val('');
+                $('#js-categories-id-input').attr('value','0');
+            }
+        }
 
         function cancel() {
             $('#file-wrap').show();
@@ -149,6 +174,28 @@
             });
             return false;
         }
-	</script>
+
+            function doSelectCategory() {
+                var selectedCategoriesId = $('#js-categories-id-input').val();
+                openIframeLayer("{:url('gift/stars')}?ids=" + selectedCategoriesId, '请选择明星', {
+                    area: ['800px', '500px'],
+                    btn: ['确定', '取消'],
+                    yes: function (index, layero) {
+                        //do something
+
+                        var iframeWin          = window[layero.find('iframe')[0]['name']];
+                        var selectedCategories = iframeWin.confirm();
+                        if (selectedCategories.selectedCategoriesId.length == 0) {
+                            layer.msg('请选择用户');
+                            return;
+                        }
+                        $('#js-categories-id-input').val(selectedCategories.selectedCategoriesId.join(','));
+                        $('#js-categories-name-input').val(selectedCategories.selectedCategoriesName.join(' '));
+                        //console.log(layer.getFrameIndex(index));
+                        layer.close(index); //如果设定了yes回调，需进行手工关闭
+                    }
+                });
+            }
+    </script>
 </body>
 </html>

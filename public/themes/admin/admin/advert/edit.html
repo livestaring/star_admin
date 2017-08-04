@@ -45,6 +45,28 @@
 			</div>
 		</div>
 		<div class="form-group">
+			<label for="input-a_title" class="col-sm-2 control-label"><span class="form-required">*</span>广告标题</label>
+			<div class="col-md-6 col-sm-10">
+				<input type="text" class="form-control" id="input-a_title" name="a_title" maxlength="16" value="{$advertising.a_title}">
+			</div>
+		</div>
+		<div class="form-group">
+			<label for="input-a_type" class="col-sm-2 control-label"><span class="form-required">*</span>广告类型</label>
+			<div class="col-md-6 col-sm-10" id="input-a_type">
+				<select class="form-control" disabled>
+					<option value="10" <if condition="$advertising['a_type'] eq 10" >selected </if>>启动页</option>
+					<option value="20" <if condition="$advertising['a_type'] eq 20" >selected </if>>直播页</option>
+					<option value="30" <if condition="$advertising['a_type'] eq 30" >selected </if>>其他页</option>
+				</select>
+			</div>
+		</div>
+		<div class="form-group" <if condition="$advertising['a_type'] neq 20" >style="display: none" </if> >
+			<label class="col-sm-2 control-label">明星</label>
+			<div class="col-md-6 col-sm-10">
+				<input class="form-control" type="text" value="{$star}" disabled/>
+			</div>
+		</div>
+		<div class="form-group">
 			<label for="input-a_sort" class="col-sm-2 control-label"><span class="form-required">*</span>排序</label>
 			<div class="col-md-6 col-sm-10">
 				<input type="number" class="form-control" id="input-a_sort" name="a_sort" min="1" max="100" value="{$advertising.a_sort}">
@@ -70,15 +92,6 @@
 				<input type="hidden" name="a_image" value="{$advertising.a_image}">
 				<p class="help-block">头像支持jpg,png,jpeg格式,文件大小最大不能超过1M</p>
 
-			</div>
-		</div>
-		<div class="form-group">
-			<label for="input-a_type" class="col-sm-2 control-label"><span class="form-required">*</span>类型</label>
-			<div class="col-md-6 col-sm-10" id="input-a_type">
-				<select class="form-control" name="a_type">
-					<option value="10" <if condition="$advertising['a_type'] eq 10" >selected </if>>启动页</option>
-					<option value="20" <if condition="$advertising['a_type'] eq 20" >selected </if>>其他页</option>
-				</select>
 			</div>
 		</div>
 		<div class="form-group">

@@ -45,7 +45,7 @@ class VersionController extends AdminBaseController
         if ($this->request->isPost()) {
             $validate = new Validate([
                 'v_number' => 'require|alphaNum',
-                'v_digital' => 'require|number|between:1,999999',
+                'v_digital' => 'require',
                 'v_forcibly' => 'require|number',
                 'v_updatetime' => 'require|dateFormat:Y-m-d H:i|after:+1 day|before:+1 month',
                 'v_description' => 'require|min:8|max:128',
@@ -53,11 +53,9 @@ class VersionController extends AdminBaseController
                 'v_link' => 'require|min:16|max:128',
             ]);
             $validate->message([
-                'v_number.require' => '版本号不能为空',
-                'v_number.alphaNum' => '版本号只能为字母和数字',
-                'v_digital.require' => '数字编号不可为空',
-                'v_digital.number' => '数字编号只能是数字',
-                'v_digital.between' => '数字编号只能在1~999999之间',
+                'v_number.require' => '接口版本不能为空',
+                'v_number.alphaNum' => '接口版本能为字母和数字',
+                'v_digital.require' => '版本号不可为空',
                 'v_forcibly.require' => '请选择更新类型',
                 'v_forcibly.number' => '更新类型不正确',
                 'v_updatetime.require' => '请填写上线日期',
@@ -112,7 +110,7 @@ class VersionController extends AdminBaseController
             $validate = new Validate([
                 'id' => 'require|number',
                 'v_number' => 'require|alphaNum',
-                'v_digital' => 'require|number|between:1,999999',
+                'v_digital' => 'require',
                 'v_forcibly' => 'require|number',
                 'v_updatetime' => 'require|dateFormat:Y-m-d H:i|after:+1 day|before:+1 month',
                 'v_description' => 'require|min:8|max:128',
@@ -120,13 +118,9 @@ class VersionController extends AdminBaseController
                 'v_link' => 'require|min:16|max:128',
             ]);
             $validate->message([
-                'id.require' => '版本选择错误',
-                'id.number' => '版本选择错误',
-                'v_number.require' => '版本号不能为空',
-                'v_number.alphaNum' => '版本号只能为字母和数字',
-                'v_digital.require' => '数字编号不可为空',
-                'v_digital.number' => '数字编号只能是数字',
-                'v_digital.between' => '数字编号只能在1~999999之间',
+                'v_number.require' => '接口版本不能为空',
+                'v_number.alphaNum' => '接口版本能为字母和数字',
+                'v_digital.require' => '版本号不可为空',
                 'v_forcibly.require' => '请选择更新类型',
                 'v_forcibly.number' => '更新类型不正确',
                 'v_updatetime.require' => '请填写上线日期',
