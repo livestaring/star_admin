@@ -103,10 +103,9 @@
 
         #shopping-wrap{
             position: absolute;
-            top: 60px;
+            top: 80px;
             right: 8px;
             z-index: 2;
-
         }
 
         #shopping-wrap{
@@ -258,12 +257,11 @@
             left: 0;
             z-index: 1;
         }
-
         .footer{
             width: 100%;
             position: absolute;
             bottom: 20px;
-            z-index: 1;
+            z-index: 3;
             display: none;
         }
         .footer .tool-wrap{
@@ -314,6 +312,11 @@
             line-height: 26px;
             word-break: break-all;
         }
+        .vcp-poster-pic.cover{
+            height: 100%!important;
+            width: auto!important;
+        }
+
 
 
     </style>
@@ -341,7 +344,7 @@
             </section>
             <aside id="shopping-wrap" style="display: none;">
                 <foreach name="mall" item="vo">
-                    <a href="{$vo.url}"><img src="{$vo.img}" alt="{$vo.title}"></a>
+                    <a href="{$vo.a_url}"><img src="{$vo.a_image}" alt="{$vo.a_title}"></a>
                 </foreach>
             </aside>
             <div class="comments-wrap">
@@ -434,6 +437,7 @@
     $(function(){
 
         var live_flag = true, //类型：直播还是回放
+            coverpic_src = "", //封面路径
             live_url = '',    //移动端视频格式
             live_flv_url = '',//PC端观看视频格式为MP4
             shopping_wrap = $("#shopping-wrap"),//右侧广告
@@ -455,17 +459,13 @@
             isAndroid = u.indexOf('Android') > -1 || u.indexOf('Adr') > -1,
             isiOS = !!u.match(/\(i[^;]+;( U;)? CPU.+Mac OS X/);
 
-        if(isiOS){
-            document.addEventListener('touchmove', function(e) {
-                e.preventDefault();
-            });
-        }
-
         //10 正在直播 20回放  else是停止
         <if condition="$code eq 10">
+            coverpic_src = "{$star.s_image}";
             live_url = "{$url[2]}";
             live_flv_url = "{$url[1]}";
             <elseif  condition="$code eq 20"/>
+            coverpic_src = "{$star.s_image}";
             live_flag = false;
             live_url = "{$url['transcodeList'][2]['url']}";
             <else />
@@ -523,7 +523,7 @@
             "m3u8": live_url,
             "flv":  live_flv_url, //增加了一个flv的播放地址，用于PC平台的播放
             "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
-            "coverpic" : {"style": "cover", "src": "__TMPL__public/assets/images/logo.png"},
+            "coverpic" : {"style": "cover", "src": coverpic_src},
             "controls":"none",
             "live": live_flag,
             "x5_player":true,
