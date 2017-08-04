@@ -45,6 +45,13 @@ class LivesController extends HomeBaseController
                     ->where(['a_digital'=>VERSION_LIVESTAR,'a_type'=>20,'a_udid'=>$star['s_udid'],'a_status'=>$code])
                     ->order('a_sort asc,id desc')
                     ->select();
+                if(empty($mall)){
+                    $mall = Db::name('Advertising')
+                        ->field('a_title,a_url,a_image')
+                        ->where(['a_digital'=>VERSION_LIVESTAR,'a_type'=>20,'a_udid'=>0,'a_status'=>$code])
+                        ->order('a_sort asc,id desc')
+                        ->select();
+                }
                 $this->assign("mall", $mall);
                 $date['sdkAppID'] = $this->sdkappid;
                 $date['accountType'] = 10056;
