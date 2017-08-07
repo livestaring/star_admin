@@ -84,16 +84,16 @@ class DynamicController extends AdminBaseController
         $id    = $this->request->param('id', 0, 'intval');
         $shout = DB::name('circle')->where(["id" => $id])->find();
         switch ($shout['c_status']){
-            case 20:
-                DB::name('circle')->where(["id" => $id])->setField('c_status', 30);
+            case 10:
+                DB::name('circle')->where(["id" => $id])->setField('c_status', 20);
                 $this->success('您已关闭此动态');
                 break;
-            case 30:
-                DB::name('circle')->where(["id" => $id])->setField('c_status', 20);
+            case 20:
+                DB::name('circle')->where(["id" => $id])->setField('c_status', 10);
                 $this->success('您已开启此动态');
                 break;
             default:
-                DB::name('circle')->where(["id" => $id])->setField('c_status', 30);
+                DB::name('circle')->where(["id" => $id])->setField('c_status', 20);
                 $this->error('未知的状态,已置为停用');
         }
     }
@@ -103,16 +103,16 @@ class DynamicController extends AdminBaseController
         $id    = $this->request->param('id', 0, 'intval');
         $shout = DB::name('comment')->where(["id" => $id])->find();
         switch ($shout['c_status']){
-            case 20:
-                DB::name('comment')->where(["id" => $id])->setField('c_status', 30);
+            case 10:
+                DB::name('comment')->where(["id" => $id])->setField('c_status', 20);
                 $this->success('您已屏蔽此评论');
                 break;
-            case 30:
-                DB::name('comment')->where(["id" => $id])->setField('c_status', 20);
+            case 20:
+                DB::name('comment')->where(["id" => $id])->setField('c_status', 10);
                 $this->success('您已显示此评论');
                 break;
             default:
-                DB::name('comment')->where(["id" => $id])->setField('c_status', 30);
+                DB::name('comment')->where(["id" => $id])->setField('c_status', 20);
                 $this->error('未知的状态,已置为屏蔽');
         }
     }
