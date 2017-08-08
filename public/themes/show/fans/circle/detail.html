@@ -297,8 +297,9 @@
             var result = data.data;
             data = result.list;
             var img_all = "",li_all="";
+            var img_arr = [];
             if(result.c_images){
-                var img_arr = String(result.c_images).split(",");
+                img_arr = String(result.c_images).split(",");
                 for(var i=0;i<img_arr.length;i++){
                     img_all += '<a class="fl big-cursor" href="javascript:void(0)"><img src="'+img_arr[i]+'" alt=""></a>';
                     li_all +=
