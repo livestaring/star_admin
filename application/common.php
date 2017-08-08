@@ -12,8 +12,8 @@
 // 应用公共文件
 
 if (PATH_SEPARATOR==':') {
-    define('HTTP_LIVESTAR', 'http://59.110.19.218:8090/');
-    define('HTTP_WEB', 'http://59.110.19.218:9000/');
+    define('HTTP_LIVESTAR', 'http://127.0.0.1:8090/');
+    define('HTTP_WEB', 'http://127.0.0.1:9000/');
     define('VERSION_LIVESTAR', 'v004');
 } else {
     define('HTTP_LIVESTAR', 'http://192.168.1.111:8080/');
