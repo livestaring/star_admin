@@ -12,9 +12,9 @@
 // 应用公共文件
 
 if (PATH_SEPARATOR==':') {
-    define('HTTP_LIVESTAR', 'http://test.api.livestaring.com/');
-    define('HTTP_WEB', 'http://test.img.livestaring.com/');
-    define('VERSION_LIVESTAR', 'v003');
+    define('HTTP_LIVESTAR', 'http://59.110.19.218:8090/');
+    define('HTTP_WEB', 'http://59.110.19.218:9000/');
+    define('VERSION_LIVESTAR', 'v004');
 } else {
     define('HTTP_LIVESTAR', 'http://192.168.1.111:8080/');
     define('HTTP_WEB', 'http://192.168.1.111:8083/');
