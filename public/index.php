@@ -44,7 +44,7 @@ if (PATH_SEPARATOR==':') {
     define('VERSION_LIVESTAR', 'v004');
 }
 
-define('IMG_LIVESTAR', '../testimg_livestar/');
+define('IMG_LIVESTAR', '../LiveStar-IMG/');
 
 define("PLAY_UEL", 'http://5853.liveplay.myqcloud.com/live/5853_');
 
