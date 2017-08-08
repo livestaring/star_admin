@@ -120,8 +120,6 @@
             /*min-width: 80px;*/
             width: 40px;
             height: 40px;
-            line-height: 40px;
-            /*border-radius: 20px;*/
             overflow: hidden;
             /*background: rgba(0,0,0,0.3);*/
             color: #fff;
@@ -398,6 +396,8 @@
         </div>
     </div>
 
+    <!--<div style="height: 80px;"></div>-->
+
 </div>
 
 <include file="public@footer" />
@@ -481,7 +481,6 @@
          grabCursor: false,
          momentumBounce:0
          });*/
-
         btn_talk.on("click",function(){
             tool_wrap.hide();
             talk_wrap.show();
@@ -491,6 +490,14 @@
             if(!$(this).val()){
                 talk_wrap.hide();
                 tool_wrap.show();
+            }
+        });
+        chat_input.focus(function(){
+            if(isiOS&&$("body").scrollTop()!=screen_height/2){
+                setTimeout(function(){
+//                    $("#share-title").html(screen_height);
+                    $("body").animate({scrollTop:screen_height/2},500);
+                },500);
             }
         });
 
