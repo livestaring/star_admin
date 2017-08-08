@@ -265,7 +265,7 @@ class GiftController extends AdminbaseController
     private function createCard($udid,$glid,$amount)
     {
         //设置每次创建数量
-        $bout = 15;
+        $bout = 32;
         //计算最小循环次数、向下取整
         $num = floor($amount/$bout);
         if($num){
