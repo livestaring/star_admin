@@ -233,7 +233,7 @@ class Home
             ->where(['a_digital'=>VERSION_LIVESTAR,'a_type'=>20,'a_udid'=>$sid,'a_status'=>10])
             ->order('a_sort asc,id desc')
             ->select();
-        if(empty($data['mall'])){
+        if(!count($data['mall'])){
             $list['mall'] = Db::name('Advertising')
                 ->field('a_title,a_url,a_image')
                 ->where(['a_digital'=>VERSION_LIVESTAR,'a_type'=>20,'a_udid'=>0,'a_status'=>10])
