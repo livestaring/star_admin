@@ -326,4 +326,38 @@ class Lives
         }
         return false;
     }
+
+
+    /**
+     * 查询频道列表
+     * @param int $time 时间戳
+     * @param int $channel 房间号
+     * @param int $status 状态
+     * @param int $no 页码
+     * @param int $size 每页数量
+     * @return string $json 返回结果
+     */
+    public function channelStat($time,$channel, $no = self::PAGE_NO, $status = self::LIST_STATUS, $size = self::PAGE_SIZE)
+    {
+        if (!$this->checkAuth()) return false;
+        $url = http_build_query(array(
+            'appid' => self::APPID,
+            'interface' => self::GET_LIVESTAT,
+            't' => $time,
+            'sign' => md5(self::APIKEY.$time),
+            'Param.n.status' => $status,
+            'Param.n.page_no' => $no,
+            'Param.n.page_size' => $size,
+            'Param.s.stream_id' => $channel
+        ));
+        $result = $this->httpGet(self::API_BASE_GET_URL_PREFIX . $url);
+        if ($result) {
+            $json = json_decode($result, true);
+            if ($json['ret']) {
+                return $json['message'];
+            }
+            return $json['output'];
+        }
+        return false;
+    }
 }
