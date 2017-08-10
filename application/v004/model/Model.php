@@ -156,7 +156,7 @@ class Model
 
     public function share($name)
     {
-        $data['title'] =$name.'正在直播';
+        $data['title'] ='商务直播';
         $data['content'] = '快来观看直播吧';
         return $data;
     }
