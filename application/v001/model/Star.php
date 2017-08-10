@@ -70,7 +70,7 @@ class Star
     public function openPlay($udId)
     {
         $channel = microtime(true)*10000;
-        $list = $this->livePushUrl($channel);
+        $list = $this->livePushUrl((string)$channel);
         $message = new Messages();
         $list['tim'] = $message->create_group(array('AVChatRoom',(string)$channel,(string)$udId));
         $where['l_channel'] = $channel;
