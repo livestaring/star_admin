@@ -33,6 +33,10 @@ $(function(){
         };
         $.JsonRpc(guard_param,function(data){
             var guard_list = data.data.list;
+            if(!guard_list.length){
+                var nullTxt = '<p class="null-tips-wrap">当前没有预告</p>';
+                $(".sp_advance_wra").html(nullTxt);
+            }
             var tpl = "";
             $.each(guard_list,function(i){
                 var guard_date = guard_list[i].l_date.split("-");
@@ -110,7 +114,6 @@ $(function(){
             }
         };
         $.JsonRpc(playback_param,function(data){
-            console.log(data);
             var playback_data = data.data.list;
             /*resdata=[];
             for(i=0;i<10;i++){
@@ -212,8 +215,12 @@ $(function(){
         $.JsonRpc(send_param,function(data){
             var send_data = data.data.list;
             var tpl="";
+            if(!send_data.length){
+                $(".sp_money_list").html('<p class="null-tips-wrap">当前没有发出的红包</p>');
+                return false;
+            }
             $.each(send_data,function(k){
-                var img_bg='<img src="/themes//Public/assets/img/logo.png" alt="">';
+                var img_bg='<img src="/themes/show/public/assets/img/logo.png" alt="">';
                 if(send_data[k].l_image){
                     img_bg = '<img src="'+send_data[k].l_image+'" alt="">';
                 }
@@ -222,7 +229,7 @@ $(function(){
                     '<div class="sp_money_info fl">'+
                     '<p class="sp_money_date">'+send_data[k].i_createtime.slice(0,16).replace(/-/g,".").replace(/ /,"-")+'</p>'+
                     '<div class="sp_money_amount">'+
-                    '<img src="/themes//Public/assets/img/icon_redPack.png" alt="">'+
+                    '<img src= "/themes/show/public/assets/img/icon_redPack.png" alt="">'+
                     '<span>'+Math.floor(send_data[k].money*100)/100+'L币</span>'+
                     '</div>'+
                     '</div>'+
@@ -246,8 +253,11 @@ $(function(){
             }
         };
         $.JsonRpc(send_param,function(data){
-            console.log(data);
             var send_data = data.data.list;
+            if(!send_data.length){
+                $(".sp_actual_list").html('<p class="null-tips-wrap">当前没有发出的红包</p>');
+                return false;
+            }
             var tpl="";
             $.each(send_data,function(k){
                 var send_date = send_data[k].i_createtime.split("-");
@@ -312,8 +322,8 @@ $(function(){
                         }
                     };
                     $.JsonRpc(myCircle_param,function(data){
-                        console.log(data);
                         var star_list_data = data.data.list;
+                        console.log(star_list_data);
                         layui.each(star_list_data, function(index, item){
                             /*var listBoxClass = "";
                              if((index+1)%4==0){
