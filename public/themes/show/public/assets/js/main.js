@@ -84,19 +84,20 @@ $(function(){
                                     price: s_price
                                 }
                             };
-
-                            //解决拦截弹出式窗口  将window.open()放在click事件中
                             var newWin = window.open();
                             $.JsonRpc(live_param,function(data){
+                                layer.close(layer_pay_index);
                                 if(data.code==200){
                                     localStorage.u_balance = data.data.u_balance;
-                                    layer.close(layer_pay_index);
+                                    //解决拦截弹出式窗口  将window.open()放在click事件中
                                     newWin.location = live_url;
+                                }else if(data.code==400){
+//                                        alert(data.data.message);
+                                    layer.msg(data.data.message,{offset:'150px',time: 2*1000,shadeClose: false});
                                 }
                             });
                         });
                     }
-
 
                     $(".close_btn").on("click",function(){
                         layer.close(layer_pay_index);
@@ -356,11 +357,12 @@ $(function(){
 
             function pushLiveHtml(list_data,i){
                 var liveTime = String(list_data[i].l_createtime).split(":");
+                var img_src = list_data[i].s_image||list_data[i].l_image;
                 var live_html =
                     '<div class="listBox">'+
                     '<div class="listPic"  data-l_channel = "'+list_data[i].l_channel+'" data-s_price="'+list_data[i].s_price+'"  data-live_url="../Live/living?roomid='+list_data[i].l_channel+'&suid='+list_data[i].l_udid+'">'+
                     '<a href="javascript:void(0)">'+
-                    '<img src="'+list_data[i].s_image+'" alt="">'+
+                    '<img src="'+img_src+'" alt="">'+
                     '<p class="time">已开播'+liveTime[0]+'小时'+liveTime[1]+'分</p>'+
                     '<span class="play_layer"><i></i></span>'+
                     '</a>'+
@@ -376,10 +378,11 @@ $(function(){
                 return live_html;
             }
             function pushCallHtml(list_data,i,nowPage){
+                var img_src = list_data[i].s_image||list_data[i].l_image;
                 var call_html =
                     '<div class="call_item clearfix">'+
                     '<i class="rank_num fl">'+((nowPage-1)*6+i+1)+'</i>'+
-                    '<img class="fl" src="'+list_data[i].s_image+'" alt="">'+
+                    '<img class="fl" src="'+img_src+'" alt="">'+
                     '<div class="info fl">'+
                     '<h3>'+list_data[i].s_name+'</h3>'+
                     '<p>'+
@@ -395,11 +398,12 @@ $(function(){
                 return call_html;
             }
             function pushBackHtml(list_data,i){
+                var img_src = list_data[i].s_image||list_data[i].l_image;
                 var back_html =
                     '<div class="listBox">'+
                     '<div class="listPic" data-l_channel = "'+list_data[i].l_channel+'" data-s_price="'+list_data[i].s_price+'"  data-back_url="../playback/index?roomid='+list_data[i].l_channel+'&suid='+list_data[i].l_udid+'">'+
                     '<a href="../playback/index?roomid='+list_data[i].l_channel+'&suid='+list_data[i].l_udid+'">'+
-                    '<img src="'+list_data[i].s_image+'" alt="">'+
+                    '<img src="'+img_src+'" alt="">'+
                     '<p class="time">回放</p>'+
                     '<span class="play_layer"><i></i></span>'+
                     '</a>'+
@@ -494,5 +498,4 @@ $(function(){
             getHomeData();
         });
     });
-//    layer_end
 });
