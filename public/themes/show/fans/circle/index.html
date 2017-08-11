@@ -51,11 +51,16 @@
             var mySubscribe_param = {
                 url:'Users/mySubscribe',
                 data:{
-
                 }
             };
             $.JsonRpc(mySubscribe_param,function(data){
+                console.log(data);
                 var mySubscribe_data = data.data.list;
+                if(!mySubscribe_data.length){
+                    var nullTxt = '<p class="null-tips-wrap">暂时没有关注的明星</p>';
+                    $(".livingWrapper").html(nullTxt);
+                    return false;
+                }
                 var tpl = "";
                 var le = mySubscribe_data.length;
 

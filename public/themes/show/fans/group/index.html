@@ -81,7 +81,7 @@
                     (mySubscribe_data[i].live==1)?(live_class="",live_txt="直播中"):(live_class="star_page",live_txt="");
                     tpl +=
                             '<li>'+
-                            '<a href='+mySubscribe_data[i].s_udid+'"../Page/index.html?u_sid=">'+
+                            '<a href="../page/index.html?u_sid='+mySubscribe_data[i].s_udid+'">'+
                             '<img class="fl" src="'+mySubscribe_data[i].u_avatar+'" alt="">'+
                             '<h4 class="star_name fl">'+mySubscribe_data[i].s_name+'</h4>'+
                             '<span class="fr live_but '+live_class+'">'+live_txt+'</span>'+
