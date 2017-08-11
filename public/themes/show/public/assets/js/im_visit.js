@@ -107,6 +107,29 @@ $(function(){
         }
     }
 
+    //发送消息的时候转成json字符串
+    var get_msg_string = function(msg,msg_type){
+        var msg_json = {
+            level: localStorage.level||1,
+            userId:loginInfo.identifier,
+            headPic:loginInfo.headurl,
+            msg:msg,
+            nickName:loginInfo.identifierNick,
+            userAction:msg_type
+        };
+        msg_json = JSON.stringify(msg_json);
+        //return msg_json.replace(new RegExp(/"/g),'&quot;');
+        return msg_json;
+    };
+
+    //接收消息的时候转成json对象
+    var get_msg_json = function(msg){
+        msg = msg.getElems()[0].getContent().getText();
+        msg = $.parseJSON(msg);
+        msg.level>5?msg.level=5:msg.level;
+        return msg;
+    };
+
     //退出大群
     function quitBigGroup() {
         var options = {
@@ -227,6 +250,22 @@ $(function(){
                 });
             }
         };
+        var MSG_TYPE = {
+            "MSG_NONE":0,   //无事件
+            "MSG_Text":1,   //文本消息
+            "MSG_FANS_ENTERLIVE":2, //粉丝进入直播间
+            "MSG_FANS_EXITLIVE":3, //粉丝退出直播间
+            "MSG_Like":4,           //点赞消息
+            "MSG_BARRAGE":5,        //弹幕消息
+            "MSG_STAR_GIFT":6,      //明星发送礼物消息
+            "MSG_STAR_RED_PACKAGE":7, //红包消息
+            "MSG_FANS_GIFT":8,          //粉丝发送礼物消息
+            "MSG_STAR_EXITLIVE":9     //明星退出直播间
+
+        };
+
+
+        var fansInNum = $(".fans-num");
 
         switch (subType) {
             case MSG_TYPE.MSG_NONE:     //0
@@ -245,10 +284,11 @@ $(function(){
                 $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
                 //scrollAuto($(".comments-wrap"));
                 break;
-            case MSG_TYPE.MSG_FANS_ENTERLIVE:   //2
+            case MSG_TYPE.MSG_FANS_ENTERLIVE:   //2 粉丝 游客进入房间
+                fansInNum.html(parseInt(fansInNum.html())+1);
                 var tpl2=
                     '<li>'+
-                    '<div class="inline-bg-no">'+
+                    '<div class="inline-bg">'+
                     '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
                     '<span class="fans-name">'+msg_test.nickName+'</span>'+
                     '<span class="comments_text">：'+msg_test.msg+'</span>'+
@@ -257,10 +297,11 @@ $(function(){
                 $(tpl2).appendTo(ul);
                 $(".comments-wrap").scrollTop($(ul).height()-$(".comments-wrap").height());
                 break;
-            case MSG_TYPE.MSG_FANS_EXITLIVE:    //3
+            case MSG_TYPE.MSG_FANS_EXITLIVE:    //3 粉丝 游客离开房间
+                fansInNum.html((parseInt(fansInNum.html())-1)<0?1:(parseInt(fansInNum.html())-1));
                 var tpl3=
                     '<li>'+
-                    '<div class="inline-bg-no">'+
+                    '<div class="inline-bg">'+
                     '<span class="user_leval_mark user_leval_'+msg_test.level+'"></span>'+
                     '<span class="fans-name">'+msg_test.nickName+'</span>'+
                     '<span class="comments_text">：'+msg_test.msg+'</span>'+
@@ -288,7 +329,7 @@ $(function(){
                     '<span class="user_leval_mark user_leval_1"></span>'+
                     '<span class="fans-name">'+msg_test.nickName+'</span>'+
                     '<span class="gift-content">送了鲜花</span>'+
-                        //'<span class="icon_mul"></span>'+
+                    //'<span class="icon_mul"></span>'+
                     '<span class="gift-flower gift-flower'+(parseInt(gift_msg[1])+1)+'"></span>'+
                     '</li>';
                 //$(tpl6).appendTo(".live-gift-wrap");
@@ -342,27 +383,7 @@ $(function(){
     var loginInfo = getLogInfo(),
         avChatRoomId = String(iService.getQueryString("channel"));
 
-    //发送消息的时候转成json字符串
-    var get_msg_string = function(msg,msg_type){
-        var msg_json = {
-            level: localStorage.level||1,
-            userId:loginInfo.identifier,
-            headPic:loginInfo.headurl,
-            msg:msg,
-            nickName:loginInfo.identifierNick,
-            userAction:msg_type
-        };
-        msg_json = JSON.stringify(msg_json);
-        //return msg_json.replace(new RegExp(/"/g),'&quot;');
-        return msg_json;
-    };
 
-    //接收消息的时候转成json对象
-    var get_msg_json = function(msg){
-        msg = msg.getElems()[0].getContent().getText();
-        msg = $.parseJSON(msg);
-        return msg;
-    };
 
     //游客信息
    /* var sdkAppID = "{$user.sdkAppID}",
@@ -549,7 +570,7 @@ $(function(){
                         text_obj = new webim.Msg.Elem.Text(get_msg_string(msgtosend,webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE));
                         msg.addText(text_obj);
                     }
-                   /* webim.sendMsg(msg, function (resp) {
+                    /*webim.sendMsg(msg, function (resp) {
                         //showMsg(msg);
                         console.log("进群成功+++++++++++++++++");
                         webim.Log.info("发消息成功");
@@ -574,7 +595,7 @@ $(function(){
         );
     }
 
-    //    聊天室
+    //聊天室
     //sdk登录
     function sdkLogin() {
         //监听连接状态回调变化事件
@@ -652,13 +673,12 @@ $(function(){
     }
     sdkLogin();
 
-
-    window.onbeforeunload = function(event){
+   /* window.onbeforeunload = function(event){
         if(notify.ReportType == 5){
         }else {
             quitBigGroup();
         }
-    };
+    };*/
 
     //游客发送消息
     btn_send.on("click",function(){
