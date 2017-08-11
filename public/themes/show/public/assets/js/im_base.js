@@ -2,10 +2,6 @@
 var selSessHeadUrl = "../img/logo.png"; //默认群组头像
 
 
-
-
-
-
 /*
 if (webim.Tool.getQueryString("roomid")) {
     avChatRoomId = webim.Tool.getQueryString("roomid");//用户自定义房间群id
@@ -103,7 +99,7 @@ function handlderMsg(msg) {
                         'LastedMsgTime': msg.getTime()//消息时间戳
                     };
                     webim.c2CMsgReaded(opts);
-                    alert('收到一条c2c消息(好友消息或者全员推送消息): 发送人=' + fromAccountNick + ", 内容=" + contentHtml);
+                    console.log('收到一条c2c消息(好友消息或者全员推送消息): 发送人=' + fromAccountNick + ", 内容=" + contentHtml);
                     break;
             }
             break;
@@ -124,7 +120,7 @@ function sdkLogin() {
             initEmotionUL();//初始化表情
         },
         function (err) {
-            alert(err.ErrorInfo);
+            console.log(err.ErrorInfo);
         }
     );//
 }
@@ -172,18 +168,19 @@ function applyJoinBigGroup(groupId) {
                     webim.Log.error("发消息失败:" + err.ErrorInfo);
                     if(err.ErrorCode==10010){
                         alert("主播已经离开房间,无法发送消息");
+                        window.close();
                     }
                     console.log("发消息失败:" + err.ErrorInfo);
                 });
             //    进入直播间=========ENDENDENDENDENDENDENDENDENDEND
             } else {
-                alert('进群失败');
+                console.log('进群失败');
             }
         },
         function (err) {
             if(err.ErrorCode==10010){
                 alert("主播已经离开房间");
-
+                window.close();
             }
             console.log(err.ErrorInfo);
         }
@@ -267,11 +264,14 @@ function showMsg(msg) {
         }
     };
 
+    var fansInNum = $(".fans-num");
+
     switch (subType) {
         case webim.GROUP_MSG_SUB_TYPE.MSG_NONE:     //0
 
             break;
         case webim.GROUP_MSG_SUB_TYPE.MSG_Text:    //1 文本消息
+
             var tpl1 =
                 '<li>'+
                 '<div class="inline-bg">'+
@@ -284,7 +284,8 @@ function showMsg(msg) {
             //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
             scrollAuto($(".comments-wrap"));
             break;
-        case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE:   //2
+        case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_ENTERLIVE:   //2粉丝进入房间
+            fansInNum.html(parseInt(fansInNum.html())+1);
             var tpl2=
                 '<li>'+
                 '<div class="inline-bg-no">'+
@@ -297,7 +298,8 @@ function showMsg(msg) {
             scrollAuto($(".comments-wrap"));
             //$(ul).scrollTop((ul.scrollHeight -ul.offsetHeight));
             break;
-        case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:    //3
+        case webim.GROUP_MSG_SUB_TYPE.MSG_FANS_EXITLIVE:    //3粉丝离开房间
+            fansInNum.html(parseInt(fansInNum.html())-1);
             var tpl3=
                 '<li>'+
                 '<div class="inline-bg-no">'+
@@ -631,7 +633,7 @@ function tlsGetUserSig(res) {
         if (res.ErrorCode == webim.TLS_ERROR_CODE.SIGNATURE_EXPIRATION) {
             tlsLogin();
         } else {
-            alert("[" + res.ErrorCode + "]" + res.ErrorInfo);
+            console.log("[" + res.ErrorCode + "]" + res.ErrorInfo);
         }
     }
 }
@@ -671,7 +673,7 @@ function smsPicClick() {
             //调用tls登录服务
             tlsLogin();
         } else {//独立模式
-            alert('请填写帐号和票据');
+            console.log('请填写帐号和票据');
         }
         return;
     } else {
@@ -689,13 +691,13 @@ function onSendMsg(msgtype,gift_msg) {
             //调用tls登录服务
             tlsLogin();
         } else {//独立模式
-            alert('请填写帐号和票据');
+            console.log('请填写帐号和票据');
         }
         return;
     }
 
     if (!selToID) {
-        alert("您还没有进入房间，暂不能聊天");
+        console.log("您还没有进入房间，暂不能聊天");
         $("#send_msg_text").val('');
         return;
     }
@@ -710,7 +712,7 @@ function onSendMsg(msgtype,gift_msg) {
     }
     var msgLen = webim.Tool.getStrBytes(msgtosend);
     if (msgtosend.length < 1) {
-        alert("发送的消息不能为空!");
+        console.log("发送的消息不能为空!");
         return;
     }
 
@@ -723,7 +725,7 @@ function onSendMsg(msgtype,gift_msg) {
         errInfo = "消息长度超出限制(最多" + Math.round(maxLen / 3) + "汉字)";
     }
     if (msgLen > maxLen) {
-        alert(errInfo);
+        console.log(errInfo);
         return;
     }
 
@@ -797,7 +799,7 @@ function onSendMsg(msgtype,gift_msg) {
         //hideDiscussEmotion();//隐藏表情
     }, function (err) {
         webim.Log.error("发消息失败:" + err.ErrorInfo);
-        alert("发消息失败:" + err.ErrorInfo);
+        console.log("发消息失败:" + err.ErrorInfo);
     });
 }
 
@@ -811,13 +813,13 @@ function sendGroupLoveMsg() {
             //调用tls登录服务
             tlsLogin();
         } else {//独立模式
-            alert('请填写帐号和票据');
+            console.log('请填写帐号和票据');
         }
         return;
     }
 
     if (!selToID) {
-        alert("您还没有进入房间，暂不能点赞");
+        console.log("您还没有进入房间，暂不能点赞");
         return;
     }
 
@@ -847,7 +849,7 @@ function sendGroupLoveMsg() {
         webim.Log.info("点赞成功");
     }, function (err) {
         webim.Log.error("发送点赞消息失败:" + err.ErrorInfo);
-        alert("发送点赞消息失败:" + err.ErrorInfo);
+        console.log("发送点赞消息失败:" + err.ErrorInfo);
     });
 }
 //隐藏评论文本框
@@ -937,7 +939,7 @@ function quitBigGroup() {
             //applyJoinBigGroup(avChatRoomId2);//加入大群
         },
         function (err) {
-            alert(err.ErrorInfo);
+            console.log(err.ErrorInfo);
         }
     );
 }
