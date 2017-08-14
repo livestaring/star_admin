@@ -699,6 +699,7 @@ p.balance_acc,p.balance_acc_no{
 
 
 .listPic img{
+    width: 100%;
     position: absolute;
     top: 50%;
     left: 50%;
@@ -707,23 +708,15 @@ p.balance_acc,p.balance_acc_no{
     -o-transform: translate(-50%,-50%);
     -ms-transform: translate(-50%,-50%);
     transform: perspective(1px) translate(-50%,-50%);
-
     transition: 0.3s all linear;
-    width: 100%;
-  /*  transform:scale(1.1);
-    -ms-transform:scale(1.1); 	!* IE 9 *!
-    -moz-transform:scale(1.1); 	!* Firefox *!
-    -webkit-transform:scale(1.1); !* Safari 和 Chrome *!
-    -o-transform:scale(1.1); 	!* Opera *!*/
 }
 
-.big{
-    transform:scale(1.1);
-    -ms-transform:scale(1.1); 	/* IE 9 */
-    -moz-transform:scale(1.1); 	/* Firefox */
-    -webkit-transform:scale(1.1); /* Safari 和 Chrome */
-    -o-transform:scale(1.1); 	/* Opera */
-
+.listPic img.big{
+    transform: translate(-50%,-50%) scale(1.1);
+    -ms-transform: translate(-50%,-50%) scale(1.1); 	/* IE 9 */
+    -moz-transform:translate(-50%,-50%) scale(1.1); 	/* Firefox */
+    -webkit-transform:translate(-50%,-50%) scale(1.1); /* Safari 和 Chrome */
+    -o-transform:translate(-50%,-50%) scale(1.1); 	/* Opera */
 }
 
 .list_user_info{
@@ -967,6 +960,9 @@ a.live_more, a.back_more,a.star_group_more,a.call_more{
     height: 150px;
     border: 1px solid #ccc;
     padding: 20px 24px;
+}
+.down_load_code img{
+    width: 74px;
 }
 .down_load_code p{
     text-align: center;
