@@ -249,6 +249,10 @@ var iService = function(){
         });
     }
 
+    function imgNoFind(that){
+        that.setAttribute('src','/themes/show/public/assets/img/logo.png');
+    }
+
     return{
         headerMove:headerMove,
         focus_Fun:focus_Fun,
@@ -263,7 +267,8 @@ var iService = function(){
         getNowFormatDate:getNowFormatDate,
         AddDaysUtil:AddDaysUtil,
         turnDateToString:turnDateToString,
-        inputAnimate:inputAnimate
+        inputAnimate:inputAnimate,
+        imgNoFind:imgNoFind
     }
 }();
 

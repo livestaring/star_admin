@@ -222,7 +222,7 @@ $(function(){
             $.each(send_data,function(k){
                 var img_bg='<img src="/themes/show/public/assets/img/logo.png" alt="">';
                 if(send_data[k].l_image){
-                    img_bg = '<img src="'+send_data[k].l_image+'" alt="">';
+                    img_bg = '<img src="'+send_data[k].l_image+'" onerror="iService.imgNoFind(this)" alt="">';
                 }
                 tpl +=
                     '<li class="clearfix">'+
@@ -271,7 +271,7 @@ $(function(){
                     '</div>'+
                     '</div>'+
                     '<a class="sp_star_play fr" href="##">'+
-                    '<img src="'+send_data[k].l_image+'" alt="">'+
+                    '<img src="'+send_data[k].l_image+'" onerror="iService.imgNoFind(this)" alt="">'+
                     '<i></i>'+
                     '</a>'+
                     '</li>';
@@ -371,7 +371,7 @@ $(function(){
                         });
                         next(lis.join(''), page < Math.ceil(data.data.num/20));
                         //点赞帖子
-                        $(".ic_praise").on("click",function(){
+                        $(".ic_praise").off("click").on("click",function(){
                             var ic_prize_now = $(this);
                             var cid = $(this).data("cid");
                             var praise_param = {
@@ -528,6 +528,7 @@ $(function(){
         }
     };
     $.JsonRpc(starPage_param,function(data){
+        console.log(data);
         var star_info = data.data.star;
         var tpl =
             '<img class="sp_back_pic" src="'+star_info.s_backdrop+'" alt="背景图片">'+
