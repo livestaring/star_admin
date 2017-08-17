@@ -450,7 +450,7 @@
             }
 
             //点赞帖子
-            $(".ic_praise").on("click",function(){
+            $(".ic_praise").off("click").on("click",function(){
                 var ic_prize_now = $(this);
                 var cid = $(this).data("cid");
                 var praise_param = {
