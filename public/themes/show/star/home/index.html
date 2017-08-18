@@ -80,6 +80,11 @@
         $.JsonRpc(home_param,function(data){
             if(data.code==200){
                 data = data.data.list;
+                if(!data.length){
+                    var tplNull = "<p class='null-tips-wrap'>当前没有预播信息</p>";
+                    $(".time_line_wrap").before(tplNull);
+                    return false;
+                }
                 var live_list = [];
                 var index = 0;
                 live_list[index] = [];

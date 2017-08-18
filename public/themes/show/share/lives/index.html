@@ -20,7 +20,7 @@
             padding: 0;
         }
         html,body{
-            min-height: 100%;
+            height: 100%;
             -webkit-user-select:none;
             -moz-user-select:none;
             -o-user-select:none;
@@ -49,16 +49,16 @@
             width: 40px;
             height: 40px;
             border-radius: 20px;
-            border: 1px solid #bebebe;
+            /*border: 1px solid #bebebe;*/
         }
         #top .info{
             display: inline-block;
             vertical-align: middle;
-        }
-        #top .info span{
-            display: block;
             color: #fff;
-
+            margin-left: 4px;
+        }
+        #top .info #host-name{
+            display: block;
         }
         #top .host-sid {
             float: right;
@@ -76,6 +76,7 @@
         }
         .main{
             margin: 0 auto;
+            height: 100%;
         }
         /*play_bg_hide*/
         .vcp-bigplay{
@@ -174,7 +175,6 @@
             display: inline-block;
             width: 22px;
             height: 22px;
-            margin-left: 6px;
         }
         .user_leval_1{
             background: url(__TMPL__public/assets/img/leval1.png) no-repeat;
@@ -305,16 +305,82 @@
             z-index: 2;
 
         }
-
+        #video_sms_list{
+            padding: 4px 0;
+        }
         #video_sms_list li{
             line-height: 26px;
             word-break: break-all;
+            margin-bottom: 4px;
         }
         .vcp-poster-pic.cover{
             height: 100%!important;
             width: auto!important;
         }
+        #video_sms_list li div.inline-bg{
+            display: inline-block;
+            background: rgba(0,0,0,0.2);
+            padding: 0 6px;
+            margin-left: 6px;
+            border-radius: 6px;
+        }
 
+        .playback-tips-wrap{
+            position: relative;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .playback-tips-wrap .back-img{
+            height: 100%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            z-index: 1;
+            -moz-transform: perspective(1px) translate(-50%,-50%);
+            -webkit-transform: perspective(1px) translate(-50%,-50%);
+            -o-transform: translate(-50%,-50%);
+            -ms-transform: translate(-50%,-50%);
+            transform: perspective(1px) translate(-50%,-50%);
+        }
+        .playback-tips-wrap span.opacity-bg{
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2;
+        }
+
+        .playback-tips-wrap .back-tips-text{
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 3;
+            color: #fff;
+        }
+
+        .playback-tips-wrap .back-tips-text h1{
+            width: 100%;
+            text-align: center;
+            color: #fff;
+            line-height: 30px;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            margin-top: -16px;
+            font-size: 16px;
+        }
+        .top-left-wrap{
+            display: inline-block;
+            background: rgba(0,0,0,0.3);
+            border-radius: 20px;
+            min-width: 120px;
+            padding-right: 20px;
+        }
 
 
     </style>
@@ -330,14 +396,16 @@
     <if condition="$code eq 10">
         <div id="play_video" style="width:100%; overflow: hidden;">
             <h3 id="share-title" style="">
-                CaBrida
+                CABRIDA
             </h3>
             <section id="top">
-                <img id="host-avatar" src={$star.u_avatar}" >
-                <article class="info">
-                    <span id="host-name">{$star.s_name}</span>
-                    <span class="fans-num">{$star.s_booked}</span>
-                </article>
+                <div class="top-left-wrap">
+                    <img id="host-avatar" src={$star.u_avatar}" >
+                    <article class="info">
+                        <span id="host-name">{$star.s_name}</span>
+                        <span class="fans-num">{$star.l_viewing}</span>在线
+                    </article>
+                </div>
                 <span class="host-sid">LSID：{$star.s_udid}</span>
             </section>
             <aside id="shopping-wrap" style="display: none;">
@@ -363,22 +431,30 @@
         <elseif  condition="$code eq 20"/>
         <div id="play_video" style="width:100%; overflow: hidden;">
             <h3 id="share-title" style="">
-                CaBrida
+                CABRIDA
             </h3>
             <section id="top">
-                <img id="host-avatar" src={$star.u_avatar}" >
-                <article class="info">
-                    <span id="host-name">{$star.s_name}</span>
-                    <span class="fans-num">{$star.s_booked}</span>
-                </article>
+                <div class="top-left-wrap">
+                    <img id="host-avatar" src={$star.u_avatar}" >
+                    <article class="info">
+                        <span id="host-name">{$star.s_name}</span>
+                        观看人数：<span class="fans-num">{$star.l_viewing}</span>
+                    </article>
+                </div>
                 <span class="host-sid">LSID：{$star.s_udid}</span>
             </section>
             <span class="play-btn"></span>
 
         </div>
         <else />
-        <h1 style="text-align: center;color: #222222; line-height: 30px;">{$star.msg}</h1>
-        <p style="text-align: center;color: #0089d4; line-height: 24px; "><a href="{$url}" target="_blank" style="text-decoration: underline;">登录查看更多</a></p>
+        <div class="playback-tips-wrap">
+            <img class="back-img" src="__TMPL__public/assets/img/cabrida_pic.jpg" alt="">
+            <span class="opacity-bg"></span>
+            <div class="back-tips-text">
+                <h1>直播已结束，回放正在生成</h1>
+                <!--<p style="text-align: center;color: #0089d4; line-height: 24px; "><a href="{$url}" target="_blank" style="text-decoration: underline;">登录查看更多</a></p>-->
+            </div>
+        </div>
     </if>
     <!--{:dump($star)}
         {:dump($url)}-->
@@ -517,7 +593,7 @@
         }
 
         if(flag){
-            $(".main").width(500).css("position","relative");
+            $(".main").width(500).css({"position":"relative","overflow":"hidden"});
             live_width =500;
             live_height = live_width*16/9;
         }else {

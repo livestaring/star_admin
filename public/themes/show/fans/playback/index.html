@@ -17,6 +17,15 @@
         <allow-access-from domain="qzonestyle.gtimg.cn" secure="false"/>
     </cross-domain-policy>
 
+    <style>
+        video{
+            object-fit: cover;
+        }
+        .vcp-player{
+            overflow: hidden;
+        }
+    </style>
+
 </head>
 <body>
 <div class="center">
@@ -91,12 +100,14 @@ $(function(){
         var refer_width = $(".live-middle-wrap").width();
         var refer_height = $(".live-middle-wrap").height();
         if(refer_width/refer_height>refer_pos){
-            live_width = refer_height*9/16;
-            live_height = refer_height;
-        }else {
             live_width = refer_width;
             live_height = refer_width*16/9;
+        }else {
+            live_width = refer_height*9/16;
+            live_height = refer_height;
         }
+        live_width = refer_width;
+        live_height = refer_height;
         return live_size ={
             live_width:live_width,
             live_height:live_height
@@ -126,12 +137,11 @@ $(function(){
 
 
     $.JsonRpc(playback_param,function(data){
-        console.log(data);
         var play_url = data.data.transcodeList[2].url;
         var player =  new TcPlayer('play_video', {
             rtmp: "",
             "m3u8": play_url,
-            "flv":  data.data.transcodeList[3].url, //增加了一个flv的播放地址，用于PC平台的播放
+            "flv":  data.data.transcodeList[1].url, //增加了一个flv的播放地址，用于PC平台的播放
             "autoplay" : false,      //iOS下safari浏览器是不开放这个能力的
             "flash":true,
             "coverpic" : {"style": "cover", "src": "__TMPL__public/assets/images/logo.png"},
@@ -172,9 +182,7 @@ $(function(){
             }
         };
 
-
         $.JsonRpc(play_info_param,function(data){
-            console.log(data);
             data = data.data;
             $(".time-total").html(data.l_play);
             $(".view-total").html(data.l_viewing);
