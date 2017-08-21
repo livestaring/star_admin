@@ -354,8 +354,12 @@
         function liveSizeInit(){
             var live_width,live_height,live_size;
             var refer_pos = 9/16;
-            var refer_width = $(".live-middle-wrap").width();
-            var refer_height = $(".live-middle-wrap").height();
+            /*var refer_width = $(".live-middle-wrap").width();
+            var refer_height = $(".live-middle-wrap").height();*/
+
+            var refer_width = 500;
+            var refer_height = document.documentElement.clientHeight-60;
+
             if(refer_width/refer_height>refer_pos){
                 live_width = refer_width;
                 live_height = refer_width*16/9;
@@ -370,6 +374,35 @@
         }
         var live_width = liveSizeInit().live_width;
         var live_height = liveSizeInit().live_height;
+        /**
+         * [isFullscreenEnabled 判断浏览器是否支持h5全屏api]
+         * @return [支持则返回true,不支持返回false]
+         */
+        function isFullscreenEnabled(){
+            return document.fullscreenEnabled       ||
+                    document.mozFullScreenEnabled    ||
+                    document.webkitFullscreenEnabled ||
+                    document.msFullscreenEnabled || false;
+        }
+        function isFullscreen(){
+            var explorer = window.navigator.userAgent.toLowerCase();
+            if(explorer.indexOf('chrome')>0){
+                //chrome
+                if (document.body.scrollHeight == window.screen.height && document.body.scrollWidth == window.screen.width) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }else{
+                //IE 9+  fireFox
+                if (window.outerHeight == screen.height && window.outerWidth == screen.width) {
+                    return true;
+                } else {
+                    return false;
+                }
+            }
+        }
+
 
         $(window).resize(function() {
             var live_size = liveSizeInit();
@@ -378,6 +411,11 @@
             //将会覆盖原有所有行间样式
             $(".vcp-player").attr("style",'width:'+live_nw+"px!important;"+'height:'+live_nh+"px!important;");
             $("video").attr("style",'width:'+live_nw+"px!important;"+'height:'+live_nh+"px!important;");
+
+            if(isFullscreen()){
+                $(".vcp-player").attr("style",'width:'+screen.width+"px!important;"+'height:'+screen.width*16/9+"px!important;");
+                $("video").attr("style",'width:'+screen.width+"px!important;"+'height:'+screen.width*16/9+"px!important;");
+            }
         });
 
         var player =  new TcPlayer('play_video', {
@@ -410,22 +448,24 @@
                     player.play();
                     showPlayBtn();
                 });
-
+                if(msg.type=="load"){
+                    var liveMidWrap = $(".live-middle-wrap");
+                    liveMidWrap.off("dblclick").on("dblclick",function(){
+                        if(!player.playing()){
+                            return false;
+                        }
+                        player.fullscreen(true);
+                        $(".live-middle-wrap").addClass("cancel-full");
+                        $("#live-wrap .cancel-full").on("dblclick",function(){
+                            player.fullscreen(false);
+                            $(".live-middle-wrap").removeClass("cancel-full");
+                        });
+                    });
+                }
             }
         });
-
-
-
-
-
-
-        $(".test-btn").on("click",function(){
-            player.play();
-        });
-
-
-
     });
+
 
     var scroll_Init = function(){
         var content=$(".comments-wrap"),autoScrollTimer=500,autoScrollTimerAdjust,gift_content = $(".gift-message-wrap"),rewarded_content = $(".rewarded-wrap");
@@ -532,7 +572,7 @@
         isAccessFormalEnv = false;//访问测试环境
     }
 
-    var isLogOn = true;//是否在浏览器控制台打印sdk日志
+    var isLogOn = false;//是否在浏览器控制台打印sdk日志
 
     //其他对象，选填
     var options = {

@@ -97,8 +97,8 @@ $(function(){
     function liveSizeInit(){
         var live_width,live_height,live_size;
         var refer_pos = 9/16;
-        var refer_width = $(".live-middle-wrap").width();
-        var refer_height = $(".live-middle-wrap").height();
+        var refer_width = 500;
+        var refer_height = document.documentElement.clientHeight-60;
         if(refer_width/refer_height>refer_pos){
             live_width = refer_width;
             live_height = refer_width*16/9;
@@ -116,6 +116,31 @@ $(function(){
     var live_width = liveSizeInit().live_width;
     var live_height = liveSizeInit().live_height;
 
+    function isFullscreenEnabled(){
+        return document.fullscreenEnabled       ||
+                document.mozFullScreenEnabled    ||
+                document.webkitFullscreenEnabled ||
+                document.msFullscreenEnabled || false;
+    }
+    function isFullscreen(){
+        var explorer = window.navigator.userAgent.toLowerCase();
+        if(explorer.indexOf('chrome')>0){
+            //chrome
+            if (document.body.scrollHeight == window.screen.height && document.body.scrollWidth == window.screen.width) {
+                return true;
+            } else {
+                return false;
+            }
+        }else{
+            //IE 9+  fireFox
+            if (window.outerHeight == screen.height && window.outerWidth == screen.width) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+    }
+
     $(window).resize(function() {
         var live_size = liveSizeInit();
         var live_nw = live_size.live_width;
@@ -123,6 +148,10 @@ $(function(){
         //将会覆盖原有所有行间样式
         $(".vcp-player").attr("style",'width:'+live_nw+"px!important;"+'height:'+live_nh+"px!important;");
         $("video").attr("style",'width:'+live_nw+"px!important;"+'height:'+live_nh+"px!important;");
+        if(isFullscreen()){
+            $(".vcp-player").attr("style",'width:'+screen.width+"px!important;"+'height:'+screen.width*16/9+"px!important;");
+            $("video").attr("style",'width:'+screen.width+"px!important;"+'height:'+screen.width*16/9+"px!important;");
+        }
     });
 
     var channel = iService.getQueryString("roomid");
@@ -168,8 +197,6 @@ $(function(){
                     }
                 }
                 showPlayBtn();
-
-
             }
         });
         $(".host-sid").html(suid);
