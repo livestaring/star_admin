@@ -41,6 +41,9 @@
             height: 100px;
             overflow: auto;
         }*/
+        .new_comment{
+            margin-bottom: 20px;
+        }
         .new_comment span.cancel_btn,.main_comment span.cancel_btn{
             color: #999;
             font-size: 16px;
@@ -174,7 +177,7 @@
                 <textarea name="" id="" class="user_input user_input_focus" cols="30" rows="10"></textarea>
             </div>-->
 
-            <div class="main_comment clearfix">
+            <div class="main_comment clearfix displayNone">
                 <div class="clearfix user_input_wrap">
                     <img class=" fl" src="" alt="">
                     <!--user_input_focus-->
@@ -354,6 +357,9 @@
                 '</ul>'+
                 '</div>';
             $(tpl_main).prependTo(".sc_list_box");
+            $(".main_comment").removeClass("displayNone");
+
+
             view_original_pic();
             function view_original_pic(){
 
@@ -396,13 +402,13 @@
                     pos_x = (event.clientX-left+document.body.scrollLeft);
                     cur_index = $(oDiv).attr("data-cur-index");
                     cur_length = $(oDiv).attr("data-pic-length")-1;
-                    console.log(cur_index+"==="+cur_length);
+//                    console.log(cur_index+"==="+cur_length);
                     $(oDiv).removeClass("small-cursor").removeClass("right-cursor").removeClass("left-cursor");
-                    if(pos_x<120&&cur_index>0){
+                    if(pos_x<200&&cur_index>0){
                         $(oDiv).addClass("left-cursor");
-                    }else if(pos_x>=120&&pos_x<=540){
+                    }else if(pos_x>=200&&pos_x<=440){
                         $(oDiv).addClass("small-cursor");
-                    }else if(pos_x>540&&cur_index<cur_length){
+                    }else if(pos_x>440&&cur_index<cur_length){
                         $(oDiv).addClass("right-cursor");
                     }
 //        document.getElementById("mp_y").innerHTML = (event.clientY-top+document.body.scrollTop) -2+"px";
