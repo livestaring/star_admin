@@ -220,8 +220,15 @@
         };
         var play_url = [];
         $.JsonRpc(in_param,function(data){
+            if(data.code==400){
+                alert(data.data.message);
+                window.close();
+            }else if(data.code!=200){
+                return false;
+            }
             play_url = data.data.url;
             $(".free-time i").html(data.data.free);
+
             var live_info_param = {
                 url:'Homes/liveInfo',
                 data:{
