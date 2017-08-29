@@ -158,7 +158,7 @@ class LivesController extends HomeBaseController
 
     public function usrsig($identifier = 0)
     {
-        sleep(6);
+        sleep(3);
         if(!$identifier){
             $identifier = $this->identifier;
         }
@@ -291,7 +291,7 @@ class LivesController extends HomeBaseController
      */
     public function getVideoInfo($fileId)
     {
-        sleep(6);
+        sleep(3);
         $data = array(
             'SecretId' => 'AKIDtgYUGtVaisvoaU8CVt6tWzIfGl5TMuyr',
             'Timestamp' => strtotime(date('Y-m-d H:i'))+300,
