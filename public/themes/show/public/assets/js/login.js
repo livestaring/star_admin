@@ -4,6 +4,16 @@
 
 
 $(function(){
+    var isIE = function(ver){
+        var b = document.createElement('b');
+        b.innerHTML = '<!--[if IE ' + ver + ']><i></i><![endif]-->';
+        return b.getElementsByTagName('i').length === 1
+    };
+    if(isIE(6)||isIE(7)||isIE(8)||isIE(9)){
+        window.location.href = 'guide.html';
+        //alert("当前版本不支持播放视频，请下载更高版本");
+    }
+
     var tab_btn = $(".lg_rg_wra .tab_wra span");
     var download_btn = $(".download");
     var verify_code_wra = $(".verify_code_wra");
