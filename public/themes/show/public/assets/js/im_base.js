@@ -181,6 +181,9 @@ function applyJoinBigGroup(groupId) {
             if(err.ErrorCode==10010){
                 alert("主播已经离开房间");
                 window.close();
+            }else if(err.ErrorCode==10015){
+                alert("房间不存在");
+                window.close();
             }
             console.log(err.ErrorInfo);
         }

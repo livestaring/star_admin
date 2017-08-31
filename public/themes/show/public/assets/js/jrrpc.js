@@ -44,14 +44,12 @@ jQuery.extend({
         };
 
         param = {
-            //url: '{:U('+param.url+')}',
             url: param.url,
             data: $.extend(param.data, param_c)
         };
         $.ajax({
             type: "post",
             url: 'postData',
-            //url: "{:U('index/postData')}",
             datatype: "JSON",
             data: param,
             async: async != false,
@@ -77,6 +75,9 @@ jQuery.extend({
                             }
                             localStorage.clear();*/
                             window.location.href = "../../Login/index.html";
+                            return false;
+                        }else if(response.code == 500){
+                            alert("服务器错误，请刷新重试");
                             return false;
                         }
                         successFunc(response);
