@@ -27,7 +27,10 @@ class IndexController extends HomeBaseController
     {
         return $this->fetch(":register");
     }
-
+    public function guide()
+    {
+        return $this->fetch(":guide");
+    }
     public function verify()
     {
         $verify = input("post.verify");
