@@ -1,0 +1,52 @@
+<include file="public@header" />
+</head>
+<body>
+<div class="wrap js-check-wrap">
+	<ul class="nav nav-tabs">
+		<li><a href="{:url('detail/index')}">用户列表</a></li>
+		<li class="active"><a>获礼记录</a></li>
+	</ul>
+    <form class="well form-inline margin-top-20" method="post">
+        <a class="btn btn-default" href="javascript:history.back(-1);" >返回</a>
+    </form>
+	<table class="table table-hover table-bordered">
+		<thead>
+		<tr>
+			<th width="50">ID</th>
+            <th>明星</th>
+			<th>获得时间</th>
+			<th>奖品名称</th>
+			<th>供货商</th>
+            <th>密码</th>
+            <th>电话</th>
+            <th>网站</th>
+            <th>备注</th>
+            <th>有效期</th>
+            <th>核销码</th>
+            <th>状态</th>
+		</tr>
+		</thead>
+		<tbody>
+		<foreach name="obtain" item="vo">
+			<tr>
+				<td>{$vo.id}</td>
+				<td>{$vo.s_name}</td>
+				<td>{$vo.o_createtime}</td>
+				<td>{$vo.g_name}</td>
+				<td>{$vo.g_sponsor}</td>
+				<td>{$vo.g_password}</td>
+				<td>{$vo.g_phone}</td>
+				<td>{$vo.g_url}</td>
+				<td>{$vo.g_description}</td>
+				<td>{$vo.g_validtime}</td>
+				<td>{$vo.g_number}</td>
+				<td>{$vo.g_status}</td>
+			</tr>
+		</foreach>
+		</tbody>
+	</table>
+	<div class="pagination">{$page}</div>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>

@@ -35,7 +35,7 @@ class DetailController extends AdminBaseController
         return $this->fetch();
     }
 
-    public function edit()
+    public function info()
     {
         $id    = $this->request->param('id', 0, 'intval');
         $detail = DB::name('users_detail')->where(["id" => $id])->find();
@@ -43,7 +43,7 @@ class DetailController extends AdminBaseController
         return $this->fetch();
     }
 
-    public function editPost()
+    public function infoPost()
     {
         if ($this->request->isPost()) {
             $validate = new Validate([
@@ -96,4 +96,41 @@ class DetailController extends AdminBaseController
                 $this->error('未知的预播状态,已置为停用');
         }
     }
+
+    public function watch()
+    {
+        $param    = $this->request->param();
+        $payment = Db::name('payment')->field('p.id,p.p_channel,p.p_price,p.p_receive,p.p_createtime,sl.s_name,sl.s_image')->alias('p')
+            ->join('starList sl','p.p_receive = sl.s_udid')
+            ->where('p.p_udid',$param['id'])
+            ->order(['p.id' => 'DESC'])
+            ->paginate(20);
+        $payment->appends($param);
+        $page = $payment->render();
+        $this->assign("payment", $payment);
+        $this->assign("page", $page);
+        return $this->fetch();
+    }
+
+    public function obtain()
+    {
+        $param    = $this->request->param();
+        $where['o.o_receive'] = $param['id'];
+        $where['o.o_type'] = 20;
+        $where['gc.g_status'] = ['egt',30];
+
+        $obtain = Db::name('obtain')->field('o.id,sl.s_name,o.o_createtime,gl.g_name,gl.g_sponsor,gl.g_password,gl.g_phone,gl.g_url,gl.g_description,gl.g_validtime,gc.g_number,gc.g_status,gc.g_status,gc.g_edittime')->alias('o')
+            ->join('StarList sl','sl.s_udid = o.o_udid')
+            ->join('GiftList gl','o.o_money = gl.id')
+            ->join('GiftCard gc','gc.g_glid = o.o_money AND gc.g_receive = o.o_receive')
+            ->where($where)
+            ->order(['o.id' => 'DESC'])
+            ->paginate(20);
+        $obtain->appends($param);
+        $page = $obtain->render();
+        $this->assign("obtain", $obtain);
+        $this->assign("page", $page);
+        return $this->fetch();
+    }
+
 }

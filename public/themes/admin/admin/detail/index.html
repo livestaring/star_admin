@@ -23,8 +23,8 @@
 					<th>年龄</th>
 					<th>余额</th>
 					<th>经验值</th>
-					<th>消费量</th>
-					<th>获得量</th>
+					<th>观看记录</th>
+					<th>获礼记录</th>
 					<th>注册日期</th>
 					<th width="90">操作</th>
 				</tr>
@@ -39,11 +39,11 @@
 					<td>{$vo.u_age}</td>
 					<td>{$vo.u_balance/100}</td>
 					<td>{$vo.u_score}</td>
-					<td>{$vo.u_use/100}</td>
-					<td>{$vo.u_obtain/100}</td>
+					<td><a href='{:url("detail/watch",array("id"=>$vo["id"]))}'>观看记录</a></td>
+					<td><a href='{:url("detail/obtain",array("id"=>$vo["id"]))}'>获礼记录</a></td>
 					<td>{$vo.u_createtime}</td>
 					<td>
-						<a href='{:url("detail/edit",array("id"=>$vo["id"]))}'>修改</a> |
+						<a href='{:url("detail/info",array("id"=>$vo["id"]))}'>详细</a> |
 						<if condition="$vo['u_status'] eq 10">
 							<a href="{:url('detail/enabled',array('id'=>$vo['id']))}" class="js-ajax-dialog-btn" data-msg="您确定要禁用此用户吗？">启用</a>
 							<else />

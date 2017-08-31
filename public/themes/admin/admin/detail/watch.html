@@ -1,0 +1,42 @@
+<include file="public@header" />
+</head>
+<body>
+<div class="wrap js-check-wrap">
+	<ul class="nav nav-tabs">
+		<li><a href="{:url('detail/index')}">用户列表</a></li>
+		<li class="active"><a>观看记录</a></li>
+	</ul>
+    <form class="well form-inline margin-top-20" method="post">
+        <a class="btn btn-default" href="javascript:history.back(-1);" >返回</a>
+    </form>
+	<table class="table table-hover table-bordered">
+		<thead>
+		<tr>
+			<th width="50">ID</th>
+            <th>直播间ID</th>
+			<th>直播金额</th>
+			<th>观看时间</th>
+			<th>姓名</th>
+			<th>预播封面</th>
+		</tr>
+		</thead>
+		<tbody>
+		<foreach name="payment" item="vo">
+			<tr>
+				<td>{$vo.id}</td>
+                <td>{$vo.p_channel}</td>
+				<td>{$vo.p_price/100}</td>
+				<td>{$vo.p_createtime}</td>
+				<td>{$vo.s_name}</td>
+				<td><a href="javascript:parent.imagePreviewDialog('{$vo.s_image}')";>
+                    点击查看
+                </a></td>
+			</tr>
+		</foreach>
+		</tbody>
+	</table>
+	<div class="pagination">{$page}</div>
+</div>
+<script src="__STATIC__/js/admin.js"></script>
+</body>
+</html>
