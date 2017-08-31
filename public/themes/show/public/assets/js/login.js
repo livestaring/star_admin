@@ -10,7 +10,7 @@ $(function(){
         return b.getElementsByTagName('i').length === 1
     };
     if(isIE(6)||isIE(7)||isIE(8)||isIE(9)){
-        window.location.href = 'guide.html';
+        window.location.href = urlg;
         //alert("当前版本不支持播放视频，请下载更高版本");
     }
 
