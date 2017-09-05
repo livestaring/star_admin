@@ -56,7 +56,7 @@ class LivesController extends HomeBaseController
                 $date['sdkAppID'] = $this->sdkappid;
                 $date['accountType'] = 10056;
                 $date['identifier'] = mt_rand(100000000, 999999999);
-                $date['identifierNick'] = '游客';
+                $date['identifierNick'] = '客户';
                 $date['headurl'] = 'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
                 $date['userSig'] = $this->usrsig($date['identifier']);
                 $this->account_import([(string)$date['identifier'],$date['identifierNick'],$date['headurl']]);
