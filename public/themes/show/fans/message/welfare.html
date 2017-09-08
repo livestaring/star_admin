@@ -30,11 +30,15 @@
             }
         };
         $.JsonRpc(obtain_param,function(data){
+            if(data.data.num==0){
+                var null_html = '<p class="null-tips-wrap">当前没有数据</p>';
+                $(null_html).appendTo(".an_right_wra");
+                return false;
+            }
             data = data.data.list;
             var tpl = "";
             $.each(data,function(i){
-                (data[i].o_type == 10)? (liClassName="gm_wra",pClassName=""):(liClassName="gm_wra",pClassName="");
-
+                (data[i].o_type == 10)?(liClassName="gm_wra",pClassName=""):(liClassName="gm_wra",pClassName="");
                 var gift_creat_time = String(data[i].o_createtime).slice(0,10).split("-");
                 if(data[i].o_type == 10){
                     tpl +=

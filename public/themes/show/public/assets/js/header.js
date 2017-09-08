@@ -78,7 +78,6 @@ var headerMove = function(index){
     }
    /* var user_addr = '<p class="user_site">您的位置：<span>'+addr_info+'</span></p>';
     $(".navWrapper").after(user_addr);*/
-
     //$(user_addr).prependTo(".navWrapper");
     $("#headerWrapper").find("#personal,#down_load_btn,#message_btn").hover(function(){
         $(this).find("div").stop().slideDown("fast");
@@ -123,16 +122,28 @@ $(function(){
     });
 
     //是否有新的消息
-    var param = {
-        url:'Messages/unread'
-    };
-    $.JsonRpc(param,function(data){
-        if(data.data.num!=0){
+
+
+    if(localStorage.newMessage){
+        if(localStorage.newMessage!=0){
             $("#icon_message").children(".ic_cir").show();
         }else {
             $("#icon_message").children(".ic_cir").hide();
         }
-    });
+    }else {
+        var param = {
+            url:'Messages/unread'
+        };
+        $.JsonRpc(param,function(data){
+            localStorage.newMessage = data.data.num;
+            if(localStorage.newMessage!=0){
+                $("#icon_message").children(".ic_cir").show();
+            }else {
+                $("#icon_message").children(".ic_cir").hide();
+            }
+        });
+    }
+
 
     /*document.onkeydown = function(e){
         var ev = document.all ? window.event : e;
