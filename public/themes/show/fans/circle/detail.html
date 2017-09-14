@@ -293,7 +293,8 @@
             url:'Circles/comList',
             data:{
                 cid: cid,
-                type:"20"
+                type:"20",
+                page:1
             }
         };
         $.JsonRpc(comList_param,function(data){
@@ -534,8 +535,8 @@
                 data:{
                     cid: cid,
                     description: $(".main_comment .user_input").val(),
-                    parent: "",
-                    pudid: "",
+                    parent: 0,
+                    pudid: 0,
                     type: 20
                 }
             };
