@@ -40,7 +40,7 @@ class PersonalController extends HomebaseController
     {
         $root = ROOT_PATH.IMG_LIVESTAR.VERSION_LIVESTAR.DS;
         $paths = $root.'Default/'.$this->upPath();
-        $file   = $this->request->file('file');
+        $file   = $this->request->file('img');
         $result = $file->validate([
             'ext'  => 'jpg,jpeg,png',
             'size' => 1024 * 1024
