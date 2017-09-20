@@ -69,7 +69,7 @@ class LivesController extends HomeBaseController
             default:
                 $code = '30';
                 $star['msg'] ='直播已结束。';
-                $url = 'http://test.livestaring.com';
+                $url = 'http://star.livestaring.com';
         }
 
         $this->assign("star", $star);
