@@ -133,7 +133,7 @@
                     var file_form = new FormData($('#back_upload_form')[0]);//提交表单所有数据
                     $.ajax({
                         type: "post",
-                        url: "{$spost}Abouts/upload",
+                        url: "uploadImg",
                         data: file_form,
                         processData:false,
                         contentType:false,
@@ -196,7 +196,7 @@
                     var file_form = new FormData($('#hc_upload_form')[0]);//提交表单所有数据
                     $.ajax({
                         type: "post",
-                        url: "{$spost}Abouts/upload",
+                        url: "uploadImg",
                         data: file_form,
                         processData:false,
                         contentType:false,
