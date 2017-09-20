@@ -132,7 +132,9 @@ $(function(){
                     datatype: "JSON",
                     async:false,
                     data: {
-                        verify:$(".verify_code").val()
+                        verify:$(".verify_code").val(),
+                        type:0,
+                        device:''
                     },
                     success: function (data) {
                         data= $.parseJSON(data);
