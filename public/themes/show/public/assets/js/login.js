@@ -169,7 +169,9 @@ $(function(){
                         url:'Login/signIn',
                         data: {
                             phone:$(".login_wra .mobilePhone").val(),
-                            password:$(".login_wra .password").val()
+                            password:$(".login_wra .password").val(),
+                            type:0,
+                            device:""
                         }
                     },
                     success: function (obj) {

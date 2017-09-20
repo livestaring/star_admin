@@ -51,10 +51,10 @@
             var mySubscribe_param = {
                 url:'Users/mySubscribe',
                 data:{
+                    page:1
                 }
             };
             $.JsonRpc(mySubscribe_param,function(data){
-                console.log(data);
                 var mySubscribe_data = data.data.list;
                 if(!mySubscribe_data.length){
                     var nullTxt = '<p class="null-tips-wrap">暂时没有关注的明星</p>';
@@ -102,7 +102,8 @@
                     var myCircle_param = {
                         url:'Circles/circleList',
                         data:{
-                            page:page
+                            page:page,
+                            suid:0
                         }
                     };
                     $.JsonRpc(myCircle_param,function(data){

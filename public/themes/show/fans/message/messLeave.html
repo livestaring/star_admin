@@ -187,26 +187,33 @@
      };
 
      $.JsonRpc(msgList_param,function(data){
-     data = data.data.list;
-     var tpl = "";
-     $.each(data,function(i){
-         (data[i].c_status==10)?read_flag="active":read_flag="";
-         tpl +=
-             '<li class="sc_list" data-c_parent="'+data[i].c_parent+'" data-c_cid="'+data[i].c_cid+'" data-cid="'+data[i].cid+'">'+
-             '<a href="javascript:void(0)">'+
-             '<div class="fl star_img_wra">'+
-             '<img src="'+data[i].u_avatar+'" alt="">'+
-             '<span class="'+read_flag+'"></span>'+
-             '</div>'+
-             '<div class="fl item_left">'+
-             '<h4>'+data[i].u_nickname+'</h4>'+
-             '<p>'+data[i].c_content+'</p>'+
-             '</div>'+
-             '<span class="fr sc_time">'+data[i].c_createtime.slice(0,16)+'</span>'+
-             '</a>'+
-             '</li>';
-     });
-     $(".sc_list_wra").html(tpl);
+
+         if(data.data.num==0){
+             var null_html = '<p class="null-tips-wrap">当前没有数据</p>';
+             $(null_html).appendTo(".leave_list");
+             return false;
+         }
+
+         data = data.data.list;
+         var tpl = "";
+         $.each(data,function(i){
+             (data[i].c_status==10)?read_flag="active":read_flag="";
+             tpl +=
+                 '<li class="sc_list" data-c_parent="'+data[i].c_parent+'" data-c_cid="'+data[i].c_cid+'" data-cid="'+data[i].cid+'">'+
+                 '<a href="javascript:void(0)">'+
+                 '<div class="fl star_img_wra">'+
+                 '<img src="'+data[i].u_avatar+'" alt="">'+
+                 '<span class="'+read_flag+'"></span>'+
+                 '</div>'+
+                 '<div class="fl item_left">'+
+                 '<h4>'+data[i].u_nickname+'</h4>'+
+                 '<p>'+data[i].c_content+'</p>'+
+                 '</div>'+
+                 '<span class="fr sc_time">'+data[i].c_createtime.slice(0,16)+'</span>'+
+                 '</a>'+
+                 '</li>';
+         });
+         $(".sc_list_wra").html(tpl);
 
 
      });

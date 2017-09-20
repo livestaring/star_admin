@@ -2274,7 +2274,7 @@ ul.sp_list_btn li a:hover{
 .ml_user_info .user_img,.cm_user_info .user_img{
     width: 40px;
     height: 40px;
-    border-radius: 20px;
+    border-radius: 50%;
     margin-right:12px;
 }
 .ml_user_info .user_leval_mark,.cm_user_info .user_leval_mark{

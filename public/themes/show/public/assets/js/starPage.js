@@ -209,7 +209,8 @@ $(function(){
             url:'Records/sendList',
             data:{
                 suid:u_sid,
-                type:10
+                type:10,
+                page:1
             }
         };
         $.JsonRpc(send_param,function(data){
@@ -249,7 +250,8 @@ $(function(){
             url:'Records/sendList',
             data:{
                 suid:u_sid,
-                type:20
+                type:20,
+                page:1
             }
         };
         $.JsonRpc(send_param,function(data){
@@ -318,7 +320,8 @@ $(function(){
                     var myCircle_param = {
                         url:'Circles/circleList',
                         data:{
-                            page:page
+                            page:page,
+                            suid:0
                         }
                     };
                     $.JsonRpc(myCircle_param,function(data){
