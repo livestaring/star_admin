@@ -39,9 +39,9 @@ if (PATH_SEPARATOR==':') {
     define("HTTP_IMG", 'http://59.110.19.218:9000/');
     define('VERSION_LIVESTAR', 'v004');
 } else {
-    define("HTTP_WEB", 'http://192.168.1.111:8080/v004/');
+    define("HTTP_WEB", 'http://192.168.1.111:8080/v005/');
     define("HTTP_IMG", 'http://192.168.1.111:8083/');
-    define('VERSION_LIVESTAR', 'v004');
+    define('VERSION_LIVESTAR', 'v005');
 }
 
 define('IMG_LIVESTAR', '../LiveStar-IMG/');
