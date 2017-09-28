@@ -13,7 +13,7 @@ use think\Db;
 
 class LivesController extends HomeBaseController
 {
-    protected $sdkappid = 1400023198;
+    protected $sdkappid = 1400023449;
     protected $usersig = '';
     protected $identifier = 'admin';
     protected $private_pem_path = EXTEND_PATH . '/qmessage/key/private_key';
@@ -54,7 +54,7 @@ class LivesController extends HomeBaseController
                 }
                 $this->assign("mall", $mall);
                 $date['sdkAppID'] = $this->sdkappid;
-                $date['accountType'] = 10056;
+                $date['accountType'] = 9531;
                 $date['identifier'] = mt_rand(100000000, 999999999);
                 $date['identifierNick'] = '客户';
                 $date['headurl'] = 'http://7xpl1z.com1.z0.glb.clouddn.com/livetx.png';
