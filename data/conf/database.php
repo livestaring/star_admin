@@ -11,9 +11,9 @@ return [
     // 数据库名
     'database' => 'livestar',
     // 用户名
-    'username' => 'root',
+    'username' => 'star',
     // 密码
-    'password' => 'Live_Star-MariaDB',
+    'password' => 'LiveStarDb',
     // 端口
     'hostport' => '3306',
     // 数据库编码默认采用utf8
