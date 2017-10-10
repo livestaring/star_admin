@@ -167,7 +167,7 @@ $(function(){
                         var $image = $('.avatar_new');
                         var img_url = "{$simgs}"+data.data.path+data.data.file;
                         $image.attr("src",img_url);
-                        $(".hc_confirm_btn").attr({"data-file":data.data.file,"data-path":data.data.path})
+                        $(".hc_confirm_btn").attr({"data-file":data.data.file,"data-path":data.data.path});
                     }
                     if (data.code == 300) {
                         //清除浏览器缓存数据 跳转登录页面，
