@@ -17,7 +17,7 @@ return [
     // 端口
     'hostport' => '3306',
     // 数据库编码默认采用utf8
-    'charset'  => 'utf8',
+    'charset'  => 'utf8mb4',
     // 数据库表前缀
     'prefix'   => 'ls_',
     "authcode" => 'OQUHlvgWAPI0oCMfUI',
