@@ -35,16 +35,16 @@ define('RUNTIME_PATH', CMF_ROOT . 'data/runtime/');
 define('THINKCMF_VERSION', '5.0');
 
 if (PATH_SEPARATOR==':') {
-    define("HTTP_WEB", 'http://127.0.0.1:8090/v005/');
-    define("HTTP_IMG", 'http://59.110.19.218:9000/');
+    define("HTTP_WEB", 'http://star.api.livestaring.com/v005/');
+    define("HTTP_IMG", 'http://star.img.livestaring.com/');
     define('VERSION_LIVESTAR', 'v005');
 } else {
-    define("HTTP_WEB", 'http://192.168.1.111:8080/v005/');
-    define("HTTP_IMG", 'http://192.168.1.111:8083/');
+    define("HTTP_WEB", 'http://192.168.1.111:8020/v005/');
+    define("HTTP_IMG", 'http://192.168.1.111:8022/');
     define('VERSION_LIVESTAR', 'v005');
 }
 
-define('IMG_LIVESTAR', '../LiveStar-IMG/');
+define('IMG_LIVESTAR', '../img_livestar/');
 
 define("PLAY_UEL", 'http://5853.liveplay.myqcloud.com/live/5853_');
 
