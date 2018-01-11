@@ -14,6 +14,7 @@ use think\Controller;
 use think\Request;
 use think\View;
 use think\Config;
+use qcos\Cos;
 
 class BaseController extends Controller
 {
@@ -90,65 +91,48 @@ class BaseController extends Controller
 
     public function moveImg($path,$file,$type)
     {
-        $root = ROOT_PATH.IMG_LIVESTAR.VERSION_LIVESTAR.DS;
-        $original = $root.'Default'.DS.$path.$file;
+        $original = VERSION_LIVESTAR.'/Default/'.$path.$file;
         switch ($type){
             case 0:
-                $address = $root.$path;
-                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/'.$path.$file;
+                $address = VERSION_LIVESTAR.'/'.$path.$file;
                 break;
             case 1:
-                $address = $root.'Users'.DS.$path;
-                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Users/'.$path.$file;
+                $address = VERSION_LIVESTAR.'/Users/'.$path.$file;
                 break;
             case 2:
-                $address = $root.'Stars'.DS.$path;
-                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Stars/'.$path.$file;
+                $address = VERSION_LIVESTAR.'/Stars/'.$path.$file;
                 break;
             case 3:
-                $address = $root.'Circles'.DS.$path;
-                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Circles/'.$path.$file;
+                $address = VERSION_LIVESTAR.'/Circles/'.$path.$file;
                 break;
             case 4:
-                $address = $root.'Shout'.DS.$path;
-                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Shout/'.$path.$file;
+                $address = VERSION_LIVESTAR.'/Shout/'.$path.$file;
                 break;
             case 5:
-                $address = $root.'Deduction'.DS.$path;
-                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Deduction/'.$path.$file;
+                $address = VERSION_LIVESTAR.'/Deduction/'.$path.$file;
                 break;
             case 6:
-                $address = $root.'Advert'.DS.$path;
-                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Advert/'.$path.$file;
+                $address = VERSION_LIVESTAR.'/Advert/'.$path.$file;
                 break;
             default:
-                $address = $root.'Default'.DS.$path;
-                $filePath = HTTP_IMG.VERSION_LIVESTAR.'/Default/'.$path.$file;
+                $address = VERSION_LIVESTAR.'/Default/'.$path.$file;
                 break;
         }
-        $this->checkPath($address);
-        $new = $address.$file;
-        rename($original, $new);
-        return $filePath;
+        $cos = new Cos();
+        $cos->moveFile($original, '/'.$address);
+        return HTTP_IMG.$address;
     }
 
     public function deleteImg($pathFile)
     {
-        $root = ROOT_PATH.IMG_LIVESTAR.$pathFile;
-        @unlink($root);
-    }
-
-    protected function checkPath($path)
-    {
-        if (is_dir($path)) {
-            return true;
+        $cos = new Cos();
+        $del = $cos->delFile($pathFile);
+        if($del['code']){
+            $msg['message'] = '图片删除错误:'.$del['message'];
+        }else{
+            $msg['message'] = '图片删除成功';
         }
-        if (mkdir($path, 0755, true)) {
-            return true;
-        } else {
-            $this->error = "目录 {$path} 创建失败！";
-            return false;
-        }
+        return $msg;
     }
     /**
      * POST 请求

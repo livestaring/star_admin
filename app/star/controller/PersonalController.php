@@ -11,6 +11,7 @@ namespace app\star\controller;
 use cmf\controller\HomeBaseController;
 use think\Image;
 use think\Request;
+use qcos\Cos;
 
 class PersonalController extends HomebaseController
 {
@@ -38,31 +39,24 @@ class PersonalController extends HomebaseController
     // 用户头像上传
     public function uploadImg()
     {
-        $root = ROOT_PATH.IMG_LIVESTAR.VERSION_LIVESTAR.DS;
-        $paths = $root.'Default/'.$this->upPath();
-        $file   = $this->request->file('img');
-        $result = $file->validate([
-            'ext'  => 'jpg,jpeg,png',
-            'size' => 1024 * 1024
-        ])->move($paths,$this->upName());
-
-        if ($result) {
-            $path = $this->upPath();
-            $img = $result->getSaveName();
-            return json_encode([
-                'code' => 1,
-                "msg"  => "上传成功",
-                "data" => ['path' => $path,'file' => $img],
-                "url"  => ''
-            ]);
-        } else {
-            return json_encode([
-                'code' => 0,
-                "msg"  => $file->getError(),
-                "data" => "",
-                "url"  => ''
-            ]);
+        $file = $_FILES['img'];
+        $root = VERSION_LIVESTAR.'/Default/';
+        $pathName['path'] = date('Y/m/');
+        $pathName['name'] = microtime (true)*10000;
+        $path = $root.$pathName['path'];
+        $cos = new Cos();
+        $type = pathinfo($file["name"]);
+        $info = $cos->upload($file["tmp_name"],$path.$pathName['name'].'.'.$type['extension']);
+        if($info){
+            $data['code'] = 1;
+            $data['msg'] = '上传成功';
+            $data['data'] = ['path' => $pathName['path'],'file' => $pathName['name'].'.'.$type['extension']];
+        }else{
+            $data['code'] = 0;
+            $data['msg'] = '上传错误';
+            $data['data'] = [];
         }
+        return json_encode($data);
     }
 
     // 用户头像裁剪

@@ -11,6 +11,8 @@ namespace app\admin\controller;
 use cmf\controller\AdminBaseController;
 use think\Db;
 use think\Validate;
+use qcos\Cos;
+
 
 class AdvertController extends AdminBaseController
 {
@@ -217,30 +219,25 @@ class AdvertController extends AdminBaseController
 
     public function uploadImg()
     {
-        $root = ROOT_PATH.IMG_LIVESTAR.VERSION_LIVESTAR.DS;
-        $paths = $root.'Default/'.$this->upPath();
-        $file   = $this->request->file('file');
-        $result = $file->validate([
-            'ext'  => 'jpg,jpeg,png',
-            'size' => 1024 * 1024
-        ])->move($paths,$this->upName());
-
-        if ($result) {
-            $path = $this->upPath();
-            $img = $result->getSaveName();
-            return json_encode([
-                'code' => 1,
-                "msg"  => "上传成功",
-                "data" => ['path' => $path,'file' => $img],
-                "url"  => ''
-            ]);
-        } else {
-            return json_encode([
-                'code' => 0,
-                "msg"  => $file->getError(),
-                "data" => "",
-                "url"  => ''
-            ]);
+        $file = $_FILES['file'];
+        $root = VERSION_LIVESTAR.'/Default/';
+        $pathName['path'] = date('Y/m/');
+        $pathName['name'] = microtime (true)*10000;
+        $path = $root.$pathName['path'];
+        $cos = new Cos();
+        $type = pathinfo($file["name"]);
+        $info = $cos->upload($file["tmp_name"],$path.$pathName['name'].'.'.$type['extension']);
+        if($info){
+            $data['code'] = 1;
+            $data['msg'] = '上传成功';
+            $data['data'] = ['path' => $pathName['path'],'file' => $pathName['name'].'.'.$type['extension']];
+            $data['url'] = '';
+        }else{
+            $data['code'] = 0;
+            $data['msg'] = '上传错误';
+            $data['data'] = [];
+            $data['url'] = '';
         }
+        return json_encode($data);
     }
 }
