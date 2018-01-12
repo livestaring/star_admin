@@ -35,7 +35,7 @@ define('RUNTIME_PATH', CMF_ROOT . 'data/runtime/');
 define('THINKCMF_VERSION', '5.0');
 
 if (PATH_SEPARATOR==':') {
-    define("HTTP_WEB", 'http://star.api.livestaring.com/v005/');
+    define("HTTP_WEB", 'https://star.api.livestaring.com/v005/');
     define("HTTP_IMG", 'http://star.img.livestaring.com/');
     define('VERSION_LIVESTAR', 'v005');
 } else {
