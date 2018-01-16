@@ -287,7 +287,7 @@
         var conmment_param = {
             url:'Messages/commentContent',
             data:{
-                parent:c_parent,
+                parent:c_cid,
                 page:1
             }
         };
@@ -297,7 +297,7 @@
             var c_cid = data.c_cid;
             var cid = data.cid;
             var pic_html="";
-            if(data.c_images!=""){
+            if(data.c_images&&data.c_images!=""){
                 var c_images = data.c_images.split(",");
                 var le = c_images.length;
                 pic_html =

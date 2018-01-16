@@ -42,7 +42,7 @@
             data = data.data.list;
             var tpl = "";
             $.each(data,function(i){
-                var time = data[i].b_lasttime.slice(0,9);
+                var time = data[i].b_lasttime.slice(0,10);
                 tpl +=
                     '<li>'+
                     '<p>'+data[i].b_description+'</p>'+
@@ -50,7 +50,8 @@
                     '</li>';
             });
             $(".an_list").html(tpl);
-        })
+        });
+
     })
 </script>
 </body>
