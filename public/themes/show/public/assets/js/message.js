@@ -6,7 +6,11 @@
         var ms_content = $(".ms_content");
         var unread_icon = $(".mes_left_icon i");
         var param = {
-            url:'Messages/center'
+            data:{
+                star:100
+            },
+            url:'Messages/center',
+
         };
         $.JsonRpc(param,function(obj){
             var data = obj.data;
@@ -23,6 +27,7 @@
                 }
                 unread_icon.eq(1).addClass("ic_cir");
             }
+            data:{}
             if(data.private.list.length>0){
                 ms_content.eq(2).html(data.private.list[0].m_title);
                 unread_icon.eq(2).addClass("ic_cir");

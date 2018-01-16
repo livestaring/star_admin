@@ -182,9 +182,10 @@
                     };
                     $.JsonRpc(focus_param,function(data){
                         if(data.code==200){
-                            localStorage.s_backdrop = "{$simgs}"+data.content.path+data.content.file;
+                            localStorage.s_backdrop = data.data.url+data.content.path+data.content.file;
                             location.reload();
                         }
+
                     })
                 });
             });

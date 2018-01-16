@@ -27,13 +27,14 @@ headerMove(6);
         var obtain_param = {
             url:'Abouts/bulletin',
             data:{
+                page:1
             }
         };
         $.JsonRpc(obtain_param,function(data){
             data = data.data.list;
             var tpl = "";
             $.each(data,function(i){
-                var time = data[i].b_lasttime.slice(0,9);
+                var time = data[i].b_lasttime.slice(0,10);
                 tpl +=
                     '<li>'+
                     '<p>'+data[i].b_description+'</p>'+

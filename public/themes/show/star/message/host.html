@@ -32,7 +32,8 @@
             url:'Messages/msgList',
             data:{
                 type:10,
-                page:1
+                page:1,
+                status:0
             }
         };
         $.JsonRpc(obtain_param,function(data){
@@ -42,7 +43,7 @@
             $.each(data,function(i){
                 var redClass;
                 (data[i].m_status==10)?redClass = "active":redClass="";
-                var time = data[i].m_createtime.slice(0,9);
+                var time = data[i].m_createtime.slice(0,10);
                 tpl +=
                     '<li>'+
                     '<p class='+redClass+'>'+data[i].m_title+'</p>'+

@@ -261,7 +261,7 @@
                 url:'Records/sendList',
                 data:{
                     suid:u_sid,
-                    type:10
+                    type:10,
                 }
             };
             $.JsonRpc(send_param,function(data){
@@ -340,11 +340,17 @@
                 url:'Records/sendList',
                 data:{
                     suid:localStorage.udid,
-                    type:20
+                    type:20,
+                    page:1
                 }
             };
             $.JsonRpc(send_param,function(data){
                 var send_data = data.data.list;
+                if(!send_data.length){
+                    var tpl = '<p class="null-tips-wrap">没有更多了</p>';
+                    $(".gift_list").html(tpl).css('border','none');
+                    return false;
+                }
                 var tpl=
                         '<li class="title">'+
                             '<span>商家</span>'+
