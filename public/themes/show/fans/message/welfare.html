@@ -27,6 +27,9 @@
         var obtain_param = {
             url:'Records/obtain',
             data:{
+                star:localStorage.u_type,
+                page:1
+
             }
         };
         $.JsonRpc(obtain_param,function(data){
