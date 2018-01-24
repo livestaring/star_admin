@@ -195,7 +195,7 @@ $(function(){
         user_input.data({'c_udid':"",'c_parent':"",'cid':u_sid});
         user_input.attr({"placeholder":"给"+u_name+"留言"});
     });
-    user_input.data({'c_udid':"",'c_parent':"",'cid':u_sid});
+    user_input.data({'c_udid':0,'c_parent':0,'cid':u_sid});
     user_input.attr({"placeholder":"给"+u_name+"留言"});
     var leave_param = {
         url:'Circles/comList',
@@ -271,7 +271,7 @@ $(function(){
             $.JsonRpc(comList_param,function(data){
                 if(data.code==200){
                     data = data.data;
-                    if(user_input.data("c_parent")!=""){
+                    if(user_input.data("c_parent")!=0){
                         var tpl =
                                 '<div class="sub_comment">'+
                                 '<div class="info">'+
@@ -286,7 +286,7 @@ $(function(){
                         $(tpl).appendTo($("li.active").find(".sub_comment_list"));
                     }
 
-                    if(user_input.data("c_parent")==""){
+                    if(user_input.data("c_parent")==0){
                         var tpl_main =
                                 '<li>'+
                                 '<div class="main_comment">'+

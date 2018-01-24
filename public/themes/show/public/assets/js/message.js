@@ -12,6 +12,9 @@
             },
             url:'Messages/center'
         };
+        if(param.data.star!=100){
+            param.data.star = 0;
+        }
         $.JsonRpc(param,function(obj){
             var data = obj.data;
             var ms_title =$(".ms_title");
