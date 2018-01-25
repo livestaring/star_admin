@@ -38,13 +38,13 @@ if (PATH_SEPARATOR==':') {
     define("HTTP_WEB", 'https://star.api.livestaring.com/v005/');
     define("HTTP_IMG", 'http://star.img.livestaring.com/');
     define('VERSION_LIVESTAR', 'v005');
+    define('IMG_LIVESTAR', '../img_livestar/');
 } else {
     define("HTTP_WEB", 'http://192.168.1.111:8020/v005/');
-    define("HTTP_IMG", 'http://192.168.1.111:8022/');
+    define("HTTP_IMG", 'http://192.168.1.111:8001/');
     define('VERSION_LIVESTAR', 'v005');
+    define('IMG_LIVESTAR', '../Live-IMG/');
 }
-
-define('IMG_LIVESTAR', '../img_livestar/');
 
 define("PLAY_UEL", 'http://5853.liveplay.myqcloud.com/live/5853_');
 
