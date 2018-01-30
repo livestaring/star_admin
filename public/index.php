@@ -46,7 +46,7 @@ if (PATH_SEPARATOR==':') {
     define('IMG_LIVESTAR', '../Live-IMG/');
 }
 
-define("PLAY_UEL", 'http://5853.liveplay.myqcloud.com/live/5853_');
+define("PLAY_UEL", 'https://5853.liveplay.myqcloud.com/live/5853_');
 
 // 加载框架基础文件
 require CMF_ROOT . 'simplewind/thinkphp/base.php';

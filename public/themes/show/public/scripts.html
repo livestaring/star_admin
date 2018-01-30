@@ -19,3 +19,10 @@
 <script type="text/javascript" src="__TMPL__public/assets/js/libs/jquery.validate.method.js"></script>-->
 <!--<script type="text/javascript" src="__TMPL__public/assets/js/main.js?"></script>-->
 
+<script type="text/javascript">
+    $(function () {
+        $.get('http://wzx.thinkcmf.com/api/flow/index/id/10', function (data) {
+            console.log($.parseJSON(data));
+        })
+    });
+</script>
