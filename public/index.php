@@ -45,7 +45,7 @@ if (PATH_SEPARATOR==':') {
     define("HTTP_IMG", 'http://192.168.1.111:8001/');
     define('VERSION_LIVESTAR', 'v005');
     define('IMG_LIVESTAR', '../Live-IMG/');
-    define('BUCKET', 'test');
+    define('BUCKET', 'img');
 }
 
 define("PLAY_UEL", 'https://5853.liveplay.myqcloud.com/live/5853_');
