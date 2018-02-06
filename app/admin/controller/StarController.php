@@ -214,7 +214,7 @@ class StarController extends AdminBaseController
                 $file1 = $data['file1'];
                 if($path1 && $file1){
                     $imgUrl = parse_url($data['s_image']);
-                    $hostUrl = parse_url(HTTP_WEB);
+                    $hostUrl = parse_url(HTTP_IMG);
                     if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
                         $this->deleteImg($imgUrl['path']);
                     }
@@ -224,7 +224,7 @@ class StarController extends AdminBaseController
                 $file2 = $data['file2'];
                 if($path2 && $file2){
                     $imgUrl = parse_url($data['s_backdrop']);
-                    $hostUrl = parse_url(HTTP_WEB);
+                    $hostUrl = parse_url(HTTP_IMG);
                     if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
                         $this->deleteImg($imgUrl['path']);
                     }

@@ -111,7 +111,7 @@ class ShoutController extends AdminBaseController
                 unset($data['file']);
                 if($path && $file){
                     $imgUrl = parse_url($data['s_image']);
-                    $hostUrl = parse_url(HTTP_WEB);
+                    $hostUrl = parse_url(HTTP_IMG);
                     if(!empty($imgUrl['host']) && !empty($hostUrl['host']) && ($imgUrl['host'] == $hostUrl['host'])){
                         $this->deleteImg($imgUrl['path']);
                     }
