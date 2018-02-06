@@ -42,7 +42,7 @@ if (PATH_SEPARATOR==':') {
     define('BUCKET', 'livestar');
 } else {
     define("HTTP_WEB", 'http://192.168.1.111:8020/v005/');
-    define("HTTP_IMG", 'http://192.168.1.111:8001/');
+    define("HTTP_IMG", 'http://img.livestaring.com/');
     define('VERSION_LIVESTAR', 'v005');
     define('IMG_LIVESTAR', '../Live-IMG/');
     define('BUCKET', 'img');
