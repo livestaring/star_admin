@@ -59,37 +59,4 @@ class PersonalController extends HomebaseController
         return json_encode($data);
     }
 
-    // 用户头像裁剪
-    public function cutImg()
-    {
-        $w = $this->request->param('w', 0, 'intval');
-        $h = $this->request->param('h', 0, 'intval');
-        $x = $this->request->param('x', 0, 'intval');
-        $y = $this->request->param('y', 0, 'intval');
-
-        $url = $this->request->param('url' );
-        $path = parse_url($url);
-        $avatarPath = ROOT_PATH.IMG_LIVESTAR.$path['path'];
-        $file = $this->upPath();
-        $img = $this->upName();
-        $paths = ROOT_PATH.IMG_LIVESTAR.VERSION_LIVESTAR.'/Default/'.$file.$img;
-        $avatarImg = Image::open($avatarPath);
-        $result = $avatarImg->crop($w, $h, $x, $y)->save($paths);
-
-        if ($result) {
-            return json_encode([
-                'code' => 1,
-                "msg"  => "裁剪成功",
-                "data" => ['path' => $file,'file' => $img],
-                "url"  => ''
-            ]);
-        } else {
-            return json_encode([
-                'code' => 0,
-                "msg"  => 'error',
-                "data" => "",
-                "url"  => ''
-            ]);
-        }
-    }
 }
