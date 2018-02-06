@@ -9,7 +9,6 @@
 namespace app\star\controller;
 
 use cmf\controller\HomeBaseController;
-use think\Image;
 use think\Request;
 use qcos\Cos;
 
