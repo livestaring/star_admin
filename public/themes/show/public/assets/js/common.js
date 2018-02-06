@@ -2,6 +2,11 @@
  * Created by asus on 2017/6/1.
  */
 
+var numDefine = {
+    page_per :20
+};
+
+
 var iService = function(){
     var headerMove = function(index){
         var nav = $("#headerWrapper ul li.nav_click");
