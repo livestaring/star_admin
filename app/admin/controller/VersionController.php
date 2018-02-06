@@ -11,6 +11,7 @@ namespace app\admin\controller;
 use cmf\controller\AdminBaseController;
 use think\Db;
 use think\Validate;
+use qcos\Cos;
 
 class VersionController extends AdminBaseController
 {
@@ -77,7 +78,7 @@ class VersionController extends AdminBaseController
                     $path = $data['path'];
                     $file = $data['file'];
                     if($path && $file){
-                        $data['v_link'] = $this->moveImg($path,$file,0);
+                        $data['v_link'] = $this->moveImg($path,$file,7);
                     }else{
                         $this->error('请上传apk文件');
                     }
@@ -143,11 +144,11 @@ class VersionController extends AdminBaseController
                     $file = $data['file'];
                     if($path && $file){
                         $fileUrl = parse_url($data['link']);
-                        $hostUrl = parse_url(HTTP_WEB);
+                        $hostUrl = parse_url(HTTP_IMG);
                         if(!empty($fileUrl['host']) && !empty($hostUrl['host']) && ($fileUrl['host'] == $hostUrl['host'])){
                             $this->deleteImg($fileUrl['path']);
                         }
-                        $data['v_link'] = $this->moveImg($path,$file,0);
+                        $data['v_link'] = $this->moveImg($path,$file,7);
                     }
                 }
                 unset($data['link']);
@@ -166,30 +167,24 @@ class VersionController extends AdminBaseController
 
     public function uploadFile()
     {
-        $root = ROOT_PATH.IMG_LIVESTAR.VERSION_LIVESTAR.DS;
-        $paths = $root.'Default/'.$this->upPath();
-        $file   = $this->request->file('file');
-        $result = $file->validate([
-            'ext'  => 'apk',
-            'size' => 1024 * 1024 * 32
-        ])->move($paths,$this->upName());
-
-        if ($result) {
-            $path = $this->upPath();
-            $img = $result->getSaveName();
-            return json_encode([
-                'code' => 1,
-                "msg"  => "上传成功",
-                "data" => ['path' => $path,'file' => $img],
-                "url"  => ''
-            ]);
-        } else {
-            return json_encode([
-                'code' => 0,
-                "msg"  => $file->getError(),
-                "data" => "",
-                "url"  => ''
-            ]);
+        $file = $_FILES['file'];
+        $root = VERSION_LIVESTAR.'/Default/';
+        $pathName['path'] = date('Y/m/');
+        $pathName['name'] = microtime (true)*10000;
+        $path = $root.$pathName['path'];
+        $cos = new Cos();
+        $type = pathinfo($file["name"]);
+        $info = $cos->upload($file["tmp_name"],$path.$pathName['name'].'.'.$type['extension']);
+        if($info){
+            $data['code'] = 1;
+            $data['msg'] = '上传成功';
+            $data['data'] = ['path' => $pathName['path'],'file' => $pathName['name'].'.'.$type['extension']];
+        }else{
+            $data['code'] = 0;
+            $data['msg'] = '上传错误';
+            $data['data'] = [];
         }
+        return json_encode($data);
+
     }
 }

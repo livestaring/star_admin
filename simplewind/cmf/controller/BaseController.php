@@ -114,6 +114,9 @@ class BaseController extends Controller
             case 6:
                 $address = VERSION_LIVESTAR.'/Advert/'.$path.$file;
                 break;
+            case 7:
+                $address = VERSION_LIVESTAR.'/APK/'.$path.$file;
+                break;
             default:
                 $address = VERSION_LIVESTAR.'/Default/'.$path.$file;
                 break;
